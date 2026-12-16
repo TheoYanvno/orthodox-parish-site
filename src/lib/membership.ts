@@ -30,6 +30,11 @@ export function badge(year: number): Badge {
   return { year, name: data.after.name.replace('{n}', String(year)), icon: data.after.icon, verse: data.after.verse };
 }
 
+/** The one icon shown beside a member's name: the badge for the membership year they are in now. */
+export function tenureBadge(since: Date, today = new Date()): Badge {
+  return badge(Math.max(membershipYear(since, today), 1));
+}
+
 export function badgesEarned(since: Date, postDates: Date[], today = new Date()): Badge[] {
   const years = [...new Set<number>(postDates.filter((d) => d >= since && d <= today).map((d) => membershipYear(since, d)))]
     .filter((y) => y > 0)

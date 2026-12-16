@@ -6,7 +6,7 @@ import { checkMessage } from '../lib/moderation';
 import { askLeaf } from '../lib/leaf';
 import { savedLanguage } from '../lib/language';
 import { dailyPost, prayerForRequest, reminders } from '../lib/daily';
-import { badgesEarned, memberFor, membershipYear, badge } from '../lib/membership';
+import { badgesEarned, memberFor, membershipYear, badge, tenureBadge } from '../lib/membership';
 import { formatDate } from '../lib/church';
 import { checkChild } from '../lib/accounts';
 import { LeafAvatar, LeafText } from '../Leaf';
@@ -77,6 +77,13 @@ function Badges({ person, small = false }: { person: any; small?: boolean }) {
       {list.map((b) => <span key={b.year} className="badge" title={`Year ${b.year}: ${b.name}. ${b.verse}`}>{b.icon}{!small && <> {b.name}</>}</span>)}
     </span>
   );
+}
+
+// The one icon beside a member's name in the chat: how long they have been a member.
+function Tenure({ person }: { person: any }) {
+  const b = tenureBadge(person.since);
+  const howLong = memberFor(person.since);
+  return <span className="tenure" title={`${howLong} · Year ${b.year}: ${b.name}`} aria-label={`${howLong}, ${b.name}`}>{b.icon}</span>;
 }
 
 function CreateAccount({ onCreate }) {
@@ -391,7 +398,7 @@ export default function Members() {
                     <li key={i} className={m.by === 'leaf' ? 'leaf-line' : ''}>
                       {m.by === 'leaf'
                         ? <strong className="who"><LeafAvatar size={26} />Leaf <span className="from">· parish helper</span></strong>
-                        : <strong className="who"><Avatar id={p?.avatar} size={26} />{p?.name}{p?.title && <span className={`title-tag t-${p.title.toLowerCase().replace(/ /g, '-')}`}>{p.title}</span>} <span className="from">· {p?.home} · {p && memberFor(p.since).replace('Member for ', '')}</span> {p && <Badges person={p} small />}</strong>}
+                        : <strong className="who"><Avatar id={p?.avatar} size={26} />{p?.name}{p?.title && <span className={`title-tag t-${p.title.toLowerCase().replace(/ /g, '-')}`}>{p.title}</span>} <span className="from">· {p?.home} · {p && memberFor(p.since).replace('Member for ', '')}</span> {p && <Tenure person={p} />}</strong>}
                       {m.by === 'leaf' ? <div><LeafText text={m.text} /></div> : <span>{m.text}</span>}
                       {can === 'monitor' && m.by !== 'leaf' && <button className="remove" type="button" onClick={() => remove(i)}>Remove</button>}
                     </li>

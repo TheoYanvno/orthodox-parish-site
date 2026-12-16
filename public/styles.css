@@ -454,3 +454,4 @@ a.live-card:not(.on) { background: linear-gradient(160deg, var(--wine), var(--wi
 .reading.books li { padding-left: .2rem; }
 .reading .buy { display: block; font-size: .9rem; color: var(--wine); margin-top: .15rem; }
 .small-btn { padding: .15rem .6rem; font-size: .85rem; margin-left: .3rem; }
+.tenure { font-size: 1.05rem; margin-left: .25rem; cursor: help; }

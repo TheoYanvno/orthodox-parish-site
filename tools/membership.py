@@ -58,13 +58,18 @@ def badges_earned(since: date, post_dates: list[date], today: date) -> list[dict
     return [badge(y) for y in years if y > 0]
 
 
+def tenure_badge(since: date, today: date) -> dict:
+    """The one icon shown beside a member's name: the badge for the membership year they are in now."""
+    return badge(max(membership_year(since, today), 1))
+
+
 def main() -> None:
     if len(sys.argv) < 2:
         print(__doc__)
         return
     since, *posts = (date.fromisoformat(a) for a in sys.argv[1:])
     today = date.today()
-    print(member_for(since, today))
+    print(member_for(since, today), tenure_badge(since, today)["icon"])
     for b in badges_earned(since, posts, today):
         print(f"  {b['icon']} Year {b['year']}: {b['name']}")
 
