@@ -164,7 +164,7 @@ TOPICS = [
         "keywords": ["book", "books", "read", "reading", "bible", "study bible", "learn more", "recommend"],
         "answer": "A few good places to start: *The Orthodox Church* by Timothy Ware, *For the Life of the World* by "
                   "Fr. Alexander Schmemann, and the *AbrahamsTree Study Bible* by Theo Yanvno, which reads the whole "
-                  "Bible week by week. [Recommended reading](#/life)",
+                  "Bible week by week. There are twenty in all, with where to buy each. [Recommended reading](#/resources)",
     },
 ]
 
@@ -172,14 +172,14 @@ TOPICS = [
 COMMANDS = [
     {"command": "/help", "about": "Show what I can do",
      "answer": "Here's what I can do:\n{commands}\n\nYou can also ask me a question, like \"@Leaf when is confession?\""},
-    {"command": "/resources", "about": "AbrahamsTree articles and tools",
-     "answer": "Free study tools from AbrahamsTree: daily reading plans, the whole Bible, prayers, a map and timeline of "
-               "the Bible, the lives of the saints and the Church calendar. "
-               "[Open AbrahamsTree](https://theoyanvno.github.io/abrams-tree/)"},
+    {"command": "/resources", "about": "Recommended reading and where to buy it",
+     "answer": "Twenty recommended books on prayer, the saints, the Church Fathers and the Bible, with where to buy each "
+               "one: the parish bookstore first, then Orthodox publishers and any bookseller. "
+               "[Recommended reading](#/resources)"},
     {"command": "/study", "about": "The AbrahamsTree Study Bible",
      "answer": "The *AbrahamsTree Study Bible* by Theo Yanvno reads the whole Bible, with every book of the Orthodox Old "
                "Testament, week by week, with a saint, a prayer to learn and a map for each week. "
-               "[Recommended reading](#/life)"},
+               "It's sold on Amazon. [Recommended reading](#/resources)"},
     {"command": "/rules", "about": "Community guidelines",
      "answer": "Our guidelines:\n- Speak to one another with love (Ephesians 4:29): no cursing, insults or mocking anyone's faith.\n"
                "- Keep addresses and phone numbers to private messages.\n- Stay on topic: faith, the parishes and parish life.\n"

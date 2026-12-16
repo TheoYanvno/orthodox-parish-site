@@ -449,3 +449,7 @@ a.live-card:not(.on) { background: linear-gradient(160deg, var(--wine), var(--wi
 
 .field.langs { max-width: none; border: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
 .field.langs legend { font-weight: 600; margin-bottom: .3rem; }
+
+.reading.books { padding-left: 1.4rem; }
+.reading.books li { padding-left: .2rem; }
+.reading .buy { display: block; font-size: .9rem; color: var(--wine); margin-top: .15rem; }

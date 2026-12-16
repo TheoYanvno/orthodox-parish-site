@@ -60,7 +60,7 @@ export default function ParishLife() {
       <div className="grid-2">
         <section className="card">
           <h2><Icon name="book" /> Resources</h2>
-          <p>Books, prayers and study tools for learning the faith, including the AbrahamsTree Study Bible.</p>
+          <p>Twenty recommended books, with where to buy each, plus prayers and Bible study.</p>
           <a className="btn outline-dark" href="#/resources">Browse resources</a>
         </section>
         <div id="bulletin"><BulletinSignup /></div>
