@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import parish, { original, saveSettings, resetSettings } from '../lib/settings';
 import PageHead from './PageHead';
+import languages from '../data/languages.json';
 import { dayName } from '../lib/church';
 
 const clone = (x) => JSON.parse(JSON.stringify(x));
@@ -94,6 +95,15 @@ export default function Admin() {
             <option value="old">Old Calendar</option>
           </select>
         </label>
+        <fieldset className="field langs">
+          <legend>Languages of the services</legend>
+          {languages.worship.map((l) => (
+            <label key={l} className="check">
+              <input type="checkbox" checked={(s.languages || []).includes(l)}
+                onChange={(e) => set(['languages'], e.target.checked ? [...(s.languages || []), l] : (s.languages || []).filter((x) => x !== l))} /> {l}
+            </label>
+          ))}
+        </fieldset>
       </section>
 
       <div className="grid-2">

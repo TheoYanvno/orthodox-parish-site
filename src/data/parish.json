@@ -5,7 +5,8 @@
  "jurisdiction": "Sample Diocese of the South",
  "calendar": "new",
  "languages": [
-  "English"
+  "English",
+  "Church Slavonic"
  ],
  "address": {
   "street": "123 Sample Street",

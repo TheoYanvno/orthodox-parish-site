@@ -25,6 +25,7 @@ export default function Services() {
       {tab === 'week' && (
       <section className="card">
         <h2>Weekly schedule</h2>
+        {parish.languages?.length > 0 && <p className="small">Services are sung in {parish.languages.length > 1 ? `${parish.languages.slice(0, -1).join(', ')} and ${parish.languages.at(-1)}` : parish.languages[0]}.</p>}
         <table className="table">
           <thead><tr><th>Day</th><th>Time</th><th>Service</th></tr></thead>
           <tbody>

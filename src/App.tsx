@@ -17,8 +17,9 @@ import { liveNow } from './lib/church';
 import Leaf from './Leaf';
 import Icon from './Icons';
 import Resources from './pages/Resources';
+import { LANGUAGES, findLanguage, label, saveLanguage, savedLanguage, translateLink } from './lib/language';
 
-export const TABS = [
+export const TABS: [id: string, label: string, page: (props?: any) => any][] = [
   ['home', 'Home', Home],
   ['visit', 'Plan a Visit', Visit],
   ['services', 'Services', Services],
@@ -56,6 +57,13 @@ export default function App({ initialRoute }: { initialRoute?: string }) {
   // initialRoute is given when pages are pre-built as plain HTML (tools/prerender.mjs).
   const [route, setRoute] = useState(() => initialRoute || routeFromHash());
   const [menuOpen, setMenuOpen] = useState(false);
+  const [lang, setLang] = useState(() => (initialRoute ? 'en' : savedLanguage()));
+  const language = findLanguage(lang);
+  const t = (key: string, english: string) => label(lang, key, english);
+  const chooseLanguage = (code: string) => {
+    setLang(code);
+    saveLanguage(code);
+  };
   const [, tick] = useState(0);
 
   useEffect(() => {
@@ -96,37 +104,47 @@ export default function App({ initialRoute }: { initialRoute?: string }) {
           </span>
         </a>
         <div className="top-actions">
-          {parish.languages.length > 1 && (
-            <select className="lang" aria-label="Language" defaultValue={parish.languages[0]}>
-              {parish.languages.map((l) => <option key={l}>{l}</option>)}
+          <label className="lang">
+            <Icon name="globe" size={16} />
+            <select aria-label="Language" value={lang} onChange={(e) => chooseLanguage(e.target.value)}>
+              {LANGUAGES.map((l) => <option key={l.code} value={l.code} lang={l.code}>{l.native === l.name ? l.name : `${l.native} (${l.name})`}</option>)}
             </select>
-          )}
-          <a className="btn gold" href="#/give"><Icon name="heart" size={16} /> Give</a>
-          <a className="btn outline" href="#/nearby"><Icon name="pin" size={16} /> Nearby Parishes</a>
-          {parish.features?.members && <a className="btn outline" href="#/members"><Icon name="people" size={16} /> Members</a>}
+          </label>
+          <a className="btn gold" href="#/give" lang={lang}><Icon name="heart" size={16} /> {t('give', 'Give')}</a>
+          <a className="btn outline" href="#/nearby" lang={lang}><Icon name="pin" size={16} /> {t('nearby', 'Nearby Parishes')}</a>
+          {parish.features?.members && <a className="btn outline" href="#/members" lang={lang}><Icon name="people" size={16} /> {t('members', 'Members')}</a>}
         </div>
         <button className="menu-btn" type="button" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
           {menuOpen ? 'Close' : 'Menu'}
         </button>
       </header>
-      <nav className={`nav ${menuOpen ? 'open' : ''}`} aria-label="Main">
+      {lang !== 'en' && (
+        <div className="lang-bar" lang={lang} dir={language.dir || 'ltr'}>
+          <span>{language.native}</span>
+          <a href={translateLink(lang, window.location.href)} target="_blank" rel="noopener">
+            Google Translate: {language.native} ↗
+          </a>
+          <button type="button" onClick={() => chooseLanguage('en')}>English</button>
+        </div>
+      )}
+      <nav className={`nav ${menuOpen ? 'open' : ''}`} aria-label="Main" lang={lang} dir={language.dir || 'ltr'}>
         <ul className="tabs">
           {TABS.map(([id, label]) => (
             <li key={id}>
               <a href={`#/${id === 'home' ? '' : id}`} className={route === id ? 'active' : ''} aria-current={route === id ? 'page' : undefined}>
-                {label}
+                {t(id, label)}
                 {id === 'live' && live && <span className="dot" aria-label="live now" />}
               </a>
             </li>
           ))}
         </ul>
         <div className="actions mobile-only">
-          <a className="btn gold" href="#/give">Give</a>
-          <a className="btn outline" href="#/nearby">Nearby Parishes</a>
-          {parish.features?.members && <a className="btn outline" href="#/members">Members</a>}
+          <a className="btn gold" href="#/give">{t('give', 'Give')}</a>
+          <a className="btn outline" href="#/nearby">{t('nearby', 'Nearby Parishes')}</a>
+          {parish.features?.members && <a className="btn outline" href="#/members">{t('members', 'Members')}</a>}
         </div>
         <button type="button" className="search-btn" onClick={() => window.dispatchEvent(new Event('open-leaf'))} aria-label="Search, or ask Leaf">
-          <Icon name="search" size={20} /> <span>Search</span>
+          <Icon name="search" size={20} /> <span>{t('search', 'Search')}</span>
         </button>
       </nav>
       <main id="main">
