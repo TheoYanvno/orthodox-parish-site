@@ -36,6 +36,7 @@ class MembershipTest(unittest.TestCase):
         self.assertEqual(tenure_badge(date(2026, 3, 1), date(2026, 12, 16))["name"], "Mustard Seed")
         self.assertEqual(tenure_badge(date(2022, 9, 1), date(2026, 12, 16))["year"], 5)
         self.assertEqual(tenure_badge(date(2026, 12, 16), date(2026, 12, 16))["year"], 1)
+        self.assertEqual(tenure_badge(date(2026, 3, 1), date(2026, 12, 16), badge_year=10)["name"], "Oak of Mamre")
 
     def test_no_messages_no_badges(self):
         self.assertEqual(badges_earned(date(2020, 1, 1), [], TODAY), [])

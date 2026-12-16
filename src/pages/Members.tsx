@@ -6,7 +6,7 @@ import { checkMessage } from '../lib/moderation';
 import { askLeaf } from '../lib/leaf';
 import { savedLanguage } from '../lib/language';
 import { dailyPost, prayerForRequest, reminders } from '../lib/daily';
-import { badgesEarned, memberFor, membershipYear, badge, tenureBadge } from '../lib/membership';
+import { badgesEarned, memberFor, membershipYear, badge, tenureBadge, loadMemberChanges, withChanges } from '../lib/membership';
 import { formatDate } from '../lib/church';
 import { checkChild } from '../lib/accounts';
 import { LeafAvatar, LeafText } from '../Leaf';
@@ -16,10 +16,10 @@ const thisYear = new Date().getFullYear();
 const born = (age) => new Date(thisYear - age, 0, 1); // January 1, so the age is the same all year
 
 // Every parish site in the network. One account signs in on any of them.
-const SITES = [parish.shortName, ...parish.nearby.map((p) => p.name.replace(/ (Orthodox )?(Church|Mission)$/, ''))];
+export const SITES = [parish.shortName, ...parish.nearby.map((p) => p.name.replace(/ (Orthodox )?(Church|Mission)$/, ''))];
 
 // Sample members for the demo, with the dates they joined and shared in the chat.
-const SAMPLE = [
+export const SAMPLE = [
   { id: 'maria', name: 'Maria', avatar: 'tree-3', home: SITES[0], birthdate: born(34), approved: true, since: d('2022-09-14'),
     posts: ['2022-10-02', '2023-11-19', '2024-12-01', '2025-10-05'].map(d) },
   { id: 'nicholas', name: 'Nicholas', avatar: 'tree-4', home: SITES[1], birthdate: born(15), approved: true, parentConsent: true, since: d('2025-02-01'),
@@ -27,7 +27,7 @@ const SAMPLE = [
   { id: 'peter', name: 'Peter', avatar: 'tree-2', title: 'Youth leader', home: SITES[0], birthdate: born(41), approved: true, youthLeader: true, since: d('2019-06-20'),
     posts: ['2019-08-01', '2020-09-12', '2021-07-04', '2022-08-21', '2023-05-14', '2024-10-27', '2025-11-30'].map(d) },
 ];
-const OTHERS = {
+export const OTHERS = {
   bishop: { id: 'bishop', name: 'Bishop Sample', title: 'Bishop', avatar: 'tree-2', home: 'Sample Diocese', since: d('2018-01-15'), posts: [] },
   priest: { id: 'priest', name: 'Fr. Sample Priest', title: 'Priest', avatar: 'tree-5', home: SITES[0], since: d('2018-01-15'), posts: ['2018-03-01', '2019-03-01', '2020-03-01', '2021-03-01', '2022-03-01', '2023-03-01', '2024-03-01', '2025-03-01'].map(d) },
   john: { id: 'john', name: 'John', avatar: 'tree-5', home: SITES[1], since: d('2021-01-10'), posts: ['2021-02-01', '2022-03-01', '2023-03-01', '2024-03-01', '2025-03-01'].map(d) },
@@ -44,7 +44,7 @@ function Avatar({ id, size = 40 }: { id: string; size?: number }) {
 }
 
 const STORE = 'parish-demo-accounts';
-const loadAccounts = () => {
+export const loadAccounts = () => {
   try {
     return JSON.parse(localStorage.getItem(STORE) || '[]').map((a) => ({ ...a, birthdate: new Date(a.birthdate), since: new Date(a.since), posts: a.posts.map((p) => new Date(p)) }));
   } catch { return []; }
@@ -81,7 +81,7 @@ function Badges({ person, small = false }: { person: any; small?: boolean }) {
 
 // The one icon beside a member's name in the chat: how long they have been a member.
 function Tenure({ person }: { person: any }) {
-  const b = tenureBadge(person.since);
+  const b = tenureBadge(person.since, new Date(), person.badgeYear);
   const howLong = memberFor(person.since);
   return <span className="tenure" title={`${howLong} · Year ${b.year}: ${b.name}`} aria-label={`${howLong}, ${b.name}`}>{b.icon}</span>;
 }
@@ -180,7 +180,8 @@ function AddChild({ parent, taken, onAdd }) {
 
 export default function Members() {
   const [accounts, setAccounts] = useState(loadAccounts);
-  const people = [...SAMPLE, ...accounts];
+  const changes = loadMemberChanges(); // titles and badges set by the parish office
+  const people = [...SAMPLE, ...accounts].map((x) => withChanges(x, changes));
   const [who, setWho] = useState('maria');
   const [site, setSite] = useState(SITES[0]);
   const [tab, setTab] = useState('signin');
@@ -196,7 +197,7 @@ export default function Members() {
   const person = people.find((p) => p.id === who) || SAMPLE[0];
   const age = ageOn(person.birthdate);
   const can = access(room, person);
-  const everyone = { ...OTHERS, ...Object.fromEntries(people.map((p) => [p.id, p])) };
+  const everyone = { ...Object.fromEntries(Object.values(OTHERS).map((o) => [o.id, withChanges(o, changes)])), ...Object.fromEntries(people.map((p) => [p.id, p])) };
 
   const update = (id, change) => {
     const next = accounts.map((a) => (a.id === id ? { ...a, ...change } : a));
@@ -424,7 +425,7 @@ export default function Members() {
           <li><strong>One account for the whole network:</strong> create it once, choose your home parish, and sign in on any parish's site.</li>
           <li><strong>Approved by your parish:</strong> your home parish approves each account and confirms the member's age. Youth accounts ({parish.chat.youth.minAge} to {parish.chat.youth.maxAge}) are created by a parent or guardian from their own account, with a username and password for the child, and are linked to the parent's account. Teens can't sign themselves up, and there are no accounts under {parish.chat.youth.minAge}.</li>
           <li><strong>Titles:</strong> clergy and parish roles show beside the name in the chat ({parish.chat.titles.join(', ')}). Only the parish office can give a title, so no one can pose as a priest or bishop.</li>
-          <li><strong>Membership and badges:</strong> your profile and your name in the chat show how long you have been a member. Each year you share in the chat earns that year's badge, from 🌱 Mustard Seed in year one to 🌳 Oak of Mamre in year ten.</li>
+          <li><strong>Membership and badges:</strong> your profile and your name in the chat show how long you have been a member. Each year you share in the chat earns that year's badge, from 🌱 Mustard Seed in year one to 🏕️ Oak of Mamre in year ten.</li>
         </ul>
         <h2>How the chat is kept safe</h2>
         <ul className="list">

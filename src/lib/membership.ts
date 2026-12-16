@@ -30,9 +30,43 @@ export function badge(year: number): Badge {
   return { year, name: data.after.name.replace('{n}', String(year)), icon: data.after.icon, verse: data.after.verse };
 }
 
-/** The one icon shown beside a member's name: the badge for the membership year they are in now. */
-export function tenureBadge(since: Date, today = new Date()): Badge {
-  return badge(Math.max(membershipYear(since, today), 1));
+/**
+ * The one icon shown beside a member's name: the badge for the membership year they are in now.
+ * The parish office can set the year by hand (`badgeYear`), for example for someone who was a member
+ * of the parish long before the website had accounts.
+ */
+export function tenureBadge(since: Date, today = new Date(), badgeYear?: number | null): Badge {
+  return badge(badgeYear && badgeYear > 0 ? Math.floor(badgeYear) : Math.max(membershipYear(since, today), 1));
+}
+
+// Changes the parish office makes to a member: { [member id]: { title?: string, badgeYear?: number } }.
+export type MemberChange = { title?: string; badgeYear?: number | null };
+const CHANGES = 'parish-demo-member-changes';
+
+export function loadMemberChanges(): Record<string, MemberChange> {
+  try {
+    return JSON.parse(localStorage.getItem(CHANGES) || '{}');
+  } catch {
+    return {};
+  }
+}
+
+export function saveMemberChanges(changes: Record<string, MemberChange>): void {
+  try {
+    localStorage.setItem(CHANGES, JSON.stringify(changes));
+  } catch {
+    /* storage can be off in a private window */
+  }
+}
+
+/** A member with the parish office's changes applied. An empty title removes the title. */
+export function withChanges<T extends { id: string; title?: string }>(person: T, changes: Record<string, MemberChange>): T & { badgeYear?: number | null } {
+  const c = changes[person.id];
+  if (!c) return person;
+  const out: any = { ...person };
+  if (c.title !== undefined) out.title = c.title || undefined;
+  if (c.badgeYear !== undefined) out.badgeYear = c.badgeYear;
+  return out;
 }
 
 export function badgesEarned(since: Date, postDates: Date[], today = new Date()): Badge[] {

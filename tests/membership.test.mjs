@@ -30,4 +30,5 @@ test('one icon for how long someone has been a member, the same as the Python ru
   assert.equal(tenureBadge(new Date(2026, 2, 1), new Date(2026, 11, 16)).name, 'Mustard Seed');
   assert.equal(tenureBadge(new Date(2022, 8, 1), new Date(2026, 11, 16)).year, 5);
   assert.equal(tenureBadge(new Date(2026, 11, 16), new Date(2026, 11, 16)).year, 1);
+  assert.equal(tenureBadge(new Date(2026, 2, 1), new Date(2026, 11, 16), 10).name, 'Oak of Mamre');
 });

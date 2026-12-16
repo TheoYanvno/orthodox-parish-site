@@ -58,8 +58,12 @@ def badges_earned(since: date, post_dates: list[date], today: date) -> list[dict
     return [badge(y) for y in years if y > 0]
 
 
-def tenure_badge(since: date, today: date) -> dict:
-    """The one icon shown beside a member's name: the badge for the membership year they are in now."""
+def tenure_badge(since: date, today: date, badge_year: int | None = None) -> dict:
+    """The one icon shown beside a member's name: the badge for the membership year they are in now.
+    The parish office can set the year by hand (badge_year), for someone who was a member long before
+    the website had accounts."""
+    if badge_year and badge_year > 0:
+        return badge(int(badge_year))
     return badge(max(membership_year(since, today), 1))
 
 

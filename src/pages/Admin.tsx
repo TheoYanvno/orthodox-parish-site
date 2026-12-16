@@ -3,6 +3,58 @@ import parish, { original, saveSettings, resetSettings } from '../lib/settings';
 import PageHead from './PageHead';
 import languages from '../data/languages.json';
 import { dayName } from '../lib/church';
+import { OTHERS, SAMPLE, loadAccounts } from './Members';
+import { badge, loadMemberChanges, memberFor, saveMemberChanges, tenureBadge, withChanges, type MemberChange } from '../lib/membership';
+
+// Titles and membership badges, set by the parish office. Saved as soon as they change.
+function MemberTitles() {
+  const [changes, setChanges] = useState<Record<string, MemberChange>>(loadMemberChanges);
+  const [note, setNote] = useState('');
+  const members = [...Object.values(OTHERS), ...SAMPLE, ...loadAccounts()].map((m: any) => withChanges(m, changes));
+  const change = (id: string, name: string, what: MemberChange) => {
+    const next = { ...changes, [id]: { ...changes[id], ...what } };
+    setChanges(next);
+    saveMemberChanges(next);
+    setNote(`Saved ${name}. The change shows in the chat right away.`);
+  };
+  const years = Array.from({ length: 15 }, (_, i) => i + 1);
+  return (
+    <section className="card">
+      <h2>Members' titles and badges</h2>
+      <p className="small">The title shows beside a member's name in the chat. The badge shows how long they have been a member and is worked out from the date they joined; set it by hand for someone who belonged to the parish long before they made an account.</p>
+      <div className="table-wrap">
+        <table className="table member-admin">
+          <thead><tr><th>Member</th><th>Title</th><th>Badge</th></tr></thead>
+          <tbody>
+            {members.map((m: any) => {
+              const auto = tenureBadge(m.since);
+              const now = tenureBadge(m.since, new Date(), m.badgeYear);
+              return (
+                <tr key={m.id}>
+                  <td><strong>{m.name}</strong><br /><span className="small">{m.home} · {memberFor(m.since)}</span></td>
+                  <td>
+                    <select value={m.title || ''} onChange={(e) => change(m.id, m.name, { title: e.target.value })} aria-label={`Title for ${m.name}`}>
+                      <option value="">No title</option>
+                      {parish.chat.titles.map((t) => <option key={t} value={t}>{t}</option>)}
+                    </select>
+                  </td>
+                  <td>
+                    <span className="tenure" aria-hidden="true">{now.icon}</span>{' '}
+                    <select value={m.badgeYear || ''} onChange={(e) => change(m.id, m.name, { badgeYear: e.target.value ? Number(e.target.value) : null })} aria-label={`Badge for ${m.name}`}>
+                      <option value="">Automatic: {auto.icon} {auto.name}</option>
+                      {years.map((y) => { const b = badge(y); return <option key={y} value={y}>Year {y}: {b.icon} {b.name}</option>; })}
+                    </select>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      {note && <p className="notice" role="status">{note}</p>}
+    </section>
+  );
+}
 
 const clone = (x) => JSON.parse(JSON.stringify(x));
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
@@ -128,6 +180,8 @@ export default function Admin() {
           </div>
         </section>
       </div>
+
+      {s.features.members && <MemberTitles />}
 
       <section className="card">
         <h2>Features</h2>
