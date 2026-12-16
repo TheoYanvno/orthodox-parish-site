@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { askLeaf, suggestions } from './lib/leaf';
+import { savedLanguage } from './lib/language';
 
 export function LeafIcon({ size = 22 }) {
   return (
@@ -59,7 +60,8 @@ export default function Leaf() {
 
   const ask = (q) => {
     if (!q.trim()) return;
-    const reply = askLeaf(q);
+    const reply = askLeaf(q, new Date(), savedLanguage() || 'en');
+    if (reply.language) window.dispatchEvent(new CustomEvent('set-language', { detail: reply.language }));
     // A blocked question is not shown back; Leaf's note explains why.
     setMsgs((m) => [...m, ...(reply.kind === 'blocked' || reply.kind === 'support' ? [] : [{ from: 'you', text: q.trim() }]), { from: 'leaf', ...reply }]);
     setDraft('');

@@ -17,7 +17,7 @@ import { liveNow } from './lib/church';
 import Leaf from './Leaf';
 import Icon from './Icons';
 import Resources from './pages/Resources';
-import { LANGUAGES, findLanguage, label, saveLanguage, savedLanguage, translateLink } from './lib/language';
+import { LANGUAGES, browserLanguage, findLanguage, label, saveLanguage, savedLanguage, translateLink } from './lib/language';
 
 export const TABS: [id: string, label: string, page: (props?: any) => any][] = [
   ['home', 'Home', Home],
@@ -57,7 +57,8 @@ export default function App({ initialRoute }: { initialRoute?: string }) {
   // initialRoute is given when pages are pre-built as plain HTML (tools/prerender.mjs).
   const [route, setRoute] = useState(() => initialRoute || routeFromHash());
   const [menuOpen, setMenuOpen] = useState(false);
-  const [lang, setLang] = useState(() => (initialRoute ? 'en' : savedLanguage()));
+  // A first visit opens in the browser's language when the site offers it; after that, the visitor's own choice.
+  const [lang, setLang] = useState(() => (initialRoute ? 'en' : savedLanguage() || browserLanguage()));
   const language = findLanguage(lang);
   const t = (key: string, english: string) => label(lang, key, english);
   const chooseLanguage = (code: string) => {
@@ -73,9 +74,17 @@ export default function App({ initialRoute }: { initialRoute?: string }) {
       window.scrollTo(0, 0);
     };
     window.addEventListener('hashchange', onHash);
+    // Leaf can change the language when someone asks ("Switch to Greek").
+    const onLanguage = (e: Event) => {
+      const code = (e as CustomEvent<string>).detail;
+      setLang(code);
+      saveLanguage(code);
+    };
+    window.addEventListener('set-language', onLanguage);
     const timer = setInterval(() => tick((n) => n + 1), 60000); // keeps "Live now" and the next service current
     return () => {
       window.removeEventListener('hashchange', onHash);
+      window.removeEventListener('set-language', onLanguage);
       clearInterval(timer);
     };
   }, []);

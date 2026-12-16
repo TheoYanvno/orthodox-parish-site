@@ -27,5 +27,7 @@
  ["How do I report a problem with the website?", "support"],
  ["What are today's readings?", "readings"],
  ["Hello Leaf", "greeting"],
- ["What's the weather like on Mars?", null]
+ ["What's the weather like on Mars?", null],
+ ["What languages is the website in?", "language"],
+ ["Can you translate the site?", "language"]
 ]

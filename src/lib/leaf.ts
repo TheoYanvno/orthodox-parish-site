@@ -3,6 +3,7 @@
 import leaf from '../data/leaf.json';
 import parish from '../data/parish.json';
 import { checkMessage } from './moderation';
+import { detectLanguage, findLanguage, languageRequest, type Language } from './language';
 import {
   currentFast, dayName, fastingOn, readingsLink, formatDate, formatTime, fullAddress, liveNow, mapsLink, nextService, nextStream, saintOfTheWeek,
   upcomingFeasts,
@@ -62,10 +63,41 @@ function values(now = new Date()) {
   };
 }
 
+function switchText(l: Language): string {
+  if (l.code === 'en') return 'Switched the website back to **English**.';
+  const menu = l.ui ? `The menu is now in ${l.name}` : `The menu stays in English for now`;
+  return `Switched the website to **${l.native}** (${l.name}). ${menu}, and the **Google Translate** link at the top opens the whole page in ${l.name}. Say "English" to switch back.`;
+}
+
 // Returns { text, kind } where kind is 'answer', 'fallback', 'blocked' or 'support'.
-export function askLeaf(question, now = new Date()) {
+/** What Leaf says back. `language` is set when the website should switch to that language. */
+export type LeafReply = {
+  text: string;
+  kind: 'answer' | 'fallback' | 'blocked' | 'support' | 'command' | 'language';
+  command?: string;
+  rest?: string;
+  topic?: string | null;
+  language?: string;
+};
+
+// `current` is the website's language now, so Leaf doesn't announce a switch to the language already showing.
+export function askLeaf(question: string, now = new Date(), current = 'en'): LeafReply {
   const verdict = checkMessage(question);
   if (!verdict.allowed) return { text: verdict.message, kind: verdict.action === 'support' ? 'support' : 'blocked' };
+  const wanted = languageRequest(question);
+  if (wanted) return { text: switchText(wanted), kind: 'language', language: wanted.code };
+  // Written in another language? Answer, and switch the page to that language too.
+  const detected = question.trim().startsWith('/') ? null : detectLanguage(question);
+  if (detected && detected !== 'en' && detected !== current) {
+    const reply = answer(question, now);
+    const l = findLanguage(detected);
+    return { ...reply, language: detected, text: `I see you wrote in **${l.native}**, so I switched the website to ${l.name}. ${l.ui ? 'The menu is in ' + l.name + ', and the' : 'The'} **Google Translate** link at the top shows the whole page in ${l.name}. I answer in English for now:\n\n${reply.text}` };
+  }
+  return answer(question, now);
+}
+
+// Leaf's answer to an allowed question or command, in English.
+function answer(question: string, now: Date): LeafReply {
   const cmd = question.trim().match(/^(\/[a-z]+)\b\s*(.*)$/i);
   if (cmd) {
     const c = leaf.commands.find((x) => x.command === cmd[1].toLowerCase());

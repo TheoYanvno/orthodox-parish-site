@@ -37,3 +37,21 @@ test('commands answer, and /help lists them all', () => {
   assert.equal(askLeaf('/prayer for my grandmother').rest, 'for my grandmother');
   assert.match(askLeaf('/nonsense').text, /\/help/);
 });
+
+test('Leaf changes the language when asked', () => {
+  for (const [q, code] of [['Switch to Greek', 'el'], ['Can you show the site in Russian?', 'ru'], ['Ελληνικά', 'el'], ['/language Spanish', 'es'], ['Arabic please', 'ar'], ['English', 'en'], ['change the language to română', 'ro']]) {
+    assert.equal(askLeaf(q).language, code, q);
+  }
+  for (const q of ['Are services in Greek?', 'Is the Liturgy sung in Church Slavonic?', 'What languages is the website in?']) {
+    assert.equal(askLeaf(q).language, undefined, q);
+  }
+});
+
+test('Leaf notices the language a question is written in', () => {
+  const now = new Date(2026, 11, 16, 11);
+  for (const [q, code] of [['Где находится храм?', 'ru'], ['Πότε είναι η Θεία Λειτουργία;', 'el'], ['¿Dónde está la iglesia?', 'es'], ['Unde este biserica?', 'ro'], ['Коли починається служба? Де парафія, її адреса?', 'uk'], ['أين الكنيسة؟', 'ar'], ['教会はどこですか', 'ja'], ['Gdzie jest cerkiew?', 'pl']]) {
+    assert.equal(askLeaf(q, now).language, code, q);
+  }
+  for (const [q] of cases) assert.equal(askLeaf(q, now).language, undefined, q);
+  assert.equal(askLeaf('Где находится храм?', now, 'ru').language, undefined, 'no switch when already showing');
+});

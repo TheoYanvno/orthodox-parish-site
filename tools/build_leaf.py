@@ -160,6 +160,13 @@ TOPICS = [
                   "glad to answer questions. [What is Orthodoxy?](#/about)",
     },
     {
+        "id": "language",
+        "keywords": ["language", "languages", "translate", "translation", "english only", "what languages", "translate the", "other language"],
+        "answer": "I can switch this website to any of 29 languages of the Orthodox Churches, from Greek, Russian and "
+                  "Arabic to Georgian, Romanian and Japanese. Just ask, for example \"Switch to Greek\", "
+                  "\"Ελληνικά\" or \"/language Spanish\", and say \"English\" to switch back.",
+    },
+    {
         "id": "reading",
         "keywords": ["book", "books", "read", "reading", "bible", "study bible", "learn more", "recommend"],
         "answer": "A few good places to start: *The Orthodox Church* by Timothy Ware, *For the Life of the World* by "
@@ -180,6 +187,8 @@ COMMANDS = [
      "answer": "The *AbrahamsTree Study Bible* by Theo Yanvno reads the whole Bible, with every book of the Orthodox Old "
                "Testament, week by week, with a saint, a prayer to learn and a map for each week. "
                "It's sold on Amazon. [Recommended reading](#/resources)"},
+    {"command": "/language", "about": "Show the website in another language, e.g. /language Greek",
+     "answer": "Type the language after the command, for example: /language Greek, /language Русский or /language English"},
     {"command": "/rules", "about": "Community guidelines",
      "answer": "Our guidelines:\n- Speak to one another with love (Ephesians 4:29): no cursing, insults or mocking anyone's faith.\n"
                "- Keep addresses and phone numbers to private messages.\n- Stay on topic: faith, the parishes and parish life.\n"

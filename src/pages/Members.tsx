@@ -4,6 +4,7 @@ import PageHead from './PageHead';
 import { access, ageOn } from '../lib/access';
 import { checkMessage } from '../lib/moderation';
 import { askLeaf } from '../lib/leaf';
+import { savedLanguage } from '../lib/language';
 import { badgesEarned, memberFor, membershipYear, badge } from '../lib/membership';
 import { formatDate } from '../lib/church';
 import { checkChild } from '../lib/accounts';
@@ -228,6 +229,9 @@ export default function Members() {
           added = reply.rest
             ? [{ by: who, text: `🙏 Prayer request: ${reply.rest}` }, { by: 'leaf', text: reply.text }]
             : [{ by: 'leaf', text: "Type your request after the command, for example: /prayer for my mother's surgery" }];
+        } else if (reply.kind === 'language') {
+          window.dispatchEvent(new CustomEvent('set-language', { detail: reply.language }));
+          added = [{ by: 'leaf', only: who, text: reply.text }];
         } else {
           added = [{ by: 'leaf', text: reply.text }];
         }
@@ -236,7 +240,12 @@ export default function Members() {
         added = [{ by: who, text }];
         // "@Leaf, when is confession?" or "Leaf, ..." asks Leaf, who answers in the room.
         const q = text.match(/^@?leaf\b[,:]?\s*(.*)$/i);
-        if (q) added.push({ by: 'leaf', text: askLeaf(q[1] || 'hello').text });
+        if (q) {
+          const answer = askLeaf(q[1] || 'hello', new Date(), savedLanguage() || 'en');
+          // A language change applies only to the person who asked, on their own screen.
+          if (answer.language) window.dispatchEvent(new CustomEvent('set-language', { detail: answer.language }));
+          added.push({ by: 'leaf', text: answer.text, ...(answer.kind === 'language' ? { only: who } : {}) });
+        }
       }
       if (shared) {
         // Sharing in the chat earns this membership year's badge, once.

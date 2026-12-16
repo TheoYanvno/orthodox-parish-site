@@ -355,6 +355,20 @@
    "answer": "The Orthodox Church traces its life without a break to Christ and the apostles, and its faith is summed up in the Nicene Creed. The best way to learn is to come and see, and the priest is always glad to answer questions. [What is Orthodoxy?](#/about)"
   },
   {
+   "id": "language",
+   "keywords": [
+    "language",
+    "languages",
+    "translate",
+    "translation",
+    "english only",
+    "what languages",
+    "translate the",
+    "other language"
+   ],
+   "answer": "I can switch this website to any of 29 languages of the Orthodox Churches, from Greek, Russian and Arabic to Georgian, Romanian and Japanese. Just ask, for example \"Switch to Greek\", \"Ελληνικά\" or \"/language Spanish\", and say \"English\" to switch back."
+  },
+  {
    "id": "reading",
    "keywords": [
     "book",
@@ -384,6 +398,11 @@
    "command": "/study",
    "about": "The AbrahamsTree Study Bible",
    "answer": "The *AbrahamsTree Study Bible* by Theo Yanvno reads the whole Bible, with every book of the Orthodox Old Testament, week by week, with a saint, a prayer to learn and a map for each week. It's sold on Amazon. [Recommended reading](#/resources)"
+  },
+  {
+   "command": "/language",
+   "about": "Show the website in another language, e.g. /language Greek",
+   "answer": "Type the language after the command, for example: /language Greek, /language Русский or /language English"
   },
   {
    "command": "/rules",
