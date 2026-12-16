@@ -6,9 +6,12 @@
   "type": "module",
   "scripts": {
     "calendar": "node tools/py.mjs tools/build_calendar.py",
+    "leaf": "node tools/py.mjs tools/build_leaf.py",
     "check": "node tools/py.mjs tools/check_site.py",
-    "test": "node tools/py.mjs -m unittest discover tests",
-    "build": "npm run calendar && npm run check && node build.mjs",
+    "test": "node tools/py.mjs -m unittest discover tests && node --test tests/moderation.test.mjs tests/leaf.test.mjs tests/membership.test.mjs tests/tickets.test.mjs",
+    "tickets": "node tools/py.mjs tools/tickets.py",
+    "moderate": "node tools/py.mjs tools/moderation.py",
+    "build": "npm run calendar && npm run leaf && npm run check && node build.mjs",
     "start": "node build.mjs --serve"
   },
   "dependencies": {

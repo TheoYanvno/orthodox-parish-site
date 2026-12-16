@@ -16,6 +16,7 @@ export default function Contact() {
           <p>Phone: {parish.phone}<br />Email: {parish.email}</p>
           <p>Office hours: {parish.officeHours}</p>
           <p className="small">For a sick call or a death in the family, call the priest at any hour.</p>
+          <p className="small">A problem with this website, or something to update? <a className="link-gold" href="#/support">Submit a ticket</a>.</p>
         </section>
         <section className="card">
           <h2>Send a message</h2>

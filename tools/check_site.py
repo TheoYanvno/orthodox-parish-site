@@ -37,6 +37,10 @@ def check() -> list[str]:
         if not s.get("name"):
             problems.append(f"schedule {i + 1}: needs a 'name'")
 
+    titles = parish.get("chat", {}).get("titles", [])
+    if not all(isinstance(t, str) and 0 < len(t) <= 24 for t in titles):
+        problems.append("parish.json chat 'titles' must be short names such as \"Priest\" or \"Youth leader\"")
+
     channel = parish.get("youtubeChannelId", "")
     if channel and not re.fullmatch(r"UC[\w-]{22}", channel):
         problems.append("parish.json 'youtubeChannelId' should start with UC and be 24 characters long")
@@ -52,6 +56,9 @@ def check() -> list[str]:
     for saint in json.loads((DATA / "saints.json").read_text(encoding="utf-8")):
         if not (IMG / "saints" / f"{saint['id']}.webp").exists():
             problems.append(f"saint picture public/img/saints/{saint['id']}.webp not found")
+
+    if not (DATA / "leaf.json").exists():
+        problems.append("src/data/leaf.json is missing: run  python tools/build_leaf.py")
 
     if not (DATA / "calendar.json").exists():
         problems.append("src/data/calendar.json is missing: run  python tools/build_calendar.py")

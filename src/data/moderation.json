@@ -1,0 +1,43 @@
+{
+ "about": "Word lists for the members' chat moderator. Python (tools/moderation.py) and the site (src/lib/moderation.js) both read this file, so a word added here is caught everywhere. Matching ignores case, common look-alike characters (@ for a, 0 for o, $ for s), spaces or dots between letters, and repeated letters, and matches whole words so that words like 'class' or 'assume' are never blocked.",
+ "categories": {
+  "selfHarm": {
+   "action": "support",
+   "message": "It sounds like you may be going through something very hard. You are not alone. Your message was not posted, and a parish moderator has been asked to reach out to you. If you are in danger or thinking about hurting yourself, call or text 988 (Suicide & Crisis Lifeline) now, or call 911.",
+   "phrases": [
+    "kill myself", "want to die", "wanna die", "end my life", "end it all", "hurt myself", "cut myself", "suicide",
+    "suicidal", "no reason to live", "better off dead", "better off without me"
+   ]
+  },
+  "threat": {
+   "action": "block_and_report",
+   "message": "This message was not posted. Threats are never allowed, and a moderator has been told.",
+   "phrases": [
+    "kill you", "hurt you", "beat you up", "i will find you", "watch your back", "you will pay", "shoot you", "stab you"
+   ]
+  },
+  "hurtful": {
+   "action": "block_and_report",
+   "message": "This message was not posted because it could hurt someone. Please speak to one another with love (Ephesians 4:29). A moderator may follow up.",
+   "phrases": [
+    "kill yourself", "kys", "go die", "nobody likes you", "no one likes you", "everyone hates you", "you are worthless",
+    "youre worthless", "you're worthless", "you are useless", "you're useless", "you are pathetic", "you're pathetic",
+    "you are ugly", "you're ugly", "you are fat", "you're fat", "shut up", "loser", "idiot", "stupid", "moron", "dumb",
+    "retard", "retarded", "freak", "hate you", "go away", "you dont belong", "you don't belong", "nobody wants you",
+    "heretic", "fake christian", "going to hell", "burn in hell"
+   ]
+  },
+  "profanity": {
+   "action": "block",
+   "message": "This message was not posted because it contains language that is not allowed here. Please reword it.",
+   "words": [
+    "fuck", "fucking", "fucked", "fucker", "motherfucker", "fk", "fck", "fuk", "wtf", "stfu", "shit", "shitty", "bullshit",
+    "damn", "dammit", "goddamn", "hell no", "ass", "asshole", "jackass", "dumbass", "bitch", "bitches", "bastard",
+    "crap", "piss", "pissed", "dick", "dickhead", "cock", "pussy", "slut", "whore", "twat", "prick", "douche",
+    "douchebag", "bloody hell", "bollocks", "omfg"
+   ]
+  }
+ },
+ "order": ["selfHarm", "threat", "hurtful", "profanity"],
+ "lookalikes": { "@": "a", "4": "a", "8": "b", "3": "e", "1": "i", "!": "i", "|": "i", "0": "o", "$": "s", "5": "s", "7": "t", "+": "t" }
+}

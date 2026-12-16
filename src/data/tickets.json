@@ -1,0 +1,19 @@
+{
+ "about": "Kinds of support tickets and how fast each is answered. Read by tools/tickets.py and the site's Support page.",
+ "prefix": "PS",
+ "kinds": [
+  { "id": "broken", "name": "Something is broken", "hint": "A page, button, link, form or the livestream isn't working.", "priority": "urgent" },
+  { "id": "schedule", "name": "Change service times or the calendar", "hint": "A new service, a feast-day schedule, a cancellation.", "priority": "high" },
+  { "id": "content", "name": "Update text, an announcement or a photo", "hint": "New announcements, clergy, ministries, history or pictures.", "priority": "normal" },
+  { "id": "chat", "name": "Chat or member account help", "hint": "Approving an account, a title for a member, a chat problem.", "priority": "high" },
+  { "id": "email", "name": "Parish email help", "hint": "Setting up or fixing an office@ or priest@ address.", "priority": "high" },
+  { "id": "idea", "name": "Idea or new feature", "hint": "Something new you'd like the site to do.", "priority": "low" }
+ ],
+ "priorities": {
+  "urgent": { "name": "Urgent", "answer": "the same day" },
+  "high": { "name": "High", "answer": "within 1 business day" },
+  "normal": { "name": "Normal", "answer": "within 3 business days" },
+  "low": { "name": "Low", "answer": "within 2 weeks" }
+ },
+ "order": ["urgent", "high", "normal", "low"]
+}

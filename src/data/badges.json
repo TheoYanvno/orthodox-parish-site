@@ -1,0 +1,16 @@
+{
+ "about": "A member earns one badge for each year of membership in which they shared at least one message in the chat. Year 1 is the first twelve months after joining. Read by tools/membership.py and src/lib/membership.js.",
+ "badges": [
+  { "year": 1, "name": "Seedling", "icon": "🌱", "verse": "The kingdom of God is like a grain of mustard seed (Mark 4:31)" },
+  { "year": 2, "name": "Sprout", "icon": "🌿", "verse": "First the blade, then the ear (Mark 4:28)" },
+  { "year": 3, "name": "Sapling", "icon": "🪴", "verse": "Like a tree planted by the streams of water (Psalm 1:3)" },
+  { "year": 4, "name": "Branch", "icon": "🍃", "verse": "I am the vine; you are the branches (John 15:5)" },
+  { "year": 5, "name": "Deep Roots", "icon": "🌳", "verse": "Rooted and built up in Him (Colossians 2:7)" },
+  { "year": 6, "name": "Blossom", "icon": "🌸", "verse": "The desert shall blossom like the rose (Isaiah 35:1)" },
+  { "year": 7, "name": "Good Fruit", "icon": "🍇", "verse": "Every good tree produces good fruit (Matthew 7:17)" },
+  { "year": 8, "name": "Olive Tree", "icon": "🫒", "verse": "Like a green olive tree in the house of God (Psalm 52:8)" },
+  { "year": 9, "name": "Cedar of Lebanon", "icon": "🌲", "verse": "The righteous shall grow like a cedar in Lebanon (Psalm 92:12)" },
+  { "year": 10, "name": "Oak of Mamre", "icon": "🌳", "verse": "Abraham welcomed his guests under the oak of Mamre (Genesis 18:1)" }
+ ],
+ "after": { "name": "Year {n} Tree", "icon": "🌳", "verse": "They shall still bring forth fruit in old age (Psalm 92:14)" }
+}

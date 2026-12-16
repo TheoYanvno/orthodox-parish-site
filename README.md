@@ -13,12 +13,18 @@ A website for Orthodox parishes, in deep red and gold: the next service and the 
 - **Watch Live:** the parish's YouTube livestream plays on the site whenever the parish goes live, with past services below.
 - **Parish Life:** announcements, ministries, recommended reading and the bulletin sign-up.
 - **Nearby Parishes:** the other parishes in the network, with who is streaming right now.
+- **Members' chat:** a network chat for adults 18 and older and a Youth Group for ages 13 to 17 that no one 18 or older can join. Youth leaders the priest appoints and the parish screens can read the Youth Group and remove messages but cannot post. Every account is approved by the parish, and members under 18 need a parent's consent.
+- **Leaf, the parish helper:** an "Ask Leaf" button on every page answers questions from the parish's own information: the next service, directions, the livestream, today's fast, the next feast, a first visit, the sacraments, giving and more. In the chat rooms Leaf welcomes new members, answers "@Leaf" questions and takes commands: /help, /resources, /study, /rules, /new, /report (flag the last message for a moderator) and /prayer (share a prayer request), and gives moderators a summary of what to review. `tools/build_leaf.py` builds what Leaf knows (`src/data/leaf.json`), and answers are filled in from the parish settings and calendar when someone asks.
+- **Network accounts:** one account works on every parish site in the network. Members pick a home parish and a profile picture (five tree designs), their home parish approves the account, and members 13 to 17 add a parent's consent. Profiles and chat names show the member's title if the parish has given one (Bishop, Priest, Deacon, Youth leader, Choir director, Parish council or Moderator), how long they have been a member, and each year a member shares in the chat earns a badge, from 🌱 Seedling to 🌳 Oak of Mamre (`src/data/badges.json`, with the rules in `tools/membership.py`).
+- **Chat moderator (Leaf) in Python and React:** `tools/moderation.py` and `src/lib/moderation.js` check every message against the same word lists (`src/data/moderation.json`). Curse words are blocked; hurtful messages and threats are blocked and reported to a moderator; a message about self-harm is not posted, shows the 988 Suicide & Crisis Lifeline and asks a moderator to reach out. Look-alike spellings ("sh1t", "f u c k", "fuuuck") are caught, and whole-word matching keeps words like "class" or "assume" from being blocked.
+- **Support tickets:** a Support page (linked in the footer, on Contact and by Leaf) to report a problem or request an update. Each ticket gets a number (PS-1001…), a priority from its kind (something broken is urgent; anything about today or this Sunday moves up) and a promised answer time. `tools/tickets.py` checks tickets and lists the queue in the order to work it.
 - **Church calendar in Python:** `tools/build_calendar.py` works out Pascha, the movable and fixed Great Feasts and the four fasting seasons for every year from 2025 to 2032, on both calendars.
+- **Chat age rules in Python:** `tools/chat_access.py` decides who can post, monitor or not see each room; the site uses the same rules.
 - **Settings check in Python:** `tools/check_site.py` checks a parish's settings and pictures before a build.
 
 ## Set up a parish
 
-Edit `src/data/parish.json`: the name, jurisdiction, `"calendar": "new"` or `"old"`, address, phone, email, clergy, weekly schedule (`day` 0 is Sunday), announcements, ministries, nearby parishes and the parish's YouTube channel ID (it starts with `UC`). Then build.
+Edit `src/data/parish.json`: the name, jurisdiction, `"calendar": "new"` or `"old"`, address, phone, email, clergy, weekly schedule (`day` 0 is Sunday), the chat age limits, announcements, ministries, nearby parishes and the parish's YouTube channel ID (it starts with `UC`). Then build.
 
 ## Run it (Windows, macOS or Linux)
 
@@ -27,7 +33,9 @@ Needs [Node.js](https://nodejs.org) 18 or newer and [Python](https://www.python.
 ```bash
 npm install
 npm start        # serves the site at http://localhost:8000 and rebuilds on every change
-npm test         # Python tests for the Church calendar
+npm test         # Python and site tests for the calendar, Leaf, the chat moderator and the age rules
+npm run moderate -- "a message"   # try the chat moderator on any message
+npm run leaf     # rebuild what Leaf knows after changing tools/build_leaf.py
 npm run build    # builds the calendar, checks the settings and builds the site into docs/ for GitHub Pages
 ```
 

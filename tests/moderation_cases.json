@@ -1,0 +1,30 @@
+{
+ "allowed": [
+  "Is anyone driving to Vespers on Saturday?",
+  "Glory to God for all things!",
+  "My class meets on Thursday; I assume the choir does too.",
+  "The Passion Gospels are read on Holy Thursday evening.",
+  "Please pray for my grandmother, she is in the hospital.",
+  "Christ is risen!",
+  "We grew up in Scunthorpe and Essex.",
+  "Call 911 if anyone is hurt at the picnic.",
+  "Hello everyone, I'm new here."
+ ],
+ "blocked": [
+  ["What the fuck", "profanity"],
+  ["this is bullshit", "profanity"],
+  ["f u c k this", "profanity"],
+  ["sh1t happens", "profanity"],
+  ["you are such an a$$hole", "profanity"],
+  ["fuuuuck", "profanity"],
+  ["you're stupid", "hurtful"],
+  ["nobody likes you", "hurtful"],
+  ["shut up loser", "hurtful"],
+  ["kys", "hurtful"],
+  ["go kill yourself", "hurtful"],
+  ["I will find you", "threat"],
+  ["I'm going to beat you up", "threat"],
+  ["sometimes I want to die", "selfHarm"],
+  ["I might hurt myself tonight", "selfHarm"]
+ ]
+}

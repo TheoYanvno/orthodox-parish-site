@@ -1,0 +1,46 @@
+"""Who may use which chat room. The rules live in src/data/parish.json under "chat", and the site
+applies the same rules (src/lib/access.js).
+
+- The network chat is for adults: members 18 or older.
+- The youth group is for members 13 to 17. Nobody 18 or older can join or post there.
+- Youth leaders, adults the priest appoints and the parish has screened under its diocese's
+  safe-environment policy, can read the youth room and remove messages, but cannot post in it.
+  Set "youthMonitors" to false to turn this off.
+- Every account is approved by the parish, which confirms the person's age; members under 18
+  also need a parent's or guardian's consent.
+"""
+
+from __future__ import annotations
+
+import json
+from datetime import date
+from pathlib import Path
+
+PARISH = Path(__file__).resolve().parent.parent / "src" / "data" / "parish.json"
+
+
+def age_on(birthdate: date, today: date) -> int:
+    return today.year - birthdate.year - ((today.month, today.day) < (birthdate.month, birthdate.day))
+
+
+def rules() -> dict:
+    return json.loads(PARISH.read_text(encoding="utf-8"))["chat"]
+
+
+def access(room: str, birthdate: date, today: date, *, approved: bool, parent_consent: bool = False,
+           youth_leader: bool = False, chat: dict | None = None) -> str:
+    """Returns "post", "monitor" (read and remove only) or "none"."""
+    chat = chat or rules()
+    if not approved:
+        return "none"
+    age = age_on(birthdate, today)
+    if room == "network":
+        return "post" if age >= chat["adultMinAge"] else "none"
+    if room == "youth":
+        youth = chat["youth"]
+        if youth["minAge"] <= age <= youth["maxAge"]:
+            return "post" if parent_consent else "none"
+        if youth_leader and age >= chat["adultMinAge"] and chat.get("youthMonitors", True):
+            return "monitor"
+        return "none"
+    return "none"

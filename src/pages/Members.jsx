@@ -1,32 +1,354 @@
+import { useEffect, useState } from 'react';
+import parish from '../data/parish.json';
 import PageHead from './PageHead.jsx';
+import { access, ageOn } from '../lib/access.js';
+import { checkMessage } from '../lib/moderation.js';
+import { askLeaf } from '../lib/leaf.js';
+import { badgesEarned, memberFor, membershipYear, badge } from '../lib/membership.js';
+import { formatDate } from '../lib/church.js';
+import { LeafAvatar, LeafText } from '../Leaf.jsx';
 
-const SAMPLE_CHAT = [
-  ['Maria (St. Example)', 'Is anyone driving to the Vespers at Holy Apostles on Saturday? I could use a ride.'],
-  ['John (Holy Apostles)', 'I can pick you up at 4:15. Message me your address privately.'],
-  ['Moderator', 'A reminder: please keep addresses and phone numbers to private messages.'],
+const d = (iso) => { const [y, m, dd] = iso.split('-').map(Number); return new Date(y, m - 1, dd); };
+const thisYear = new Date().getFullYear();
+const born = (age) => new Date(thisYear - age, 0, 1); // January 1, so the age is the same all year
+
+// Every parish site in the network. One account signs in on any of them.
+const SITES = [parish.shortName, ...parish.nearby.map((p) => p.name.replace(/ (Orthodox )?(Church|Mission)$/, ''))];
+
+// Sample members for the demo, with the dates they joined and shared in the chat.
+const SAMPLE = [
+  { id: 'maria', name: 'Maria', avatar: 'tree-3', home: SITES[0], birthdate: born(34), approved: true, since: d('2022-09-14'),
+    posts: ['2022-10-02', '2023-11-19', '2024-12-01', '2025-10-05'].map(d) },
+  { id: 'nicholas', name: 'Nicholas', avatar: 'tree-4', home: SITES[1], birthdate: born(15), approved: true, parentConsent: true, since: d('2025-02-01'),
+    posts: ['2025-03-09'].map(d) },
+  { id: 'peter', name: 'Peter', avatar: 'tree-2', title: 'Youth leader', home: SITES[0], birthdate: born(41), approved: true, youthLeader: true, since: d('2019-06-20'),
+    posts: ['2019-08-01', '2020-09-12', '2021-07-04', '2022-08-21', '2023-05-14', '2024-10-27', '2025-11-30'].map(d) },
+];
+const OTHERS = {
+  bishop: { id: 'bishop', name: 'Bishop Sample', title: 'Bishop', avatar: 'tree-2', home: 'Sample Diocese', since: d('2018-01-15'), posts: [] },
+  priest: { id: 'priest', name: 'Fr. Sample Priest', title: 'Priest', avatar: 'tree-5', home: SITES[0], since: d('2018-01-15'), posts: ['2018-03-01', '2019-03-01', '2020-03-01', '2021-03-01', '2022-03-01', '2023-03-01', '2024-03-01', '2025-03-01'].map(d) },
+  john: { id: 'john', name: 'John', avatar: 'tree-5', home: SITES[1], since: d('2021-01-10'), posts: ['2021-02-01', '2022-03-01', '2023-03-01', '2024-03-01', '2025-03-01'].map(d) },
+  anna: { id: 'anna', name: 'Anna', avatar: 'tree-1', home: SITES[1], since: d('2024-05-05'), posts: ['2024-06-01', '2025-06-01'].map(d) },
+};
+
+// Profile pictures members can choose from.
+const AVATARS = [
+  ['tree-1', 'Olive tree at sunrise'], ['tree-2', 'Golden tree with the cross'], ['tree-3', 'Olive tree over the Gospel'],
+  ['tree-4', 'Tree of the cross'], ['tree-5', 'Olive tree with a tent and church'],
+];
+function Avatar({ id, size = 40 }) {
+  return <img className="avatar" src={`img/avatars/${id || 'tree-1'}.webp`} alt="" width={size} height={size} />;
+}
+
+const STORE = 'parish-demo-accounts';
+const loadAccounts = () => {
+  try {
+    return JSON.parse(localStorage.getItem(STORE) || '[]').map((a) => ({ ...a, birthdate: new Date(a.birthdate), since: new Date(a.since), posts: a.posts.map((p) => new Date(p)) }));
+  } catch { return []; }
+};
+const saveAccounts = (list) => { try { localStorage.setItem(STORE, JSON.stringify(list)); } catch { /* private window: the demo still works */ } };
+
+const ROOMS = [
+  { id: 'network', name: `Network chat (${parish.chat.adultMinAge}+)`, who: `Adults ${parish.chat.adultMinAge} and older from every parish in the network.` },
+  { id: 'youth', name: `${parish.chat.youth.name} (${parish.chat.youth.minAge}–${parish.chat.youth.maxAge})`, who: `Members ${parish.chat.youth.minAge} to ${parish.chat.youth.maxAge} only, with a parent's consent. No one ${parish.chat.adultMinAge} or older can join.` },
 ];
 
+const START = {
+  network: [
+    { by: 'maria', text: 'Is anyone driving to the Vespers at Holy Apostles on Saturday?' },
+    { by: 'john', text: 'I can bring you. Send me your address in a private message.' },
+    { by: 'priest', text: 'Thank you, John. Everyone is welcome at the Vespers on Saturday, and there will be confession afterward.' },
+    { by: 'bishop', text: 'The blessing of the Lord be upon all of you. I look forward to visiting your parishes this spring.' },
+  ],
+  youth: [
+    { by: 'nicholas', text: 'Who is going to the youth retreat in February?' },
+    { by: 'anna', text: 'Me! Our parish is renting a van.' },
+  ],
+};
+
+function Badges({ person, small }) {
+  const list = badgesEarned(person.since, person.posts);
+  if (!list.length) return small ? null : <p className="small">No badges yet. Share a message in the chat to earn your first.</p>;
+  return (
+    <span className={`badges ${small ? 'small-badges' : ''}`}>
+      {list.map((b) => <span key={b.year} className="badge" title={`Year ${b.year}: ${b.name}. ${b.verse}`}>{b.icon}{!small && <> {b.name}</>}</span>)}
+    </span>
+  );
+}
+
+function CreateAccount({ onCreate }) {
+  const [form, setForm] = useState({ name: '', email: '', birthdate: '', home: SITES[0], avatar: 'tree-1', parentEmail: '', consent: false, rules: false });
+  const [error, setError] = useState('');
+  const set = (k) => (e) => setForm({ ...form, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value });
+  const age = form.birthdate ? ageOn(new Date(`${form.birthdate}T12:00`)) : null;
+  const minor = age !== null && age < parish.chat.adultMinAge;
+
+  const submit = (e) => {
+    e.preventDefault();
+    if (age === null || age < parish.chat.youth.minAge) {
+      setError(`Accounts are for members ${parish.chat.youth.minAge} and older. Younger children can take part in church school with their parents.`);
+      return;
+    }
+    if (!checkMessage(form.name).allowed) { setError('Please choose a different name.'); return; }
+    if (minor && (!form.parentEmail || !form.consent)) { setError("Members under 18 need a parent's or guardian's email and consent."); return; }
+    if (!form.rules) { setError('Please agree to the community guidelines.'); return; }
+    onCreate({
+      id: `new-${Date.now()}`, name: form.name.trim(), email: form.email, home: form.home, avatar: form.avatar, birthdate: new Date(`${form.birthdate}T12:00`),
+      approved: false, parentConsent: minor ? form.consent : undefined, since: new Date(), posts: [],
+    });
+  };
+
+  return (
+    <form className="stack-form" onSubmit={submit}>
+      <label>Name shown in the chat<input value={form.name} onChange={set('name')} required maxLength={40} /></label>
+      <label>Email<input type="email" value={form.email} onChange={set('email')} required /></label>
+      <label>Date of birth<input type="date" value={form.birthdate} onChange={set('birthdate')} required /></label>
+      <label>Home parish
+        <select value={form.home} onChange={set('home')}>{SITES.map((s) => <option key={s}>{s}</option>)}</select>
+      </label>
+      <fieldset className="avatars">
+        <legend>Profile picture</legend>
+        {AVATARS.map(([id, label]) => (
+          <label key={id} className={form.avatar === id ? 'on' : ''} title={label}>
+            <input type="radio" name="avatar" value={id} checked={form.avatar === id} onChange={set('avatar')} />
+            <Avatar id={id} size={64} />
+            <span className="sr-only">{label}</span>
+          </label>
+        ))}
+      </fieldset>
+      {minor && age >= parish.chat.youth.minAge && (
+        <fieldset className="minor">
+          <legend>Because you are under {parish.chat.adultMinAge}</legend>
+          <label>Parent's or guardian's email<input type="email" value={form.parentEmail} onChange={set('parentEmail')} /></label>
+          <label className="check"><input type="checkbox" checked={form.consent} onChange={set('consent')} /> My parent or guardian agrees that I may join the {parish.chat.youth.name}.</label>
+        </fieldset>
+      )}
+      <label className="check"><input type="checkbox" checked={form.rules} onChange={set('rules')} /> I agree to the community guidelines (type /rules in the chat to read them).</label>
+      {error && <p className="notice warn">{error}</p>}
+      <button className="btn gold" type="submit">Create account</button>
+      <p className="small">Demo: the account stays in this browser only. On a real site, your home parish approves it and confirms your age, and nothing is shared outside the network.</p>
+    </form>
+  );
+}
+
 export default function Members() {
+  const [accounts, setAccounts] = useState(loadAccounts);
+  const people = [...SAMPLE, ...accounts];
+  const [who, setWho] = useState('maria');
+  const [site, setSite] = useState(SITES[0]);
+  const [tab, setTab] = useState('signin');
+  const [room, setRoom] = useState('network');
+  const [msgs, setMsgs] = useState(START);
+  const [draft, setDraft] = useState('');
+  const [verdict, setVerdict] = useState(null);
+  const [reports, setReports] = useState([]);
+  const [greeted, setGreeted] = useState({});
+
+  const person = people.find((p) => p.id === who) || SAMPLE[0];
+  const age = ageOn(person.birthdate);
+  const can = access(room, person);
+  const everyone = { ...OTHERS, ...Object.fromEntries(people.map((p) => [p.id, p])) };
+
+  const update = (id, change) => {
+    const next = accounts.map((a) => (a.id === id ? { ...a, ...change } : a));
+    setAccounts(next);
+    saveAccounts(next);
+  };
+
+  // Leaf welcomes each person the first time they open a room they can post in.
+  useEffect(() => {
+    const key = `${who}-${room}`;
+    if (can !== 'post' || greeted[key]) return;
+    setGreeted((g) => ({ ...g, [key]: true }));
+    const first = person.posts.length === 0 ? ' Share your first message to earn your Seedling badge 🌱.' : '';
+    setMsgs((m) => ({ ...m, [room]: [...m[room], { by: 'leaf', text: `Welcome, ${person.name} from ${person.home}! I'm Leaf. I help keep this room kind and Christ-centered. Type /help to see what I can do.${first}` }] }));
+  }, [who, room, can]);
+
+  const send = (e) => {
+    e.preventDefault();
+    if (!draft.trim()) return;
+    const v = checkMessage(draft);
+    setVerdict(v.allowed ? null : v);
+    if (v.allowed) {
+      const text = draft.trim();
+      let added;
+      let shared = false;
+      if (text.startsWith('/')) {
+        // Commands: /help, /resources, /study, /rules, /new, /report, /prayer
+        const reply = askLeaf(text);
+        if (reply.command === '/report') {
+          const last = [...msgs[room]].reverse().find((m) => m.by !== 'leaf' && m.by !== who);
+          setReports([{ room, who: person.name, category: 'reported by a member', about: last ? `${everyone[last.by]?.name}: "${last.text}"` : '' }, ...reports]);
+          added = [{ by: 'leaf', text: reply.text }];
+        } else if (reply.command === '/prayer') {
+          shared = Boolean(reply.rest);
+          added = reply.rest
+            ? [{ by: who, text: `🙏 Prayer request: ${reply.rest}` }, { by: 'leaf', text: reply.text }]
+            : [{ by: 'leaf', text: "Type your request after the command, for example: /prayer for my mother's surgery" }];
+        } else {
+          added = [{ by: 'leaf', text: reply.text }];
+        }
+      } else {
+        shared = true;
+        added = [{ by: who, text }];
+        // "@Leaf, when is confession?" or "Leaf, ..." asks Leaf, who answers in the room.
+        const q = text.match(/^@?leaf\b[,:]?\s*(.*)$/i);
+        if (q) added.push({ by: 'leaf', text: askLeaf(q[1] || 'hello').text });
+      }
+      if (shared) {
+        // Sharing in the chat earns this membership year's badge, once.
+        const now = new Date();
+        const year = membershipYear(person.since, now);
+        const hadIt = person.posts.some((p) => membershipYear(person.since, p) === year);
+        const posts = [...person.posts, now];
+        if (accounts.some((a) => a.id === who)) update(who, { posts });
+        else SAMPLE.find((s) => s.id === who).posts = posts;
+        if (!hadIt) {
+          const b = badge(year);
+          added.push({ by: 'leaf', text: `${b.icon} ${person.name} earned the **${b.name}** badge for year ${year} in the chat! *${b.verse}*` });
+        }
+      }
+      setMsgs({ ...msgs, [room]: [...msgs[room], ...added] });
+    } else if (v.action !== 'block') {
+      setReports([{ room, who: person.name, category: v.category }, ...reports]);
+    }
+    setDraft('');
+  };
+
+  const remove = (i) => setMsgs({ ...msgs, [room]: msgs[room].filter((_, j) => j !== i) });
+
+  const create = (account) => {
+    const next = [...accounts, account];
+    setAccounts(next);
+    saveAccounts(next);
+    setWho(account.id);
+    setTab('signin');
+  };
+
   return (
     <>
-      <PageHead title="Members" lead="A private, moderated space for parishioners to get to know Orthodox Christians at neighboring parishes." image="pentecost" />
-      <div className="grid-2">
-        <section className="card">
-          <h2>Sign in</h2>
-          <form className="stack-form" onSubmit={(e) => e.preventDefault()}>
-            <label>Email<input type="email" disabled placeholder="Members only" /></label>
-            <button className="btn gold" type="submit" disabled>Sign in (demo)</button>
-          </form>
-          <p className="small">Accounts are approved by each parish. The chat is for adults, and an automated moderator works alongside people the parish chooses.</p>
-        </section>
-        <section className="card">
-          <h2>Network chat (preview)</h2>
-          <ul className="chat">
-            {SAMPLE_CHAT.map(([who, text]) => (<li key={text} className={who === 'Moderator' ? 'mod' : ''}><strong>{who}</strong><span>{text}</span></li>))}
-          </ul>
-          <p className="small">Sample messages for the demo.</p>
+      <PageHead title="Members" lead="One account for every parish in the network: private, moderated chat rooms where parishioners get to know Orthodox Christians at neighboring parishes." image="pentecost" />
+
+      <section className="card">
+        <div className="site-bar">
+          <span>Demo: you are on the website of</span>
+          <select value={site} onChange={(e) => setSite(e.target.value)} aria-label="Parish site">{SITES.map((s) => <option key={s}>{s}</option>)}</select>
+          <span className="small">Switch parishes: you stay signed in, because one account works on every parish site.</span>
+        </div>
+        <div className="switch" role="tablist">
+          <button type="button" className={tab === 'signin' ? 'on' : ''} onClick={() => setTab('signin')}>Sign in</button>
+          <button type="button" className={tab === 'create' ? 'on' : ''} onClick={() => setTab('create')}>Create an account</button>
+        </div>
+        {tab === 'create' ? <CreateAccount onCreate={create} /> : (
+          <>
+            <p className="small">Choose an account to sign in as (demo):</p>
+            <div className="switch" role="group" aria-label="Demo account">
+              {people.map((p) => (
+                <button key={p.id} type="button" className={who === p.id ? 'on' : ''} onClick={() => { setWho(p.id); setVerdict(null); }}>
+                  {p.name}{p.title ? ` (${p.title.toLowerCase()})` : ''}{p.id.startsWith('new-') ? ' (yours)' : ''}
+                </button>
+              ))}
+            </div>
+            <div className="profile">
+              <div className="profile-head">
+                <Avatar id={person.avatar} size={84} />
+                <div>
+                <h2>{person.name}{person.title && <span className={`title-tag t-${person.title.toLowerCase().replace(/ /g, '-')}`}>{person.title}</span>}</h2>
+                <p>Home parish: <strong>{person.home}</strong>{site !== person.home && <span className="small"> · signed in on the {site} website</span>}</p>
+                <p>{memberFor(person.since)} · joined {formatDate(person.since, { month: 'long', year: 'numeric' })} · age {age}</p>
+                <Badges person={person} />
+                </div>
+              </div>
+              {!person.approved && (
+                <div className="notice">
+                  Waiting for {person.home} to approve this account{age < parish.chat.adultMinAge ? ' and confirm your parent\'s consent' : ''}.
+                  <button className="btn outline-dark" type="button" onClick={() => update(person.id, { approved: true })}>Approve as the parish office (demo)</button>
+                </div>
+              )}
+            </div>
+          </>
+        )}
+      </section>
+
+      <div className="chat-layout">
+        <aside className="card rooms">
+          <h2>Rooms</h2>
+          {ROOMS.map((r) => {
+            const a = access(r.id, person);
+            return (
+              <button key={r.id} type="button" className={`room ${room === r.id ? 'on' : ''}`} onClick={() => { setRoom(r.id); setVerdict(null); }}>
+                <strong>{r.name}</strong>
+                <span className="small">{r.who}</span>
+                <span className={`tag ${a}`}>{a === 'post' ? 'You can chat' : a === 'monitor' ? 'You can monitor' : 'No access'}</span>
+              </button>
+            );
+          })}
+        </aside>
+
+        <section className="card chat-box">
+          <h2>{ROOMS.find((r) => r.id === room).name}</h2>
+          {can === 'none' ? (
+            <p className="notice">
+              {!person.approved ? 'Your account is waiting for your parish to approve it.'
+                : room === 'network' ? `This room is for adults ${parish.chat.adultMinAge} and older.`
+                : `This room is for members ${parish.chat.youth.minAge} to ${parish.chat.youth.maxAge} with a parent's consent. No one ${parish.chat.adultMinAge} or older can join.`}
+            </p>
+          ) : (
+            <>
+              {can === 'monitor' && <p className="notice">You are a youth leader: you can read this room and remove messages, but you cannot post here.</p>}
+              <ul className="chat">
+                {msgs[room].map((m, i) => {
+                  const p = everyone[m.by];
+                  return (
+                    <li key={i} className={m.by === 'leaf' ? 'leaf-line' : ''}>
+                      {m.by === 'leaf'
+                        ? <strong className="who"><LeafAvatar size={26} />Leaf <span className="from">· parish helper</span></strong>
+                        : <strong className="who"><Avatar id={p?.avatar} size={26} />{p?.name}{p?.title && <span className={`title-tag t-${p.title.toLowerCase().replace(/ /g, '-')}`}>{p.title}</span>} <span className="from">· {p?.home} · {p && memberFor(p.since).replace('Member for ', '')}</span> {p && <Badges person={p} small />}</strong>}
+                      {m.by === 'leaf' ? <div><LeafText text={m.text} /></div> : <span>{m.text}</span>}
+                      {can === 'monitor' && m.by !== 'leaf' && <button className="remove" type="button" onClick={() => remove(i)}>Remove</button>}
+                    </li>
+                  );
+                })}
+              </ul>
+              {can === 'post' && (
+                <form className="inline-form" onSubmit={send}>
+                  <label className="sr-only" htmlFor="chat-msg">Message</label>
+                  <input id="chat-msg" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder='Write a message, or ask "@Leaf when is confession?"' />
+                  <button className="btn gold" type="submit">Send</button>
+                </form>
+              )}
+              {verdict && <p className={`notice ${verdict.action === 'support' ? 'support' : 'warn'}`}><strong>Leaf:</strong> {verdict.message}</p>}
+            </>
+          )}
         </section>
       </div>
+
+      <section className="card">
+        <h2>How membership works</h2>
+        <ul className="list">
+          <li><strong>One account for the whole network:</strong> create it once, choose your home parish, and sign in on any parish's site.</li>
+          <li><strong>Approved by your parish:</strong> your home parish approves each account and confirms the member's age. Members {parish.chat.youth.minAge} to {parish.chat.adultMinAge - 1} need a parent's or guardian's consent; accounts are not available under {parish.chat.youth.minAge}.</li>
+          <li><strong>Titles:</strong> clergy and parish roles show beside the name in the chat ({parish.chat.titles.join(', ')}). Only the parish office can give a title, so no one can pose as a priest or bishop.</li>
+          <li><strong>Membership and badges:</strong> your profile and your name in the chat show how long you have been a member. Each year you share in the chat earns that year's badge, from 🌱 Seedling in year one to 🌳 Oak of Mamre in year ten.</li>
+        </ul>
+        <h2>How the chat is kept safe</h2>
+        <ul className="list">
+          <li><strong>Leaf, the automatic moderator:</strong> every message is checked before it is posted. Curse words are blocked. Hurtful messages (insults, bullying, mocking someone's faith) and threats are blocked and reported to a moderator. Disguised spellings like "sh1t" or "f u c k" are caught too.</li>
+          <li><strong>Someone who seems at risk:</strong> a message about self-harm is not posted. The writer is shown the 988 Suicide &amp; Crisis Lifeline, and a moderator is asked to reach out.</li>
+          <li><strong>Adults {parish.chat.adultMinAge}+ only</strong> in the network chat; <strong>{parish.chat.youth.minAge} to {parish.chat.youth.maxAge} only</strong> in the {parish.chat.youth.name}, where no adult can post.</li>
+          <li><strong>Youth leaders</strong> appointed by the priest and screened under the diocese's safe-environment policy can read the {parish.chat.youth.name} and remove messages.</li>
+          <li><strong>People the parish chooses</strong> review every report.</li>
+          <li><strong>Ask Leaf:</strong> start a message with "@Leaf" to ask about service times, directions, fasting and more. Leaf also welcomes new members.</li>
+          <li><strong>Commands:</strong> /help, /resources, /study, /rules, /new, /report (flag the last message for a moderator) and /prayer (share a prayer request).</li>
+        </ul>
+        {reports.length > 0 && (
+          <>
+            <h3>Moderator reports in this demo</h3>
+            <p className="small">Leaf's summary for moderators: {reports.length} {reports.length === 1 ? 'item' : 'items'} to review{reports.some((r) => r.category === 'selfHarm') ? ', including someone who may need support: please reach out first' : ''}.</p>
+            <ul className="list">{reports.map((r, i) => <li key={i}>{r.who} in the {r.room === 'youth' ? parish.chat.youth.name : 'network chat'}: {r.category === 'selfHarm' ? 'may need support' : r.category}{r.about ? `, about ${r.about}` : ''}</li>)}</ul>
+          </>
+        )}
+      </section>
     </>
   );
 }

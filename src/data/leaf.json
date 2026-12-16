@@ -1,0 +1,400 @@
+{
+ "name": "Leaf",
+ "topics": [
+  {
+   "id": "greeting",
+   "keywords": [
+    "hi",
+    "hello",
+    "hey",
+    "good morning",
+    "good evening",
+    "christ is risen",
+    "bless",
+    "leaf"
+   ],
+   "answer": "Hello, I'm Leaf, the parish helper. Ask me about service times, directions, the livestream, fasting and feasts, or what to expect on a first visit."
+  },
+  {
+   "id": "services",
+   "keywords": [
+    "service",
+    "services",
+    "liturgy",
+    "schedule",
+    "sunday",
+    "vespers",
+    "matins",
+    "orthros",
+    "mass",
+    "worship",
+    "akathist"
+   ],
+   "weak": [
+    "when",
+    "time",
+    "times",
+    "start",
+    "begin",
+    "starts",
+    "today",
+    "tonight"
+   ],
+   "answer": "The next service is **{nextService}**.\n\nEvery week:\n{schedule}\n\nFeast days have their own services, listed in the bulletin. [All service times](#/services)"
+  },
+  {
+   "id": "location",
+   "keywords": [
+    "where",
+    "address",
+    "directions",
+    "location",
+    "located",
+    "parking",
+    "park",
+    "map",
+    "find you",
+    "get there",
+    "drive"
+   ],
+   "answer": "We're at **{address}**. [Get directions]({mapsLink})\n\nParking is free beside the church, and the entrance has no steps."
+  },
+  {
+   "id": "livestream",
+   "keywords": [
+    "livestream",
+    "live stream",
+    "stream",
+    "streamed",
+    "watch",
+    "online",
+    "youtube",
+    "live",
+    "video",
+    "from home",
+    "homebound"
+   ],
+   "answer": "{streamInfo} It plays right on the [Watch Live page](#/live), with no account needed. If you are sick or homebound, the priest is glad to bring you Holy Communion: call {phone}."
+  },
+  {
+   "id": "fasting",
+   "keywords": [
+    "fast",
+    "fasting",
+    "fasts",
+    "lent",
+    "eat",
+    "food",
+    "meat",
+    "dairy",
+    "diet",
+    "wednesday",
+    "friday"
+   ],
+   "answer": "{currentFast}\n\nMost Wednesdays and Fridays are also fast days. How to keep the fast is something to work out with the priest, who can help you fit it to your health and family. [Fasting seasons](#/services)"
+  },
+  {
+   "id": "feasts",
+   "keywords": [
+    "feast",
+    "feasts",
+    "holiday",
+    "holidays",
+    "christmas",
+    "nativity",
+    "pascha",
+    "easter",
+    "theophany",
+    "epiphany",
+    "annunciation",
+    "pentecost",
+    "ascension",
+    "dormition",
+    "transfiguration",
+    "calendar"
+   ],
+   "answer": "The next Great Feast is **{nextFeast}**. Pascha this year is **{pascha}**. [Coming feasts](#/services)"
+  },
+  {
+   "id": "visit",
+   "keywords": [
+    "first time",
+    "first visit",
+    "visit",
+    "visiting",
+    "visitor",
+    "new",
+    "newcomer",
+    "expect",
+    "wear",
+    "dress",
+    "clothes",
+    "stand",
+    "not orthodox",
+    "curious",
+    "come"
+   ],
+   "answer": "You're very welcome! Come about 10 minutes early. Most people stand during the services, but there are seats for anyone who needs one. Wear modest, comfortable clothes. Join in as much or as little as you like, and stay for coffee hour afterward. [Plan a visit](#/visit)"
+  },
+  {
+   "id": "communion",
+   "keywords": [
+    "communion",
+    "eucharist",
+    "receive",
+    "antidoron",
+    "blessed bread",
+    "take communion",
+    "receive communion"
+   ],
+   "answer": "Holy Communion is received by Orthodox Christians who have prepared for it. Everyone is welcome to come forward at the end of the Liturgy for a blessing and the blessed bread (antidoron). If you have questions about receiving, please speak with the priest."
+  },
+  {
+   "id": "confession",
+   "keywords": [
+    "confession",
+    "confess",
+    "repentance",
+    "spiritual father",
+    "spiritual advice",
+    "counsel"
+   ],
+   "answer": "Confession is heard after Saturday Vespers, or by appointment with the priest. For anything about your spiritual life, the priest is the right person to talk to: {phone} or {email}."
+  },
+  {
+   "id": "sacraments",
+   "keywords": [
+    "baptism",
+    "baptize",
+    "baptized",
+    "christening",
+    "chrismation",
+    "convert",
+    "become orthodox",
+    "join the church",
+    "wedding",
+    "marry",
+    "married",
+    "marriage",
+    "funeral",
+    "memorial",
+    "died",
+    "death",
+    "house blessing",
+    "bless my house",
+    "catechumen"
+   ],
+   "answer": "For baptisms, becoming Orthodox, weddings, funerals, memorials and house blessings, please talk with the priest, who will walk you through each step. For a death in the family, call {phone} at any hour. [More about the sacraments](#/services)"
+  },
+  {
+   "id": "contact",
+   "keywords": [
+    "priest",
+    "father",
+    "contact",
+    "phone",
+    "call",
+    "email",
+    "office",
+    "talk to",
+    "speak to",
+    "reach",
+    "hours",
+    "deacon",
+    "clergy"
+   ],
+   "answer": "{priest} You can reach the parish office at {phone} or {email}. Office hours: {officeHours}. [Send a message](#/contact)"
+  },
+  {
+   "id": "give",
+   "keywords": [
+    "give",
+    "giving",
+    "donate",
+    "donation",
+    "tithe",
+    "offering",
+    "pledge",
+    "stewardship",
+    "support",
+    "money",
+    "pay"
+   ],
+   "answer": "Thank you for wanting to support the parish! You can [give online](#/give), use the offering basket at any service, or mail a check to the parish office."
+  },
+  {
+   "id": "saint",
+   "keywords": [
+    "saint",
+    "saints",
+    "saint of the day",
+    "saint of the week",
+    "patron",
+    "name day"
+   ],
+   "answer": "The saint of the week is **{saint}**."
+  },
+  {
+   "id": "announcements",
+   "keywords": [
+    "announcement",
+    "announcements",
+    "bulletin",
+    "news",
+    "newsletter",
+    "events",
+    "event",
+    "happening",
+    "coffee hour",
+    "volunteer"
+   ],
+   "answer": "This week:\n{announcements}\n\n[Sign up for the bulletin](#/life)"
+  },
+  {
+   "id": "children",
+   "keywords": [
+    "children",
+    "child",
+    "kids",
+    "kid",
+    "baby",
+    "church school",
+    "sunday school",
+    "teens",
+    "youth",
+    "family",
+    "families"
+   ],
+   "answer": "Children are welcome in the services, and church school meets after Holy Communion on Sundays. Teens 13 to 17 can join the Youth Group chat with a parent's consent. [Parish life](#/life)"
+  },
+  {
+   "id": "members",
+   "keywords": [
+    "chat",
+    "members",
+    "member",
+    "sign in",
+    "log in",
+    "login",
+    "account",
+    "join the chat",
+    "youth group",
+    "age",
+    "rules"
+   ],
+   "answer": "The network chat is for adults 18 and older, and the Youth Group is for ages 13 to 17 with a parent's consent. The parish approves every account, and I check every message for bad language and hurtful words. [Members](#/members)"
+  },
+  {
+   "id": "nearby",
+   "keywords": [
+    "nearby",
+    "other parishes",
+    "other churches",
+    "near me",
+    "traveling",
+    "travelling",
+    "another church"
+   ],
+   "answer": "Every parish in the network has its own site. [See nearby parishes](#/nearby)"
+  },
+  {
+   "id": "support",
+   "keywords": [
+    "problem",
+    "broken",
+    "bug",
+    "error",
+    "not working",
+    "isnt working",
+    "is broken",
+    "doesnt work",
+    "report a problem",
+    "website",
+    "site",
+    "update the",
+    "change the",
+    "ticket",
+    "fix",
+    "typo",
+    "wrong"
+   ],
+   "answer": "Sorry about that! You can [submit a ticket](#/support) to report a problem or ask for an update, and you'll get a ticket number to follow it."
+  },
+  {
+   "id": "orthodoxy",
+   "keywords": [
+    "orthodox",
+    "orthodoxy",
+    "believe",
+    "beliefs",
+    "faith",
+    "icons",
+    "icon",
+    "creed",
+    "catholic",
+    "protestant",
+    "difference"
+   ],
+   "answer": "The Orthodox Church traces its life without a break to Christ and the apostles, and its faith is summed up in the Nicene Creed. The best way to learn is to come and see, and the priest is always glad to answer questions. [What is Orthodoxy?](#/about)"
+  },
+  {
+   "id": "reading",
+   "keywords": [
+    "book",
+    "books",
+    "read",
+    "reading",
+    "bible",
+    "study bible",
+    "learn more",
+    "recommend"
+   ],
+   "answer": "A few good places to start: *The Orthodox Church* by Timothy Ware, *For the Life of the World* by Fr. Alexander Schmemann, and the *AbrahamsTree Study Bible* by Theo Yanvno, which reads the whole Bible week by week. [Recommended reading](#/life)"
+  }
+ ],
+ "commands": [
+  {
+   "command": "/help",
+   "about": "Show what I can do",
+   "answer": "Here's what I can do:\n{commands}\n\nYou can also ask me a question, like \"@Leaf when is confession?\""
+  },
+  {
+   "command": "/resources",
+   "about": "AbrahamsTree articles and tools",
+   "answer": "Free study tools from AbrahamsTree: daily reading plans, the whole Bible, prayers, a map and timeline of the Bible, the lives of the saints and the Church calendar. [Open AbrahamsTree](https://theoyanvno.github.io/abrams-tree/)"
+  },
+  {
+   "command": "/study",
+   "about": "The AbrahamsTree Study Bible",
+   "answer": "The *AbrahamsTree Study Bible* by Theo Yanvno reads the whole Bible, with every book of the Orthodox Old Testament, week by week, with a saint, a prayer to learn and a map for each week. [Recommended reading](#/life)"
+  },
+  {
+   "command": "/rules",
+   "about": "Community guidelines",
+   "answer": "Our guidelines:\n- Speak to one another with love (Ephesians 4:29): no cursing, insults or mocking anyone's faith.\n- Keep addresses and phone numbers to private messages.\n- Stay on topic: faith, the parishes and parish life.\n- Disagree kindly, and leave hard questions about faith to the clergy.\n- Use /report if something is wrong. A moderator will look at it."
+  },
+  {
+   "command": "/new",
+   "about": "Information for new members",
+   "answer": "Welcome! A few good places to start: [Plan a visit](#/visit), [What is Orthodoxy?](#/about), [service times](#/services) and [nearby parishes](#/nearby). Type /rules to read the guidelines."
+  },
+  {
+   "command": "/report",
+   "about": "Flag the last message for a moderator",
+   "answer": "Thank you. I've flagged the last message for a moderator to review."
+  },
+  {
+   "command": "/prayer",
+   "about": "Share a prayer request, e.g. /prayer for my mother's surgery",
+   "answer": "Your prayer request has been shared. Lord, have mercy."
+  }
+ ],
+ "fallback": "I'm not sure about that one. The parish office can help: {phone} or {email}, or [send a message](#/contact). You can also ask me about service times, directions, the livestream, fasting, feasts or a first visit.",
+ "suggestions": [
+  "When is the next service?",
+  "Where are you?",
+  "Is there a livestream?",
+  "What should I expect?",
+  "Is it a fast day?"
+ ]
+}

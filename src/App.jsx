@@ -11,7 +11,9 @@ import Give from './pages/Give.jsx';
 import Nearby from './pages/Nearby.jsx';
 import Members from './pages/Members.jsx';
 import Credits from './pages/Credits.jsx';
+import Support from './pages/Support.jsx';
 import { liveNow } from './lib/church.js';
+import Leaf from './Leaf.jsx';
 
 export const TABS = [
   ['home', 'Home', Home],
@@ -23,7 +25,7 @@ export const TABS = [
   ['contact', 'Contact', Contact],
 ];
 
-const EXTRA = { give: Give, nearby: Nearby, members: Members, credits: Credits };
+const EXTRA = { give: Give, nearby: Nearby, members: Members, credits: Credits, support: Support };
 
 const routeFromHash = () => (window.location.hash.replace(/^#\/?/, '') || 'home').split('?')[0];
 
@@ -63,7 +65,7 @@ export default function App() {
   const live = liveNow();
 
   useEffect(() => {
-    const label = tab ? tab[1] : { give: 'Give', nearby: 'Nearby Parishes', members: 'Members', credits: 'Image credits' }[route];
+    const label = tab ? tab[1] : { give: 'Give', nearby: 'Nearby Parishes', members: 'Members', credits: 'Image credits', support: 'Support' }[route];
     document.title = label && route !== 'home' ? `${label} · ${parish.name}` : parish.name;
   }, [route]);
 
@@ -122,11 +124,12 @@ export default function App() {
           </div>
           <div>
             <strong>Connect</strong>
-            <p><a href="#/nearby">Nearby Parishes</a><br /><a href="#/contact">Contact</a><br /><a href="#/credits">Image credits</a></p>
+            <p><a href="#/nearby">Nearby Parishes</a><br /><a href="#/contact">Contact</a><br /><a href="#/support">Report a problem or request an update</a><br /><a href="#/credits">Image credits</a></p>
           </div>
         </div>
         <p className="made-by">Site made by Theo Yanvno</p>
       </footer>
+      <Leaf />
     </>
   );
 }
