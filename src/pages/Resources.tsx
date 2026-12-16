@@ -8,12 +8,13 @@ type Book = [title: string, author: string, note: string, buy: string];
 /** Anything else on the page: title, source, note and an optional link. */
 type Item = [title: string, source: string, note: string, href?: string];
 
-// Orthodox publishers and bookstores that sell these books. Most are also at Amazon and any bookseller.
-export const STORES: Record<string, [name: string, url: string]> = {
-  afs: ['Ancient Faith Store', 'https://store.ancientfaith.com/'],
-  svs: ["St. Vladimir's Seminary Press", 'https://www.svspress.com/'],
-  htp: ['Holy Trinity Publications', 'https://www.holytrinitypublications.com/'],
-  sh: ['St. Herman of Alaska Brotherhood', 'https://www.sainthermanmonastery.com/'],
+// Orthodox publishers and bookstores that sell these books, named without links so each parish can
+// decide what it recommends. Most are also at Amazon and any bookseller.
+export const STORES: Record<string, string> = {
+  afs: 'Ancient Faith Store',
+  svs: "St. Vladimir's Seminary Press",
+  htp: 'Holy Trinity Publications',
+  sh: 'St. Herman of Alaska Brotherhood',
 };
 
 export const BOOKS: Book[] = [
@@ -57,8 +58,7 @@ const SECTIONS: [id: string, heading: string, items: Item[]][] = [
 
 function Buy({ where }: { where: string }) {
   const store = STORES[where];
-  if (!store) return <span className="buy">Where to buy: {where}</span>;
-  return <span className="buy">Where to buy: <a href={store[1]} target="_blank" rel="noopener">{store[0]}</a>, or ask any bookseller</span>;
+  return <span className="buy">Where to buy: {store ? `${store}, or ask any bookseller` : where}</span>;
 }
 
 export default function Resources() {
@@ -87,7 +87,7 @@ export default function Resources() {
                   </li>
                 ))}
               </ol>
-              <p className="small">Orthodox bookstores: {Object.values(STORES).map(([n, u], i) => <span key={n}>{i ? ' · ' : ''}<a href={u} target="_blank" rel="noopener">{n}</a></span>)}</p>
+              <p className="small">Orthodox bookstores: {Object.values(STORES).join(' · ')}</p>
             </>
           )}
           <ul className="reading">
