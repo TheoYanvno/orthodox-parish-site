@@ -4,6 +4,7 @@ import leaf from '../data/leaf.json';
 import parish from '../data/parish.json';
 import { checkMessage } from './moderation';
 import { detectLanguage, findLanguage, languageRequest, type Language } from './language';
+import { categoryOf, pickPrayer } from './prayers';
 import {
   currentFast, dayName, fastingOn, readingsLink, formatDate, formatTime, fullAddress, liveNow, mapsLink, nextService, nextStream, saintOfTheWeek,
   upcomingFeasts,
@@ -89,11 +90,24 @@ export function askLeaf(question: string, now = new Date(), current = 'en'): Lea
   // Written in another language? Answer, and switch the page to that language too.
   const detected = question.trim().startsWith('/') ? null : detectLanguage(question);
   if (detected && detected !== 'en' && detected !== current) {
-    const reply = answer(question, now);
+    const reply = prayerAnswer(question) || answer(question, now);
     const l = findLanguage(detected);
     return { ...reply, language: detected, text: `I see you wrote in **${l.native}**, so I switched the website to ${l.name}. ${l.ui ? 'The menu is in ' + l.name + ', and the' : 'The'} **Google Translate** link at the top shows the whole page in ${l.name}. I answer in English for now:\n\n${reply.text}` };
   }
-  return answer(question, now);
+  return prayerAnswer(question) || answer(question, now);
+}
+
+// "Can you give me a prayer for my exam?", "Pray for my mother's surgery": a personal prayer from the collection.
+function prayerAnswer(question: string): LeafReply | null {
+  if (question.trim().startsWith('/') || !/\b(pray|prayer|prayers|praying)\b/i.test(question)) return null;
+  const o = pickPrayer(question);
+  if (!o) return null;
+  const c = categoryOf(o);
+  return {
+    kind: 'answer',
+    topic: 'prayer',
+    text: `🙏 **A prayer: ${o.title}**\n${o.prayer}\n\n${c?.scripture ? `For reflection: ${c.scripture}. ` : ''}To ask others to pray, use /prayer in the members' chat, or send a private request to the clergy on the [Contact page](#/contact).`,
+  };
 }
 
 // Leaf's answer to an allowed question or command, in English.

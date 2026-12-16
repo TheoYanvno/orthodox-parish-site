@@ -5,7 +5,7 @@ import { access, ageOn } from '../lib/access';
 import { checkMessage } from '../lib/moderation';
 import { askLeaf } from '../lib/leaf';
 import { savedLanguage } from '../lib/language';
-import { dailyPost, prayerForRequest, reminders } from '../lib/daily';
+import { dailyPost, intercessionFor, reminders } from '../lib/daily';
 import { badgesEarned, memberFor, membershipYear, badge, tenureBadge, loadMemberChanges, withChanges } from '../lib/membership';
 import { formatDate } from '../lib/church';
 import { checkChild } from '../lib/accounts';
@@ -228,7 +228,7 @@ export default function Members() {
   }, [who, room, can]);
 
   // Leaf shares a prayer request with the room without the person's name, and offers a prayer with it.
-  const anonymousPost = (request: string) => ({ by: 'leaf', text: `🙏 **A member asks for your prayers:** ${request}\n\n${prayerForRequest}` });
+  const anonymousPost = (request: string) => ({ by: 'leaf', text: `🙏 **A member asks for your prayers:** ${request}\n\n${intercessionFor(request)}` });
   const shareAnonymously = (request: string, inRoom = room) => {
     setMsgs((m) => ({ ...m, [inRoom]: [...m[inRoom], anonymousPost(request)] }));
   };
@@ -258,7 +258,7 @@ export default function Members() {
         } else if (reply.command === '/prayer') {
           shared = Boolean(reply.rest);
           added = reply.rest
-            ? [{ by: who, text: `🙏 Prayer request: ${reply.rest}` }, { by: 'leaf', text: `Lord, have mercy. Let us pray:\n\n${prayerForRequest}` }]
+            ? [{ by: who, text: `🙏 Prayer request: ${reply.rest}` }, { by: 'leaf', text: `Lord, have mercy.\n\n${intercessionFor(reply.rest)}` }]
             : [{ by: 'leaf', text: "Type your request after the command, for example: /prayer for my mother's surgery" }];
         } else if (reply.kind === 'language') {
           window.dispatchEvent(new CustomEvent('set-language', { detail: reply.language }));

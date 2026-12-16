@@ -8,6 +8,10 @@ export default function Credits() {
     <>
       <PageHead title="Image credits" />
       <section className="card">
+        <h2>Prayers</h2>
+        <p>The prayers Leaf offers for prayer requests come from <em>Abraham's Tree</em>, a collection of 500 original devotional prayers by Theo Yanvno: a personal prayer and an intercession for each of 250 occasions, in 25 categories. They are not official liturgical texts. The daily prayers are traditional prayers of the Church.</p>
+      </section>
+      <section className="card">
         <h2>Engravings</h2>
         <p>Bible engravings by Gustave Doré from <em>La Grande Bible de Tours</em> (1866), public domain.</p>
         <ul className="list">{Object.values(engravings).map((e) => <li key={e.title}>{e.title} ({e.ref})</li>)}</ul>

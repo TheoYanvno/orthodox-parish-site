@@ -55,3 +55,11 @@ test('Leaf notices the language a question is written in', () => {
   for (const [q] of cases) assert.equal(askLeaf(q, now).language, undefined, q);
   assert.equal(askLeaf('Где находится храм?', now, 'ru').language, undefined, 'no switch when already showing');
 });
+
+test('Leaf offers the prayer that fits what someone asks for', () => {
+  const r = askLeaf("Can you give me a prayer for my mother's surgery?");
+  assert.match(r.text, /A prayer: Surgery/);
+  assert.match(r.text, /Amen\./);
+  assert.match(askLeaf('Please pray for my job interview').text, /A prayer: Interview/);
+  assert.doesNotMatch(askLeaf('When is the next service?').text, /A prayer:/);
+});

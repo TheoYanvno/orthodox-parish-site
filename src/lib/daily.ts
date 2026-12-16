@@ -2,6 +2,7 @@
 // services and feasts coming up. The prayers come from tools/build_leaf.py (src/data/leaf.json).
 import leaf from '../data/leaf.json';
 import parish from '../data/parish.json';
+import { pickPrayer } from './prayers';
 import { formatDate, formatTime, saintOfTheWeek, upcomingFeasts, upcomingServices } from './church';
 
 const sameDay = (a: Date, b: Date) => a.toDateString() === b.toDateString();
@@ -37,5 +38,11 @@ export function reminders(now = new Date()): string[] {
   return [...services, ...feasts];
 }
 
-/** The prayer Leaf offers with a shared prayer request. */
+/** The general prayer Leaf offers when no prayer in the collection fits a request. */
 export const prayerForRequest: string = leaf.prayerForRequest;
+
+/** The intercession Leaf offers with a shared prayer request: the one from the collection that fits, or the general one. */
+export function intercessionFor(request: string): string {
+  const o = pickPrayer(request);
+  return o ? `**Let us pray (${o.title.toLowerCase()}):**\n${o.intercession}` : `**Let us pray:**\n${prayerForRequest}`;
+}
