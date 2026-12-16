@@ -1,0 +1,1480 @@
+{
+ "firstYear": 2025,
+ "lastYear": 2032,
+ "new": {
+  "2025": {
+   "pascha": "2025-04-20",
+   "feasts": [
+    {
+     "date": "2025-01-06",
+     "name": "Theophany",
+     "great": true
+    },
+    {
+     "date": "2025-02-02",
+     "name": "The Meeting of the Lord in the Temple",
+     "great": true
+    },
+    {
+     "date": "2025-03-25",
+     "name": "The Annunciation",
+     "great": true
+    },
+    {
+     "date": "2025-04-13",
+     "name": "Palm Sunday",
+     "great": true
+    },
+    {
+     "date": "2025-04-20",
+     "name": "Holy Pascha",
+     "great": true
+    },
+    {
+     "date": "2025-05-29",
+     "name": "The Ascension",
+     "great": true
+    },
+    {
+     "date": "2025-06-08",
+     "name": "Pentecost",
+     "great": true
+    },
+    {
+     "date": "2025-08-06",
+     "name": "The Transfiguration",
+     "great": true
+    },
+    {
+     "date": "2025-08-15",
+     "name": "The Dormition of the Theotokos",
+     "great": true
+    },
+    {
+     "date": "2025-09-08",
+     "name": "The Nativity of the Theotokos",
+     "great": true
+    },
+    {
+     "date": "2025-09-14",
+     "name": "The Elevation of the Holy Cross",
+     "great": true
+    },
+    {
+     "date": "2025-11-21",
+     "name": "The Entry of the Theotokos into the Temple",
+     "great": true
+    },
+    {
+     "date": "2025-12-25",
+     "name": "The Nativity of Christ",
+     "great": true
+    }
+   ],
+   "fasts": [
+    {
+     "name": "Great Lent and Holy Week",
+     "start": "2025-03-03",
+     "end": "2025-04-19"
+    },
+    {
+     "name": "The Apostles' Fast",
+     "start": "2025-06-16",
+     "end": "2025-06-28"
+    },
+    {
+     "name": "The Dormition Fast",
+     "start": "2025-08-01",
+     "end": "2025-08-14"
+    },
+    {
+     "name": "The Nativity Fast",
+     "start": "2025-11-15",
+     "end": "2025-12-24"
+    }
+   ]
+  },
+  "2026": {
+   "pascha": "2026-04-12",
+   "feasts": [
+    {
+     "date": "2026-01-06",
+     "name": "Theophany",
+     "great": true
+    },
+    {
+     "date": "2026-02-02",
+     "name": "The Meeting of the Lord in the Temple",
+     "great": true
+    },
+    {
+     "date": "2026-03-25",
+     "name": "The Annunciation",
+     "great": true
+    },
+    {
+     "date": "2026-04-05",
+     "name": "Palm Sunday",
+     "great": true
+    },
+    {
+     "date": "2026-04-12",
+     "name": "Holy Pascha",
+     "great": true
+    },
+    {
+     "date": "2026-05-21",
+     "name": "The Ascension",
+     "great": true
+    },
+    {
+     "date": "2026-05-31",
+     "name": "Pentecost",
+     "great": true
+    },
+    {
+     "date": "2026-08-06",
+     "name": "The Transfiguration",
+     "great": true
+    },
+    {
+     "date": "2026-08-15",
+     "name": "The Dormition of the Theotokos",
+     "great": true
+    },
+    {
+     "date": "2026-09-08",
+     "name": "The Nativity of the Theotokos",
+     "great": true
+    },
+    {
+     "date": "2026-09-14",
+     "name": "The Elevation of the Holy Cross",
+     "great": true
+    },
+    {
+     "date": "2026-11-21",
+     "name": "The Entry of the Theotokos into the Temple",
+     "great": true
+    },
+    {
+     "date": "2026-12-25",
+     "name": "The Nativity of Christ",
+     "great": true
+    }
+   ],
+   "fasts": [
+    {
+     "name": "Great Lent and Holy Week",
+     "start": "2026-02-23",
+     "end": "2026-04-11"
+    },
+    {
+     "name": "The Apostles' Fast",
+     "start": "2026-06-08",
+     "end": "2026-06-28"
+    },
+    {
+     "name": "The Dormition Fast",
+     "start": "2026-08-01",
+     "end": "2026-08-14"
+    },
+    {
+     "name": "The Nativity Fast",
+     "start": "2026-11-15",
+     "end": "2026-12-24"
+    }
+   ]
+  },
+  "2027": {
+   "pascha": "2027-05-02",
+   "feasts": [
+    {
+     "date": "2027-01-06",
+     "name": "Theophany",
+     "great": true
+    },
+    {
+     "date": "2027-02-02",
+     "name": "The Meeting of the Lord in the Temple",
+     "great": true
+    },
+    {
+     "date": "2027-03-25",
+     "name": "The Annunciation",
+     "great": true
+    },
+    {
+     "date": "2027-04-25",
+     "name": "Palm Sunday",
+     "great": true
+    },
+    {
+     "date": "2027-05-02",
+     "name": "Holy Pascha",
+     "great": true
+    },
+    {
+     "date": "2027-06-10",
+     "name": "The Ascension",
+     "great": true
+    },
+    {
+     "date": "2027-06-20",
+     "name": "Pentecost",
+     "great": true
+    },
+    {
+     "date": "2027-08-06",
+     "name": "The Transfiguration",
+     "great": true
+    },
+    {
+     "date": "2027-08-15",
+     "name": "The Dormition of the Theotokos",
+     "great": true
+    },
+    {
+     "date": "2027-09-08",
+     "name": "The Nativity of the Theotokos",
+     "great": true
+    },
+    {
+     "date": "2027-09-14",
+     "name": "The Elevation of the Holy Cross",
+     "great": true
+    },
+    {
+     "date": "2027-11-21",
+     "name": "The Entry of the Theotokos into the Temple",
+     "great": true
+    },
+    {
+     "date": "2027-12-25",
+     "name": "The Nativity of Christ",
+     "great": true
+    }
+   ],
+   "fasts": [
+    {
+     "name": "Great Lent and Holy Week",
+     "start": "2027-03-15",
+     "end": "2027-05-01"
+    },
+    {
+     "name": "The Apostles' Fast",
+     "start": "2027-06-28",
+     "end": "2027-06-28"
+    },
+    {
+     "name": "The Dormition Fast",
+     "start": "2027-08-01",
+     "end": "2027-08-14"
+    },
+    {
+     "name": "The Nativity Fast",
+     "start": "2027-11-15",
+     "end": "2027-12-24"
+    }
+   ]
+  },
+  "2028": {
+   "pascha": "2028-04-16",
+   "feasts": [
+    {
+     "date": "2028-01-06",
+     "name": "Theophany",
+     "great": true
+    },
+    {
+     "date": "2028-02-02",
+     "name": "The Meeting of the Lord in the Temple",
+     "great": true
+    },
+    {
+     "date": "2028-03-25",
+     "name": "The Annunciation",
+     "great": true
+    },
+    {
+     "date": "2028-04-09",
+     "name": "Palm Sunday",
+     "great": true
+    },
+    {
+     "date": "2028-04-16",
+     "name": "Holy Pascha",
+     "great": true
+    },
+    {
+     "date": "2028-05-25",
+     "name": "The Ascension",
+     "great": true
+    },
+    {
+     "date": "2028-06-04",
+     "name": "Pentecost",
+     "great": true
+    },
+    {
+     "date": "2028-08-06",
+     "name": "The Transfiguration",
+     "great": true
+    },
+    {
+     "date": "2028-08-15",
+     "name": "The Dormition of the Theotokos",
+     "great": true
+    },
+    {
+     "date": "2028-09-08",
+     "name": "The Nativity of the Theotokos",
+     "great": true
+    },
+    {
+     "date": "2028-09-14",
+     "name": "The Elevation of the Holy Cross",
+     "great": true
+    },
+    {
+     "date": "2028-11-21",
+     "name": "The Entry of the Theotokos into the Temple",
+     "great": true
+    },
+    {
+     "date": "2028-12-25",
+     "name": "The Nativity of Christ",
+     "great": true
+    }
+   ],
+   "fasts": [
+    {
+     "name": "Great Lent and Holy Week",
+     "start": "2028-02-28",
+     "end": "2028-04-15"
+    },
+    {
+     "name": "The Apostles' Fast",
+     "start": "2028-06-12",
+     "end": "2028-06-28"
+    },
+    {
+     "name": "The Dormition Fast",
+     "start": "2028-08-01",
+     "end": "2028-08-14"
+    },
+    {
+     "name": "The Nativity Fast",
+     "start": "2028-11-15",
+     "end": "2028-12-24"
+    }
+   ]
+  },
+  "2029": {
+   "pascha": "2029-04-08",
+   "feasts": [
+    {
+     "date": "2029-01-06",
+     "name": "Theophany",
+     "great": true
+    },
+    {
+     "date": "2029-02-02",
+     "name": "The Meeting of the Lord in the Temple",
+     "great": true
+    },
+    {
+     "date": "2029-03-25",
+     "name": "The Annunciation",
+     "great": true
+    },
+    {
+     "date": "2029-04-01",
+     "name": "Palm Sunday",
+     "great": true
+    },
+    {
+     "date": "2029-04-08",
+     "name": "Holy Pascha",
+     "great": true
+    },
+    {
+     "date": "2029-05-17",
+     "name": "The Ascension",
+     "great": true
+    },
+    {
+     "date": "2029-05-27",
+     "name": "Pentecost",
+     "great": true
+    },
+    {
+     "date": "2029-08-06",
+     "name": "The Transfiguration",
+     "great": true
+    },
+    {
+     "date": "2029-08-15",
+     "name": "The Dormition of the Theotokos",
+     "great": true
+    },
+    {
+     "date": "2029-09-08",
+     "name": "The Nativity of the Theotokos",
+     "great": true
+    },
+    {
+     "date": "2029-09-14",
+     "name": "The Elevation of the Holy Cross",
+     "great": true
+    },
+    {
+     "date": "2029-11-21",
+     "name": "The Entry of the Theotokos into the Temple",
+     "great": true
+    },
+    {
+     "date": "2029-12-25",
+     "name": "The Nativity of Christ",
+     "great": true
+    }
+   ],
+   "fasts": [
+    {
+     "name": "Great Lent and Holy Week",
+     "start": "2029-02-19",
+     "end": "2029-04-07"
+    },
+    {
+     "name": "The Apostles' Fast",
+     "start": "2029-06-04",
+     "end": "2029-06-28"
+    },
+    {
+     "name": "The Dormition Fast",
+     "start": "2029-08-01",
+     "end": "2029-08-14"
+    },
+    {
+     "name": "The Nativity Fast",
+     "start": "2029-11-15",
+     "end": "2029-12-24"
+    }
+   ]
+  },
+  "2030": {
+   "pascha": "2030-04-28",
+   "feasts": [
+    {
+     "date": "2030-01-06",
+     "name": "Theophany",
+     "great": true
+    },
+    {
+     "date": "2030-02-02",
+     "name": "The Meeting of the Lord in the Temple",
+     "great": true
+    },
+    {
+     "date": "2030-03-25",
+     "name": "The Annunciation",
+     "great": true
+    },
+    {
+     "date": "2030-04-21",
+     "name": "Palm Sunday",
+     "great": true
+    },
+    {
+     "date": "2030-04-28",
+     "name": "Holy Pascha",
+     "great": true
+    },
+    {
+     "date": "2030-06-06",
+     "name": "The Ascension",
+     "great": true
+    },
+    {
+     "date": "2030-06-16",
+     "name": "Pentecost",
+     "great": true
+    },
+    {
+     "date": "2030-08-06",
+     "name": "The Transfiguration",
+     "great": true
+    },
+    {
+     "date": "2030-08-15",
+     "name": "The Dormition of the Theotokos",
+     "great": true
+    },
+    {
+     "date": "2030-09-08",
+     "name": "The Nativity of the Theotokos",
+     "great": true
+    },
+    {
+     "date": "2030-09-14",
+     "name": "The Elevation of the Holy Cross",
+     "great": true
+    },
+    {
+     "date": "2030-11-21",
+     "name": "The Entry of the Theotokos into the Temple",
+     "great": true
+    },
+    {
+     "date": "2030-12-25",
+     "name": "The Nativity of Christ",
+     "great": true
+    }
+   ],
+   "fasts": [
+    {
+     "name": "Great Lent and Holy Week",
+     "start": "2030-03-11",
+     "end": "2030-04-27"
+    },
+    {
+     "name": "The Apostles' Fast",
+     "start": "2030-06-24",
+     "end": "2030-06-28"
+    },
+    {
+     "name": "The Dormition Fast",
+     "start": "2030-08-01",
+     "end": "2030-08-14"
+    },
+    {
+     "name": "The Nativity Fast",
+     "start": "2030-11-15",
+     "end": "2030-12-24"
+    }
+   ]
+  },
+  "2031": {
+   "pascha": "2031-04-13",
+   "feasts": [
+    {
+     "date": "2031-01-06",
+     "name": "Theophany",
+     "great": true
+    },
+    {
+     "date": "2031-02-02",
+     "name": "The Meeting of the Lord in the Temple",
+     "great": true
+    },
+    {
+     "date": "2031-03-25",
+     "name": "The Annunciation",
+     "great": true
+    },
+    {
+     "date": "2031-04-06",
+     "name": "Palm Sunday",
+     "great": true
+    },
+    {
+     "date": "2031-04-13",
+     "name": "Holy Pascha",
+     "great": true
+    },
+    {
+     "date": "2031-05-22",
+     "name": "The Ascension",
+     "great": true
+    },
+    {
+     "date": "2031-06-01",
+     "name": "Pentecost",
+     "great": true
+    },
+    {
+     "date": "2031-08-06",
+     "name": "The Transfiguration",
+     "great": true
+    },
+    {
+     "date": "2031-08-15",
+     "name": "The Dormition of the Theotokos",
+     "great": true
+    },
+    {
+     "date": "2031-09-08",
+     "name": "The Nativity of the Theotokos",
+     "great": true
+    },
+    {
+     "date": "2031-09-14",
+     "name": "The Elevation of the Holy Cross",
+     "great": true
+    },
+    {
+     "date": "2031-11-21",
+     "name": "The Entry of the Theotokos into the Temple",
+     "great": true
+    },
+    {
+     "date": "2031-12-25",
+     "name": "The Nativity of Christ",
+     "great": true
+    }
+   ],
+   "fasts": [
+    {
+     "name": "Great Lent and Holy Week",
+     "start": "2031-02-24",
+     "end": "2031-04-12"
+    },
+    {
+     "name": "The Apostles' Fast",
+     "start": "2031-06-09",
+     "end": "2031-06-28"
+    },
+    {
+     "name": "The Dormition Fast",
+     "start": "2031-08-01",
+     "end": "2031-08-14"
+    },
+    {
+     "name": "The Nativity Fast",
+     "start": "2031-11-15",
+     "end": "2031-12-24"
+    }
+   ]
+  },
+  "2032": {
+   "pascha": "2032-05-02",
+   "feasts": [
+    {
+     "date": "2032-01-06",
+     "name": "Theophany",
+     "great": true
+    },
+    {
+     "date": "2032-02-02",
+     "name": "The Meeting of the Lord in the Temple",
+     "great": true
+    },
+    {
+     "date": "2032-03-25",
+     "name": "The Annunciation",
+     "great": true
+    },
+    {
+     "date": "2032-04-25",
+     "name": "Palm Sunday",
+     "great": true
+    },
+    {
+     "date": "2032-05-02",
+     "name": "Holy Pascha",
+     "great": true
+    },
+    {
+     "date": "2032-06-10",
+     "name": "The Ascension",
+     "great": true
+    },
+    {
+     "date": "2032-06-20",
+     "name": "Pentecost",
+     "great": true
+    },
+    {
+     "date": "2032-08-06",
+     "name": "The Transfiguration",
+     "great": true
+    },
+    {
+     "date": "2032-08-15",
+     "name": "The Dormition of the Theotokos",
+     "great": true
+    },
+    {
+     "date": "2032-09-08",
+     "name": "The Nativity of the Theotokos",
+     "great": true
+    },
+    {
+     "date": "2032-09-14",
+     "name": "The Elevation of the Holy Cross",
+     "great": true
+    },
+    {
+     "date": "2032-11-21",
+     "name": "The Entry of the Theotokos into the Temple",
+     "great": true
+    },
+    {
+     "date": "2032-12-25",
+     "name": "The Nativity of Christ",
+     "great": true
+    }
+   ],
+   "fasts": [
+    {
+     "name": "Great Lent and Holy Week",
+     "start": "2032-03-15",
+     "end": "2032-05-01"
+    },
+    {
+     "name": "The Apostles' Fast",
+     "start": "2032-06-28",
+     "end": "2032-06-28"
+    },
+    {
+     "name": "The Dormition Fast",
+     "start": "2032-08-01",
+     "end": "2032-08-14"
+    },
+    {
+     "name": "The Nativity Fast",
+     "start": "2032-11-15",
+     "end": "2032-12-24"
+    }
+   ]
+  }
+ },
+ "old": {
+  "2025": {
+   "pascha": "2025-04-20",
+   "feasts": [
+    {
+     "date": "2025-01-07",
+     "name": "The Nativity of Christ",
+     "great": true
+    },
+    {
+     "date": "2025-01-19",
+     "name": "Theophany",
+     "great": true
+    },
+    {
+     "date": "2025-02-15",
+     "name": "The Meeting of the Lord in the Temple",
+     "great": true
+    },
+    {
+     "date": "2025-04-07",
+     "name": "The Annunciation",
+     "great": true
+    },
+    {
+     "date": "2025-04-13",
+     "name": "Palm Sunday",
+     "great": true
+    },
+    {
+     "date": "2025-04-20",
+     "name": "Holy Pascha",
+     "great": true
+    },
+    {
+     "date": "2025-05-29",
+     "name": "The Ascension",
+     "great": true
+    },
+    {
+     "date": "2025-06-08",
+     "name": "Pentecost",
+     "great": true
+    },
+    {
+     "date": "2025-08-19",
+     "name": "The Transfiguration",
+     "great": true
+    },
+    {
+     "date": "2025-08-28",
+     "name": "The Dormition of the Theotokos",
+     "great": true
+    },
+    {
+     "date": "2025-09-21",
+     "name": "The Nativity of the Theotokos",
+     "great": true
+    },
+    {
+     "date": "2025-09-27",
+     "name": "The Elevation of the Holy Cross",
+     "great": true
+    },
+    {
+     "date": "2025-12-04",
+     "name": "The Entry of the Theotokos into the Temple",
+     "great": true
+    }
+   ],
+   "fasts": [
+    {
+     "name": "Great Lent and Holy Week",
+     "start": "2025-03-03",
+     "end": "2025-04-19"
+    },
+    {
+     "name": "The Apostles' Fast",
+     "start": "2025-06-16",
+     "end": "2025-07-11"
+    },
+    {
+     "name": "The Dormition Fast",
+     "start": "2025-08-14",
+     "end": "2025-08-27"
+    },
+    {
+     "name": "The Nativity Fast",
+     "start": "2025-11-28",
+     "end": "2026-01-06"
+    }
+   ]
+  },
+  "2026": {
+   "pascha": "2026-04-12",
+   "feasts": [
+    {
+     "date": "2026-01-07",
+     "name": "The Nativity of Christ",
+     "great": true
+    },
+    {
+     "date": "2026-01-19",
+     "name": "Theophany",
+     "great": true
+    },
+    {
+     "date": "2026-02-15",
+     "name": "The Meeting of the Lord in the Temple",
+     "great": true
+    },
+    {
+     "date": "2026-04-05",
+     "name": "Palm Sunday",
+     "great": true
+    },
+    {
+     "date": "2026-04-07",
+     "name": "The Annunciation",
+     "great": true
+    },
+    {
+     "date": "2026-04-12",
+     "name": "Holy Pascha",
+     "great": true
+    },
+    {
+     "date": "2026-05-21",
+     "name": "The Ascension",
+     "great": true
+    },
+    {
+     "date": "2026-05-31",
+     "name": "Pentecost",
+     "great": true
+    },
+    {
+     "date": "2026-08-19",
+     "name": "The Transfiguration",
+     "great": true
+    },
+    {
+     "date": "2026-08-28",
+     "name": "The Dormition of the Theotokos",
+     "great": true
+    },
+    {
+     "date": "2026-09-21",
+     "name": "The Nativity of the Theotokos",
+     "great": true
+    },
+    {
+     "date": "2026-09-27",
+     "name": "The Elevation of the Holy Cross",
+     "great": true
+    },
+    {
+     "date": "2026-12-04",
+     "name": "The Entry of the Theotokos into the Temple",
+     "great": true
+    }
+   ],
+   "fasts": [
+    {
+     "name": "Great Lent and Holy Week",
+     "start": "2026-02-23",
+     "end": "2026-04-11"
+    },
+    {
+     "name": "The Apostles' Fast",
+     "start": "2026-06-08",
+     "end": "2026-07-11"
+    },
+    {
+     "name": "The Dormition Fast",
+     "start": "2026-08-14",
+     "end": "2026-08-27"
+    },
+    {
+     "name": "The Nativity Fast",
+     "start": "2026-11-28",
+     "end": "2027-01-06"
+    }
+   ]
+  },
+  "2027": {
+   "pascha": "2027-05-02",
+   "feasts": [
+    {
+     "date": "2027-01-07",
+     "name": "The Nativity of Christ",
+     "great": true
+    },
+    {
+     "date": "2027-01-19",
+     "name": "Theophany",
+     "great": true
+    },
+    {
+     "date": "2027-02-15",
+     "name": "The Meeting of the Lord in the Temple",
+     "great": true
+    },
+    {
+     "date": "2027-04-07",
+     "name": "The Annunciation",
+     "great": true
+    },
+    {
+     "date": "2027-04-25",
+     "name": "Palm Sunday",
+     "great": true
+    },
+    {
+     "date": "2027-05-02",
+     "name": "Holy Pascha",
+     "great": true
+    },
+    {
+     "date": "2027-06-10",
+     "name": "The Ascension",
+     "great": true
+    },
+    {
+     "date": "2027-06-20",
+     "name": "Pentecost",
+     "great": true
+    },
+    {
+     "date": "2027-08-19",
+     "name": "The Transfiguration",
+     "great": true
+    },
+    {
+     "date": "2027-08-28",
+     "name": "The Dormition of the Theotokos",
+     "great": true
+    },
+    {
+     "date": "2027-09-21",
+     "name": "The Nativity of the Theotokos",
+     "great": true
+    },
+    {
+     "date": "2027-09-27",
+     "name": "The Elevation of the Holy Cross",
+     "great": true
+    },
+    {
+     "date": "2027-12-04",
+     "name": "The Entry of the Theotokos into the Temple",
+     "great": true
+    }
+   ],
+   "fasts": [
+    {
+     "name": "Great Lent and Holy Week",
+     "start": "2027-03-15",
+     "end": "2027-05-01"
+    },
+    {
+     "name": "The Apostles' Fast",
+     "start": "2027-06-28",
+     "end": "2027-07-11"
+    },
+    {
+     "name": "The Dormition Fast",
+     "start": "2027-08-14",
+     "end": "2027-08-27"
+    },
+    {
+     "name": "The Nativity Fast",
+     "start": "2027-11-28",
+     "end": "2028-01-06"
+    }
+   ]
+  },
+  "2028": {
+   "pascha": "2028-04-16",
+   "feasts": [
+    {
+     "date": "2028-01-07",
+     "name": "The Nativity of Christ",
+     "great": true
+    },
+    {
+     "date": "2028-01-19",
+     "name": "Theophany",
+     "great": true
+    },
+    {
+     "date": "2028-02-15",
+     "name": "The Meeting of the Lord in the Temple",
+     "great": true
+    },
+    {
+     "date": "2028-04-07",
+     "name": "The Annunciation",
+     "great": true
+    },
+    {
+     "date": "2028-04-09",
+     "name": "Palm Sunday",
+     "great": true
+    },
+    {
+     "date": "2028-04-16",
+     "name": "Holy Pascha",
+     "great": true
+    },
+    {
+     "date": "2028-05-25",
+     "name": "The Ascension",
+     "great": true
+    },
+    {
+     "date": "2028-06-04",
+     "name": "Pentecost",
+     "great": true
+    },
+    {
+     "date": "2028-08-19",
+     "name": "The Transfiguration",
+     "great": true
+    },
+    {
+     "date": "2028-08-28",
+     "name": "The Dormition of the Theotokos",
+     "great": true
+    },
+    {
+     "date": "2028-09-21",
+     "name": "The Nativity of the Theotokos",
+     "great": true
+    },
+    {
+     "date": "2028-09-27",
+     "name": "The Elevation of the Holy Cross",
+     "great": true
+    },
+    {
+     "date": "2028-12-04",
+     "name": "The Entry of the Theotokos into the Temple",
+     "great": true
+    }
+   ],
+   "fasts": [
+    {
+     "name": "Great Lent and Holy Week",
+     "start": "2028-02-28",
+     "end": "2028-04-15"
+    },
+    {
+     "name": "The Apostles' Fast",
+     "start": "2028-06-12",
+     "end": "2028-07-11"
+    },
+    {
+     "name": "The Dormition Fast",
+     "start": "2028-08-14",
+     "end": "2028-08-27"
+    },
+    {
+     "name": "The Nativity Fast",
+     "start": "2028-11-28",
+     "end": "2029-01-06"
+    }
+   ]
+  },
+  "2029": {
+   "pascha": "2029-04-08",
+   "feasts": [
+    {
+     "date": "2029-01-07",
+     "name": "The Nativity of Christ",
+     "great": true
+    },
+    {
+     "date": "2029-01-19",
+     "name": "Theophany",
+     "great": true
+    },
+    {
+     "date": "2029-02-15",
+     "name": "The Meeting of the Lord in the Temple",
+     "great": true
+    },
+    {
+     "date": "2029-04-01",
+     "name": "Palm Sunday",
+     "great": true
+    },
+    {
+     "date": "2029-04-07",
+     "name": "The Annunciation",
+     "great": true
+    },
+    {
+     "date": "2029-04-08",
+     "name": "Holy Pascha",
+     "great": true
+    },
+    {
+     "date": "2029-05-17",
+     "name": "The Ascension",
+     "great": true
+    },
+    {
+     "date": "2029-05-27",
+     "name": "Pentecost",
+     "great": true
+    },
+    {
+     "date": "2029-08-19",
+     "name": "The Transfiguration",
+     "great": true
+    },
+    {
+     "date": "2029-08-28",
+     "name": "The Dormition of the Theotokos",
+     "great": true
+    },
+    {
+     "date": "2029-09-21",
+     "name": "The Nativity of the Theotokos",
+     "great": true
+    },
+    {
+     "date": "2029-09-27",
+     "name": "The Elevation of the Holy Cross",
+     "great": true
+    },
+    {
+     "date": "2029-12-04",
+     "name": "The Entry of the Theotokos into the Temple",
+     "great": true
+    }
+   ],
+   "fasts": [
+    {
+     "name": "Great Lent and Holy Week",
+     "start": "2029-02-19",
+     "end": "2029-04-07"
+    },
+    {
+     "name": "The Apostles' Fast",
+     "start": "2029-06-04",
+     "end": "2029-07-11"
+    },
+    {
+     "name": "The Dormition Fast",
+     "start": "2029-08-14",
+     "end": "2029-08-27"
+    },
+    {
+     "name": "The Nativity Fast",
+     "start": "2029-11-28",
+     "end": "2030-01-06"
+    }
+   ]
+  },
+  "2030": {
+   "pascha": "2030-04-28",
+   "feasts": [
+    {
+     "date": "2030-01-07",
+     "name": "The Nativity of Christ",
+     "great": true
+    },
+    {
+     "date": "2030-01-19",
+     "name": "Theophany",
+     "great": true
+    },
+    {
+     "date": "2030-02-15",
+     "name": "The Meeting of the Lord in the Temple",
+     "great": true
+    },
+    {
+     "date": "2030-04-07",
+     "name": "The Annunciation",
+     "great": true
+    },
+    {
+     "date": "2030-04-21",
+     "name": "Palm Sunday",
+     "great": true
+    },
+    {
+     "date": "2030-04-28",
+     "name": "Holy Pascha",
+     "great": true
+    },
+    {
+     "date": "2030-06-06",
+     "name": "The Ascension",
+     "great": true
+    },
+    {
+     "date": "2030-06-16",
+     "name": "Pentecost",
+     "great": true
+    },
+    {
+     "date": "2030-08-19",
+     "name": "The Transfiguration",
+     "great": true
+    },
+    {
+     "date": "2030-08-28",
+     "name": "The Dormition of the Theotokos",
+     "great": true
+    },
+    {
+     "date": "2030-09-21",
+     "name": "The Nativity of the Theotokos",
+     "great": true
+    },
+    {
+     "date": "2030-09-27",
+     "name": "The Elevation of the Holy Cross",
+     "great": true
+    },
+    {
+     "date": "2030-12-04",
+     "name": "The Entry of the Theotokos into the Temple",
+     "great": true
+    }
+   ],
+   "fasts": [
+    {
+     "name": "Great Lent and Holy Week",
+     "start": "2030-03-11",
+     "end": "2030-04-27"
+    },
+    {
+     "name": "The Apostles' Fast",
+     "start": "2030-06-24",
+     "end": "2030-07-11"
+    },
+    {
+     "name": "The Dormition Fast",
+     "start": "2030-08-14",
+     "end": "2030-08-27"
+    },
+    {
+     "name": "The Nativity Fast",
+     "start": "2030-11-28",
+     "end": "2031-01-06"
+    }
+   ]
+  },
+  "2031": {
+   "pascha": "2031-04-13",
+   "feasts": [
+    {
+     "date": "2031-01-07",
+     "name": "The Nativity of Christ",
+     "great": true
+    },
+    {
+     "date": "2031-01-19",
+     "name": "Theophany",
+     "great": true
+    },
+    {
+     "date": "2031-02-15",
+     "name": "The Meeting of the Lord in the Temple",
+     "great": true
+    },
+    {
+     "date": "2031-04-06",
+     "name": "Palm Sunday",
+     "great": true
+    },
+    {
+     "date": "2031-04-07",
+     "name": "The Annunciation",
+     "great": true
+    },
+    {
+     "date": "2031-04-13",
+     "name": "Holy Pascha",
+     "great": true
+    },
+    {
+     "date": "2031-05-22",
+     "name": "The Ascension",
+     "great": true
+    },
+    {
+     "date": "2031-06-01",
+     "name": "Pentecost",
+     "great": true
+    },
+    {
+     "date": "2031-08-19",
+     "name": "The Transfiguration",
+     "great": true
+    },
+    {
+     "date": "2031-08-28",
+     "name": "The Dormition of the Theotokos",
+     "great": true
+    },
+    {
+     "date": "2031-09-21",
+     "name": "The Nativity of the Theotokos",
+     "great": true
+    },
+    {
+     "date": "2031-09-27",
+     "name": "The Elevation of the Holy Cross",
+     "great": true
+    },
+    {
+     "date": "2031-12-04",
+     "name": "The Entry of the Theotokos into the Temple",
+     "great": true
+    }
+   ],
+   "fasts": [
+    {
+     "name": "Great Lent and Holy Week",
+     "start": "2031-02-24",
+     "end": "2031-04-12"
+    },
+    {
+     "name": "The Apostles' Fast",
+     "start": "2031-06-09",
+     "end": "2031-07-11"
+    },
+    {
+     "name": "The Dormition Fast",
+     "start": "2031-08-14",
+     "end": "2031-08-27"
+    },
+    {
+     "name": "The Nativity Fast",
+     "start": "2031-11-28",
+     "end": "2032-01-06"
+    }
+   ]
+  },
+  "2032": {
+   "pascha": "2032-05-02",
+   "feasts": [
+    {
+     "date": "2032-01-07",
+     "name": "The Nativity of Christ",
+     "great": true
+    },
+    {
+     "date": "2032-01-19",
+     "name": "Theophany",
+     "great": true
+    },
+    {
+     "date": "2032-02-15",
+     "name": "The Meeting of the Lord in the Temple",
+     "great": true
+    },
+    {
+     "date": "2032-04-07",
+     "name": "The Annunciation",
+     "great": true
+    },
+    {
+     "date": "2032-04-25",
+     "name": "Palm Sunday",
+     "great": true
+    },
+    {
+     "date": "2032-05-02",
+     "name": "Holy Pascha",
+     "great": true
+    },
+    {
+     "date": "2032-06-10",
+     "name": "The Ascension",
+     "great": true
+    },
+    {
+     "date": "2032-06-20",
+     "name": "Pentecost",
+     "great": true
+    },
+    {
+     "date": "2032-08-19",
+     "name": "The Transfiguration",
+     "great": true
+    },
+    {
+     "date": "2032-08-28",
+     "name": "The Dormition of the Theotokos",
+     "great": true
+    },
+    {
+     "date": "2032-09-21",
+     "name": "The Nativity of the Theotokos",
+     "great": true
+    },
+    {
+     "date": "2032-09-27",
+     "name": "The Elevation of the Holy Cross",
+     "great": true
+    },
+    {
+     "date": "2032-12-04",
+     "name": "The Entry of the Theotokos into the Temple",
+     "great": true
+    }
+   ],
+   "fasts": [
+    {
+     "name": "Great Lent and Holy Week",
+     "start": "2032-03-15",
+     "end": "2032-05-01"
+    },
+    {
+     "name": "The Apostles' Fast",
+     "start": "2032-06-28",
+     "end": "2032-07-11"
+    },
+    {
+     "name": "The Dormition Fast",
+     "start": "2032-08-14",
+     "end": "2032-08-27"
+    },
+    {
+     "name": "The Nativity Fast",
+     "start": "2032-11-28",
+     "end": "2033-01-06"
+    }
+   ]
+  }
+ }
+}

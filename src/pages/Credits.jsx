@@ -1,0 +1,24 @@
+import engravings from '../data/engravings.json';
+import saints from '../data/saints.json';
+import PageHead from './PageHead.jsx';
+
+export default function Credits() {
+  return (
+    <>
+      <PageHead title="Image credits" />
+      <section className="card">
+        <h2>Engravings</h2>
+        <p>Bible engravings by Gustave Doré from <em>La Grande Bible de Tours</em> (1866), public domain.</p>
+        <ul className="list">{Object.values(engravings).map((e) => <li key={e.title}>{e.title} ({e.ref})</li>)}</ul>
+      </section>
+      <section className="card">
+        <h2>Saints</h2>
+        <ul className="list">
+          {saints.map((s) => (
+            <li key={s.id}>{s.name}: {s.artist || 'Unknown'}, {s.license}. <a className="link" href={s.source} target="_blank" rel="noopener">Source</a></li>
+          ))}
+        </ul>
+      </section>
+    </>
+  );
+}

@@ -1,0 +1,40 @@
+{
+ "name": "St. Example Orthodox Church",
+ "shortName": "St. Example",
+ "tagline": "Worship · Prayer · Community · Tradition",
+ "jurisdiction": "Sample Diocese of the South",
+ "calendar": "new",
+ "languages": ["English"],
+ "address": { "street": "123 Sample Street", "city": "Orlando", "state": "FL", "zip": "32801" },
+ "phone": "(407) 555-0100",
+ "email": "office@example.org",
+ "officeHours": "Tuesday to Friday, 9 AM to 1 PM",
+ "clergy": [
+  { "name": "Fr. Sample Priest", "role": "Rector" },
+  { "name": "Dn. Sample Deacon", "role": "Deacon" }
+ ],
+ "youtubeChannelId": "",
+ "schedule": [
+  { "day": 3, "time": "18:30", "name": "Vespers and Akathist", "minutes": 60 },
+  { "day": 6, "time": "17:00", "name": "Great Vespers", "minutes": 60, "note": "Confession after Vespers" },
+  { "day": 0, "time": "09:00", "name": "Matins (Orthros)", "minutes": 60 },
+  { "day": 0, "time": "10:00", "name": "Divine Liturgy", "minutes": 90, "streamed": true }
+ ],
+ "announcements": [
+  "Coffee hour in the parish hall after every Sunday Liturgy. Everyone is welcome.",
+  "Church school for children meets after Holy Communion on Sundays.",
+  "The parish choir rehearses Thursdays at 7 PM. New voices are always welcome.",
+  "Volunteers are needed to help clean the church before the next Great Feast."
+ ],
+ "ministries": [
+  { "name": "Church school", "text": "Classes for children from age 3 through high school, after Holy Communion on Sundays.", "image": "children" },
+  { "name": "Choir", "text": "Byzantine and Slavic chant in English. Rehearsals Thursdays at 7 PM.", "image": "sermon-mount" },
+  { "name": "Fellowship", "text": "Coffee hour every Sunday, a parish picnic each spring and a feast-day meal for the patronal feast.", "image": "feeding" },
+  { "name": "Outreach", "text": "A food pantry on the first Saturday of the month and visits to shut-ins and the hospital.", "image": "last-supper" }
+ ],
+ "nearby": [
+  { "name": "Holy Apostles Orthodox Church", "city": "Winter Park, FL", "url": "#", "sample": true },
+  { "name": "St. Sample Mission", "city": "Kissimmee, FL", "url": "#", "sample": true },
+  { "name": "Holy Cross Sample Church", "city": "Sanford, FL", "url": "#", "sample": true }
+ ]
+}

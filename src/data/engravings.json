@@ -1,0 +1,56 @@
+{
+ "transfiguration": {
+  "title": "The Transfiguration",
+  "ref": "Matthew 17:2",
+  "w": 520,
+  "h": 702
+ },
+ "hospitality": {
+  "title": "Abraham and the Three Angels",
+  "ref": "Genesis 18:2",
+  "w": 520,
+  "h": 715
+ },
+ "last-supper": {
+  "title": "The Last Supper",
+  "ref": "Luke 22:19",
+  "w": 520,
+  "h": 699
+ },
+ "apostles-preach": {
+  "title": "The Apostles Preach the Gospel",
+  "ref": "Acts 5:42",
+  "w": 520,
+  "h": 707
+ },
+ "pentecost": {
+  "title": "The Holy Spirit Descends on the Disciples",
+  "ref": "Acts 2:3",
+  "w": 520,
+  "h": 691
+ },
+ "feeding": {
+  "title": "Jesus Feeds the Multitudes",
+  "ref": "Matthew 14:19",
+  "w": 520,
+  "h": 708
+ },
+ "children": {
+  "title": "Jesus Blesses the Little Children",
+  "ref": "Mark 10:13",
+  "w": 520,
+  "h": 695
+ },
+ "jacobs-dream": {
+  "title": "Jacob’s Dream",
+  "ref": "Genesis 28:12",
+  "w": 520,
+  "h": 726
+ },
+ "sermon-mount": {
+  "title": "The Sermon on the Mount",
+  "ref": "Matthew 5:1",
+  "w": 520,
+  "h": 705
+ }
+}

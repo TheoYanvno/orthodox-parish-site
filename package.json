@@ -1,0 +1,23 @@
+{
+  "name": "orthodox-parish-site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A website template for Orthodox parishes: service times, Plan a Visit, Watch Live, parish life and a network of nearby parishes.",
+  "type": "module",
+  "scripts": {
+    "calendar": "node tools/py.mjs tools/build_calendar.py",
+    "check": "node tools/py.mjs tools/check_site.py",
+    "test": "node tools/py.mjs -m unittest discover tests",
+    "build": "npm run calendar && npm run check && node build.mjs",
+    "start": "node build.mjs --serve"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0"
+  },
+  "author": "Anthony Evo",
+  "license": "MIT"
+}
