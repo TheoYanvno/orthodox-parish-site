@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import parish from '../data/parish.json';
-import PageHead from './PageHead.jsx';
-import Icon from '../Icons.jsx';
-import { formatDate, formatTime, fullAddress, mapsLink, nextService } from '../lib/church.js';
+import PageHead from './PageHead';
+import Icon from '../Icons';
+import { formatDate, formatTime, fullAddress, mapsLink, nextService } from '../lib/church';
 
 const EXPECT = [
   ['What to Expect', 'Orthodox worship is beautiful, prayerful and ancient: Scripture, hymns, incense and the Divine Liturgy, which usually lasts about an hour and a half. You are welcome to come, watch and pray with us.'],

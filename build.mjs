@@ -10,7 +10,7 @@ await mkdir('docs', { recursive: true });
 await cp('public', 'docs', { recursive: true });
 
 const options = {
-  entryPoints: ['src/main.jsx'],
+  entryPoints: ['src/main.tsx'],
   bundle: true,
   outfile: 'docs/app.js',
   jsx: 'automatic',

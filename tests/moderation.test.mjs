@@ -7,7 +7,7 @@ import * as esbuild from 'esbuild';
 
 const cases = JSON.parse(await readFile(new URL('./moderation_cases.json', import.meta.url), 'utf8'));
 const built = await esbuild.build({
-  entryPoints: [fileURLToPath(new URL('../src/lib/moderation.js', import.meta.url))],
+  entryPoints: [fileURLToPath(new URL('../src/lib/moderation.ts', import.meta.url))],
   bundle: true, write: false, format: 'esm', platform: 'node',
 });
 const { checkMessage } = await import(`data:text/javascript,${encodeURIComponent(built.outputFiles[0].text)}`);

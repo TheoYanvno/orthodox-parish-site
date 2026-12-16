@@ -1,5 +1,5 @@
 {
- "about": "A member earns one badge for each year of membership in which they shared at least one message in the chat. Year 1 is the first twelve months after joining. Read by tools/membership.py and src/lib/membership.js.",
+ "about": "A member earns one badge for each year of membership in which they shared at least one message in the chat. Year 1 is the first twelve months after joining. Read by tools/membership.py and src/lib/membership.ts.",
  "badges": [
   { "year": 1, "name": "Mustard Seed", "icon": "🌱", "verse": "The kingdom of God is like a grain of mustard seed (Mark 4:31)" },
   { "year": 2, "name": "Sprout", "icon": "🌿", "verse": "First the blade, then the ear (Mark 4:28)" },

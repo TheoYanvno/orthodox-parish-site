@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import * as esbuild from 'esbuild';
 
 const built = await esbuild.build({
-  entryPoints: [fileURLToPath(new URL('../src/lib/tickets.js', import.meta.url))],
+  entryPoints: [fileURLToPath(new URL('../src/lib/tickets.ts', import.meta.url))],
   bundle: true, write: false, format: 'esm', platform: 'node',
 });
 const { check, priority, ticketNumber } = await import(`data:text/javascript,${encodeURIComponent(built.outputFiles[0].text)}`);

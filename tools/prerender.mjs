@@ -8,7 +8,7 @@ import path from 'node:path';
 
 const out = path.resolve('docs', '.prerender.mjs');
 await esbuild.build({
-  entryPoints: ['src/prerender.jsx'], bundle: true, platform: 'node', format: 'esm', outfile: out, packages: 'external',
+  entryPoints: ['src/prerender.tsx'], bundle: true, platform: 'node', format: 'esm', outfile: out, packages: 'external',
   jsx: 'automatic', loader: { '.json': 'json' }, logLevel: 'warning',
   define: { 'process.env.NODE_ENV': '"production"' },
 });

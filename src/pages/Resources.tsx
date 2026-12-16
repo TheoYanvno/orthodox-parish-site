@@ -1,9 +1,12 @@
 import { useState } from 'react';
-import PageHead from './PageHead.jsx';
-import { readingsLink } from '../lib/church.js';
+import PageHead from './PageHead';
+import { readingsLink } from '../lib/church';
 
 // Books and study tools. The AbrahamsTree Study Bible is listed with the others, the same size as the rest.
-const SECTIONS = [
+/** A book: title, author, note and an optional link. */
+type Book = [title: string, author: string, note: string, href?: string];
+
+const SECTIONS: [id: string, heading: string, books: Book[]][] = [
   ['reading', 'Recommended Reading', [
     ['AbrahamsTree Study Bible', 'Theo Yanvno', 'The whole Bible with every book of the Orthodox Old Testament, read week by week, with a saint, a prayer and a map for each week.', 'https://theoyanvno.github.io/abrams-tree/'],
     ['The Orthodox Church', 'Timothy (Kallistos) Ware', 'The classic introduction to Orthodox history and belief.'],

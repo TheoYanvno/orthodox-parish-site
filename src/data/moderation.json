@@ -1,5 +1,5 @@
 {
- "about": "Word lists for the members' chat moderator. Python (tools/moderation.py) and the site (src/lib/moderation.js) both read this file, so a word added here is caught everywhere. Matching ignores case, common look-alike characters (@ for a, 0 for o, $ for s), spaces or dots between letters, and repeated letters, and matches whole words so that words like 'class' or 'assume' are never blocked.",
+ "about": "Word lists for the members' chat moderator. Python (tools/moderation.py) and the site (src/lib/moderation.ts) both read this file, so a word added here is caught everywhere. Matching ignores case, common look-alike characters (@ for a, 0 for o, $ for s), spaces or dots between letters, and repeated letters, and matches whole words so that words like 'class' or 'assume' are never blocked.",
  "categories": {
   "selfHarm": {
    "action": "support",

@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import parish from '../data/parish.json';
-import PageHead from './PageHead.jsx';
-import Icon from '../Icons.jsx';
-import { fullAddress, mapsLink } from '../lib/church.js';
+import PageHead from './PageHead';
+import Icon from '../Icons';
+import { fullAddress, mapsLink } from '../lib/church';
 
 function PrayerRequest() {
   const [sent, setSent] = useState(false);

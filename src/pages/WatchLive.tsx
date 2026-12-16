@@ -1,6 +1,6 @@
 import parish from '../data/parish.json';
-import PageHead from './PageHead.jsx';
-import { formatDate, formatTime, liveNow, nextStream } from '../lib/church.js';
+import PageHead from './PageHead';
+import { formatDate, formatTime, liveNow, nextStream } from '../lib/church';
 
 // With the parish's YouTube channel ID set, the player shows whatever the parish is streaming,
 // so nobody has to change the site on Sunday morning.
@@ -39,7 +39,7 @@ export default function WatchLive() {
         <h2>Past services</h2>
         <p>Recordings of recent services are listed here, newest first, for anyone who could not be with us.</p>
         <ul className="past">
-          {[['Divine Liturgy', 0, 0], ['Great Vespers', 6, 0], ['Divine Liturgy', 0, 7]].map(([name, weekday, extra], i) => {
+          {([['Divine Liturgy', 0, 0], ['Great Vespers', 6, 0], ['Divine Liturgy', 0, 7]] as [string, number, number][]).map(([name, weekday, extra], i) => {
             // The most recent past Sunday (0) or Saturday (6), going back `extra` more days.
             const d = new Date();
             d.setDate(d.getDate() - (((d.getDay() - weekday + 7) % 7) || 7) - extra);

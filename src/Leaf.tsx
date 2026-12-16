@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
-import { askLeaf, suggestions } from './lib/leaf.js';
+import { askLeaf, suggestions } from './lib/leaf';
 
 export function LeafIcon({ size = 22 }) {
   return (

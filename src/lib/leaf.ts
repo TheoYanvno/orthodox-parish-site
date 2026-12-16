@@ -2,11 +2,11 @@
 // and fills it in from the parish settings and the Church calendar at the moment it is asked.
 import leaf from '../data/leaf.json';
 import parish from '../data/parish.json';
-import { checkMessage } from './moderation.js';
+import { checkMessage } from './moderation';
 import {
   currentFast, dayName, fastingOn, readingsLink, formatDate, formatTime, fullAddress, liveNow, mapsLink, nextService, nextStream, saintOfTheWeek,
   upcomingFeasts,
-} from './church.js';
+} from './church';
 
 export function bestTopic(question) {
   const clean = ` ${question.toLowerCase().replace(/'/g, '').replace(/[^a-z]+/g, ' ').trim()} `;

@@ -15,7 +15,7 @@ export function formatTime(hhmm) {
   return m ? `${hour}:${String(m).padStart(2, '0')} ${suffix}` : `${hour} ${suffix}`;
 }
 
-export function formatDate(d, opts = { weekday: 'long', month: 'long', day: 'numeric' }) {
+export function formatDate(d: Date, opts: Intl.DateTimeFormatOptions = { weekday: 'long', month: 'long', day: 'numeric' }) {
   return d.toLocaleDateString('en-US', opts);
 }
 
@@ -89,7 +89,7 @@ export function saintOfTheWeek(now = new Date(), style = parish.calendar) {
     if (d < today) d = new Date(today.getFullYear() + 1, s.month - 1, s.day + shift);
     return { ...s, next: d };
   });
-  return withDates.sort((a, b) => a.next - b.next)[0];
+  return withDates.sort((a, b) => a.next.getTime() - b.next.getTime())[0];
 }
 
 export function fullAddress() {

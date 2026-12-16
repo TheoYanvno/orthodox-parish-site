@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import parish from '../data/parish.json';
-import Icon from '../Icons.jsx';
+import Icon from '../Icons';
 import {
   currentFast, fastingOn, formatDate, readingsLink, formatTime, fullAddress, liveNow, mapsLink, nextService, nextStream, saintOfTheWeek, upcomingFeasts,
-} from '../lib/church.js';
+} from '../lib/church';
 
 export function BulletinSignup() {
   const [sent, setSent] = useState(false);

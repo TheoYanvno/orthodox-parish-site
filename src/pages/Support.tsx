@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import parish from '../data/parish.json';
-import PageHead from './PageHead.jsx';
-import { check, kinds, priorities, priority, ticketNumber } from '../lib/tickets.js';
-import { formatDate } from '../lib/church.js';
+import PageHead from './PageHead';
+import { check, kinds, priorities, priority, ticketNumber } from '../lib/tickets';
+import { formatDate } from '../lib/church';
 
 const STORE = 'parish-demo-tickets';
 const load = () => { try { return JSON.parse(localStorage.getItem(STORE) || '[]'); } catch { return []; } };

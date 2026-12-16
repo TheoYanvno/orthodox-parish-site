@@ -1,6 +1,6 @@
 import parish from '../data/parish.json';
-import PageHead from './PageHead.jsx';
-import { liveNow } from '../lib/church.js';
+import PageHead from './PageHead';
+import { liveNow } from '../lib/church';
 
 export default function Nearby() {
   const live = liveNow();

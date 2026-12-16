@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import * as esbuild from 'esbuild';
 
 const built = await esbuild.build({
-  entryPoints: [fileURLToPath(new URL('../src/lib/membership.js', import.meta.url))],
+  entryPoints: [fileURLToPath(new URL('../src/lib/membership.ts', import.meta.url))],
   bundle: true, write: false, format: 'esm', platform: 'node',
 });
 const { memberFor, membershipYear, badgesEarned, badge } = await import(`data:text/javascript,${encodeURIComponent(built.outputFiles[0].text)}`);

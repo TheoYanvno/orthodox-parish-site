@@ -22,14 +22,16 @@ export function membershipYear(since, day) {
   return Math.floor(monthsBetween(since, day) / 12) + 1;
 }
 
-export function badge(year) {
+export type Badge = { year: number; name: string; icon: string; verse: string };
+
+export function badge(year: number): Badge {
   const b = data.badges.find((x) => x.year === year);
   if (b) return b;
-  return { year, name: data.after.name.replace('{n}', year), icon: data.after.icon, verse: data.after.verse };
+  return { year, name: data.after.name.replace('{n}', String(year)), icon: data.after.icon, verse: data.after.verse };
 }
 
-export function badgesEarned(since, postDates, today = new Date()) {
-  const years = [...new Set(postDates.filter((d) => d >= since && d <= today).map((d) => membershipYear(since, d)))]
+export function badgesEarned(since: Date, postDates: Date[], today = new Date()): Badge[] {
+  const years = [...new Set<number>(postDates.filter((d) => d >= since && d <= today).map((d) => membershipYear(since, d)))]
     .filter((y) => y > 0)
     .sort((a, b) => a - b);
   return years.map(badge);

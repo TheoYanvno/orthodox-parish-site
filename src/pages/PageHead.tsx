@@ -1,10 +1,21 @@
 import engravings from '../data/engravings.json';
 import icons from '../data/icons.json';
-import Icon from '../Icons.jsx';
+import Icon from '../Icons';
 
 // The title band at the top of each page: a line icon, the title and lead, and a classic icon of a saint
 // (or, for study pages, one of Gustave Doré's Bible engravings).
-export default function PageHead({ title, lead, icon, symbol, image }) {
+type PageHeadProps = {
+  title: string;
+  lead?: string;
+  /** An icon id from src/data/icons.json, shown as a small picture beside the title. */
+  icon?: string;
+  /** A line icon name from src/Icons.tsx. */
+  symbol?: string;
+  /** A picture path, used instead of an icon. */
+  image?: string;
+};
+
+export default function PageHead({ title, lead, icon, symbol, image }: PageHeadProps) {
   const saint = icon && icons[icon];
   const art = !saint && image && engravings[image];
   return (

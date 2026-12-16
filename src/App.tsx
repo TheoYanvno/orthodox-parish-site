@@ -1,22 +1,22 @@
 import { useEffect, useState } from 'react';
 import parish from './data/parish.json';
-import Home from './pages/Home.jsx';
-import Visit from './pages/Visit.jsx';
-import Services from './pages/Services.jsx';
-import WatchLive from './pages/WatchLive.jsx';
-import About from './pages/About.jsx';
-import ParishLife from './pages/ParishLife.jsx';
-import Contact from './pages/Contact.jsx';
-import Give from './pages/Give.jsx';
-import Nearby from './pages/Nearby.jsx';
-import Members from './pages/Members.jsx';
-import Credits from './pages/Credits.jsx';
-import Support from './pages/Support.jsx';
-import Admin from './pages/Admin.jsx';
-import { liveNow } from './lib/church.js';
-import Leaf from './Leaf.jsx';
-import Icon from './Icons.jsx';
-import Resources from './pages/Resources.jsx';
+import Home from './pages/Home';
+import Visit from './pages/Visit';
+import Services from './pages/Services';
+import WatchLive from './pages/WatchLive';
+import About from './pages/About';
+import ParishLife from './pages/ParishLife';
+import Contact from './pages/Contact';
+import Give from './pages/Give';
+import Nearby from './pages/Nearby';
+import Members from './pages/Members';
+import Credits from './pages/Credits';
+import Support from './pages/Support';
+import Admin from './pages/Admin';
+import { liveNow } from './lib/church';
+import Leaf from './Leaf';
+import Icon from './Icons';
+import Resources from './pages/Resources';
 
 export const TABS = [
   ['home', 'Home', Home],
@@ -52,7 +52,7 @@ export function Cross({ size = 40 }) {
   );
 }
 
-export default function App({ initialRoute }) {
+export default function App({ initialRoute }: { initialRoute?: string }) {
   // initialRoute is given when pages are pre-built as plain HTML (tools/prerender.mjs).
   const [route, setRoute] = useState(() => initialRoute || routeFromHash());
   const [menuOpen, setMenuOpen] = useState(false);

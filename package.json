@@ -8,18 +8,22 @@
     "calendar": "node tools/py.mjs tools/build_calendar.py",
     "leaf": "node tools/py.mjs tools/build_leaf.py",
     "check": "node tools/py.mjs tools/check_site.py",
-    "test": "node tools/py.mjs -m unittest discover tests && node --test tests/moderation.test.mjs tests/leaf.test.mjs tests/membership.test.mjs tests/tickets.test.mjs",
+    "test": "npm run typecheck && node tools/py.mjs -m unittest discover tests && node --test tests/moderation.test.mjs tests/leaf.test.mjs tests/membership.test.mjs tests/tickets.test.mjs",
     "tickets": "node tools/py.mjs tools/tickets.py",
     "moderate": "node tools/py.mjs tools/moderation.py",
     "build": "npm run calendar && npm run leaf && npm run check && node build.mjs",
-    "start": "node build.mjs --serve"
+    "start": "node build.mjs --serve",
+    "typecheck": "tsc -p ."
   },
   "dependencies": {
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
-    "esbuild": "^0.28.0"
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "esbuild": "^0.28.0",
+    "typescript": "^6.0.0"
   },
   "author": "Anthony Evo",
   "license": "MIT"

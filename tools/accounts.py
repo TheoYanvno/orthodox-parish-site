@@ -1,6 +1,6 @@
 """Youth accounts: a parent signs in with their own account and creates a username and password for
 each child aged 13 to 17. Teens cannot sign themselves up. The child's account is linked to the parent's,
-and the home parish still approves it. The site applies the same checks (src/lib/accounts.js).
+and the home parish still approves it. The site applies the same checks (src/lib/accounts.ts).
 
 On a real site the password is stored only as a salted hash on the server; nobody can read it back.
 """

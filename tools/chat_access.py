@@ -1,5 +1,5 @@
 """Who may use which chat room. The rules live in src/data/parish.json under "chat", and the site
-applies the same rules (src/lib/access.js).
+applies the same rules (src/lib/access.ts).
 
 - Branches, the network chat, is for adults: members 18 or older.
 - Seedlings, the youth room, is for members 13 to 17. Nobody 18 or older can join or post there.

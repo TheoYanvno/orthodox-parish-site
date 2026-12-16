@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import parish, { original, saveSettings, resetSettings } from '../lib/settings.js';
-import PageHead from './PageHead.jsx';
-import { dayName } from '../lib/church.js';
+import parish, { original, saveSettings, resetSettings } from '../lib/settings';
+import PageHead from './PageHead';
+import { dayName } from '../lib/church';
 
 const clone = (x) => JSON.parse(JSON.stringify(x));
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;

@@ -3,7 +3,7 @@
 One account works on every parish site in the network; the member's home parish approves it.
 A member earns a badge for each year of membership in which they shared at least one message
 in the chat (src/data/badges.json names the badges). The site uses the same rules
-(src/lib/membership.js).
+(src/lib/membership.ts).
 
     python tools/membership.py 2023-03-01 2023-05-02 2024-07-19 2026-12-01
         (joined 2023-03-01, with chat messages on the other dates)

@@ -1,6 +1,6 @@
 import parish from '../data/parish.json';
-import PageHead from './PageHead.jsx';
-import Tabs from './Tabs.jsx';
+import PageHead from './PageHead';
+import Tabs from './Tabs';
 import icons from '../data/icons.json';
 
 const FAITH = [

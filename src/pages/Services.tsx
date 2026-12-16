@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import parish from '../data/parish.json';
-import PageHead from './PageHead.jsx';
-import Tabs from './Tabs.jsx';
-import { dayName, fastingSeasons, formatDate, formatTime, upcomingFeasts } from '../lib/church.js';
+import PageHead from './PageHead';
+import Tabs from './Tabs';
+import { dayName, fastingSeasons, formatDate, formatTime, upcomingFeasts } from '../lib/church';
 
 const SACRAMENTS = [
   ['Confession', 'After Saturday Vespers, or by appointment with the priest.'],

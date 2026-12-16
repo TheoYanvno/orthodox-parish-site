@@ -1,5 +1,5 @@
 import parish from '../data/parish.json';
-import PageHead from './PageHead.jsx';
+import PageHead from './PageHead';
 
 export default function Give() {
   return (

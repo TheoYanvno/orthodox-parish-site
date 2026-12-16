@@ -1,10 +1,17 @@
 import parish from '../data/parish.json';
-import PageHead from './PageHead.jsx';
-import { BulletinSignup } from './Home.jsx';
-import Icon from '../Icons.jsx';
+import PageHead from './PageHead';
+import { BulletinSignup } from './Home';
+import Icon from '../Icons';
 
+
+type Ministry = { name: string; text: string; image?: string; outreach?: boolean };
+type Volunteer = { name: string; what: string; where?: string; when?: string; url?: string; sample?: boolean };
 
 export default function ParishLife() {
+  // Outreach ministries the parish runs itself ("outreach": true in parish.json). When there are none,
+  // the volunteer groups and events listed under "volunteer" are shown instead.
+  const outreach = (parish.ministries as Ministry[]).filter((m) => m.outreach);
+  const volunteer = ((parish as { volunteer?: Volunteer[] }).volunteer) || [];
   return (
     <>
       <PageHead title="Parish Life" lead="Worship is the heart of the parish, and from it grows a family that learns, sings, serves and eats together." icon="sophia-daughters" symbol="people" />
@@ -33,13 +40,13 @@ export default function ParishLife() {
       </div>
       <section className="card" id="serve">
         <h2><Icon name="hand" /> Serve</h2>
-        {parish.ministries.some((m) => m.outreach) ? (
-          <ul className="list">{parish.ministries.filter((m) => m.outreach).map((m) => <li key={m.name}><strong>{m.name}:</strong> {m.text}</li>)}</ul>
+        {outreach.length > 0 ? (
+          <ul className="list">{outreach.map((m) => <li key={m.name}><strong>{m.name}:</strong> {m.text}</li>)}</ul>
         ) : (
           <>
             <p>"Inasmuch as you did it to one of the least of these My brethren, you did it to Me" (Matthew 25:40). Until the parish starts an outreach ministry of its own, here are groups nearby that serve in the spirit of the faith.</p>
             <ul className="volunteer">
-              {(parish.volunteer || []).map((v) => (
+              {volunteer.map((v) => (
                 <li key={v.name}>
                   <strong>{v.url ? <a href={v.url} target="_blank" rel="noopener">{v.name}</a> : v.name}</strong>
                   <p>{v.what}</p>

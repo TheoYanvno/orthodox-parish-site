@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 import parish from '../data/parish.json';
-import PageHead from './PageHead.jsx';
-import { access, ageOn } from '../lib/access.js';
-import { checkMessage } from '../lib/moderation.js';
-import { askLeaf } from '../lib/leaf.js';
-import { badgesEarned, memberFor, membershipYear, badge } from '../lib/membership.js';
-import { formatDate } from '../lib/church.js';
-import { checkChild } from '../lib/accounts.js';
-import { LeafAvatar, LeafText } from '../Leaf.jsx';
+import PageHead from './PageHead';
+import { access, ageOn } from '../lib/access';
+import { checkMessage } from '../lib/moderation';
+import { askLeaf } from '../lib/leaf';
+import { badgesEarned, memberFor, membershipYear, badge } from '../lib/membership';
+import { formatDate } from '../lib/church';
+import { checkChild } from '../lib/accounts';
+import { LeafAvatar, LeafText } from '../Leaf';
 
 const d = (iso) => { const [y, m, dd] = iso.split('-').map(Number); return new Date(y, m - 1, dd); };
 const thisYear = new Date().getFullYear();
@@ -37,7 +37,7 @@ const AVATARS = [
   ['tree-1', 'Olive tree at sunrise'], ['tree-2', 'Golden tree with the cross'], ['tree-3', 'Olive tree over the Gospel'],
   ['tree-4', 'Tree of the cross'], ['tree-5', 'Olive tree with a tent and church'],
 ];
-function Avatar({ id, size = 40 }) {
+function Avatar({ id, size = 40 }: { id: string; size?: number }) {
   return <img className="avatar" src={`img/avatars/${id || 'tree-1'}.webp`} alt="" width={size} height={size} />;
 }
 
@@ -67,7 +67,7 @@ const START = {
   ],
 };
 
-function Badges({ person, small }) {
+function Badges({ person, small = false }: { person: any; small?: boolean }) {
   const list = badgesEarned(person.since, person.posts);
   if (!list.length) return small ? null : <p className="small">No badges yet. Share a message in the chat to earn your first.</p>;
   return (

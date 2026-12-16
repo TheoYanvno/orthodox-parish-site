@@ -1,7 +1,7 @@
 import engravings from '../data/engravings.json';
 import saints from '../data/saints.json';
 import icons from '../data/icons.json';
-import PageHead from './PageHead.jsx';
+import PageHead from './PageHead';
 
 export default function Credits() {
   return (
