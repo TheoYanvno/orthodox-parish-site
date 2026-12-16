@@ -3,6 +3,27 @@ import parish from '../data/parish.json';
 import PageHead from './PageHead.jsx';
 import { fullAddress, mapsLink } from '../lib/church.js';
 
+function PrayerRequest() {
+  const [sent, setSent] = useState(false);
+  return (
+    <section className="card">
+      <h2>Prayer request</h2>
+      <p>Send a request privately to the clergy. It is not posted anywhere unless you say it may be.</p>
+      {sent ? (
+        <p className="notice">Demo only: nothing was sent. On a parish's real site, this goes only to the clergy. Lord, have mercy.</p>
+      ) : (
+        <form className="stack-form" onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
+          <label>Your name<input required /></label>
+          <label>Who should we pray for, and for what?<textarea rows="4" required /></label>
+          <label className="check"><input type="checkbox" /> The names may be added to the parish prayer list read at services.</label>
+          <label>Email or phone, if you would like the priest to contact you<input /></label>
+          <button className="btn gold" type="submit">Send privately</button>
+        </form>
+      )}
+    </section>
+  );
+}
+
 export default function Contact() {
   const [sent, setSent] = useState(false);
   return (
@@ -32,6 +53,7 @@ export default function Contact() {
           )}
         </section>
       </div>
+      <PrayerRequest />
     </>
   );
 }

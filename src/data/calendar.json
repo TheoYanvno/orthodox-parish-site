@@ -92,6 +92,47 @@
      "start": "2025-11-15",
      "end": "2025-12-24"
     }
+   ],
+   "fastFree": [
+    {
+     "name": "The Twelve Days of Christmas",
+     "start": "2024-12-25",
+     "end": "2025-01-04"
+    },
+    {
+     "name": "The week after the Publican and the Pharisee",
+     "start": "2025-02-10",
+     "end": "2025-02-15"
+    },
+    {
+     "name": "Bright Week",
+     "start": "2025-04-21",
+     "end": "2025-04-26"
+    },
+    {
+     "name": "Trinity Week",
+     "start": "2025-06-09",
+     "end": "2025-06-14"
+    },
+    {
+     "name": "The Twelve Days of Christmas",
+     "start": "2025-12-25",
+     "end": "2026-01-04"
+    }
+   ],
+   "strictDays": [
+    {
+     "date": "2025-01-05",
+     "name": "The Eve of Theophany"
+    },
+    {
+     "date": "2025-08-29",
+     "name": "The Beheading of St. John the Baptist"
+    },
+    {
+     "date": "2025-09-14",
+     "name": "The Elevation of the Holy Cross"
+    }
    ]
   },
   "2026": {
@@ -183,6 +224,47 @@
      "name": "The Nativity Fast",
      "start": "2026-11-15",
      "end": "2026-12-24"
+    }
+   ],
+   "fastFree": [
+    {
+     "name": "The Twelve Days of Christmas",
+     "start": "2025-12-25",
+     "end": "2026-01-04"
+    },
+    {
+     "name": "The week after the Publican and the Pharisee",
+     "start": "2026-02-02",
+     "end": "2026-02-07"
+    },
+    {
+     "name": "Bright Week",
+     "start": "2026-04-13",
+     "end": "2026-04-18"
+    },
+    {
+     "name": "Trinity Week",
+     "start": "2026-06-01",
+     "end": "2026-06-06"
+    },
+    {
+     "name": "The Twelve Days of Christmas",
+     "start": "2026-12-25",
+     "end": "2027-01-04"
+    }
+   ],
+   "strictDays": [
+    {
+     "date": "2026-01-05",
+     "name": "The Eve of Theophany"
+    },
+    {
+     "date": "2026-08-29",
+     "name": "The Beheading of St. John the Baptist"
+    },
+    {
+     "date": "2026-09-14",
+     "name": "The Elevation of the Holy Cross"
     }
    ]
   },
@@ -276,6 +358,47 @@
      "start": "2027-11-15",
      "end": "2027-12-24"
     }
+   ],
+   "fastFree": [
+    {
+     "name": "The Twelve Days of Christmas",
+     "start": "2026-12-25",
+     "end": "2027-01-04"
+    },
+    {
+     "name": "The week after the Publican and the Pharisee",
+     "start": "2027-02-22",
+     "end": "2027-02-27"
+    },
+    {
+     "name": "Bright Week",
+     "start": "2027-05-03",
+     "end": "2027-05-08"
+    },
+    {
+     "name": "Trinity Week",
+     "start": "2027-06-21",
+     "end": "2027-06-26"
+    },
+    {
+     "name": "The Twelve Days of Christmas",
+     "start": "2027-12-25",
+     "end": "2028-01-04"
+    }
+   ],
+   "strictDays": [
+    {
+     "date": "2027-01-05",
+     "name": "The Eve of Theophany"
+    },
+    {
+     "date": "2027-08-29",
+     "name": "The Beheading of St. John the Baptist"
+    },
+    {
+     "date": "2027-09-14",
+     "name": "The Elevation of the Holy Cross"
+    }
    ]
   },
   "2028": {
@@ -367,6 +490,47 @@
      "name": "The Nativity Fast",
      "start": "2028-11-15",
      "end": "2028-12-24"
+    }
+   ],
+   "fastFree": [
+    {
+     "name": "The Twelve Days of Christmas",
+     "start": "2027-12-25",
+     "end": "2028-01-04"
+    },
+    {
+     "name": "The week after the Publican and the Pharisee",
+     "start": "2028-02-07",
+     "end": "2028-02-12"
+    },
+    {
+     "name": "Bright Week",
+     "start": "2028-04-17",
+     "end": "2028-04-22"
+    },
+    {
+     "name": "Trinity Week",
+     "start": "2028-06-05",
+     "end": "2028-06-10"
+    },
+    {
+     "name": "The Twelve Days of Christmas",
+     "start": "2028-12-25",
+     "end": "2029-01-04"
+    }
+   ],
+   "strictDays": [
+    {
+     "date": "2028-01-05",
+     "name": "The Eve of Theophany"
+    },
+    {
+     "date": "2028-08-29",
+     "name": "The Beheading of St. John the Baptist"
+    },
+    {
+     "date": "2028-09-14",
+     "name": "The Elevation of the Holy Cross"
     }
    ]
   },
@@ -460,6 +624,47 @@
      "start": "2029-11-15",
      "end": "2029-12-24"
     }
+   ],
+   "fastFree": [
+    {
+     "name": "The Twelve Days of Christmas",
+     "start": "2028-12-25",
+     "end": "2029-01-04"
+    },
+    {
+     "name": "The week after the Publican and the Pharisee",
+     "start": "2029-01-29",
+     "end": "2029-02-03"
+    },
+    {
+     "name": "Bright Week",
+     "start": "2029-04-09",
+     "end": "2029-04-14"
+    },
+    {
+     "name": "Trinity Week",
+     "start": "2029-05-28",
+     "end": "2029-06-02"
+    },
+    {
+     "name": "The Twelve Days of Christmas",
+     "start": "2029-12-25",
+     "end": "2030-01-04"
+    }
+   ],
+   "strictDays": [
+    {
+     "date": "2029-01-05",
+     "name": "The Eve of Theophany"
+    },
+    {
+     "date": "2029-08-29",
+     "name": "The Beheading of St. John the Baptist"
+    },
+    {
+     "date": "2029-09-14",
+     "name": "The Elevation of the Holy Cross"
+    }
    ]
   },
   "2030": {
@@ -551,6 +756,47 @@
      "name": "The Nativity Fast",
      "start": "2030-11-15",
      "end": "2030-12-24"
+    }
+   ],
+   "fastFree": [
+    {
+     "name": "The Twelve Days of Christmas",
+     "start": "2029-12-25",
+     "end": "2030-01-04"
+    },
+    {
+     "name": "The week after the Publican and the Pharisee",
+     "start": "2030-02-18",
+     "end": "2030-02-23"
+    },
+    {
+     "name": "Bright Week",
+     "start": "2030-04-29",
+     "end": "2030-05-04"
+    },
+    {
+     "name": "Trinity Week",
+     "start": "2030-06-17",
+     "end": "2030-06-22"
+    },
+    {
+     "name": "The Twelve Days of Christmas",
+     "start": "2030-12-25",
+     "end": "2031-01-04"
+    }
+   ],
+   "strictDays": [
+    {
+     "date": "2030-01-05",
+     "name": "The Eve of Theophany"
+    },
+    {
+     "date": "2030-08-29",
+     "name": "The Beheading of St. John the Baptist"
+    },
+    {
+     "date": "2030-09-14",
+     "name": "The Elevation of the Holy Cross"
     }
    ]
   },
@@ -644,6 +890,47 @@
      "start": "2031-11-15",
      "end": "2031-12-24"
     }
+   ],
+   "fastFree": [
+    {
+     "name": "The Twelve Days of Christmas",
+     "start": "2030-12-25",
+     "end": "2031-01-04"
+    },
+    {
+     "name": "The week after the Publican and the Pharisee",
+     "start": "2031-02-03",
+     "end": "2031-02-08"
+    },
+    {
+     "name": "Bright Week",
+     "start": "2031-04-14",
+     "end": "2031-04-19"
+    },
+    {
+     "name": "Trinity Week",
+     "start": "2031-06-02",
+     "end": "2031-06-07"
+    },
+    {
+     "name": "The Twelve Days of Christmas",
+     "start": "2031-12-25",
+     "end": "2032-01-04"
+    }
+   ],
+   "strictDays": [
+    {
+     "date": "2031-01-05",
+     "name": "The Eve of Theophany"
+    },
+    {
+     "date": "2031-08-29",
+     "name": "The Beheading of St. John the Baptist"
+    },
+    {
+     "date": "2031-09-14",
+     "name": "The Elevation of the Holy Cross"
+    }
    ]
   },
   "2032": {
@@ -735,6 +1022,47 @@
      "name": "The Nativity Fast",
      "start": "2032-11-15",
      "end": "2032-12-24"
+    }
+   ],
+   "fastFree": [
+    {
+     "name": "The Twelve Days of Christmas",
+     "start": "2031-12-25",
+     "end": "2032-01-04"
+    },
+    {
+     "name": "The week after the Publican and the Pharisee",
+     "start": "2032-02-23",
+     "end": "2032-02-28"
+    },
+    {
+     "name": "Bright Week",
+     "start": "2032-05-03",
+     "end": "2032-05-08"
+    },
+    {
+     "name": "Trinity Week",
+     "start": "2032-06-21",
+     "end": "2032-06-26"
+    },
+    {
+     "name": "The Twelve Days of Christmas",
+     "start": "2032-12-25",
+     "end": "2033-01-04"
+    }
+   ],
+   "strictDays": [
+    {
+     "date": "2032-01-05",
+     "name": "The Eve of Theophany"
+    },
+    {
+     "date": "2032-08-29",
+     "name": "The Beheading of St. John the Baptist"
+    },
+    {
+     "date": "2032-09-14",
+     "name": "The Elevation of the Holy Cross"
     }
    ]
   }
@@ -830,6 +1158,42 @@
      "start": "2025-11-28",
      "end": "2026-01-06"
     }
+   ],
+   "fastFree": [
+    {
+     "name": "The Twelve Days of Christmas",
+     "start": "2025-01-07",
+     "end": "2025-01-17"
+    },
+    {
+     "name": "The week after the Publican and the Pharisee",
+     "start": "2025-02-10",
+     "end": "2025-02-15"
+    },
+    {
+     "name": "Bright Week",
+     "start": "2025-04-21",
+     "end": "2025-04-26"
+    },
+    {
+     "name": "Trinity Week",
+     "start": "2025-06-09",
+     "end": "2025-06-14"
+    }
+   ],
+   "strictDays": [
+    {
+     "date": "2025-01-18",
+     "name": "The Eve of Theophany"
+    },
+    {
+     "date": "2025-09-11",
+     "name": "The Beheading of St. John the Baptist"
+    },
+    {
+     "date": "2025-09-27",
+     "name": "The Elevation of the Holy Cross"
+    }
    ]
   },
   "2026": {
@@ -921,6 +1285,42 @@
      "name": "The Nativity Fast",
      "start": "2026-11-28",
      "end": "2027-01-06"
+    }
+   ],
+   "fastFree": [
+    {
+     "name": "The Twelve Days of Christmas",
+     "start": "2026-01-07",
+     "end": "2026-01-17"
+    },
+    {
+     "name": "The week after the Publican and the Pharisee",
+     "start": "2026-02-02",
+     "end": "2026-02-07"
+    },
+    {
+     "name": "Bright Week",
+     "start": "2026-04-13",
+     "end": "2026-04-18"
+    },
+    {
+     "name": "Trinity Week",
+     "start": "2026-06-01",
+     "end": "2026-06-06"
+    }
+   ],
+   "strictDays": [
+    {
+     "date": "2026-01-18",
+     "name": "The Eve of Theophany"
+    },
+    {
+     "date": "2026-09-11",
+     "name": "The Beheading of St. John the Baptist"
+    },
+    {
+     "date": "2026-09-27",
+     "name": "The Elevation of the Holy Cross"
     }
    ]
   },
@@ -1014,6 +1414,42 @@
      "start": "2027-11-28",
      "end": "2028-01-06"
     }
+   ],
+   "fastFree": [
+    {
+     "name": "The Twelve Days of Christmas",
+     "start": "2027-01-07",
+     "end": "2027-01-17"
+    },
+    {
+     "name": "The week after the Publican and the Pharisee",
+     "start": "2027-02-22",
+     "end": "2027-02-27"
+    },
+    {
+     "name": "Bright Week",
+     "start": "2027-05-03",
+     "end": "2027-05-08"
+    },
+    {
+     "name": "Trinity Week",
+     "start": "2027-06-21",
+     "end": "2027-06-26"
+    }
+   ],
+   "strictDays": [
+    {
+     "date": "2027-01-18",
+     "name": "The Eve of Theophany"
+    },
+    {
+     "date": "2027-09-11",
+     "name": "The Beheading of St. John the Baptist"
+    },
+    {
+     "date": "2027-09-27",
+     "name": "The Elevation of the Holy Cross"
+    }
    ]
   },
   "2028": {
@@ -1105,6 +1541,42 @@
      "name": "The Nativity Fast",
      "start": "2028-11-28",
      "end": "2029-01-06"
+    }
+   ],
+   "fastFree": [
+    {
+     "name": "The Twelve Days of Christmas",
+     "start": "2028-01-07",
+     "end": "2028-01-17"
+    },
+    {
+     "name": "The week after the Publican and the Pharisee",
+     "start": "2028-02-07",
+     "end": "2028-02-12"
+    },
+    {
+     "name": "Bright Week",
+     "start": "2028-04-17",
+     "end": "2028-04-22"
+    },
+    {
+     "name": "Trinity Week",
+     "start": "2028-06-05",
+     "end": "2028-06-10"
+    }
+   ],
+   "strictDays": [
+    {
+     "date": "2028-01-18",
+     "name": "The Eve of Theophany"
+    },
+    {
+     "date": "2028-09-11",
+     "name": "The Beheading of St. John the Baptist"
+    },
+    {
+     "date": "2028-09-27",
+     "name": "The Elevation of the Holy Cross"
     }
    ]
   },
@@ -1198,6 +1670,42 @@
      "start": "2029-11-28",
      "end": "2030-01-06"
     }
+   ],
+   "fastFree": [
+    {
+     "name": "The Twelve Days of Christmas",
+     "start": "2029-01-07",
+     "end": "2029-01-17"
+    },
+    {
+     "name": "The week after the Publican and the Pharisee",
+     "start": "2029-01-29",
+     "end": "2029-02-03"
+    },
+    {
+     "name": "Bright Week",
+     "start": "2029-04-09",
+     "end": "2029-04-14"
+    },
+    {
+     "name": "Trinity Week",
+     "start": "2029-05-28",
+     "end": "2029-06-02"
+    }
+   ],
+   "strictDays": [
+    {
+     "date": "2029-01-18",
+     "name": "The Eve of Theophany"
+    },
+    {
+     "date": "2029-09-11",
+     "name": "The Beheading of St. John the Baptist"
+    },
+    {
+     "date": "2029-09-27",
+     "name": "The Elevation of the Holy Cross"
+    }
    ]
   },
   "2030": {
@@ -1289,6 +1797,42 @@
      "name": "The Nativity Fast",
      "start": "2030-11-28",
      "end": "2031-01-06"
+    }
+   ],
+   "fastFree": [
+    {
+     "name": "The Twelve Days of Christmas",
+     "start": "2030-01-07",
+     "end": "2030-01-17"
+    },
+    {
+     "name": "The week after the Publican and the Pharisee",
+     "start": "2030-02-18",
+     "end": "2030-02-23"
+    },
+    {
+     "name": "Bright Week",
+     "start": "2030-04-29",
+     "end": "2030-05-04"
+    },
+    {
+     "name": "Trinity Week",
+     "start": "2030-06-17",
+     "end": "2030-06-22"
+    }
+   ],
+   "strictDays": [
+    {
+     "date": "2030-01-18",
+     "name": "The Eve of Theophany"
+    },
+    {
+     "date": "2030-09-11",
+     "name": "The Beheading of St. John the Baptist"
+    },
+    {
+     "date": "2030-09-27",
+     "name": "The Elevation of the Holy Cross"
     }
    ]
   },
@@ -1382,6 +1926,42 @@
      "start": "2031-11-28",
      "end": "2032-01-06"
     }
+   ],
+   "fastFree": [
+    {
+     "name": "The Twelve Days of Christmas",
+     "start": "2031-01-07",
+     "end": "2031-01-17"
+    },
+    {
+     "name": "The week after the Publican and the Pharisee",
+     "start": "2031-02-03",
+     "end": "2031-02-08"
+    },
+    {
+     "name": "Bright Week",
+     "start": "2031-04-14",
+     "end": "2031-04-19"
+    },
+    {
+     "name": "Trinity Week",
+     "start": "2031-06-02",
+     "end": "2031-06-07"
+    }
+   ],
+   "strictDays": [
+    {
+     "date": "2031-01-18",
+     "name": "The Eve of Theophany"
+    },
+    {
+     "date": "2031-09-11",
+     "name": "The Beheading of St. John the Baptist"
+    },
+    {
+     "date": "2031-09-27",
+     "name": "The Elevation of the Holy Cross"
+    }
    ]
   },
   "2032": {
@@ -1473,6 +2053,42 @@
      "name": "The Nativity Fast",
      "start": "2032-11-28",
      "end": "2033-01-06"
+    }
+   ],
+   "fastFree": [
+    {
+     "name": "The Twelve Days of Christmas",
+     "start": "2032-01-07",
+     "end": "2032-01-17"
+    },
+    {
+     "name": "The week after the Publican and the Pharisee",
+     "start": "2032-02-23",
+     "end": "2032-02-28"
+    },
+    {
+     "name": "Bright Week",
+     "start": "2032-05-03",
+     "end": "2032-05-08"
+    },
+    {
+     "name": "Trinity Week",
+     "start": "2032-06-21",
+     "end": "2032-06-26"
+    }
+   ],
+   "strictDays": [
+    {
+     "date": "2032-01-18",
+     "name": "The Eve of Theophany"
+    },
+    {
+     "date": "2032-09-11",
+     "name": "The Beheading of St. John the Baptist"
+    },
+    {
+     "date": "2032-09-27",
+     "name": "The Elevation of the Holy Cross"
     }
    ]
   }

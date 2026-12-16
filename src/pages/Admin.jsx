@@ -1,0 +1,137 @@
+import { useState } from 'react';
+import parish, { original, saveSettings, resetSettings } from '../lib/settings.js';
+import PageHead from './PageHead.jsx';
+import { dayName } from '../lib/church.js';
+
+const clone = (x) => JSON.parse(JSON.stringify(x));
+const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+// The parish office's page: change announcements, service times, clergy and contact details
+// without touching any code. On a real site only parish office accounts can open it.
+export default function Admin() {
+  const [s, setS] = useState(() => clone(parish));
+  const [saved, setSaved] = useState(false);
+  const [problems, setProblems] = useState([]);
+  const set = (path, value) => {
+    const next = clone(s);
+    let o = next;
+    path.slice(0, -1).forEach((k) => { o = o[k]; });
+    o[path[path.length - 1]] = value;
+    setS(next);
+    setSaved(false);
+  };
+
+  const check = () => {
+    const p = [];
+    if (!s.name.trim()) p.push('The parish needs a name.');
+    s.schedule.forEach((x, i) => {
+      if (!x.name.trim()) p.push(`Service ${i + 1} needs a name.`);
+      if (!TIME.test(x.time)) p.push(`Service ${i + 1}: the time must look like 09:30 or 17:00.`);
+    });
+    if (s.youtubeChannelId && !/^UC[\w-]{22}$/.test(s.youtubeChannelId)) p.push('The YouTube channel ID starts with UC and is 24 characters long.');
+    return p;
+  };
+
+  const save = () => {
+    const p = check();
+    setProblems(p);
+    if (p.length) return;
+    saveSettings(s);
+    setSaved(true);
+  };
+
+  const download = () => {
+    const url = URL.createObjectURL(new Blob([`${JSON.stringify(s, null, 1)}\n`], { type: 'application/json' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'parish.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const list = (key, blank) => ({
+    add: () => set([key], [...s[key], clone(blank)]),
+    remove: (i) => set([key], s[key].filter((_, j) => j !== i)),
+  });
+  const services = list('schedule', { day: 0, time: '10:00', name: '', minutes: 60 });
+  const notes = list('announcements', '');
+  const clergy = list('clergy', { name: '', role: '' });
+
+  return (
+    <>
+      <PageHead title="Parish office" lead="Update the website yourself: announcements, service times, clergy and contact details. Changes show on the site right away." />
+      <p className="notice">Demo: anyone can open this page, and changes are saved in this browser only. On a parish's real site, only parish office accounts can sign in here, and changes go live for everyone.</p>
+
+      <section className="card">
+        <h2>Announcements</h2>
+        {s.announcements.map((a, i) => (
+          <div key={i} className="row">
+            <input value={a} onChange={(e) => set(['announcements', i], e.target.value)} placeholder="New announcement" aria-label={`Announcement ${i + 1}`} />
+            <button type="button" className="btn outline-dark" onClick={() => notes.remove(i)}>Remove</button>
+          </div>
+        ))}
+        <button type="button" className="btn gold" onClick={notes.add}>Add an announcement</button>
+      </section>
+
+      <section className="card">
+        <h2>Weekly services</h2>
+        {s.schedule.map((x, i) => (
+          <div key={i} className="row service-row">
+            <select value={x.day} onChange={(e) => set(['schedule', i, 'day'], Number(e.target.value))} aria-label="Day">
+              {[0, 1, 2, 3, 4, 5, 6].map((d) => <option key={d} value={d}>{dayName(d)}</option>)}
+            </select>
+            <input type="time" value={x.time} onChange={(e) => set(['schedule', i, 'time'], e.target.value)} aria-label="Time" />
+            <input value={x.name} onChange={(e) => set(['schedule', i, 'name'], e.target.value)} placeholder="Divine Liturgy" aria-label="Service" />
+            <input type="number" min="15" max="300" step="15" value={x.minutes || 60} onChange={(e) => set(['schedule', i, 'minutes'], Number(e.target.value))} aria-label="Minutes" title="How long, in minutes" />
+            <label className="check"><input type="checkbox" checked={!!x.streamed} onChange={(e) => set(['schedule', i, 'streamed'], e.target.checked)} /> Streamed</label>
+            <button type="button" className="btn outline-dark" onClick={() => services.remove(i)}>Remove</button>
+          </div>
+        ))}
+        <button type="button" className="btn gold" onClick={services.add}>Add a service</button>
+        <label className="field">Calendar
+          <select value={s.calendar} onChange={(e) => set(['calendar'], e.target.value)}>
+            <option value="new">New Calendar</option>
+            <option value="old">Old Calendar</option>
+          </select>
+        </label>
+      </section>
+
+      <div className="grid-2">
+        <section className="card">
+          <h2>Clergy</h2>
+          {s.clergy.map((c, i) => (
+            <div key={i} className="row">
+              <input value={c.name} onChange={(e) => set(['clergy', i, 'name'], e.target.value)} placeholder="Fr. Name" aria-label="Name" />
+              <input value={c.role} onChange={(e) => set(['clergy', i, 'role'], e.target.value)} placeholder="Rector" aria-label="Role" />
+              <button type="button" className="btn outline-dark" onClick={() => clergy.remove(i)}>Remove</button>
+            </div>
+          ))}
+          <button type="button" className="btn gold" onClick={clergy.add}>Add clergy</button>
+        </section>
+        <section className="card">
+          <h2>Contact and livestream</h2>
+          <div className="stack-form">
+            <label>Phone<input value={s.phone} onChange={(e) => set(['phone'], e.target.value)} /></label>
+            <label>Email<input type="email" value={s.email} onChange={(e) => set(['email'], e.target.value)} /></label>
+            <label>Office hours<input value={s.officeHours} onChange={(e) => set(['officeHours'], e.target.value)} /></label>
+            <label>YouTube channel ID (for Watch Live)<input value={s.youtubeChannelId} onChange={(e) => set(['youtubeChannelId'], e.target.value.trim())} placeholder="UC…" /></label>
+          </div>
+        </section>
+      </div>
+
+      <section className="card">
+        <h2>Features</h2>
+        <label className="check"><input type="checkbox" checked={s.features.members} onChange={(e) => set(['features', 'members'], e.target.checked)} /> Members area and chat</label>
+        <label className="check"><input type="checkbox" checked={s.features.tickets} onChange={(e) => set(['features', 'tickets'], e.target.checked)} /> Support tickets</label>
+      </section>
+
+      {problems.length > 0 && <ul className="notice warn">{problems.map((p) => <li key={p}>{p}</li>)}</ul>}
+      {saved && <p className="notice">Saved. The changes now show across the site. <a className="link" href="#/">See the home page</a></p>}
+      <p className="admin-actions">
+        <button type="button" className="btn gold" onClick={save}>Save changes</button>
+        <button type="button" className="btn outline-dark" onClick={download}>Download settings (parish.json)</button>
+        <button type="button" className="btn outline-dark" onClick={() => { resetSettings(); setS(clone(original)); setSaved(false); }}>Undo all my changes</button>
+      </p>
+    </>
+  );
+}

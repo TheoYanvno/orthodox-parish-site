@@ -101,6 +101,53 @@ def fasts(year: int, style: str) -> list[dict]:
     return sorted(out, key=lambda f: f["start"])
 
 
+def fast_free(year: int, style: str) -> list[dict]:
+    """Weeks when even Wednesday and Friday are not fast days."""
+    p = pascha(year)
+    out = [
+        {"name": "The week after the Publican and the Pharisee", "start": p - timedelta(days=69), "end": p - timedelta(days=64)},
+        {"name": "Bright Week", "start": p + timedelta(days=1), "end": p + timedelta(days=6)},
+        {"name": "Trinity Week", "start": p + timedelta(days=50), "end": p + timedelta(days=55)},
+    ]
+    # The twelve days of Christmas, from the Nativity to the eve of Theophany (which is itself a strict fast).
+    for y in (year - 1, year):
+        start, end = church_day(y, 12, 25, style), church_day(y + 1, 1, 4, style)
+        if start.year == year or end.year == year:
+            out.append({"name": "The Twelve Days of Christmas", "start": start, "end": end})
+    return sorted(({**f, "start": f["start"].isoformat(), "end": f["end"].isoformat()} for f in out), key=lambda f: f["start"])
+
+
+def strict_days(year: int, style: str) -> list[dict]:
+    """Single strict fast days, kept even outside the fasting seasons."""
+    days = [(1, 5, "The Eve of Theophany"), (8, 29, "The Beheading of St. John the Baptist"), (9, 14, "The Elevation of the Holy Cross")]
+    out = []
+    for y in (year - 1, year):
+        for m, d, name in days:
+            day = church_day(y, m, d, style)
+            if day.year == year:
+                out.append({"date": day.isoformat(), "name": name})
+    return sorted(out, key=lambda f: f["date"])
+
+
+def fasting_on(day: date, style: str) -> str:
+    """A plain description of the fast for one day (general guidance; the parish priest gives the specifics)."""
+    y = day.year
+    iso = day.isoformat()
+    for f in fast_free(y, style):
+        if f["start"] <= iso <= f["end"]:
+            return f"No fast: {f['name']}"
+    for f in strict_days(y, style):
+        if f["date"] == iso:
+            return f"Strict fast: {f['name']}"
+    for yy in (y - 1, y):
+        for f in fasts(yy, style):
+            if f["start"] <= iso <= f["end"]:
+                return f"Fast day: {f['name']}"
+    if day.weekday() in (2, 4):
+        return f"Fast day: {'Wednesday' if day.weekday() == 2 else 'Friday'}"
+    return "No fast today"
+
+
 def build() -> dict:
     data: dict = {"firstYear": FIRST_YEAR, "lastYear": LAST_YEAR, "new": {}, "old": {}}
     for style in ("new", "old"):
@@ -109,6 +156,8 @@ def build() -> dict:
                 "pascha": pascha(year).isoformat(),
                 "feasts": feasts(year, style),
                 "fasts": fasts(year, style),
+                "fastFree": fast_free(year, style),
+                "strictDays": strict_days(year, style),
             }
     return data
 

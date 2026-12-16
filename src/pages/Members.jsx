@@ -143,6 +143,7 @@ export default function Members() {
   const [verdict, setVerdict] = useState(null);
   const [reports, setReports] = useState([]);
   const [greeted, setGreeted] = useState({});
+  const [privateRequests, setPrivateRequests] = useState([]);
 
   const person = people.find((p) => p.id === who) || SAMPLE[0];
   const age = ageOn(person.birthdate);
@@ -180,6 +181,10 @@ export default function Members() {
           const last = [...msgs[room]].reverse().find((m) => m.by !== 'leaf' && m.by !== who);
           setReports([{ room, who: person.name, category: 'reported by a member', about: last ? `${everyone[last.by]?.name}: "${last.text}"` : '' }, ...reports]);
           added = [{ by: 'leaf', text: reply.text }];
+        } else if (reply.command === '/private') {
+          // Private requests never appear in the room: only the clergy see them, and only the sender sees Leaf's reply.
+          if (reply.rest) setPrivateRequests([{ who: person.name, home: person.home, text: reply.rest }, ...privateRequests]);
+          added = [{ by: 'leaf', only: who, text: reply.rest ? reply.text : "Type your request after the command, for example: /private for my father, who is in the hospital" }];
         } else if (reply.command === '/prayer') {
           shared = Boolean(reply.rest);
           added = reply.rest
@@ -298,6 +303,7 @@ export default function Members() {
               {can === 'monitor' && <p className="notice">You are a youth leader: you can read this room and remove messages, but you cannot post here.</p>}
               <ul className="chat">
                 {msgs[room].map((m, i) => {
+                  if (m.only && m.only !== who) return null;
                   const p = everyone[m.by];
                   return (
                     <li key={i} className={m.by === 'leaf' ? 'leaf-line' : ''}>
@@ -339,8 +345,14 @@ export default function Members() {
           <li><strong>Youth leaders</strong> appointed by the priest and screened under the diocese's safe-environment policy can read the {parish.chat.youth.name} and remove messages.</li>
           <li><strong>People the parish chooses</strong> review every report.</li>
           <li><strong>Ask Leaf:</strong> start a message with "@Leaf" to ask about service times, directions, fasting and more. Leaf also welcomes new members.</li>
-          <li><strong>Commands:</strong> /help, /resources, /study, /rules, /new, /report (flag the last message for a moderator) and /prayer (share a prayer request).</li>
+          <li><strong>Commands:</strong> /help, /resources, /study, /rules, /new, /report (flag the last message for a moderator), /prayer (share a prayer request with the room) and /private (send a prayer request to the clergy only).</li>
         </ul>
+        {privateRequests.length > 0 && (
+          <>
+            <h3>Private prayer requests (seen only by the clergy)</h3>
+            <ul className="list">{privateRequests.map((r, i) => <li key={i}>{r.who} ({r.home}): {r.text}</li>)}</ul>
+          </>
+        )}
         {reports.length > 0 && (
           <>
             <h3>Moderator reports in this demo</h3>

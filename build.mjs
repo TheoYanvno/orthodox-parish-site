@@ -29,4 +29,5 @@ if (serve) {
   console.log(`Serving http://localhost:${port}`);
 } else {
   await esbuild.build(options);
+  await import('./tools/prerender.mjs');
 }

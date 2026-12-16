@@ -13,7 +13,7 @@ import build_leaf as leaf  # noqa: E402
 
 CASES = json.loads((HERE / "leaf_cases.json").read_text(encoding="utf-8"))
 PLACEHOLDERS = {"nextService", "schedule", "address", "mapsLink", "phone", "email", "officeHours", "currentFast",
-                "nextFeast", "pascha", "saint", "streamInfo", "priest", "announcements", "commands"}
+                "nextFeast", "pascha", "saint", "streamInfo", "priest", "announcements", "commands", "today", "readingsLink"}
 
 
 class LeafTest(unittest.TestCase):

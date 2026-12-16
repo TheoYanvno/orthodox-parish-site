@@ -53,5 +53,19 @@ class CalendarTest(unittest.TestCase):
                 self.assertGreaterEqual(len(cal.feasts(year, style)), 12, (style, year))
 
 
+class FastingTest(unittest.TestCase):
+    def test_days(self):
+        self.assertEqual(cal.fasting_on(date(2026, 12, 16), "new"), "Fast day: The Nativity Fast")
+        self.assertEqual(cal.fasting_on(date(2026, 12, 30), "new"), "No fast: The Twelve Days of Christmas")
+        self.assertEqual(cal.fasting_on(date(2027, 1, 5), "new"), "Strict fast: The Eve of Theophany")
+        self.assertEqual(cal.fasting_on(date(2026, 4, 15), "new"), "No fast: Bright Week")
+        self.assertEqual(cal.fasting_on(date(2026, 10, 14), "new"), "Fast day: Wednesday")
+        self.assertEqual(cal.fasting_on(date(2026, 10, 13), "new"), "No fast today")
+
+    def test_old_calendar_christmas_week(self):
+        self.assertEqual(cal.fasting_on(date(2027, 1, 6), "old"), "Fast day: The Nativity Fast")
+        self.assertEqual(cal.fasting_on(date(2027, 1, 13), "old"), "No fast: The Twelve Days of Christmas")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -4,7 +4,7 @@ import leaf from '../data/leaf.json';
 import parish from '../data/parish.json';
 import { checkMessage } from './moderation.js';
 import {
-  currentFast, dayName, formatDate, formatTime, fullAddress, liveNow, mapsLink, nextService, nextStream, saintOfTheWeek,
+  currentFast, dayName, fastingOn, readingsLink, formatDate, formatTime, fullAddress, liveNow, mapsLink, nextService, nextStream, saintOfTheWeek,
   upcomingFeasts,
 } from './church.js';
 
@@ -56,6 +56,8 @@ function values(now = new Date()) {
       : stream ? `The next livestream is ${stream.name}, ${formatDate(stream.start)} at ${formatTime(stream.time)}.` : 'Services are streamed on Sundays.',
     priest: rector ? `${rector.name} is our ${rector.role.toLowerCase()}.` : '',
     announcements: parish.announcements.map((a) => `- ${a}`).join('\n'),
+    today: fastingOn(now).text,
+    readingsLink: readingsLink(),
     commands: leaf.commands.map((c) => `- **${c.command}**: ${c.about}`).join('\n'),
   };
 }

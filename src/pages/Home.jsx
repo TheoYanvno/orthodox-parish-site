@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import parish from '../data/parish.json';
 import {
-  currentFast, formatDate, formatTime, fullAddress, liveNow, mapsLink, nextService, nextStream, saintOfTheWeek, upcomingFeasts,
+  currentFast, fastingOn, formatDate, readingsLink, formatTime, fullAddress, liveNow, mapsLink, nextService, nextStream, saintOfTheWeek, upcomingFeasts,
 } from '../lib/church.js';
 
 export function BulletinSignup() {
@@ -90,6 +90,15 @@ export default function Home() {
           <a className="link" href="#/life">All announcements →</a>
         </section>
       </div>
+
+      <section className="card today">
+        <div>
+          <p className="eyebrow">Today · {formatDate(new Date(), { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}</p>
+          <p className={`fast-line ${fastingOn().fast ? 'is-fast' : ''}`}>{fastingOn().text}</p>
+          <p className="small">General guidance for the {parish.calendar === 'old' ? 'Old' : 'New'} Calendar. Ask the priest how to keep the fast in your situation.</p>
+        </div>
+        <a className="btn outline-dark" href={readingsLink()} target="_blank" rel="noopener">Today's readings and saints</a>
+      </section>
 
       <div className="grid-2">
         {saint && (

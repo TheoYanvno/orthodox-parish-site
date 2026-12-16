@@ -50,7 +50,7 @@ TOPICS = [
     {
         "id": "fasting",
         "keywords": ["fast", "fasting", "fasts", "lent", "eat", "food", "meat", "dairy", "diet", "wednesday", "friday"],
-        "answer": "{currentFast}\n\nMost Wednesdays and Fridays are also fast days. How to keep the fast is something "
+        "answer": "Today: **{today}**. {currentFast}\n\nMost Wednesdays and Fridays are also fast days. How to keep the fast is something "
                   "to work out with the priest, who can help you fit it to your health and family. "
                   "[Fasting seasons](#/services)",
     },
@@ -145,6 +145,13 @@ TOPICS = [
                   "you'll get a ticket number to follow it.",
     },
     {
+        "id": "readings",
+        "keywords": ["readings", "reading today", "todays reading", "epistle", "gospel", "scripture", "lectionary",
+                     "daily readings", "lives of the saints"],
+        "answer": "Today's Epistle and Gospel and the lives of the saints are in the [daily readings]({readingsLink}). "
+                  "Today: **{today}**.",
+    },
+    {
         "id": "orthodoxy",
         "keywords": ["orthodox", "orthodoxy", "believe", "beliefs", "faith", "icons", "icon", "creed", "catholic",
                      "protestant", "difference"],
@@ -183,8 +190,10 @@ COMMANDS = [
                "[service times](#/services) and [nearby parishes](#/nearby). Type /rules to read the guidelines."},
     {"command": "/report", "about": "Flag the last message for a moderator",
      "answer": "Thank you. I've flagged the last message for a moderator to review."},
-    {"command": "/prayer", "about": "Share a prayer request, e.g. /prayer for my mother's surgery",
+    {"command": "/prayer", "about": "Share a prayer request with the room, e.g. /prayer for my mother's surgery",
      "answer": "Your prayer request has been shared. Lord, have mercy."},
+    {"command": "/private", "about": "Send a prayer request privately to the clergy only",
+     "answer": "Your prayer request was sent privately to the clergy. No one else can see it. Lord, have mercy."},
 ]
 
 FALLBACK = ("I'm not sure about that one. The parish office can help: {phone} or {email}, or "

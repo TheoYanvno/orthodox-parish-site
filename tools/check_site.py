@@ -37,6 +37,10 @@ def check() -> list[str]:
         if not s.get("name"):
             problems.append(f"schedule {i + 1}: needs a 'name'")
 
+    for key in ("members", "tickets"):
+        if not isinstance(parish.get("features", {}).get(key), bool):
+            problems.append(f"parish.json 'features' needs \"{key}\": true or false")
+
     titles = parish.get("chat", {}).get("titles", [])
     if not all(isinstance(t, str) and 0 < len(t) <= 24 for t in titles):
         problems.append("parish.json chat 'titles' must be short names such as \"Priest\" or \"Youth leader\"")

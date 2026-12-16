@@ -12,6 +12,7 @@ import Nearby from './pages/Nearby.jsx';
 import Members from './pages/Members.jsx';
 import Credits from './pages/Credits.jsx';
 import Support from './pages/Support.jsx';
+import Admin from './pages/Admin.jsx';
 import { liveNow } from './lib/church.js';
 import Leaf from './Leaf.jsx';
 
@@ -25,9 +26,17 @@ export const TABS = [
   ['contact', 'Contact', Contact],
 ];
 
-const EXTRA = { give: Give, nearby: Nearby, members: Members, credits: Credits, support: Support };
+const EXTRA = { give: Give, nearby: Nearby, members: Members, credits: Credits, support: Support, admin: Admin };
 
-const routeFromHash = () => (window.location.hash.replace(/^#\/?/, '') || 'home').split('?')[0];
+export const ROUTES = ['home', 'visit', 'services', 'live', 'about', 'life', 'contact', 'give', 'nearby', 'members', 'credits', 'support', 'admin'];
+
+// The page to show: from the link's #/name, or from a pre-built page's folder (/visit/) when opened directly.
+const routeFromHash = () => {
+  const hash = window.location.hash.replace(/^#\/?/, '').split('?')[0];
+  if (hash) return hash;
+  const folder = window.location.pathname.replace(/\/(index\.html)?$/, '').split('/').pop();
+  return ROUTES.includes(folder) ? folder : 'home';
+};
 
 export function Cross({ size = 40 }) {
   // A three-bar Orthodox cross.
@@ -41,8 +50,9 @@ export function Cross({ size = 40 }) {
   );
 }
 
-export default function App() {
-  const [route, setRoute] = useState(routeFromHash());
+export default function App({ initialRoute }) {
+  // initialRoute is given when pages are pre-built as plain HTML (tools/prerender.mjs).
+  const [route, setRoute] = useState(() => initialRoute || routeFromHash());
   const [menuOpen, setMenuOpen] = useState(false);
   const [, tick] = useState(0);
 
@@ -61,11 +71,12 @@ export default function App() {
   }, []);
 
   const tab = TABS.find(([id]) => id === route);
-  const Page = tab ? tab[2] : EXTRA[route] || Home;
+  const off = (route === 'members' && !parish.features?.members) || (route === 'support' && !parish.features?.tickets);
+  const Page = tab ? tab[2] : (!off && EXTRA[route]) || Home;
   const live = liveNow();
 
   useEffect(() => {
-    const label = tab ? tab[1] : { give: 'Give', nearby: 'Nearby Parishes', members: 'Members', credits: 'Image credits', support: 'Support' }[route];
+    const label = tab ? tab[1] : { give: 'Give', nearby: 'Nearby Parishes', members: 'Members', credits: 'Image credits', support: 'Support', admin: 'Parish office' }[route];
     document.title = label && route !== 'home' ? `${label} · ${parish.name}` : parish.name;
   }, [route]);
 
@@ -105,7 +116,7 @@ export default function App() {
         <div className="actions">
           <a className="btn gold" href="#/give">Give</a>
           <a className="btn outline" href="#/nearby">Nearby Parishes</a>
-          <a className="btn outline" href="#/members">Members</a>
+          {parish.features?.members && <a className="btn outline" href="#/members">Members</a>}
         </div>
       </nav>
       <main id="main">
@@ -124,7 +135,7 @@ export default function App() {
           </div>
           <div>
             <strong>Connect</strong>
-            <p><a href="#/nearby">Nearby Parishes</a><br /><a href="#/contact">Contact</a><br /><a href="#/support">Report a problem or request an update</a><br /><a href="#/credits">Image credits</a></p>
+            <p><a href="#/nearby">Nearby Parishes</a><br /><a href="#/contact">Contact</a><br />{parish.features?.tickets && <><a href="#/support">Report a problem or request an update</a><br /></>}<a href="#/admin">Parish office</a><br /><a href="#/credits">Image credits</a></p>
           </div>
         </div>
         <p className="made-by">Site made by Theo Yanvno</p>

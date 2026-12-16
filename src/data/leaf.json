@@ -91,7 +91,7 @@
     "wednesday",
     "friday"
    ],
-   "answer": "{currentFast}\n\nMost Wednesdays and Fridays are also fast days. How to keep the fast is something to work out with the priest, who can help you fit it to your health and family. [Fasting seasons](#/services)"
+   "answer": "Today: **{today}**. {currentFast}\n\nMost Wednesdays and Fridays are also fast days. How to keep the fast is something to work out with the priest, who can help you fit it to your health and family. [Fasting seasons](#/services)"
   },
   {
    "id": "feasts",
@@ -321,6 +321,21 @@
    "answer": "Sorry about that! You can [submit a ticket](#/support) to report a problem or ask for an update, and you'll get a ticket number to follow it."
   },
   {
+   "id": "readings",
+   "keywords": [
+    "readings",
+    "reading today",
+    "todays reading",
+    "epistle",
+    "gospel",
+    "scripture",
+    "lectionary",
+    "daily readings",
+    "lives of the saints"
+   ],
+   "answer": "Today's Epistle and Gospel and the lives of the saints are in the [daily readings]({readingsLink}). Today: **{today}**."
+  },
+  {
    "id": "orthodoxy",
    "keywords": [
     "orthodox",
@@ -385,8 +400,13 @@
   },
   {
    "command": "/prayer",
-   "about": "Share a prayer request, e.g. /prayer for my mother's surgery",
+   "about": "Share a prayer request with the room, e.g. /prayer for my mother's surgery",
    "answer": "Your prayer request has been shared. Lord, have mercy."
+  },
+  {
+   "command": "/private",
+   "about": "Send a prayer request privately to the clergy only",
+   "answer": "Your prayer request was sent privately to the clergy. No one else can see it. Lord, have mercy."
   }
  ],
  "fallback": "I'm not sure about that one. The parish office can help: {phone} or {email}, or [send a message](#/contact). You can also ask me about service times, directions, the livestream, fasting, feasts or a first visit.",

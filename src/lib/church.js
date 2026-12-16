@@ -98,3 +98,22 @@ export function fullAddress() {
 }
 
 export const mapsLink = () => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress())}`;
+
+// Today's fast, in the same order as fasting_on() in tools/build_calendar.py:
+// fast-free weeks, then strict days, then the fasting seasons, then Wednesday and Friday.
+export function fastingOn(now = new Date(), style = parish.calendar) {
+  const iso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  const y = yearData(now.getFullYear(), style);
+  for (const f of y?.fastFree || []) if (f.start <= iso && iso <= f.end) return { fast: false, text: `No fast: ${f.name}` };
+  for (const f of y?.strictDays || []) if (f.date === iso) return { fast: true, text: `Strict fast: ${f.name}` };
+  const season = currentFast(now, style);
+  if (season) return { fast: true, text: `Fast day: ${season.name}` };
+  if (now.getDay() === 3 || now.getDay() === 5) return { fast: true, text: `Fast day: ${now.getDay() === 3 ? 'Wednesday' : 'Friday'}` };
+  return { fast: false, text: 'No fast today' };
+}
+
+// Where to read today's Scripture readings and lives of the saints for the parish's calendar.
+export function readingsLink(style = parish.calendar) {
+  if (parish.readingsUrl) return parish.readingsUrl;
+  return style === 'old' ? 'https://www.holytrinityorthodox.com/htc/orthodox-calendar/' : 'https://www.oca.org/readings';
+}

@@ -1,11 +1,11 @@
 :root {
-  --wine: #6e1423;
-  --wine-dark: #4a0d18;
-  --gold: #d4a943;
-  --gold-light: #f1d48a;
-  --cream: #fbf5e8;
-  --paper: #fffdf7;
-  --ink: #2b1d14;
+  --wine: #58151c;
+  --wine-dark: #3d0e14;
+  --gold: #c9a34e;
+  --gold-light: #ecd08a;
+  --cream: #f7f2e8;
+  --paper: #fffcf5;
+  --ink: #292522;
   --muted: #6b5a4a;
   --line: #e7d8b8;
   --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
@@ -309,3 +309,20 @@ ul.notice { margin: 0; padding-left: 1.6rem; }
 .tickets li { border-bottom: 1px solid var(--line); padding: .6rem 0; display: grid; gap: .15rem; }
 .tag.p-urgent { background: #c62828; } .tag.p-high { background: #b26a00; } .tag.p-normal { background: #1d5fa8; } .tag.p-low { background: #6b6b6b; }
 .tag.status { background: #2e7d32; text-transform: capitalize; }
+
+/* Today */
+.today { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; border-left: 5px solid var(--gold); }
+.today p { margin: 0 0 .2rem; }
+.fast-line { font: 700 1.4rem var(--serif); color: #2e7d32; }
+.fast-line.is-fast { color: var(--wine); }
+
+/* Parish office */
+.row { display: flex; gap: .5rem; align-items: center; margin-bottom: .5rem; flex-wrap: wrap; }
+.row input:not([type=checkbox]) { flex: 1 1 180px; width: auto; }
+.service-row select { flex: 0 0 130px; }
+.service-row input[type=time] { flex: 0 0 130px; }
+.service-row input[type=number] { flex: 0 0 90px; }
+.row .check, .card > .check { display: flex; gap: .4rem; align-items: center; font-weight: 400; }
+.card > .check { margin-bottom: .4rem; }
+.field { display: grid; gap: .3rem; font-weight: 600; margin-top: 1rem; max-width: 260px; }
+.admin-actions { display: flex; gap: .6rem; flex-wrap: wrap; }
