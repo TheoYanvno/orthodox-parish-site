@@ -79,8 +79,9 @@ def for_person(intention: str, name: str) -> str:
 
 
 def intercession_for(occasion: dict, name: str) -> str:
-    """The occasion's intercession, prayed for a member by name."""
-    return INTENTION.sub(lambda m: m[1] + for_person(m[2], name) + m[3], occasion["intercession"])
+    """The occasion's intercession, prayed for a member by name, with the whole room asking to serve ("Show us")."""
+    text = INTENTION.sub(lambda m: m[1] + for_person(m[2], name) + m[3], occasion["intercession"])
+    return text.replace("Show me how", "Show us how")
 
 
 def main() -> None:

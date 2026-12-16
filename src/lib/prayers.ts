@@ -65,7 +65,8 @@ export function forPerson(intention: string, name: string): string {
   return out.join('');
 }
 
-/** The occasion's intercession, prayed for a member by name. */
-export const intercessionFor = (o: Occasion, name: string) => o.intercession.replace(INTENTION, (_, a, b, c) => a + forPerson(b, name) + c);
+/** The occasion's intercession, prayed for a member by name, with the whole room asking to serve ("Show us"). */
+export const intercessionFor = (o: Occasion, name: string) =>
+  o.intercession.replace(INTENTION, (_, a, b, c) => a + forPerson(b, name) + c).replace('Show me how', 'Show us how');
 
 export const categoryOf = (o: Occasion) => data.categories.find((c) => c.id === o.category);
