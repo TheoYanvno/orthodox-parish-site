@@ -24,6 +24,13 @@ class PrayerTest(unittest.TestCase):
         for o in data["occasions"]:
             self.assertTrue(o["prayer"].endswith("Amen.") and o["intercession"].endswith("Amen."), o["title"])
 
+    def test_intercessions_name_the_member(self):
+        data = prayers.load()
+        cases = json.loads((HERE / "intercession_cases.json").read_text(encoding="utf-8"))
+        for title, name, expected in cases:
+            occasion = next(o for o in data["occasions"] if o["title"] == title)
+            self.assertIn(expected, prayers.intercession_for(occasion, name), title)
+
 
 if __name__ == "__main__":
     unittest.main()

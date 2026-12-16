@@ -46,6 +46,43 @@ def pick(request: str, data: dict | None = None) -> dict | None:
     return best
 
 
+INTENTION = re.compile(r"(Receive this intention before You: )(.*?)(\. Grant)")
+
+
+def for_person(intention: str, name: str) -> str:
+    """Rewords a first-person intention for someone else: the first mention becomes their name
+    ("sustain me" -> "sustain Maria", "my tongue" -> "Maria's tongue"), later ones "they", "them" and "their"."""
+    named = False
+    words = re.split(r"(\W+)", intention)
+    out = []
+    i = 0
+    while i < len(words):
+        w = words[i]
+        if w in ("me", "my", "I", "myself"):
+            if w == "myself":
+                out.append("themselves")
+            elif not named:
+                named = True
+                out.append(name if w in ("me", "I") else f"{name}'s")
+                if w == "I" and i + 2 < len(words) and re.fullmatch(r"[a-z]+", words[i + 2]):
+                    out.append(words[i + 1])
+                    verb = words[i + 2]
+                    out.append(verb + ("es" if verb.endswith(("s", "sh", "ch", "x")) else "s"))
+                    i += 3
+                    continue
+            else:
+                out.append({"me": "them", "my": "their", "I": "they"}[w])
+        else:
+            out.append(w)
+        i += 1
+    return "".join(out)
+
+
+def intercession_for(occasion: dict, name: str) -> str:
+    """The occasion's intercession, prayed for a member by name."""
+    return INTENTION.sub(lambda m: m[1] + for_person(m[2], name) + m[3], occasion["intercession"])
+
+
 def main() -> None:
     if len(sys.argv) < 2:
         print(__doc__)

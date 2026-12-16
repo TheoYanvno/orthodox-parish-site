@@ -258,7 +258,7 @@ export default function Members() {
         } else if (reply.command === '/prayer') {
           shared = Boolean(reply.rest);
           added = reply.rest
-            ? [{ by: who, text: `🙏 Prayer request: ${reply.rest}` }, { by: 'leaf', text: `Lord, have mercy.\n\n${intercessionFor(reply.rest)}` }]
+            ? [{ by: who, text: `🙏 Prayer request: ${reply.rest}` }, { by: 'leaf', text: `Lord, have mercy.\n\n${intercessionFor(reply.rest, person.name)}` }]
             : [{ by: 'leaf', text: "Type your request after the command, for example: /prayer for my mother's surgery" }];
         } else if (reply.kind === 'language') {
           window.dispatchEvent(new CustomEvent('set-language', { detail: reply.language }));

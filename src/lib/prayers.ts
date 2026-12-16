@@ -33,4 +33,39 @@ export function pickPrayer(request: string): Occasion | null {
   return best;
 }
 
+const INTENTION = /(Receive this intention before You: )(.*?)(\. Grant)/;
+
+/**
+ * Rewords a first-person intention for someone else, the same as tools/prayers.py: the first mention
+ * becomes their name ("sustain me" -> "sustain Maria", "my tongue" -> "Maria's tongue"), later ones
+ * "they", "them" and "their".
+ */
+export function forPerson(intention: string, name: string): string {
+  const words = intention.split(/(\W+)/);
+  const out: string[] = [];
+  let named = false;
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i];
+    if (!['me', 'my', 'I', 'myself'].includes(w)) {
+      out.push(w);
+    } else if (w === 'myself') {
+      out.push('themselves');
+    } else if (!named) {
+      named = true;
+      out.push(w === 'my' ? `${name}'s` : name);
+      if (w === 'I' && i + 2 < words.length && /^[a-z]+$/.test(words[i + 2])) {
+        const verb = words[i + 2];
+        out.push(words[i + 1], verb + (/(s|sh|ch|x)$/.test(verb) ? 'es' : 's'));
+        i += 2;
+      }
+    } else {
+      out.push({ me: 'them', my: 'their', I: 'they' }[w]);
+    }
+  }
+  return out.join('');
+}
+
+/** The occasion's intercession, prayed for a member by name. */
+export const intercessionFor = (o: Occasion, name: string) => o.intercession.replace(INTENTION, (_, a, b, c) => a + forPerson(b, name) + c);
+
 export const categoryOf = (o: Occasion) => data.categories.find((c) => c.id === o.category);
