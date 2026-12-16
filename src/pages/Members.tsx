@@ -5,6 +5,7 @@ import { access, ageOn } from '../lib/access';
 import { checkMessage } from '../lib/moderation';
 import { askLeaf } from '../lib/leaf';
 import { savedLanguage } from '../lib/language';
+import { dailyPost, prayerForRequest, reminders } from '../lib/daily';
 import { badgesEarned, memberFor, membershipYear, badge } from '../lib/membership';
 import { formatDate } from '../lib/church';
 import { checkChild } from '../lib/accounts';
@@ -183,6 +184,7 @@ export default function Members() {
   const [reports, setReports] = useState([]);
   const [greeted, setGreeted] = useState({});
   const [privateRequests, setPrivateRequests] = useState([]);
+  const [dailyDone, setDailyDone] = useState({});
 
   const person = people.find((p) => p.id === who) || SAMPLE[0];
   const age = ageOn(person.birthdate);
@@ -195,14 +197,33 @@ export default function Members() {
     saveAccounts(next);
   };
 
-  // Leaf welcomes each person the first time they open a room they can post in.
+  // Once a day in each room, Leaf posts the day's prayer and saint, and reminders of services and feasts coming up.
+  useEffect(() => {
+    const now = new Date();
+    const key = `${room}-${now.toDateString()}`;
+    if (can === 'none' || dailyDone[key]) return;
+    setDailyDone((d) => ({ ...d, [key]: true }));
+    const posts = [dailyPost(now), ...reminders(now)].map((text) => ({ by: 'leaf', text }));
+    setMsgs((m) => ({ ...m, [room]: [...m[room], ...posts] }));
+  }, [room, can]);
+
+  // Leaf introduces each new member to the room the first time they open it, and welcomes others back.
   useEffect(() => {
     const key = `${who}-${room}`;
     if (can !== 'post' || greeted[key]) return;
     setGreeted((g) => ({ ...g, [key]: true }));
-    const first = person.posts.length === 0 ? ' Share your first message to earn your Mustard Seed badge 🌱.' : '';
-    setMsgs((m) => ({ ...m, [room]: [...m[room], { by: 'leaf', text: `Welcome, ${person.name} from ${person.home}! I'm Leaf. I help keep this room kind and Christ-centered. Type /help to see what I can do.${first}` }] }));
+    const title = person.title ? `, ${person.title},` : '';
+    const text = person.posts.length === 0
+      ? `🌿 Please welcome our new member, **${person.name}**${title} from ${person.home}! ${person.name}, I'm Leaf. I help keep this room kind and Christ-centered. Say hello and share your first message to earn your Mustard Seed badge 🌱. Type /help to see what I can do.`
+      : `Welcome back, ${person.name}${title} from ${person.home}! Type /help to see what I can do.`;
+    setMsgs((m) => ({ ...m, [room]: [...m[room], { by: 'leaf', text }] }));
   }, [who, room, can]);
+
+  // Leaf shares a prayer request with the room without the person's name, and offers a prayer with it.
+  const anonymousPost = (request: string) => ({ by: 'leaf', text: `🙏 **A member asks for your prayers:** ${request}\n\n${prayerForRequest}` });
+  const shareAnonymously = (request: string, inRoom = room) => {
+    setMsgs((m) => ({ ...m, [inRoom]: [...m[inRoom], anonymousPost(request)] }));
+  };
 
   const send = (e) => {
     e.preventDefault();
@@ -214,7 +235,7 @@ export default function Members() {
       let added;
       let shared = false;
       if (text.startsWith('/')) {
-        // Commands: /help, /resources, /study, /rules, /new, /report, /prayer
+        // Commands: /help, /resources, /study, /rules, /new, /report, /prayer, /anonymous, /private, /language
         const reply = askLeaf(text);
         if (reply.command === '/report') {
           const last = [...msgs[room]].reverse().find((m) => m.by !== 'leaf' && m.by !== who);
@@ -224,10 +245,12 @@ export default function Members() {
           // Private requests never appear in the room: only the clergy see them, and only the sender sees Leaf's reply.
           if (reply.rest) setPrivateRequests([{ who: person.name, home: person.home, text: reply.rest }, ...privateRequests]);
           added = [{ by: 'leaf', only: who, text: reply.rest ? reply.text : "Type your request after the command, for example: /private for my father, who is in the hospital" }];
+        } else if (reply.command === '/anonymous') {
+          added = reply.rest ? [anonymousPost(reply.rest), { by: 'leaf', only: who, text: reply.text }] : [{ by: 'leaf', only: who, text: 'Type your request after the command, for example: /anonymous for my brother, who is looking for work' }];
         } else if (reply.command === '/prayer') {
           shared = Boolean(reply.rest);
           added = reply.rest
-            ? [{ by: who, text: `🙏 Prayer request: ${reply.rest}` }, { by: 'leaf', text: reply.text }]
+            ? [{ by: who, text: `🙏 Prayer request: ${reply.rest}` }, { by: 'leaf', text: `Lord, have mercy. Let us pray:\n\n${prayerForRequest}` }]
             : [{ by: 'leaf', text: "Type your request after the command, for example: /prayer for my mother's surgery" }];
         } else if (reply.kind === 'language') {
           window.dispatchEvent(new CustomEvent('set-language', { detail: reply.language }));
@@ -403,13 +426,26 @@ export default function Members() {
           <li><strong>Adults {parish.chat.adultMinAge}+ only</strong> in {parish.chat.networkName}, the network chat; <strong>{parish.chat.youth.minAge} to {parish.chat.youth.maxAge} only</strong> in the {parish.chat.youth.name}, where no adult can post.</li>
           <li><strong>Youth leaders</strong> appointed by the priest and screened under the diocese's safe-environment policy can read the {parish.chat.youth.name} and remove messages.</li>
           <li><strong>People the parish chooses</strong> review every report.</li>
-          <li><strong>Ask Leaf:</strong> start a message with "@Leaf" to ask about service times, directions, fasting and more. Leaf also welcomes new members.</li>
-          <li><strong>Commands:</strong> /help, /resources, /study, /rules, /new, /report (flag the last message for a moderator), /prayer (share a prayer request with the room) and /private (send a prayer request to the clergy only).</li>
+          <li><strong>Ask Leaf:</strong> start a message with "@Leaf" to ask about service times, directions, fasting and more. Leaf also introduces new members, posts a prayer and the saint of the day each morning, and reminds the room of services and feasts coming up.</li>
+          <li><strong>Commands:</strong> /help, /resources, /study, /rules, /new, /report (flag the last message for a moderator), /prayer (share a prayer request with the room), /anonymous (Leaf shares your prayer request without your name, with a prayer), /private (send a prayer request to the clergy only) and /language (show the site in another language).</li>
         </ul>
         {privateRequests.length > 0 && (
           <>
             <h3>Private prayer requests (seen only by the clergy)</h3>
-            <ul className="list">{privateRequests.map((r, i) => <li key={i}>{r.who} ({r.home}): {r.text}</li>)}</ul>
+            <ul className="list">
+              {privateRequests.map((r, i) => (
+                <li key={i}>
+                  {r.who} ({r.home}): {r.text}{' '}
+                  {r.shared ? <span className="small">· shared in the room without the name</span> : (
+                    <button type="button" className="btn outline-dark small-btn" onClick={() => {
+                      shareAnonymously(r.text, 'network');
+                      setPrivateRequests(privateRequests.map((x, j) => (j === i ? { ...x, shared: true } : x)));
+                    }}>Have Leaf share it without the name</button>
+                  )}
+                </li>
+              ))}
+            </ul>
+            <p className="small">With the person's blessing, the clergy can have Leaf share a request in {parish.chat.networkName} without the name, followed by a prayer.</p>
           </>
         )}
         {reports.length > 0 && (

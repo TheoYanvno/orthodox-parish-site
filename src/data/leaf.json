@@ -425,6 +425,11 @@
    "answer": "Your prayer request has been shared. Lord, have mercy."
   },
   {
+   "command": "/anonymous",
+   "about": "Ask Leaf to share a prayer request with the room without your name",
+   "answer": "I shared your prayer request with the room without your name, and offered a prayer with it. Lord, have mercy."
+  },
+  {
    "command": "/private",
    "about": "Send a prayer request privately to the clergy only",
    "answer": "Your prayer request was sent privately to the clergy. No one else can see it. Lord, have mercy."
@@ -437,5 +442,36 @@
   "Is there a livestream?",
   "What should I expect?",
   "Is it a fast day?"
- ]
+ ],
+ "prayers": [
+  {
+   "name": "The Trisagion",
+   "text": "Holy God, Holy Mighty, Holy Immortal, have mercy on us. (Three times)"
+  },
+  {
+   "name": "Prayer to the Holy Spirit",
+   "text": "O Heavenly King, the Comforter, the Spirit of Truth, who art everywhere present and fillest all things, Treasury of blessings and Giver of life: come and abide in us, and cleanse us from every impurity, and save our souls, O Good One."
+  },
+  {
+   "name": "The Jesus Prayer",
+   "text": "Lord Jesus Christ, Son of God, have mercy on me, a sinner."
+  },
+  {
+   "name": "A morning prayer",
+   "text": "O Lord, grant me to greet the coming day in peace. Help me in all things to rely upon Thy holy will. Teach me to treat all people with firmness and love, without embittering or embarrassing anyone."
+  },
+  {
+   "name": "Before meals",
+   "text": "The eyes of all look to Thee, O Lord, and Thou givest them their food in due season. Thou openest Thy hand and fillest every living thing with good pleasure. (Psalm 144)"
+  },
+  {
+   "name": "Hymn to the Theotokos",
+   "text": "It is truly meet to bless thee, O Theotokos, ever-blessed and most pure, and the Mother of our God. More honorable than the Cherubim, and more glorious beyond compare than the Seraphim, without defilement thou gavest birth to God the Word. True Theotokos, we magnify thee."
+  },
+  {
+   "name": "The Song of Simeon",
+   "text": "Lord, now lettest Thou Thy servant depart in peace, according to Thy word; for mine eyes have seen Thy salvation, which Thou hast prepared before the face of all people: a light to enlighten the Gentiles, and the glory of Thy people Israel."
+  }
+ ],
+ "prayerForRequest": "O Lord our God, look down with mercy on Thy servants and on this need. Grant them healing, comfort and peace, and do with them according to Thy great mercy, for Thou art good and lovest mankind. Amen."
 }

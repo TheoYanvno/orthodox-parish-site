@@ -201,6 +201,8 @@ COMMANDS = [
      "answer": "Thank you. I've flagged the last message for a moderator to review."},
     {"command": "/prayer", "about": "Share a prayer request with the room, e.g. /prayer for my mother's surgery",
      "answer": "Your prayer request has been shared. Lord, have mercy."},
+    {"command": "/anonymous", "about": "Ask Leaf to share a prayer request with the room without your name",
+     "answer": "I shared your prayer request with the room without your name, and offered a prayer with it. Lord, have mercy."},
     {"command": "/private", "about": "Send a prayer request privately to the clergy only",
      "answer": "Your prayer request was sent privately to the clergy. No one else can see it. Lord, have mercy."},
 ]
@@ -237,12 +239,39 @@ def best_topic(question: str, topics: list[dict] = TOPICS) -> str | None:
     return best
 
 
+# Short traditional prayers Leaf shares in the chat rooms, one each day in turn.
+PRAYERS = [
+    {"name": "The Trisagion", "text": "Holy God, Holy Mighty, Holy Immortal, have mercy on us. (Three times)"},
+    {"name": "Prayer to the Holy Spirit", "text": "O Heavenly King, the Comforter, the Spirit of Truth, who art everywhere present and "
+                                                  "fillest all things, Treasury of blessings and Giver of life: come and abide in us, and "
+                                                  "cleanse us from every impurity, and save our souls, O Good One."},
+    {"name": "The Jesus Prayer", "text": "Lord Jesus Christ, Son of God, have mercy on me, a sinner."},
+    {"name": "A morning prayer", "text": "O Lord, grant me to greet the coming day in peace. Help me in all things to rely upon "
+                                         "Thy holy will. Teach me to treat all people with firmness and love, without embittering "
+                                         "or embarrassing anyone."},
+    {"name": "Before meals", "text": "The eyes of all look to Thee, O Lord, and Thou givest them their food in due season. "
+                                     "Thou openest Thy hand and fillest every living thing with good pleasure. (Psalm 144)"},
+    {"name": "Hymn to the Theotokos", "text": "It is truly meet to bless thee, O Theotokos, ever-blessed and most pure, and the "
+                                              "Mother of our God. More honorable than the Cherubim, and more glorious beyond compare "
+                                              "than the Seraphim, without defilement thou gavest birth to God the Word. True "
+                                              "Theotokos, we magnify thee."},
+    {"name": "The Song of Simeon", "text": "Lord, now lettest Thou Thy servant depart in peace, according to Thy word; for mine "
+                                           "eyes have seen Thy salvation, which Thou hast prepared before the face of all people: "
+                                           "a light to enlighten the Gentiles, and the glory of Thy people Israel."},
+]
+
+# The prayer Leaf offers when it shares someone's prayer request.
+PRAYER_FOR_REQUEST = ("O Lord our God, look down with mercy on Thy servants and on this need. Grant them healing, comfort "
+                      "and peace, and do with them according to Thy great mercy, for Thou art good and lovest mankind. Amen.")
+
+
 def main() -> None:
     if len(sys.argv) > 1:
         print(best_topic(" ".join(sys.argv[1:])) or "fallback")
         return
     OUT.write_text(json.dumps({"name": "Leaf", "topics": TOPICS, "commands": COMMANDS, "fallback": FALLBACK,
-                               "suggestions": SUGGESTIONS},
+                               "suggestions": SUGGESTIONS, "prayers": PRAYERS,
+                               "prayerForRequest": PRAYER_FOR_REQUEST},
                               indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(f"Wrote src/data/leaf.json ({len(TOPICS)} topics)")
 
