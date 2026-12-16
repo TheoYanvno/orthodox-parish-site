@@ -76,11 +76,6 @@
    "name": "Fellowship",
    "text": "Coffee hour every Sunday, a parish picnic each spring and a feast-day meal for the patronal feast.",
    "image": "feeding"
-  },
-  {
-   "name": "Outreach",
-   "text": "A food pantry on the first Saturday of the month and visits to shut-ins and the hospital.",
-   "image": "last-supper"
   }
  ],
  "nearby": [
@@ -126,5 +121,29 @@
   "members": true,
   "tickets": true
  },
- "readingsUrl": ""
+ "readingsUrl": "",
+ "volunteer": [
+  {
+   "name": "FOCUS North America",
+   "what": "Pan-Orthodox service to people in need: community meals, job training and help for families.",
+   "where": "Chapters across the country",
+   "url": "https://focusnorthamerica.org",
+   "sample": false
+  },
+  {
+   "name": "International Orthodox Christian Charities (IOCC)",
+   "what": "Disaster relief and help for the poor, supported by Orthodox parishes; volunteers pack hygiene kits and help after storms.",
+   "where": "Nationwide and online",
+   "url": "https://iocc.org",
+   "sample": false
+  },
+  {
+   "name": "Saturday food pantry (sample)",
+   "what": "Sort and hand out groceries with a local food pantry.",
+   "where": "Orlando",
+   "when": "First Saturday of the month, 9 AM",
+   "url": "",
+   "sample": true
+  }
+ ]
 }

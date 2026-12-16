@@ -41,6 +41,12 @@ def check() -> list[str]:
         if not isinstance(parish.get("features", {}).get(key), bool):
             problems.append(f"parish.json 'features' needs \"{key}\": true or false")
 
+    for i, v in enumerate(parish.get("volunteer", [])):
+        if not v.get("name") or not v.get("what"):
+            problems.append(f"volunteer {i + 1}: needs a 'name' and 'what'")
+        if v.get("url") and not str(v["url"]).startswith("https://"):
+            problems.append(f"volunteer {i + 1}: 'url' should start with https://")
+
     titles = parish.get("chat", {}).get("titles", [])
     if not all(isinstance(t, str) and 0 < len(t) <= 24 for t in titles):
         problems.append("parish.json chat 'titles' must be short names such as \"Priest\" or \"Youth leader\"")

@@ -6,6 +6,7 @@ import { checkMessage } from '../lib/moderation.js';
 import { askLeaf } from '../lib/leaf.js';
 import { badgesEarned, memberFor, membershipYear, badge } from '../lib/membership.js';
 import { formatDate } from '../lib/church.js';
+import { checkChild } from '../lib/accounts.js';
 import { LeafAvatar, LeafText } from '../Leaf.jsx';
 
 const d = (iso) => { const [y, m, dd] = iso.split('-').map(Number); return new Date(y, m - 1, dd); };
@@ -50,7 +51,7 @@ const saveAccounts = (list) => { try { localStorage.setItem(STORE, JSON.stringif
 
 const ROOMS = [
   { id: 'network', name: `${parish.chat.networkName} (${parish.chat.adultMinAge}+)`, who: `Adults ${parish.chat.adultMinAge} and older from every parish in the network.` },
-  { id: 'youth', name: `${parish.chat.youth.name} (${parish.chat.youth.minAge}–${parish.chat.youth.maxAge})`, who: `Members ${parish.chat.youth.minAge} to ${parish.chat.youth.maxAge} only, with a parent's consent. No one ${parish.chat.adultMinAge} or older can join.` },
+  { id: 'youth', name: `${parish.chat.youth.name} (${parish.chat.youth.minAge}–${parish.chat.youth.maxAge})`, who: `Members ${parish.chat.youth.minAge} to ${parish.chat.youth.maxAge} only; a parent sets up each account. No one ${parish.chat.adultMinAge} or older can join.` },
 ];
 
 const START = {
@@ -85,16 +86,15 @@ function CreateAccount({ onCreate }) {
 
   const submit = (e) => {
     e.preventDefault();
-    if (age === null || age < parish.chat.youth.minAge) {
-      setError(`Accounts are for members ${parish.chat.youth.minAge} and older. Younger children can take part in church school with their parents.`);
+    if (age === null || age < parish.chat.adultMinAge) {
+      setError(`You must be ${parish.chat.adultMinAge} or older to create an account. Members ${parish.chat.youth.minAge} to ${parish.chat.youth.maxAge}: ask a parent to sign in and add you from their account.`);
       return;
     }
     if (!checkMessage(form.name).allowed) { setError('Please choose a different name.'); return; }
-    if (minor && (!form.parentEmail || !form.consent)) { setError("Members under 18 need a parent's or guardian's email and consent."); return; }
     if (!form.rules) { setError('Please agree to the community guidelines.'); return; }
     onCreate({
       id: `new-${Date.now()}`, name: form.name.trim(), email: form.email, home: form.home, avatar: form.avatar, birthdate: new Date(`${form.birthdate}T12:00`),
-      approved: false, parentConsent: minor ? form.consent : undefined, since: new Date(), posts: [],
+      approved: false, since: new Date(), posts: [],
     });
   };
 
@@ -116,17 +116,55 @@ function CreateAccount({ onCreate }) {
           </label>
         ))}
       </fieldset>
-      {minor && age >= parish.chat.youth.minAge && (
-        <fieldset className="minor">
-          <legend>Because you are under {parish.chat.adultMinAge}</legend>
-          <label>Parent's or guardian's email<input type="email" value={form.parentEmail} onChange={set('parentEmail')} /></label>
-          <label className="check"><input type="checkbox" checked={form.consent} onChange={set('consent')} /> My parent or guardian agrees that I may join the {parish.chat.youth.name}.</label>
-        </fieldset>
-      )}
+      {minor && <p className="notice">Members under {parish.chat.adultMinAge} don't sign up here. A parent or guardian signs in with their own account and adds a youth account with a username and password.</p>}
       <label className="check"><input type="checkbox" checked={form.rules} onChange={set('rules')} /> I agree to the community guidelines (type /rules in the chat to read them).</label>
       {error && <p className="notice warn">{error}</p>}
       <button className="btn gold" type="submit">Create account</button>
       <p className="small">Demo: the account stays in this browser only. On a real site, your home parish approves it and confirms your age, and nothing is shared outside the network.</p>
+    </form>
+  );
+}
+
+function AddChild({ parent, taken, onAdd }) {
+  const [f, setF] = useState({ name: '', username: '', password: '', confirm: '', birthdate: '', avatar: 'tree-4', agree: false });
+  const [problems, setProblems] = useState([]);
+  const set = (k) => (e) => setF({ ...f, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value });
+  const submit = (e) => {
+    e.preventDefault();
+    const birthdate = f.birthdate ? new Date(`${f.birthdate}T12:00`) : null;
+    const p = checkChild({ ...f, birthdate }, new Date(), taken, parish.chat.youth.minAge, parish.chat.youth.maxAge);
+    if (!f.name.trim()) p.unshift("Add the child's first name.");
+    else if (!checkMessage(f.name).allowed || !checkMessage(f.username).allowed) p.unshift('Please choose a different name.');
+    if (!f.agree) p.push('Please confirm you are the parent or guardian.');
+    setProblems(p);
+    if (p.length) return;
+    onAdd({
+      id: `child-${Date.now()}`, name: f.name.trim(), username: f.username.trim().toLowerCase(), birthdate, avatar: f.avatar,
+      home: parent.home, parentId: parent.id, parentConsent: true, approved: false, since: new Date(), posts: [],
+    });
+    setF({ name: '', username: '', password: '', confirm: '', birthdate: '', avatar: 'tree-4', agree: false });
+  };
+  return (
+    <form className="stack-form add-child" onSubmit={submit}>
+      <h3>Add a youth account ({parish.chat.youth.minAge}–{parish.chat.youth.maxAge})</h3>
+      <label>Child's first name<input value={f.name} onChange={set('name')} maxLength={30} /></label>
+      <label>Date of birth<input type="date" value={f.birthdate} onChange={set('birthdate')} /></label>
+      <label>Username for your child<input value={f.username} onChange={set('username')} autoComplete="off" placeholder="e.g. theo_d" /></label>
+      <label>Password<input type="password" value={f.password} onChange={set('password')} autoComplete="new-password" /></label>
+      <label>Type the password again<input type="password" value={f.confirm} onChange={set('confirm')} autoComplete="new-password" /></label>
+      <fieldset className="avatars">
+        <legend>Profile picture</legend>
+        {AVATARS.map(([id, label]) => (
+          <label key={id} className={f.avatar === id ? 'on' : ''} title={label}>
+            <input type="radio" name="child-avatar" value={id} checked={f.avatar === id} onChange={set('avatar')} />
+            <Avatar id={id} size={48} /><span className="sr-only">{label}</span>
+          </label>
+        ))}
+      </fieldset>
+      <label className="check"><input type="checkbox" checked={f.agree} onChange={set('agree')} /> I am this child's parent or guardian, I agree to the community guidelines for them, and I consent to them joining {parish.chat.youth.name}.</label>
+      {problems.length > 0 && <ul className="notice warn">{problems.map((p) => <li key={p}>{p}</li>)}</ul>}
+      <button className="btn gold" type="submit">Create youth account</button>
+      <p className="small">Your child signs in with this username and password. The account is linked to yours, and {parent.home} approves it before your child can chat. Demo: the password is not saved anywhere; on a real site only a scrambled (hashed) copy is kept.</p>
     </form>
   );
 }
@@ -250,7 +288,7 @@ export default function Members() {
             <div className="switch" role="group" aria-label="Demo account">
               {people.map((p) => (
                 <button key={p.id} type="button" className={who === p.id ? 'on' : ''} onClick={() => { setWho(p.id); setVerdict(null); }}>
-                  {p.name}{p.title ? ` (${p.title.toLowerCase()})` : ''}{p.id.startsWith('new-') ? ' (yours)' : ''}
+                  {p.name}{p.title ? ` (${p.title.toLowerCase()})` : ''}{p.id.startsWith('new-') ? ' (yours)' : ''}{p.username ? ` (@${p.username})` : ''}
                 </button>
               ))}
             </div>
@@ -264,9 +302,21 @@ export default function Members() {
                 <Badges person={person} />
                 </div>
               </div>
+              {person.approved && age >= parish.chat.adultMinAge && !person.youthLeader && (
+                <div className="family">
+                  <h3>Your family</h3>
+                  {people.filter((c) => c.parentId === person.id).length === 0 && <p className="small">No youth accounts yet.</p>}
+                  <ul className="list">
+                    {people.filter((c) => c.parentId === person.id).map((c) => (
+                      <li key={c.id}>{c.name} (age {ageOn(c.birthdate)}) · username <strong>{c.username}</strong> · {c.approved ? 'approved' : 'waiting for the parish to approve'}</li>
+                    ))}
+                  </ul>
+                  <AddChild parent={person} taken={new Set(people.map((p) => p.username).filter(Boolean))} onAdd={(child) => { const next = [...accounts, child]; setAccounts(next); saveAccounts(next); }} />
+                </div>
+              )}
               {!person.approved && (
                 <div className="notice">
-                  Waiting for {person.home} to approve this account{age < parish.chat.adultMinAge ? ' and confirm your parent\'s consent' : ''}.
+                  Waiting for {person.home} to approve this account.
                   <button className="btn outline-dark" type="button" onClick={() => update(person.id, { approved: true })}>Approve as the parish office (demo)</button>
                 </div>
               )}
@@ -333,7 +383,7 @@ export default function Members() {
         <h2>How membership works</h2>
         <ul className="list">
           <li><strong>One account for the whole network:</strong> create it once, choose your home parish, and sign in on any parish's site.</li>
-          <li><strong>Approved by your parish:</strong> your home parish approves each account and confirms the member's age. Members {parish.chat.youth.minAge} to {parish.chat.adultMinAge - 1} need a parent's or guardian's consent; accounts are not available under {parish.chat.youth.minAge}.</li>
+          <li><strong>Approved by your parish:</strong> your home parish approves each account and confirms the member's age. Youth accounts ({parish.chat.youth.minAge} to {parish.chat.youth.maxAge}) are created by a parent or guardian from their own account, with a username and password for the child, and are linked to the parent's account. Teens can't sign themselves up, and there are no accounts under {parish.chat.youth.minAge}.</li>
           <li><strong>Titles:</strong> clergy and parish roles show beside the name in the chat ({parish.chat.titles.join(', ')}). Only the parish office can give a title, so no one can pose as a priest or bishop.</li>
           <li><strong>Membership and badges:</strong> your profile and your name in the chat show how long you have been a member. Each year you share in the chat earns that year's badge, from 🌱 Mustard Seed in year one to 🌳 Oak of Mamre in year ten.</li>
         </ul>

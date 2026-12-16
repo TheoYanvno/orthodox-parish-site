@@ -11,7 +11,7 @@ export default function ParishLife() {
       <div className="tiles">
         {[['people', 'Ministries', 'Serve and grow with the parish', '#ministries'], ['book', 'Church School', 'Faith formation for all ages', '#ministries'],
           ['music', 'Choir', 'Lift your voice in worship', '#ministries'], ['cup', 'Fellowship', 'Meals, coffee hour and community', '#ministries'],
-          ['star', 'Events and Feasts', 'Feast days and parish events', '#/services'], ['news', 'Weekly Bulletin', 'News, schedules and updates', '#bulletin']]
+          ['hand', 'Serve', 'Volunteer and help those in need', '#serve'], ['news', 'Weekly Bulletin', 'News, schedules and updates', '#bulletin']]
           .map(([icon, title, text, href]) => (
             <a key={title} className="tile" href={href.startsWith('#/') ? href : undefined} onClick={href.startsWith('#/') ? undefined : (e) => { e.preventDefault(); document.getElementById(href.slice(1))?.scrollIntoView({ behavior: 'smooth' }); }} role={href.startsWith('#/') ? undefined : 'button'} tabIndex={0}>
               <Icon name={icon} size={36} /><strong>{title}</strong><span>{text}</span>
@@ -31,6 +31,25 @@ export default function ParishLife() {
           </article>
         ))}
       </div>
+      <section className="card" id="serve">
+        <h2><Icon name="hand" /> Serve</h2>
+        {parish.ministries.some((m) => m.outreach) ? (
+          <ul className="list">{parish.ministries.filter((m) => m.outreach).map((m) => <li key={m.name}><strong>{m.name}:</strong> {m.text}</li>)}</ul>
+        ) : (
+          <>
+            <p>"Inasmuch as you did it to one of the least of these My brethren, you did it to Me" (Matthew 25:40). Until the parish starts an outreach ministry of its own, here are groups nearby that serve in the spirit of the faith.</p>
+            <ul className="volunteer">
+              {(parish.volunteer || []).map((v) => (
+                <li key={v.name}>
+                  <strong>{v.url ? <a href={v.url} target="_blank" rel="noopener">{v.name}</a> : v.name}</strong>
+                  <p>{v.what}</p>
+                  <p className="small">{[v.where, v.when].filter(Boolean).join(' · ')}</p>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </section>
       <div className="grid-2">
         <section className="card">
           <h2><Icon name="book" /> Resources</h2>

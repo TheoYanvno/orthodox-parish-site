@@ -426,3 +426,13 @@ a.live-card:not(.on) { background: linear-gradient(160deg, var(--wine), var(--wi
   .head-icon img { height: 150px; }
   .patron { grid-template-columns: 1fr; }
 }
+
+.family { border-top: 1px solid var(--line); padding-top: 1rem; }
+.add-child { background: #fff8ea; border: 1px solid var(--line); border-radius: 10px; padding: 1rem; margin-top: .6rem; }
+.add-child h3 { margin: 0; color: var(--wine); }
+
+.volunteer { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.volunteer li { border: 1px solid var(--line); border-top: 4px solid var(--gold); border-radius: 10px; padding: .8rem 1rem; background: #fff; }
+.volunteer p { margin: .3rem 0 0; }
+@media (max-width: 720px) { .volunteer { grid-template-columns: 1fr; } }
+#serve { scroll-margin-top: 5rem; }
