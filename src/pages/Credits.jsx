@@ -1,5 +1,6 @@
 import engravings from '../data/engravings.json';
 import saints from '../data/saints.json';
+import icons from '../data/icons.json';
 import PageHead from './PageHead.jsx';
 
 export default function Credits() {
@@ -10,6 +11,15 @@ export default function Credits() {
         <h2>Engravings</h2>
         <p>Bible engravings by Gustave Doré from <em>La Grande Bible de Tours</em> (1866), public domain.</p>
         <ul className="list">{Object.values(engravings).map((e) => <li key={e.title}>{e.title} ({e.ref})</li>)}</ul>
+      </section>
+      <section className="card">
+        <h2>Icons</h2>
+        <p>Classic icons, all public domain, from Wikimedia Commons (the same set used in AbrahamsTree).</p>
+        <ul className="list">
+          {Object.values(icons).map((s) => (
+            <li key={s.name}>{s.name}: {s.artist}{s.date ? `, ${s.date}` : ''}, {s.license}. {s.source && <a className="link" href={s.source} target="_blank" rel="noopener">Source</a>}</li>
+          ))}
+        </ul>
       </section>
       <section className="card">
         <h2>Saints</h2>

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import parish from '../data/parish.json';
 import PageHead from './PageHead.jsx';
+import Icon from '../Icons.jsx';
 import { fullAddress, mapsLink } from '../lib/church.js';
 
 function PrayerRequest() {
@@ -28,16 +29,18 @@ export default function Contact() {
   const [sent, setSent] = useState(false);
   return (
     <>
-      <PageHead title="Contact" lead="We would be glad to hear from you." image="jacobs-dream" />
+      <PageHead title="Contact" lead="We would be glad to hear from you." icon="seraphim" symbol="mail" />
       <div className="grid-2">
-        <section className="card dark">
+        <section className="card">
           <h2>Parish office</h2>
-          <p className="addr">{fullAddress()}</p>
-          <p><a className="link-gold" href={mapsLink()} target="_blank" rel="noopener">Get Directions</a></p>
-          <p>Phone: {parish.phone}<br />Email: {parish.email}</p>
-          <p>Office hours: {parish.officeHours}</p>
+          <ul className="contact-list">
+            <li><Icon name="pin" /><span>{parish.address.street}<br />{parish.address.city}, {parish.address.state} {parish.address.zip}</span></li>
+            <li><Icon name="phone" /><a href={`tel:${parish.phone.replace(/[^0-9+]/g, '')}`}>{parish.phone}</a></li>
+            <li><Icon name="mail" /><a href={`mailto:${parish.email}`}>{parish.email}</a></li>
+            <li><Icon name="clock" /><span>Office hours<br />{parish.officeHours}</span></li>
+          </ul>
           <p className="small">For a sick call or a death in the family, call the priest at any hour.</p>
-          <p className="small">A problem with this website, or something to update? <a className="link-gold" href="#/support">Submit a ticket</a>.</p>
+          {parish.features?.tickets && <p className="small">A problem with this website, or something to update? <a className="link" href="#/support">Submit a ticket</a>.</p>}
         </section>
         <section className="card">
           <h2>Send a message</h2>
@@ -53,6 +56,11 @@ export default function Contact() {
           )}
         </section>
       </div>
+      <section className="card map-card">
+        <iframe title={`Map to ${parish.name}`} loading="lazy" referrerPolicy="no-referrer-when-downgrade"
+          src={`https://www.google.com/maps?q=${encodeURIComponent(fullAddress())}&output=embed`} />
+        <a className="btn wine" href={mapsLink()} target="_blank" rel="noopener">Get Directions</a>
+      </section>
       <PrayerRequest />
     </>
   );

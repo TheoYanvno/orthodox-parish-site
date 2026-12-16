@@ -51,8 +51,10 @@ export default function Leaf() {
   useEffect(() => { end.current?.scrollIntoView({ block: 'end' }); }, [msgs, open]);
   useEffect(() => {
     const close = () => setOpen(false);
+    const show = () => setOpen(true); // the Search button in the menu opens Leaf
     window.addEventListener('hashchange', close);
-    return () => window.removeEventListener('hashchange', close);
+    window.addEventListener('open-leaf', show);
+    return () => { window.removeEventListener('hashchange', close); window.removeEventListener('open-leaf', show); };
   }, []);
 
   const ask = (q) => {

@@ -15,6 +15,8 @@ import Support from './pages/Support.jsx';
 import Admin from './pages/Admin.jsx';
 import { liveNow } from './lib/church.js';
 import Leaf from './Leaf.jsx';
+import Icon from './Icons.jsx';
+import Resources from './pages/Resources.jsx';
 
 export const TABS = [
   ['home', 'Home', Home],
@@ -26,9 +28,9 @@ export const TABS = [
   ['contact', 'Contact', Contact],
 ];
 
-const EXTRA = { give: Give, nearby: Nearby, members: Members, credits: Credits, support: Support, admin: Admin };
+const EXTRA = { give: Give, nearby: Nearby, members: Members, credits: Credits, support: Support, admin: Admin, resources: Resources };
 
-export const ROUTES = ['home', 'visit', 'services', 'live', 'about', 'life', 'contact', 'give', 'nearby', 'members', 'credits', 'support', 'admin'];
+export const ROUTES = ['home', 'visit', 'services', 'live', 'about', 'life', 'contact', 'give', 'nearby', 'members', 'credits', 'support', 'admin', 'resources'];
 
 // The page to show: from the link's #/name, or from a pre-built page's folder (/visit/) when opened directly.
 const routeFromHash = () => {
@@ -76,7 +78,7 @@ export default function App({ initialRoute }) {
   const live = liveNow();
 
   useEffect(() => {
-    const label = tab ? tab[1] : { give: 'Give', nearby: 'Nearby Parishes', members: 'Members', credits: 'Image credits', support: 'Support', admin: 'Parish office' }[route];
+    const label = tab ? tab[1] : { give: 'Give', nearby: 'Nearby Parishes', members: 'Members', credits: 'Image credits', support: 'Support', admin: 'Parish office', resources: 'Resources' }[route];
     document.title = label && route !== 'home' ? `${label} · ${parish.name}` : parish.name;
   }, [route]);
 
@@ -93,11 +95,16 @@ export default function App({ initialRoute }) {
             <span className="brand-sub">{parish.jurisdiction}</span>
           </span>
         </a>
-        {parish.languages.length > 1 && (
-          <div className="langs" aria-label="Language">
-            {parish.languages.map((l) => <button key={l} type="button">{l}</button>)}
-          </div>
-        )}
+        <div className="top-actions">
+          {parish.languages.length > 1 && (
+            <select className="lang" aria-label="Language" defaultValue={parish.languages[0]}>
+              {parish.languages.map((l) => <option key={l}>{l}</option>)}
+            </select>
+          )}
+          <a className="btn gold" href="#/give"><Icon name="heart" size={16} /> Give</a>
+          <a className="btn outline" href="#/nearby"><Icon name="pin" size={16} /> Nearby Parishes</a>
+          {parish.features?.members && <a className="btn outline" href="#/members"><Icon name="people" size={16} /> Members</a>}
+        </div>
         <button className="menu-btn" type="button" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
           {menuOpen ? 'Close' : 'Menu'}
         </button>
@@ -113,11 +120,14 @@ export default function App({ initialRoute }) {
             </li>
           ))}
         </ul>
-        <div className="actions">
+        <div className="actions mobile-only">
           <a className="btn gold" href="#/give">Give</a>
           <a className="btn outline" href="#/nearby">Nearby Parishes</a>
           {parish.features?.members && <a className="btn outline" href="#/members">Members</a>}
         </div>
+        <button type="button" className="search-btn" onClick={() => window.dispatchEvent(new Event('open-leaf'))} aria-label="Search, or ask Leaf">
+          <Icon name="search" size={20} /> <span>Search</span>
+        </button>
       </nav>
       <main id="main">
         <Page />
@@ -131,7 +141,7 @@ export default function App({ initialRoute }) {
           </div>
           <div>
             <strong>Visit</strong>
-            <p><a href="#/visit">Plan a Visit</a><br /><a href="#/services">Service times</a><br /><a href="#/live">Watch Live</a></p>
+            <p><a href="#/visit">Plan a Visit</a><br /><a href="#/services">Service times</a><br /><a href="#/live">Watch Live</a><br /><a href="#/resources">Resources</a></p>
           </div>
           <div>
             <strong>Connect</strong>

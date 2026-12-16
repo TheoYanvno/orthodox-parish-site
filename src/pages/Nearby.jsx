@@ -6,7 +6,7 @@ export default function Nearby() {
   const live = liveNow();
   return (
     <>
-      <PageHead title="Nearby Parishes" lead="Every parish in the network has its own website. Visit a neighbor, find a service while traveling or see who is live right now." image="sermon-mount" />
+      <PageHead title="Nearby Parishes" lead="Every parish in the network has its own website. Visit a neighbor, find a service while traveling or see who is live right now." icon="nino" symbol="pin" />
       <section className="card">
         <h2>Live now across the network</h2>
         {live ? <p>● {parish.shortName}: {live.name} <a className="link" href="#/live">Watch</a></p> : <p>No parish is streaming right now.</p>}

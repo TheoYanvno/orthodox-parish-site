@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import parish from '../data/parish.json';
+import Icon from '../Icons.jsx';
 import {
   currentFast, fastingOn, formatDate, readingsLink, formatTime, fullAddress, liveNow, mapsLink, nextService, nextStream, saintOfTheWeek, upcomingFeasts,
 } from '../lib/church.js';
@@ -8,7 +9,7 @@ export function BulletinSignup() {
   const [sent, setSent] = useState(false);
   return (
     <section className="card dark">
-      <h2>Get the Parish Bulletin</h2>
+      <h2><Icon name="mail" /> Get the Weekly Bulletin</h2>
       <p>The weekly bulletin, announcements and feast-day reminders by email.</p>
       {sent ? (
         <p className="notice">Demo only: no address was saved. On a parish's real site, this signs you up for the bulletin.</p>
@@ -33,62 +34,57 @@ export default function Home() {
 
   return (
     <>
-      <section className="hero">
-        <div className="hero-text">
-          <h1>Welcome to {parish.shortName}</h1>
-          <p className="tagline">{parish.tagline}</p>
-          <p>An Orthodox Christian parish in {parish.address.city}. Everyone is welcome to come and pray with us.</p>
-          <div className="hero-buttons">
-            <a className="btn gold" href="#/visit">Plan a Visit</a>
-            <a className="btn light" href="#/services">Service Times</a>
+      <div className="hero-grid">
+        <section className="hero">
+          <figure className="hero-icon">
+            <img src="img/icons/gregory-palamas.webp" alt="Icon of St. Gregory Palamas, 15th century" width="300" height="394" />
+          </figure>
+          <div className="hero-text">
+            <h1>{parish.name}</h1>
+            <p className="hero-sub">{parish.jurisdiction}</p>
+            <p className="tagline">{parish.tagline}</p>
+            <p>An Orthodox Christian parish in {parish.address.city}. Everyone is welcome to come and pray with us.</p>
+            <div className="hero-buttons">
+              <a className="btn gold" href="#/visit">Plan a Visit</a>
+              <a className="btn light" href="#/about">Our Faith</a>
+            </div>
           </div>
-        </div>
-        <figure className="hero-art">
-          <img src="img/transfiguration.jpg" alt="The Transfiguration, engraving by Gustave Doré" width="520" height="702" />
-          <figcaption>The Transfiguration · Gustave Doré</figcaption>
-        </figure>
-      </section>
-
-      <div className="grid-3">
-        <section className="card dark">
-          <h2>Next Service</h2>
-          {next && (
-            <>
-              <p className="big">{next.name}</p>
-              <p className="when">{formatDate(next.start)} at {formatTime(next.time)}</p>
-              {next.note && <p className="small">{next.note}</p>}
-            </>
-          )}
-          <p className="addr">{fullAddress()}</p>
-          <a className="link-gold" href={mapsLink()} target="_blank" rel="noopener">Get Directions</a>
         </section>
 
-        <section className={`card live-card ${live ? 'on' : ''}`}>
-          {live ? (
-            <>
-              <span className="live-badge">● LIVE NOW</span>
-              <p className="big">{live.name}</p>
-              <a className="btn gold" href="#/live">Watch now</a>
-            </>
-          ) : (
-            <>
-              <span className="live-badge off">Livestream</span>
-              {stream && <p className="big">{stream.name}</p>}
-              {stream && <p className="when">{formatDate(stream.start)} at {formatTime(stream.time)}</p>}
-              <a className="btn outline-dark" href="#/live">Watch Live page</a>
-            </>
-          )}
-        </section>
+        <aside className="hero-side">
+          <a className={`live-card ${live ? 'on' : ''}`} href="#/live">
+            <span className="live-badge"><Icon name="play" size={16} /> {live ? 'LIVE NOW' : 'LIVESTREAM'}</span>
+            <span className="live-name">{live ? live.name : stream ? `${stream.name}, ${formatDate(stream.start, { weekday: 'long' })} at ${formatTime(stream.time)}` : 'Watch our services'}</span>
+          </a>
+          <section className="card next">
+            <h2><Icon name="calendar" /> Next Service</h2>
+            {next && (
+              <>
+                <p className="big">{next.name}</p>
+                <p className="when">{formatDate(next.start)} at {formatTime(next.time)}</p>
+                {next.note && <p className="small">{next.note}</p>}
+              </>
+            )}
+            <p className="addr"><Icon name="pin" size={18} /> <span>{parish.address.street}<br />{parish.address.city}, {parish.address.state} {parish.address.zip}</span></p>
+            <div className="two-btns">
+              <a className="btn wine" href={mapsLink()} target="_blank" rel="noopener">Get Directions</a>
+              <a className="btn outline-dark" href="#/services">All Services</a>
+            </div>
+          </section>
+        </aside>
+      </div>
 
+      <div className="grid-2">
         <section className="card">
-          <h2>This Week</h2>
+          <h2><Icon name="news" /> This Week's Announcements</h2>
           <ul className="list">
             {fast && <li><strong>{fast.name}</strong> through {formatDate(fast.endDate, { month: 'long', day: 'numeric' })}</li>}
             {feasts[0] && <li>Next Great Feast: <strong>{feasts[0].name}</strong>, {formatDate(feasts[0].day)}</li>}
             {parish.announcements.slice(0, 3).map((a) => <li key={a}>{a}</li>)}
           </ul>
-          <a className="link" href="#/life">All announcements →</a>
+          <a className="link" href="#/life">View all announcements →</a>
         </section>
+        <BulletinSignup />
       </div>
 
       <section className="card today">
@@ -100,7 +96,7 @@ export default function Home() {
         <a className="btn outline-dark" href={readingsLink()} target="_blank" rel="noopener">Today's readings and saints</a>
       </section>
 
-      <div className="grid-2">
+      <div>
         {saint && (
           <section className="card saint">
             <img src={`img/saints/${saint.id}.webp`} alt={`${saint.name}, by ${saint.artist}`} loading="lazy" />
@@ -112,7 +108,6 @@ export default function Home() {
             </div>
           </section>
         )}
-        <BulletinSignup />
       </div>
 
       <section className="quick">
@@ -121,8 +116,8 @@ export default function Home() {
           ['#/services', 'Church Calendar', 'Feasts and fasting seasons'],
           ['#/about', 'Our Faith', 'What is Orthodoxy?'],
           ['#/life', 'Get Involved', 'Ministries, choir and church school'],
-        ].map(([href, title, text]) => (
-          <a key={title} href={href} className="quick-link"><strong>{title}</strong><span>{text}</span></a>
+        ].map(([href, title, text], i) => (
+          <a key={title} href={href} className="quick-link"><Icon name={['chalice', 'calendar', 'book', 'people'][i]} size={34} /><strong>{title}</strong><span>{text}</span></a>
         ))}
       </section>
     </>

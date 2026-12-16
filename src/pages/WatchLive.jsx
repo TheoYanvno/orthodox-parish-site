@@ -11,7 +11,7 @@ export default function WatchLive() {
 
   return (
     <>
-      <PageHead title="Watch Live" lead="Pray with us from home, from the hospital or from wherever you are." image="apostles-preach" />
+      <PageHead title="Watch Live" lead="Pray with us from home, from the hospital or from wherever you are." icon="ephrem" symbol="play" />
       <section className="card">
         {live ? <p className="live-badge">● LIVE NOW: {live.name}</p> : stream && (
           <p className="eyebrow">Next livestream: {stream.name}, {formatDate(stream.start)} at {formatTime(stream.time)}</p>
@@ -27,7 +27,7 @@ export default function WatchLive() {
           </div>
         ) : (
           <div className="video placeholder">
-            <img src="img/apostles-preach.jpg" alt="" />
+            <img src="img/icons/ephrem.webp" alt="" />
             <div>
               <p className="big">The livestream plays here</p>
               <p>On a parish's real site, the service from its YouTube channel appears in this space whenever it goes live, with no YouTube account needed to watch.</p>
@@ -43,7 +43,12 @@ export default function WatchLive() {
             // The most recent past Sunday (0) or Saturday (6), going back `extra` more days.
             const d = new Date();
             d.setDate(d.getDate() - (((d.getDay() - weekday + 7) % 7) || 7) - extra);
-            return <li key={i}><span className="play" aria-hidden="true">▶</span>{name}<span className="small"> · {formatDate(d)} · sample</span></li>;
+            return (
+              <li key={i}>
+                <span className="thumb" aria-hidden="true"><img src={`img/icons/${['spyridon', 'gregory-nyssa', 'basil-ostrog'][i]}.webp`} alt="" /><span className="play-btn">▶</span></span>
+                <span><strong>{name}</strong><span className="small block">{formatDate(d)} · sample</span></span>
+              </li>
+            );
           })}
         </ul>
       </section>

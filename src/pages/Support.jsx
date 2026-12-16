@@ -34,7 +34,7 @@ export default function Support() {
 
   return (
     <>
-      <PageHead title="Support" lead="Report a problem with the website or ask for an update. Each request gets a ticket number so you can follow it." image="jacobs-dream" />
+      <PageHead title="Support" lead="Report a problem with the website or ask for an update. Each request gets a ticket number so you can follow it." icon="kyriaki" symbol="info" />
       <div className="grid-2">
         <section className="card">
           <h2>Submit a ticket</h2>

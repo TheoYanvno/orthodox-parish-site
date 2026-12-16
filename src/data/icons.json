@@ -1,0 +1,119 @@
+{
+ "gregory-palamas": {
+  "name": "St. Gregory Palamas",
+  "artist": "Unknown",
+  "date": "15th century",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:%D0%93%D1%80%D0%B8%D0%B3%D0%BE%D1%80%D0%B8%D0%B9_%D0%9F%D0%B0%D0%BB%D0%B0%D0%BC%D0%B0_14%D0%B2.jpg",
+  "w": 300,
+  "h": 394
+ },
+ "raphael": {
+  "name": "St. Raphael of Brooklyn",
+  "artist": "Unknown",
+  "date": "before 1916",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:%D0%95%D0%BF%D0%B8%D1%81%D0%BA%D0%BE%D0%BF_%D0%91%D1%80%D1%83%D0%BA%D0%BB%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%A0%D0%B0%D1%84%D0%B0%D0%B8%D0%BB_(%D0%90%D0%B2%D0%B0%D0%B2%D0%B8%D0%BD%D0%B8).jpg",
+  "w": 300,
+  "h": 437
+ },
+ "gregory-nyssa": {
+  "name": "St. Gregory of Nyssa",
+  "artist": "Anonymous",
+  "date": "14th century",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Gregory_of_Nyssa.jpg",
+  "w": 300,
+  "h": 341
+ },
+ "spyridon": {
+  "name": "St. Spyridon of Trimythous",
+  "artist": "Unknown",
+  "date": "between 1500 and 1600",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Saint_Spyridon_Icon.tif",
+  "w": 300,
+  "h": 416
+ },
+ "sophia-daughters": {
+  "name": "Sts. Faith, Hope, Love and their mother Sophia",
+  "artist": "Anonymous, Novgorod school",
+  "date": "16th century",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Sophia_the_Martyr.jpg",
+  "w": 300,
+  "h": 392
+ },
+ "boris-gleb": {
+  "name": "Sts. Boris and Gleb",
+  "artist": "Anonymous",
+  "date": "14th century",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Boris_Savvin.jpg",
+  "w": 300,
+  "h": 440
+ },
+ "philaret-merciful": {
+  "name": "St. Philaret the Merciful",
+  "artist": "Menologion of Basil II, about 985",
+  "date": "about 985",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Philaretus_of_Paphlagonia_(Menologion_of_Basil_II).jpg",
+  "w": 300,
+  "h": 212
+ },
+ "cyril-methodius": {
+  "name": "Sts. Cyril and Methodius",
+  "artist": "Zahari Zograf",
+  "date": "painted in 1848",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Sv_Kiril_Metodij_Zahari_Zograf_Trojanski_mon_1848.jpg",
+  "w": 300,
+  "h": 398
+ },
+ "seraphim": {
+  "name": "St. Seraphim of Sarov",
+  "artist": "Russian icon painter, before 1917",
+  "date": "after 1903",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Seraphim_of_Sarov_(after_1903,_priv.coll).jpg",
+  "w": 300,
+  "h": 362
+ },
+ "ephrem": {
+  "name": "St. Ephrem the Syrian",
+  "artist": "Anonymous",
+  "date": "",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Mor_Ephrem_icon.jpg",
+  "w": 300,
+  "h": 359
+ },
+ "basil-ostrog": {
+  "name": "St. Basil of Ostrog",
+  "artist": "Anonymous",
+  "date": "19th century",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Vasily_Ostrojsky.jpg",
+  "w": 300,
+  "h": 404
+ },
+ "kyriaki": {
+  "name": "St. Kyriaki",
+  "artist": "Anonymous, Bulgaria",
+  "date": "19th century",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Saint_nedelja_(kyriaki)_bulgaria_icon.gif",
+  "w": 300,
+  "h": 439
+ },
+ "nino": {
+  "name": "St. Nino, Enlightener of Georgia",
+  "artist": "Unknown (photo by Ackerman200)",
+  "date": "circa 1930s",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:St._Nino_Icon1.jpg",
+  "w": 300,
+  "h": 356
+ }
+}

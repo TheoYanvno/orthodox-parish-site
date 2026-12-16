@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import parish from '../data/parish.json';
 import PageHead from './PageHead.jsx';
+import Tabs from './Tabs.jsx';
 import { dayName, fastingSeasons, formatDate, formatTime, upcomingFeasts } from '../lib/church.js';
 
 const SACRAMENTS = [
@@ -19,7 +20,9 @@ export default function Services() {
 
   return (
     <>
-      <PageHead title="Services" lead="Our weekly services, the coming feasts and the fasting seasons." image="last-supper" />
+      <PageHead title="Services" lead="Our weekly services, feasts, fasting seasons and sacraments." icon="gregory-nyssa" symbol="calendar" />
+      <Tabs tabs={[['week', 'Weekly Schedule'], ['feasts', 'Feast Calendar'], ['confession', 'Confession'], ['sacraments', 'Sacraments']]}>{(tab) => (<>
+      {tab === 'week' && (
       <section className="card">
         <h2>Weekly schedule</h2>
         <table className="table">
@@ -29,13 +32,15 @@ export default function Services() {
               <tr key={s.day + s.time}>
                 <td>{dayName(s.day)}</td>
                 <td>{formatTime(s.time)}</td>
-                <td>{s.name}{s.streamed && <span className="tag">streamed</span>}{s.note && <span className="small block">{s.note}</span>}</td>
+                <td>{s.name}{s.streamed && <span className="tag live-tag">● Live</span>}{s.note && <span className="small block">{s.note}</span>}</td>
               </tr>
             ))}
           </tbody>
         </table>
         <p className="small">Feast days have their own services, listed in the bulletin.</p>
       </section>
+      )}
+      {tab === 'feasts' && (<>
 
       <div className="switch" role="group" aria-label="Church calendar">
         <span>Calendar:</span>
@@ -66,12 +71,24 @@ export default function Services() {
         </section>
       </div>
 
+      </>)}
+      {tab === 'confession' && (
+        <section className="card">
+          <h2>Confession</h2>
+          <p>Confession is heard after Saturday Great Vespers, and at other times by appointment with the priest. It is offered to Orthodox Christians as part of preparing for Holy Communion and whenever the soul needs healing.</p>
+          <p>If you have never been to confession, or it has been a long time, simply tell the priest. He will guide you.</p>
+          <p className="small">To make an appointment, call {parish.phone} or write to {parish.email}.</p>
+        </section>
+      )}
+      {tab === 'sacraments' && (
       <section className="card">
         <h2>Sacraments and special services</h2>
         <dl className="defs">
           {SACRAMENTS.map(([t, d]) => (<div key={t}><dt>{t}</dt><dd>{d}</dd></div>))}
         </dl>
       </section>
+      )}
+      </>)}</Tabs>
     </>
   );
 }

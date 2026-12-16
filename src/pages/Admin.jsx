@@ -59,7 +59,7 @@ export default function Admin() {
 
   return (
     <>
-      <PageHead title="Parish office" lead="Update the website yourself: announcements, service times, clergy and contact details. Changes show on the site right away." />
+      <PageHead title="Parish office" lead="Update the website yourself: announcements, service times, clergy and contact details. Changes show on the site right away." symbol="door" />
       <p className="notice">Demo: anyone can open this page, and changes are saved in this browser only. On a parish's real site, only parish office accounts can sign in here, and changes go live for everyone.</p>
 
       <section className="card">

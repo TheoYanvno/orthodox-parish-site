@@ -1,8 +1,8 @@
 """Who may use which chat room. The rules live in src/data/parish.json under "chat", and the site
 applies the same rules (src/lib/access.js).
 
-- The network chat is for adults: members 18 or older.
-- The youth group is for members 13 to 17. Nobody 18 or older can join or post there.
+- Branches, the network chat, is for adults: members 18 or older.
+- Seedlings, the youth room, is for members 13 to 17. Nobody 18 or older can join or post there.
 - Youth leaders, adults the priest appoints and the parish has screened under its diocese's
   safe-environment policy, can read the youth room and remove messages, but cannot post in it.
   Set "youthMonitors" to false to turn this off.

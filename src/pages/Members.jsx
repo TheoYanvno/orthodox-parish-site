@@ -49,7 +49,7 @@ const loadAccounts = () => {
 const saveAccounts = (list) => { try { localStorage.setItem(STORE, JSON.stringify(list)); } catch { /* private window: the demo still works */ } };
 
 const ROOMS = [
-  { id: 'network', name: `Network chat (${parish.chat.adultMinAge}+)`, who: `Adults ${parish.chat.adultMinAge} and older from every parish in the network.` },
+  { id: 'network', name: `${parish.chat.networkName} (${parish.chat.adultMinAge}+)`, who: `Adults ${parish.chat.adultMinAge} and older from every parish in the network.` },
   { id: 'youth', name: `${parish.chat.youth.name} (${parish.chat.youth.minAge}–${parish.chat.youth.maxAge})`, who: `Members ${parish.chat.youth.minAge} to ${parish.chat.youth.maxAge} only, with a parent's consent. No one ${parish.chat.adultMinAge} or older can join.` },
 ];
 
@@ -161,7 +161,7 @@ export default function Members() {
     const key = `${who}-${room}`;
     if (can !== 'post' || greeted[key]) return;
     setGreeted((g) => ({ ...g, [key]: true }));
-    const first = person.posts.length === 0 ? ' Share your first message to earn your Seedling badge 🌱.' : '';
+    const first = person.posts.length === 0 ? ' Share your first message to earn your Mustard Seed badge 🌱.' : '';
     setMsgs((m) => ({ ...m, [room]: [...m[room], { by: 'leaf', text: `Welcome, ${person.name} from ${person.home}! I'm Leaf. I help keep this room kind and Christ-centered. Type /help to see what I can do.${first}` }] }));
   }, [who, room, can]);
 
@@ -232,7 +232,7 @@ export default function Members() {
 
   return (
     <>
-      <PageHead title="Members" lead="One account for every parish in the network: private, moderated chat rooms where parishioners get to know Orthodox Christians at neighboring parishes." image="pentecost" />
+      <PageHead title="Members" lead="One account for every parish in the network: private, moderated chat rooms where parishioners get to know Orthodox Christians at neighboring parishes." icon="boris-gleb" symbol="people" />
 
       <section className="card">
         <div className="site-bar">
@@ -335,13 +335,13 @@ export default function Members() {
           <li><strong>One account for the whole network:</strong> create it once, choose your home parish, and sign in on any parish's site.</li>
           <li><strong>Approved by your parish:</strong> your home parish approves each account and confirms the member's age. Members {parish.chat.youth.minAge} to {parish.chat.adultMinAge - 1} need a parent's or guardian's consent; accounts are not available under {parish.chat.youth.minAge}.</li>
           <li><strong>Titles:</strong> clergy and parish roles show beside the name in the chat ({parish.chat.titles.join(', ')}). Only the parish office can give a title, so no one can pose as a priest or bishop.</li>
-          <li><strong>Membership and badges:</strong> your profile and your name in the chat show how long you have been a member. Each year you share in the chat earns that year's badge, from 🌱 Seedling in year one to 🌳 Oak of Mamre in year ten.</li>
+          <li><strong>Membership and badges:</strong> your profile and your name in the chat show how long you have been a member. Each year you share in the chat earns that year's badge, from 🌱 Mustard Seed in year one to 🌳 Oak of Mamre in year ten.</li>
         </ul>
         <h2>How the chat is kept safe</h2>
         <ul className="list">
           <li><strong>Leaf, the automatic moderator:</strong> every message is checked before it is posted. Curse words are blocked. Hurtful messages (insults, bullying, mocking someone's faith) and threats are blocked and reported to a moderator. Disguised spellings like "sh1t" or "f u c k" are caught too.</li>
           <li><strong>Someone who seems at risk:</strong> a message about self-harm is not posted. The writer is shown the 988 Suicide &amp; Crisis Lifeline, and a moderator is asked to reach out.</li>
-          <li><strong>Adults {parish.chat.adultMinAge}+ only</strong> in the network chat; <strong>{parish.chat.youth.minAge} to {parish.chat.youth.maxAge} only</strong> in the {parish.chat.youth.name}, where no adult can post.</li>
+          <li><strong>Adults {parish.chat.adultMinAge}+ only</strong> in {parish.chat.networkName}, the network chat; <strong>{parish.chat.youth.minAge} to {parish.chat.youth.maxAge} only</strong> in the {parish.chat.youth.name}, where no adult can post.</li>
           <li><strong>Youth leaders</strong> appointed by the priest and screened under the diocese's safe-environment policy can read the {parish.chat.youth.name} and remove messages.</li>
           <li><strong>People the parish chooses</strong> review every report.</li>
           <li><strong>Ask Leaf:</strong> start a message with "@Leaf" to ask about service times, directions, fasting and more. Leaf also welcomes new members.</li>
@@ -357,7 +357,7 @@ export default function Members() {
           <>
             <h3>Moderator reports in this demo</h3>
             <p className="small">Leaf's summary for moderators: {reports.length} {reports.length === 1 ? 'item' : 'items'} to review{reports.some((r) => r.category === 'selfHarm') ? ', including someone who may need support: please reach out first' : ''}.</p>
-            <ul className="list">{reports.map((r, i) => <li key={i}>{r.who} in the {r.room === 'youth' ? parish.chat.youth.name : 'network chat'}: {r.category === 'selfHarm' ? 'may need support' : r.category}{r.about ? `, about ${r.about}` : ''}</li>)}</ul>
+            <ul className="list">{reports.map((r, i) => <li key={i}>{r.who} in the {r.room === 'youth' ? parish.chat.youth.name : parish.chat.networkName}: {r.category === 'selfHarm' ? 'may need support' : r.category}{r.about ? `, about ${r.about}` : ''}</li>)}</ul>
           </>
         )}
       </section>

@@ -122,14 +122,14 @@ TOPICS = [
         "keywords": ["children", "child", "kids", "kid", "baby", "church school", "sunday school", "teens", "youth",
                      "family", "families"],
         "answer": "Children are welcome in the services, and church school meets after Holy Communion on Sundays. "
-                  "Teens 13 to 17 can join the Youth Group chat with a parent's consent. [Parish life](#/life)",
+                  "Teens 13 to 17 can join Seedlings, the youth chat, once a parent sets up their account. [Parish life](#/life)",
     },
     {
         "id": "members",
         "keywords": ["chat", "members", "member", "sign in", "log in", "login", "account", "join the chat",
-                     "youth group", "age", "rules"],
-        "answer": "The network chat is for adults 18 and older, and the Youth Group is for ages 13 to 17 with a "
-                  "parent's consent. The parish approves every account, and I check every message for bad language "
+                     "youth group", "age", "rules", "branches", "seedlings"],
+        "answer": "Branches, the network chat, is for adults 18 and older. Seedlings, the youth chat, is for ages 13 to 17, and "
+                  "a parent sets up each youth account. The parish approves every account, and I check every message for bad language "
                   "and hurtful words. [Members](#/members)",
     },
     {

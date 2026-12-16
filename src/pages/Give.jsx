@@ -4,7 +4,7 @@ import PageHead from './PageHead.jsx';
 export default function Give() {
   return (
     <>
-      <PageHead title="Give" lead="Thank you for supporting the life and ministries of the parish." image="children" />
+      <PageHead title="Give" lead="Thank you for supporting the life and ministries of the parish." icon="philaret-merciful" symbol="heart" />
       <div className="grid-2">
         <section className="card">
           <h2>Give online</h2>
