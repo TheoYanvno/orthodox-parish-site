@@ -18,8 +18,13 @@ IMG = ROOT / "public" / "img"
 REQUIRED = ["name", "shortName", "calendar", "address", "phone", "email", "schedule"]
 
 
+# Reminders that don't stop a build (the demo runs before the clergy approve), but must be done before going live.
+notes: list[str] = []
+
+
 def check() -> list[str]:
     problems: list[str] = []
+    notes.clear()
     parish = json.loads((DATA / "parish.json").read_text(encoding="utf-8"))
 
     for key in REQUIRED:
@@ -46,6 +51,13 @@ def check() -> list[str]:
             problems.append(f"volunteer {i + 1}: needs a 'name' and 'what'")
         if v.get("url") and not str(v["url"]).startswith("https://"):
             problems.append(f"volunteer {i + 1}: 'url' should start with https://")
+
+    terms = parish.get("terms", {})
+    if parish.get("features", {}).get("members") and not (terms.get("approvedBy") and terms.get("approvedOn")):
+        notes.append("The terms and agreements for accounts are not yet approved by the clergy (parish office page). "
+                     "Approve them before the site goes live.")
+    if parish.get("features", {}).get("youth") and not parish.get("safeguarding", {}).get("email"):
+        problems.append("Seedlings is on but there is no safeguarding contact: add one under 'safeguarding'.")
 
     titles = parish.get("chat", {}).get("titles", [])
     if not all(isinstance(t, str) and 0 < len(t) <= 24 for t in titles):
@@ -84,6 +96,8 @@ def main() -> None:
             print("  -", p)
         sys.exit(1)
     print("Parish settings look good.")
+    for n in notes:
+        print("  Before going live:", n)
 
 
 if __name__ == "__main__":

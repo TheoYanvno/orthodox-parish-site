@@ -5,6 +5,7 @@ import parish from '../data/parish.json';
 import { checkMessage } from './moderation';
 import { detectLanguage, findLanguage, languageRequest, type Language } from './language';
 import { categoryOf, pickPrayer } from './prayers';
+import { supportResponse } from './support';
 import {
   currentFast, dayName, fastingOn, readingsLink, formatDate, formatTime, fullAddress, liveNow, mapsLink, nextService, nextStream, saintOfTheWeek,
   upcomingFeasts,
@@ -84,7 +85,7 @@ export type LeafReply = {
 // `current` is the website's language now, so Leaf doesn't announce a switch to the language already showing.
 export function askLeaf(question: string, now = new Date(), current = 'en'): LeafReply {
   const verdict = checkMessage(question);
-  if (!verdict.allowed) return { text: verdict.message, kind: verdict.action === 'support' ? 'support' : 'blocked' };
+  if (!verdict.allowed) return verdict.action === 'support' ? { text: supportResponse(question), kind: 'support' } : { text: verdict.message, kind: 'blocked' };
   const wanted = languageRequest(question);
   if (wanted) return { text: switchText(wanted), kind: 'language', language: wanted.code };
   // Written in another language? Answer, and switch the page to that language too.

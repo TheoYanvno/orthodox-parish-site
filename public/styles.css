@@ -458,3 +458,12 @@ a.live-card:not(.on) { background: linear-gradient(160deg, var(--wine), var(--wi
 .table-wrap { overflow-x: auto; }
 .member-admin select { max-width: 18rem; }
 .member-admin td { vertical-align: middle; }
+/* Leaf's own text in the chat: lists and bold read as plain text, not as chat bubbles. */
+.chat li.leaf-line div li { display: list-item; background: none; border-radius: 0; padding: 0; margin: .15rem 0 .15rem 1.2rem; }
+.chat li.leaf-line div strong { font-size: inherit; display: inline; }
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.captcha { min-height: 65px; }
+.terms-section h2 { font-size: 1.25rem; }
+.guardian-card { border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 10px; padding: .7rem 1rem; margin: .6rem 0; background: #fff; }
+.guardian-card .list { margin: .3rem 0 .6rem; }
+.leaf-actions { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .4rem; }

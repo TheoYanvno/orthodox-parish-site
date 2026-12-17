@@ -53,18 +53,33 @@ def load_rules() -> tuple[dict, list]:
     for name in rules["order"]:
         cat = rules["categories"][name]
         terms = cat.get("phrases", []) + cat.get("words", [])
-        compiled.append((name, cat, [(t, phrase_pattern(t)) for t in terms]))
+        raw = [(p, re.compile(p)) for p in cat.get("patterns", [])]  # checked on the message as typed
+        compiled.append((name, cat, [(t, phrase_pattern(t)) for t in terms], raw))
     return rules, compiled
 
 
 def check_message(text: str) -> Verdict:
     rules, compiled = load_rules()
     clean = normalize(text, rules["lookalikes"])
-    for name, cat, patterns in compiled:
+    for name, cat, patterns, raw in compiled:
         for term, pattern in patterns:
             if pattern.search(clean):
                 return Verdict(False, name, cat["action"], cat["message"], term)
+        for term, pattern in raw:
+            if pattern.search(text):
+                return Verdict(False, name, cat["action"], cat["message"], term)
     return Verdict(True)
+
+
+def alert_recipients(category: str | None, youth: bool, has_parent: bool) -> list[str]:
+    """Who Leaf tells about a message. Self-harm goes to the clergy, and for a Seedlings (youth) member also to
+    the parent whose Branches account set theirs up. Sharing contact details goes to the moderators, and in
+    Seedlings also to the safeguarding team."""
+    alerts = json.loads(RULES_FILE.read_text(encoding="utf-8"))["alerts"]
+    if not category:
+        return []
+    who = alerts.get(category + "Youth" if youth else category, alerts.get(category, []))
+    return [r for r in who if r != "parent" or has_parent]
 
 
 def main() -> None:

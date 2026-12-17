@@ -17,6 +17,7 @@ import { liveNow } from './lib/church';
 import Leaf from './Leaf';
 import Icon from './Icons';
 import Resources from './pages/Resources';
+import Terms from './pages/Terms';
 import { LANGUAGES, browserLanguage, findLanguage, label, saveLanguage, savedLanguage, translateLink } from './lib/language';
 
 export const TABS: [id: string, label: string, page: (props?: any) => any][] = [
@@ -29,9 +30,9 @@ export const TABS: [id: string, label: string, page: (props?: any) => any][] = [
   ['contact', 'Contact', Contact],
 ];
 
-const EXTRA = { give: Give, nearby: Nearby, members: Members, credits: Credits, support: Support, admin: Admin, resources: Resources };
+const EXTRA = { give: Give, nearby: Nearby, members: Members, credits: Credits, support: Support, admin: Admin, resources: Resources, terms: Terms };
 
-export const ROUTES = ['home', 'visit', 'services', 'live', 'about', 'life', 'contact', 'give', 'nearby', 'members', 'credits', 'support', 'admin', 'resources'];
+export const ROUTES = ['home', 'visit', 'services', 'live', 'about', 'life', 'contact', 'give', 'nearby', 'members', 'credits', 'support', 'admin', 'resources', 'terms'];
 
 // The page to show: from the link's #/name, or from a pre-built page's folder (/visit/) when opened directly.
 const routeFromHash = () => {
@@ -95,7 +96,7 @@ export default function App({ initialRoute }: { initialRoute?: string }) {
   const live = liveNow();
 
   useEffect(() => {
-    const label = tab ? tab[1] : { give: 'Give', nearby: 'Nearby Parishes', members: 'Members', credits: 'Image credits', support: 'Support', admin: 'Parish office', resources: 'Resources' }[route];
+    const label = tab ? tab[1] : { give: 'Give', nearby: 'Nearby Parishes', members: 'Members', credits: 'Image credits', support: 'Support', admin: 'Parish office', resources: 'Resources', terms: 'Terms and agreements' }[route];
     document.title = label && route !== 'home' ? `${label} · ${parish.name}` : parish.name;
   }, [route]);
 
@@ -172,7 +173,7 @@ export default function App({ initialRoute }: { initialRoute?: string }) {
           </div>
           <div>
             <strong>Connect</strong>
-            <p><a href="#/nearby">Nearby Parishes</a><br /><a href="#/contact">Contact</a><br />{parish.features?.tickets && <><a href="#/support">Report a problem or request an update</a><br /></>}<a href="#/admin">Parish office</a><br /><a href="#/credits">Image credits</a></p>
+            <p><a href="#/nearby">Nearby Parishes</a><br /><a href="#/contact">Contact</a><br />{parish.features?.tickets && <><a href="#/support">Report a problem or request an update</a><br /></>}{parish.features?.members && <><a href="#/terms">Terms and agreements</a><br /></>}<a href="#/admin">Parish office</a><br /><a href="#/credits">Image credits</a></p>
           </div>
         </div>
         <p className="made-by">Site made by Theo Yanvno</p>

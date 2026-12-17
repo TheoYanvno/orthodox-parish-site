@@ -65,6 +65,7 @@ export default function Admin() {
   const [s, setS] = useState(() => clone(parish));
   const [saved, setSaved] = useState(false);
   const [problems, setProblems] = useState([]);
+  const [approver, setApprover] = useState('');
   const set = (path, value) => {
     const next = clone(s);
     let o = next;
@@ -81,6 +82,7 @@ export default function Admin() {
       if (!x.name.trim()) p.push(`Service ${i + 1} needs a name.`);
       if (!TIME.test(x.time)) p.push(`Service ${i + 1}: the time must look like 09:30 or 17:00.`);
     });
+    if (s.features.youth && !s.safeguarding.email.trim()) p.push(`Add a safeguarding contact before opening ${s.chat.youth.name}.`);
     if (s.youtubeChannelId && !/^UC[\w-]{22}$/.test(s.youtubeChannelId)) p.push('The YouTube channel ID starts with UC and is 24 characters long.');
     return p;
   };
@@ -183,9 +185,41 @@ export default function Admin() {
 
       {s.features.members && <MemberTitles />}
 
+      {s.features.members && (
+        <section className="card">
+          <h2>Terms and agreements</h2>
+          <p>Every member agrees to the <a href="#/terms" target="_blank" rel="noopener">terms and agreements</a> when making an account, and parents agree to the guardian's agreement for a youth account. A member of the clergy reviews and approves them before the site goes live; new accounts open only after that.</p>
+          {s.terms.approvedBy && s.terms.approvedOn
+            ? <p className="notice">Version {s.terms.version} approved by {s.terms.approvedBy} on {s.terms.approvedOn}. <button type="button" className="btn outline-dark small-btn" onClick={() => set(['terms'], { ...s.terms, approvedBy: '', approvedOn: '' })}>Withdraw approval</button></p>
+            : (
+              <div className="row">
+                <label className="field">Approved by (clergy)
+                  <select value={approver} onChange={(e) => setApprover(e.target.value)}>
+                    <option value="">Choose…</option>
+                    {s.clergy.map((c) => <option key={c.name} value={c.name}>{c.name}</option>)}
+                  </select>
+                </label>
+                <button type="button" className="btn gold" disabled={!approver} onClick={() => set(['terms'], { ...s.terms, approvedBy: approver, approvedOn: new Date().toISOString().slice(0, 10) })}>I have read and approve these terms</button>
+              </div>
+            )}
+          <p className="small">Then press Save changes below.</p>
+        </section>
+      )}
+
+      <section className="card">
+        <h2>Safeguarding contact</h2>
+        <p className="small">The independent team that receives safeguarding concerns (/concern in the chat), named by the diocese or network. Needed before {s.chat.youth.name} can open.</p>
+        <div className="row">
+          <input value={s.safeguarding.name} onChange={(e) => set(['safeguarding', 'name'], e.target.value)} aria-label="Safeguarding team name" placeholder="Team name" />
+          <input value={s.safeguarding.email} onChange={(e) => set(['safeguarding', 'email'], e.target.value)} aria-label="Safeguarding email" placeholder="Email" />
+          <input value={s.safeguarding.phone} onChange={(e) => set(['safeguarding', 'phone'], e.target.value)} aria-label="Safeguarding phone" placeholder="Phone" />
+        </div>
+      </section>
+
       <section className="card">
         <h2>Features</h2>
         <label className="check"><input type="checkbox" checked={s.features.members} onChange={(e) => set(['features', 'members'], e.target.checked)} /> Members area and chat</label>
+        <label className="check"><input type="checkbox" checked={Boolean(s.features.youth)} onChange={(e) => set(['features', 'youth'], e.target.checked)} /> {s.chat.youth.name} youth chat (ages {s.chat.youth.minAge} to {s.chat.youth.maxAge}). Turn on only once the parish has a written safeguarding policy, verified parent consent and screened youth leaders.</label>
         <label className="check"><input type="checkbox" checked={s.features.tickets} onChange={(e) => set(['features', 'tickets'], e.target.checked)} /> Support tickets</label>
       </section>
 

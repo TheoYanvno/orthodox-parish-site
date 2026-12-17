@@ -122,14 +122,14 @@ TOPICS = [
         "keywords": ["children", "child", "kids", "kid", "baby", "church school", "sunday school", "teens", "youth",
                      "family", "families"],
         "answer": "Children are welcome in the services, and church school meets after Holy Communion on Sundays. "
-                  "Teens 13 to 17 can join Seedlings, the youth chat, once a parent sets up their account. [Parish life](#/life)",
+                  "Seedlings, a youth chat for ages 13 to 17, opens once the parish has its safeguarding policy in place; a parent sets up each account. [Parish life](#/life)",
     },
     {
         "id": "members",
         "keywords": ["chat", "members", "member", "sign in", "log in", "login", "account", "join the chat",
                      "youth group", "age", "rules", "branches", "seedlings"],
-        "answer": "Branches, the network chat, is for adults 18 and older. Seedlings, the youth chat, is for ages 13 to 17, and "
-                  "a parent sets up each youth account. The parish approves every account, and I check every message for bad language "
+        "answer": "Branches, the network chat, is for adults 18 and older. Seedlings, a youth chat for ages 13 to 17, opens "
+                  "once the parish has its safeguarding policy in place, and a parent sets up each youth account. The parish approves every account, and I check every message for bad language "
                   "and hurtful words. [Members](#/members)",
     },
     {
@@ -191,7 +191,7 @@ COMMANDS = [
      "answer": "Type the language after the command, for example: /language Greek, /language Русский or /language English"},
     {"command": "/rules", "about": "Community guidelines",
      "answer": "Our guidelines:\n- Speak to one another with love (Ephesians 4:29): no cursing, insults or mocking anyone's faith.\n"
-               "- Keep addresses and phone numbers to private messages.\n- Stay on topic: faith, the parishes and parish life.\n"
+               "- No phone numbers, email addresses or other apps in the chat, and don't ask anyone for theirs. There are no private messages here; the parish office can put people in touch.\n- Stay on topic: faith, the parishes and parish life.\n"
                "- Disagree kindly, and leave hard questions about faith to the clergy.\n"
                "- Use /report if something is wrong. A moderator will look at it."},
     {"command": "/new", "about": "Information for new members",
@@ -203,6 +203,9 @@ COMMANDS = [
      "answer": "Your prayer request has been shared. Lord, have mercy."},
     {"command": "/anonymous", "about": "Ask Leaf to share a prayer request with the room without your name",
      "answer": "I shared your prayer request with the room without your name, and offered a prayer with it. Lord, have mercy."},
+    {"command": "/concern", "about": "Tell the safeguarding team about something that worried you, in confidence",
+     "answer": "Thank you for telling us. Only the safeguarding team can see this: not the room, not other members and not "
+               "your parents. Someone will look into it. If anyone is in danger right now, call 911."},
     {"command": "/private", "about": "Send a prayer request privately to the clergy only",
      "answer": "Your prayer request was sent privately to the clergy. No one else can see it. Lord, have mercy."},
 ]

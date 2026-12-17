@@ -42,6 +42,10 @@ class AccessTest(unittest.TestCase):
         off = {**CHAT, "youthMonitors": False}
         self.assertEqual(access("youth", born(35), TODAY, approved=True, youth_leader=True, chat=off), "none")
 
+    def test_paused_accounts_get_nothing(self):
+        teen = date(TODAY.year - 15, 1, 1)
+        self.assertEqual(access("youth", teen, TODAY, approved=True, parent_consent=True, paused=True), "none")
+
     def test_unapproved_accounts_get_nothing(self):
         self.assertEqual(access("network", born(30), TODAY, approved=False, chat=CHAT), "none")
 

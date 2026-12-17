@@ -1,0 +1,184 @@
+{
+ "about": "Abraham's Tree: 10 prayers for those struggling with self-harm, by Theo Yanvno. Original devotional prayers, not official liturgical texts; to be reviewed by clergy and a mental health professional before publication. Leaf sends one, after crisis resources, to anyone whose message talks about self-harm (tools/support.py and src/lib/support.ts pick it).",
+ "default": 1,
+ "prayers": [
+  {
+   "number": 1,
+   "title": "A Prayer When I Feel Like Hurting Myself",
+   "scripture": "Psalm 34:18",
+   "text": "Lord Jesus Christ, Son of God, draw near to me in this hour of suffering. My heart is burdened, and I struggle to find peace within myself. Protect me from harming my body and grant me the strength to endure this moment safely.\n\nHelp me reach for the hands of those who can support me. Remind me that my life is precious in Your sight, even when I cannot recognize its value. Shelter me beneath Your mercy and guide me toward healing.\n\nAmen.",
+   "keywords": [
+    "hurt myself",
+    "hurting myself",
+    "harm myself",
+    "cut myself",
+    "cutting",
+    "self-harm",
+    "self harm"
+   ]
+  },
+  {
+   "number": 2,
+   "title": "A Prayer When I Feel Worthless",
+   "scripture": "Isaiah 43:4; Genesis 1:27",
+   "text": "O Heavenly Father, You created me in Your image and know the depths of my heart. When I cannot see goodness within myself, remind me that my worth is not measured by my failures, appearance or accomplishments.\n\nSilence the thoughts that tell me I am undeserving of love. Teach me to regard myself with compassion and patience. Restore within me the knowledge that I am precious to You.\n\nAmen.",
+   "keywords": [
+    "worthless",
+    "useless",
+    "hate myself",
+    "not good enough",
+    "no value",
+    "nobody would miss me",
+    "burden"
+   ]
+  },
+  {
+   "number": 3,
+   "title": "A Prayer Against Despair",
+   "scripture": "Romans 15:13",
+   "text": "O Christ, the Light of the world, illuminate the darkness surrounding my heart. When tomorrow seems unbearable and hope feels distant, grant me enough strength for this present moment.\n\nHelp me remember that my suffering does not determine my future. Lead me toward people who will listen without judgment, and renew within me the hope of healing.\n\nAmen.",
+   "keywords": [
+    "hopeless",
+    "no hope",
+    "no future",
+    "give up",
+    "can't go on",
+    "cant go on",
+    "pointless",
+    "no point"
+   ]
+  },
+  {
+   "number": 4,
+   "title": "A Prayer When I Feel Alone",
+   "scripture": "Isaiah 41:10",
+   "text": "Merciful Lord, when loneliness surrounds me and I feel forgotten, grant me the comfort of Your presence.\n\nGive me courage to speak honestly about my suffering. Bring compassionate people into my life who will listen, remain beside me and help me find safety. Through the prayers of the Most Holy Theotokos, grant me comfort and peace.\n\nAmen.",
+   "keywords": [
+    "alone",
+    "lonely",
+    "no one cares",
+    "nobody cares",
+    "forgotten",
+    "no friends",
+    "nobody"
+   ]
+  },
+  {
+   "number": 5,
+   "title": "A Prayer When Emotional Pain Becomes Overwhelming",
+   "scripture": "Matthew 11:28–30",
+   "text": "Lord Jesus Christ, You call the weary and burdened to find rest in You. Receive the sorrow that I cannot express and the tears that I cannot explain.\n\nGrant me relief from overwhelming thoughts and guide me toward safe ways of facing my pain. Help me accept the care of those who seek my healing. Give rest to my troubled mind and gentleness to my wounded heart.\n\nAmen.",
+   "keywords": [
+    "overwhelmed",
+    "overwhelming",
+    "too much",
+    "can't take",
+    "cant take",
+    "can't handle",
+    "cant handle",
+    "pain",
+    "hurts so much"
+   ]
+  },
+  {
+   "number": 6,
+   "title": "A Prayer After Self-Harm",
+   "scripture": "Psalm 147:3",
+   "text": "O Physician of our souls and bodies, receive me with compassion in my woundedness. Deliver me from shame and from the fear of asking for help.\n\nGrant me courage to seek medical care and to speak truthfully with someone I trust. Help me understand my suffering without condemning myself. Guide me toward recovery, one day at a time, and teach me to care for the life You have given me.\n\nAmen.",
+   "keywords": [
+    "i cut",
+    "i hurt myself",
+    "did it again",
+    "relapsed",
+    "bleeding",
+    "burned myself",
+    "i harmed myself"
+   ]
+  },
+  {
+   "number": 7,
+   "title": "A Prayer When I Cannot Forgive Myself",
+   "scripture": "Romans 8:1; 1 John 1:9",
+   "text": "Lord of abundant mercy, I carry memories and regrets that weigh heavily upon my heart. Help me distinguish repentance from self-condemnation.\n\nTeach me that healing does not require me to punish myself. Grant me the courage to acknowledge my mistakes, make amends where possible and receive forgiveness. Renew my heart through Your love and lead me toward peace.\n\nAmen.",
+   "keywords": [
+    "can't forgive myself",
+    "cant forgive myself",
+    "guilt",
+    "guilty",
+    "regret",
+    "ashamed",
+    "deserve to be punished",
+    "deserve it"
+   ]
+  },
+  {
+   "number": 8,
+   "title": "A Prayer for Strength to Ask for Help",
+   "scripture": "Galatians 6:2",
+   "text": "Gracious Father, You have called us to bear one another’s burdens. Grant me the courage to tell someone that I am struggling.\n\nOvercome my fear of being misunderstood or rejected. Guide me toward compassionate friends, family members, clergy and healthcare professionals who can help me. Bless those who care for me and teach me to receive their kindness.\n\nAmen.",
+   "keywords": [
+    "scared to tell",
+    "afraid to tell",
+    "can't tell anyone",
+    "cant tell anyone",
+    "no one to talk to",
+    "don't know who to tell",
+    "ask for help"
+   ]
+  },
+  {
+   "number": 9,
+   "title": "A Prayer Through the Intercession of the Theotokos",
+   "scripture": "John 19:26–27",
+   "text": "Most Holy Theotokos, Mother of our Lord Jesus Christ, intercede for me in my sorrow. You witnessed suffering and stood beside your Son in His hour of pain.\n\nPray that Christ may protect me from harm, comfort my troubled heart and guide me toward healing. May your maternal intercession encourage me to seek help and remain steadfast in hope.\n\nThrough your prayers, may the Lord grant me mercy, strength and peace.\n\nAmen.",
+   "keywords": [
+    "theotokos",
+    "mother of god",
+    "panagia",
+    "virgin mary"
+   ]
+  },
+  {
+   "number": 10,
+   "title": "A Prayer for the Courage to Keep Living",
+   "scripture": "Lamentations 3:22–23; John 10:10",
+   "text": "Lord Jesus Christ, Giver of life, grant me the courage to continue when the road before me seems uncertain.\n\nI place before You my fears, wounds, exhaustion and unanswered questions. Help me remain safe today, even when I cannot imagine what tomorrow will bring.\n\nGuide me toward treatment, companionship and renewed purpose. Let me discover moments of peace, however small, and grant me patience as I heal.\n\nMay Your mercy sustain me through this night and every morning that follows.\n\nIn the name of the Father, and of the Son, and of the Holy Spirit.\n\nAmen.",
+   "keywords": [
+    "want to die",
+    "kill myself",
+    "end it",
+    "suicide",
+    "suicidal",
+    "don't want to live",
+    "dont want to live",
+    "end my life",
+    "not be here",
+    "better off dead"
+   ]
+  }
+ ],
+ "resources": [
+  {
+   "name": "988 Suicide & Crisis Lifeline",
+   "how": "Call or text **988**, any time. Free and confidential."
+  },
+  {
+   "name": "Crisis Text Line",
+   "how": "Text **HOME** to **741741** to reach a trained crisis counselor."
+  },
+  {
+   "name": "Veterans Crisis Line",
+   "how": "Call **988** and press **1**, or text **838255**."
+  },
+  {
+   "name": "Immediate danger",
+   "how": "Call **911** or go to the nearest emergency department."
+  }
+ ],
+ "safety": [
+  "Move away from anything you could use to hurt yourself.",
+  "Stay with someone you trust rather than being alone.",
+  "Tell someone openly what you are going through."
+ ],
+ "closing": "Your life has dignity and value. Asking for help is an act of courage, not a weakness or a lack of faith."
+}

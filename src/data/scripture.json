@@ -1,0 +1,1268 @@
+{
+ "about": "From AbrahamsTree (Theo Yanvno): book introductions, people of the Bible and what the Orthodox Church believes; Scripture from the World English Bible (public domain). Imported by tools/import_scripture.py.",
+ "books": [
+  {
+   "name": "Genesis",
+   "aliases": [
+    "gen",
+    "gn"
+   ],
+   "chapters": 50,
+   "intro": "The book of beginnings: creation, the fall, the flood, and God's promise to Abraham, Isaac, Jacob and Joseph."
+  },
+  {
+   "name": "Exodus",
+   "aliases": [
+    "exod",
+    "ex"
+   ],
+   "chapters": 40,
+   "intro": "God frees Israel from slavery in Egypt, leads them through the sea, gives the Law at Sinai and comes to dwell among them in the tabernacle."
+  },
+  {
+   "name": "Leviticus",
+   "aliases": [
+    "lev"
+   ],
+   "chapters": 27,
+   "intro": "The laws of worship, sacrifice and holiness for a people God calls to be holy as He is holy."
+  },
+  {
+   "name": "Numbers",
+   "aliases": [
+    "num"
+   ],
+   "chapters": 36,
+   "intro": "Forty years in the wilderness: Israel is counted, grumbles, wanders and is cared for by God every step of the way."
+  },
+  {
+   "name": "Deuteronomy",
+   "aliases": [
+    "deut",
+    "dt"
+   ],
+   "chapters": 34,
+   "intro": "Moses' last words to Israel before they enter the promised land: love the Lord your God with all your heart."
+  },
+  {
+   "name": "Joshua",
+   "aliases": [
+    "josh"
+   ],
+   "chapters": 24,
+   "intro": "Joshua leads Israel across the Jordan and into the promised land."
+  },
+  {
+   "name": "Judges",
+   "aliases": [
+    "judg"
+   ],
+   "chapters": 21,
+   "intro": "A cycle of turning away from God and being rescued by the judges He raises up: Deborah, Gideon, Samson and others."
+  },
+  {
+   "name": "Ruth",
+   "aliases": [],
+   "chapters": 4,
+   "intro": "A Moabite widow's loyalty and a kinsman's kindness lead to the family of King David, and of Christ."
+  },
+  {
+   "name": "1 Samuel",
+   "aliases": [],
+   "chapters": 31,
+   "intro": "Called 1 Kingdoms in the Greek Bible: Samuel the prophet, King Saul, and the young shepherd David."
+  },
+  {
+   "name": "2 Samuel",
+   "aliases": [],
+   "chapters": 24,
+   "intro": "Called 2 Kingdoms: David's reign, his sin and repentance, and God's promise of a king forever."
+  },
+  {
+   "name": "1 Kings",
+   "aliases": [],
+   "chapters": 22,
+   "intro": "Called 3 Kingdoms: Solomon's wisdom and temple, the kingdom divided, and the prophet Elijah."
+  },
+  {
+   "name": "2 Kings",
+   "aliases": [],
+   "chapters": 25,
+   "intro": "Called 4 Kingdoms: Elisha's miracles, good and bad kings, and the fall of Israel and then Judah."
+  },
+  {
+   "name": "1 Chronicles",
+   "aliases": [],
+   "chapters": 29,
+   "intro": "Israel's story retold from Adam to David, with special care for worship and the temple."
+  },
+  {
+   "name": "2 Chronicles",
+   "aliases": [],
+   "chapters": 36,
+   "intro": "From Solomon's temple to the exile, with the kings who turned back to God and those who did not."
+  },
+  {
+   "name": "Prayer of Manasses",
+   "aliases": [
+    "prayer of manasseh"
+   ],
+   "chapters": 1,
+   "intro": "The prayer of King Manasseh, who repented in captivity; the Church prays it at Great Compline."
+  },
+  {
+   "name": "1 Esdras",
+   "aliases": [],
+   "chapters": 9,
+   "intro": "A Greek telling of the return from Babylon and the rebuilding of the temple, with the contest of the three guards."
+  },
+  {
+   "name": "Ezra",
+   "aliases": [],
+   "chapters": 10,
+   "intro": "Called 2 Esdras: the exiles return, rebuild the temple, and Ezra teaches them the Law again."
+  },
+  {
+   "name": "Nehemiah",
+   "aliases": [],
+   "chapters": 13,
+   "intro": "Nehemiah leads the people in rebuilding Jerusalem's walls, with prayer in one hand and work in the other."
+  },
+  {
+   "name": "Tobit",
+   "aliases": [],
+   "chapters": 14,
+   "intro": "A faithful family in exile, a long journey and the Archangel Raphael, who brings healing."
+  },
+  {
+   "name": "Judith",
+   "aliases": [],
+   "chapters": 16,
+   "intro": "A brave widow trusts God and saves her town from a mighty army."
+  },
+  {
+   "name": "Esther",
+   "aliases": [],
+   "chapters": 10,
+   "intro": "A Jewish queen in Persia speaks up to save her people. The Greek text adds the prayers of Mordecai and Esther."
+  },
+  {
+   "name": "1 Maccabees",
+   "aliases": [],
+   "chapters": 16,
+   "intro": "The faithful stand against a cruel king who tries to stamp out God's worship, and the temple is cleansed."
+  },
+  {
+   "name": "2 Maccabees",
+   "aliases": [],
+   "chapters": 15,
+   "intro": "The same years told again, with the martyrs who would rather die than betray God."
+  },
+  {
+   "name": "3 Maccabees",
+   "aliases": [],
+   "chapters": 7,
+   "intro": "God delivers the Jews of Egypt from a king who meant to destroy them."
+  },
+  {
+   "name": "Psalms",
+   "aliases": [
+    "psalm",
+    "ps",
+    "psa"
+   ],
+   "chapters": 151,
+   "intro": "The prayer book of God's people, sung by Christ and by the Church every day. Psalms are numbered here as in the Hebrew; the Greek number is often one lower."
+  },
+  {
+   "name": "Job",
+   "aliases": [],
+   "chapters": 42,
+   "intro": "A righteous man loses everything, wrestles with God, and meets Him in the whirlwind."
+  },
+  {
+   "name": "Proverbs",
+   "aliases": [
+    "prov",
+    "prv"
+   ],
+   "chapters": 31,
+   "intro": "Short sayings of wisdom for every day: \"The fear of the Lord is the beginning of knowledge.\""
+  },
+  {
+   "name": "Ecclesiastes",
+   "aliases": [
+    "eccl",
+    "eccles",
+    "qoheleth"
+   ],
+   "chapters": 12,
+   "intro": "The Preacher searches everything under the sun and finds that only God gives life meaning."
+  },
+  {
+   "name": "Song of Solomon",
+   "aliases": [
+    "song of songs",
+    "song",
+    "canticles"
+   ],
+   "chapters": 8,
+   "intro": "Called the Song of Songs: a love song the Church reads as the love of God for His people."
+  },
+  {
+   "name": "Wisdom",
+   "aliases": [
+    "wisdom of solomon",
+    "wis"
+   ],
+   "chapters": 19,
+   "intro": "The Wisdom of Solomon: God's wisdom, the hope of the righteous, and God's care in the Exodus."
+  },
+  {
+   "name": "Sirach",
+   "aliases": [
+    "ecclesiasticus",
+    "sir",
+    "wisdom of sirach"
+   ],
+   "chapters": 51,
+   "intro": "The wisdom of Jesus son of Sirach: practical teaching on faith, family, friendship and speech."
+  },
+  {
+   "name": "Hosea",
+   "aliases": [],
+   "chapters": 14,
+   "intro": "The prophet's marriage becomes a picture of God's faithful love for an unfaithful people."
+  },
+  {
+   "name": "Amos",
+   "aliases": [],
+   "chapters": 9,
+   "intro": "A shepherd prophet calls for justice: \"Let justice roll on like rivers.\""
+  },
+  {
+   "name": "Micah",
+   "aliases": [],
+   "chapters": 7,
+   "intro": "Micah foretells the Ruler to be born in little Bethlehem, and asks what the Lord requires of us."
+  },
+  {
+   "name": "Joel",
+   "aliases": [],
+   "chapters": 3,
+   "intro": "A plague of locusts and a call to return to God, with the promise that He will pour out His Spirit."
+  },
+  {
+   "name": "Obadiah",
+   "aliases": [],
+   "chapters": 1,
+   "intro": "The shortest book of the Old Testament, a warning against pride."
+  },
+  {
+   "name": "Jonah",
+   "aliases": [],
+   "chapters": 4,
+   "intro": "A runaway prophet, a great fish, and God's mercy for the city of Nineveh."
+  },
+  {
+   "name": "Nahum",
+   "aliases": [],
+   "chapters": 3,
+   "intro": "The fall of Nineveh, and the Lord who is a stronghold in the day of trouble."
+  },
+  {
+   "name": "Habakkuk",
+   "aliases": [],
+   "chapters": 3,
+   "intro": "A prophet questions God and learns to trust Him: \"The righteous will live by his faith.\""
+  },
+  {
+   "name": "Zephaniah",
+   "aliases": [],
+   "chapters": 3,
+   "intro": "The day of the Lord, and the God who rejoices over His people with singing."
+  },
+  {
+   "name": "Haggai",
+   "aliases": [],
+   "chapters": 2,
+   "intro": "The returned exiles are told to finish building God's house."
+  },
+  {
+   "name": "Zechariah",
+   "aliases": [],
+   "chapters": 14,
+   "intro": "Visions of hope after the exile, and the King who comes riding on a donkey."
+  },
+  {
+   "name": "Malachi",
+   "aliases": [],
+   "chapters": 4,
+   "intro": "The last of the twelve prophets promises the messenger who prepares the way, and the Sun of righteousness."
+  },
+  {
+   "name": "Isaiah",
+   "aliases": [
+    "isa"
+   ],
+   "chapters": 66,
+   "intro": "The great prophet of the Messiah: the Virgin who bears Emmanuel, the Child born to us, the suffering Servant."
+  },
+  {
+   "name": "Jeremiah",
+   "aliases": [
+    "jer"
+   ],
+   "chapters": 52,
+   "intro": "The weeping prophet warns Jerusalem before it falls, and promises a new covenant written on the heart."
+  },
+  {
+   "name": "Baruch",
+   "aliases": [],
+   "chapters": 6,
+   "intro": "Jeremiah's scribe writes to the exiles; with it comes the Letter of Jeremiah against idols."
+  },
+  {
+   "name": "Lamentations",
+   "aliases": [
+    "lam"
+   ],
+   "chapters": 5,
+   "intro": "Five poems of grief over Jerusalem, with hope at the center: His mercies are new every morning."
+  },
+  {
+   "name": "Ezekiel",
+   "aliases": [
+    "ezek"
+   ],
+   "chapters": 48,
+   "intro": "A priest among the exiles sees God's glory, dry bones live again, and a new temple."
+  },
+  {
+   "name": "Daniel",
+   "aliases": [
+    "dan"
+   ],
+   "chapters": 12,
+   "intro": "Faithfulness in Babylon: the fiery furnace, the lions' den, and visions of God's everlasting kingdom. The Greek text includes the Song of the Three Holy Children."
+  },
+  {
+   "name": "Susanna",
+   "aliases": [
+    "sus"
+   ],
+   "chapters": 1,
+   "intro": ""
+  },
+  {
+   "name": "Bel and the Dragon",
+   "aliases": [],
+   "chapters": 1,
+   "intro": "Daniel shows that the idols of Babylon are not gods."
+  },
+  {
+   "name": "4 Maccabees",
+   "aliases": [],
+   "chapters": 18,
+   "intro": "A reflection on reason ruled by faith, through the martyrs of the Maccabean days. Orthodox Bibles print it as an appendix."
+  },
+  {
+   "name": "Matthew",
+   "aliases": [
+    "matt",
+    "mt"
+   ],
+   "chapters": 28,
+   "intro": "The Gospel of the King, written first for Jewish readers, showing Jesus as the One the prophets foretold."
+  },
+  {
+   "name": "Mark",
+   "aliases": [
+    "mk"
+   ],
+   "chapters": 16,
+   "intro": "The shortest, fastest-moving Gospel; tradition says Mark wrote down the preaching of St. Peter."
+  },
+  {
+   "name": "Luke",
+   "aliases": [
+    "lk"
+   ],
+   "chapters": 24,
+   "intro": "The Gospel of the beloved physician, with the most about the Theotokos, the poor and God's mercy."
+  },
+  {
+   "name": "John",
+   "aliases": [
+    "jn"
+   ],
+   "chapters": 21,
+   "intro": "The Gospel of the Word made flesh, written by the beloved disciple, St. John the Theologian."
+  },
+  {
+   "name": "Acts",
+   "aliases": [
+    "acts of the apostles"
+   ],
+   "chapters": 28,
+   "intro": "Luke's second book: the Holy Spirit comes and the Church spreads from Jerusalem to Rome."
+  },
+  {
+   "name": "Romans",
+   "aliases": [
+    "rom"
+   ],
+   "chapters": 16,
+   "intro": "St. Paul's fullest teaching on sin, grace, faith and new life in Christ."
+  },
+  {
+   "name": "1 Corinthians",
+   "aliases": [],
+   "chapters": 16,
+   "intro": "Paul writes to a troubled church about unity, the Eucharist, love and the resurrection."
+  },
+  {
+   "name": "2 Corinthians",
+   "aliases": [],
+   "chapters": 13,
+   "intro": "Paul's most personal letter: strength in weakness and comfort in suffering."
+  },
+  {
+   "name": "Galatians",
+   "aliases": [
+    "gal"
+   ],
+   "chapters": 6,
+   "intro": "Freedom in Christ, and the fruit of the Spirit."
+  },
+  {
+   "name": "Ephesians",
+   "aliases": [
+    "eph"
+   ],
+   "chapters": 6,
+   "intro": "The Church as Christ's body, and the armor of God."
+  },
+  {
+   "name": "Philippians",
+   "aliases": [
+    "phil"
+   ],
+   "chapters": 4,
+   "intro": "A letter of joy written from prison."
+  },
+  {
+   "name": "Colossians",
+   "aliases": [
+    "col"
+   ],
+   "chapters": 4,
+   "intro": "Christ, the image of the invisible God, over all things."
+  },
+  {
+   "name": "1 Thessalonians",
+   "aliases": [],
+   "chapters": 5,
+   "intro": "Probably Paul's earliest letter: faith, love and hope for Christ's coming."
+  },
+  {
+   "name": "2 Thessalonians",
+   "aliases": [],
+   "chapters": 3,
+   "intro": "Stand firm and keep doing good while waiting for the Lord."
+  },
+  {
+   "name": "1 Timothy",
+   "aliases": [],
+   "chapters": 6,
+   "intro": "Paul guides young Timothy in leading the Church."
+  },
+  {
+   "name": "2 Timothy",
+   "aliases": [],
+   "chapters": 4,
+   "intro": "Paul's last letter, written as he faced death: \"I have finished the race.\""
+  },
+  {
+   "name": "Titus",
+   "aliases": [],
+   "chapters": 3,
+   "intro": "Good order in the Church and a life of good works."
+  },
+  {
+   "name": "Philemon",
+   "aliases": [
+    "philem"
+   ],
+   "chapters": 1,
+   "intro": "A short letter asking a master to welcome back his runaway slave as a brother."
+  },
+  {
+   "name": "Hebrews",
+   "aliases": [
+    "heb"
+   ],
+   "chapters": 13,
+   "intro": "Christ the great High Priest, greater than the angels, Moses and the old covenant."
+  },
+  {
+   "name": "James",
+   "aliases": [
+    "jas"
+   ],
+   "chapters": 5,
+   "intro": "Faith shown in deeds, by James, the brother of the Lord."
+  },
+  {
+   "name": "1 Peter",
+   "aliases": [],
+   "chapters": 5,
+   "intro": "Hope and holiness for Christians who suffer."
+  },
+  {
+   "name": "2 Peter",
+   "aliases": [],
+   "chapters": 3,
+   "intro": "Grow in grace, and remember that with the Lord one day is as a thousand years."
+  },
+  {
+   "name": "1 John",
+   "aliases": [],
+   "chapters": 5,
+   "intro": "God is love, and whoever loves is born of God."
+  },
+  {
+   "name": "2 John",
+   "aliases": [],
+   "chapters": 1,
+   "intro": "A short letter: walk in truth and love."
+  },
+  {
+   "name": "3 John",
+   "aliases": [],
+   "chapters": 1,
+   "intro": "Thanks to Gaius for welcoming those who teach the faith."
+  },
+  {
+   "name": "Jude",
+   "aliases": [],
+   "chapters": 1,
+   "intro": "Contend for the faith, and the doxology to the God who keeps us from falling."
+  },
+  {
+   "name": "Revelation",
+   "aliases": [
+    "rev",
+    "apocalypse",
+    "revelations"
+   ],
+   "chapters": 22,
+   "intro": "St. John's vision of Christ in glory, the worship of heaven, and all things made new."
+  }
+ ],
+ "people": [
+  {
+   "name": "Adam",
+   "book": "Genesis",
+   "chapter": 5,
+   "note": "The first man, made by God from the dust."
+  },
+  {
+   "name": "Seth",
+   "book": "Genesis",
+   "chapter": 5,
+   "note": "Born after Abel died, \"another child instead of Abel\"."
+  },
+  {
+   "name": "Enosh",
+   "book": "Genesis",
+   "chapter": 5,
+   "note": "In his days people began to call on the name of the Lord."
+  },
+  {
+   "name": "Kenan",
+   "book": "Genesis",
+   "chapter": 5,
+   "note": ""
+  },
+  {
+   "name": "Mahalalel",
+   "book": "Genesis",
+   "chapter": 5,
+   "note": ""
+  },
+  {
+   "name": "Jared",
+   "book": "Genesis",
+   "chapter": 5,
+   "note": ""
+  },
+  {
+   "name": "Enoch",
+   "book": "Genesis",
+   "chapter": 5,
+   "note": "He walked with God, and God took him: he did not die."
+  },
+  {
+   "name": "Methuselah",
+   "book": "Genesis",
+   "chapter": 5,
+   "note": "The longest life in the Bible. He died in the year of the Flood."
+  },
+  {
+   "name": "Lamech",
+   "book": "Genesis",
+   "chapter": 5,
+   "note": "Father of Noah."
+  },
+  {
+   "name": "Noah",
+   "book": "Genesis",
+   "chapter": 9,
+   "note": "Built the ark. He was 600 when the Flood came."
+  },
+  {
+   "name": "Shem",
+   "book": "Genesis",
+   "chapter": 11,
+   "note": "Son of Noah, saved in the ark."
+  },
+  {
+   "name": "Arphaxad",
+   "book": "Genesis",
+   "chapter": 11,
+   "note": "Born two years after the Flood."
+  },
+  {
+   "name": "Shelah",
+   "book": "Genesis",
+   "chapter": 11,
+   "note": ""
+  },
+  {
+   "name": "Eber",
+   "book": "Genesis",
+   "chapter": 11,
+   "note": "The Hebrews are named after him."
+  },
+  {
+   "name": "Peleg",
+   "book": "Genesis",
+   "chapter": 11,
+   "note": "In his days the earth was divided."
+  },
+  {
+   "name": "Reu",
+   "book": "Genesis",
+   "chapter": 11,
+   "note": ""
+  },
+  {
+   "name": "Serug",
+   "book": "Genesis",
+   "chapter": 11,
+   "note": ""
+  },
+  {
+   "name": "Nahor",
+   "book": "Genesis",
+   "chapter": 11,
+   "note": "Grandfather of Abraham."
+  },
+  {
+   "name": "Terah",
+   "book": "Genesis",
+   "chapter": 11,
+   "note": "Father of Abraham. He left Ur and died in Haran."
+  },
+  {
+   "name": "Abraham",
+   "book": "Genesis",
+   "chapter": 25,
+   "note": "God called him and promised to bless every nation through him. Left Haran at 75 when God called him."
+  },
+  {
+   "name": "Isaac",
+   "book": "Genesis",
+   "chapter": 35,
+   "note": "The son God promised to Abraham and Sarah."
+  },
+  {
+   "name": "Jacob (Israel)",
+   "book": "Genesis",
+   "chapter": 47,
+   "note": "Father of the twelve tribes of Israel. Went down to Egypt at 130."
+  },
+  {
+   "name": "Joseph",
+   "book": "Genesis",
+   "chapter": 50,
+   "note": "Sold into Egypt, he saved his family from the famine. Ruled Egypt under Pharaoh."
+  },
+  {
+   "name": "Sarah",
+   "book": "Genesis",
+   "chapter": 23,
+   "note": "Ten years younger than Abraham. Mother of Isaac at 90."
+  },
+  {
+   "name": "Ishmael",
+   "book": "Genesis",
+   "chapter": 25,
+   "note": "Son of Abraham and Hagar."
+  },
+  {
+   "name": "Moses",
+   "book": "Exodus",
+   "chapter": 3,
+   "note": "Led Israel out of Egypt. He was 80 then and 120 when he died."
+  },
+  {
+   "name": "Aaron",
+   "book": "Exodus",
+   "chapter": 28,
+   "note": "Moses' older brother, the first high priest."
+  },
+  {
+   "name": "Joshua",
+   "book": "Joshua",
+   "chapter": 1,
+   "note": "Led Israel into the promised land. Lived 110 years."
+  },
+  {
+   "name": "Samuel",
+   "book": "1 Samuel",
+   "chapter": 3,
+   "note": "The last judge, a prophet who anointed Saul and David."
+  },
+  {
+   "name": "King David",
+   "book": "2 Samuel",
+   "chapter": 5,
+   "note": "King at 30, reigned 40 years. Wrote many of the Psalms."
+  },
+  {
+   "name": "King Solomon",
+   "book": "1 Kings",
+   "chapter": 3,
+   "note": "Asked God for wisdom and built the temple."
+  },
+  {
+   "name": "Elijah",
+   "book": "1 Kings",
+   "chapter": 18,
+   "note": "Taken up to heaven in a chariot of fire."
+  },
+  {
+   "name": "Elisha",
+   "book": "2 Kings",
+   "chapter": 2,
+   "note": "Elijah's disciple, who received a double portion of his spirit."
+  },
+  {
+   "name": "Jonah",
+   "book": "Jonah",
+   "chapter": 1,
+   "note": "Preached to Nineveh in the days of King Jeroboam II."
+  },
+  {
+   "name": "Isaiah",
+   "book": "Isaiah",
+   "chapter": 6,
+   "note": "Foretold the Virgin who would bear Emmanuel."
+  },
+  {
+   "name": "King Hezekiah",
+   "book": "2 Kings",
+   "chapter": 18,
+   "note": "God added fifteen years to his life."
+  },
+  {
+   "name": "King Josiah",
+   "book": "2 Kings",
+   "chapter": 22,
+   "note": "King at eight. He found the Book of the Law in the temple."
+  },
+  {
+   "name": "Jeremiah",
+   "book": "Jeremiah",
+   "chapter": 1,
+   "note": "Called as a young man; he saw Jerusalem fall."
+  },
+  {
+   "name": "Ezekiel",
+   "book": "Ezekiel",
+   "chapter": 1,
+   "note": "A priest and prophet with the exiles in Babylon."
+  },
+  {
+   "name": "Daniel",
+   "book": "Daniel",
+   "chapter": 6,
+   "note": "Taken to Babylon as a youth; God shut the lions' mouths."
+  },
+  {
+   "name": "Nehemiah",
+   "book": "Nehemiah",
+   "chapter": 2,
+   "note": "Rebuilt the walls of Jerusalem."
+  },
+  {
+   "name": "The Theotokos (Mary)",
+   "book": "Luke",
+   "chapter": 1,
+   "note": "Mother of God. The years of her life are from Church tradition."
+  },
+  {
+   "name": "St. John the Baptist",
+   "book": "Luke",
+   "chapter": 1,
+   "note": "Forerunner of the Lord, born six months before Jesus."
+  },
+  {
+   "name": "Jesus Christ",
+   "book": "Luke",
+   "chapter": 2,
+   "note": "Born in Bethlehem; died on the Cross, rose on the third day and ascended. He lives forever."
+  },
+  {
+   "name": "St. Peter",
+   "book": "Matthew",
+   "chapter": 16,
+   "note": "Fisherman, apostle, martyred in Rome."
+  },
+  {
+   "name": "St. Paul",
+   "book": "Acts",
+   "chapter": 9,
+   "note": "Met the risen Lord on the road to Damascus; martyred in Rome."
+  },
+  {
+   "name": "St. John the Theologian",
+   "book": "John",
+   "chapter": 1,
+   "note": "The beloved disciple. He wrote his Gospel, letters and Revelation."
+  }
+ ],
+ "beliefs": [
+  {
+   "title": "One God in Trinity",
+   "text": "Father, Son and Holy Spirit: three Persons, one God, one in essence. Orthodox Christians confess this in the Nicene Creed at every Divine Liturgy.",
+   "scripture": "Matthew 28:19; 2 Corinthians 13:14; John 15:26",
+   "fathers": "The Nicene Creed (325, 381); St. Gregory the Theologian, Theological Orations"
+  },
+  {
+   "title": "Jesus Christ",
+   "text": "The eternal Son of God became man, born of the Virgin Mary. He is truly God and truly man. He died on the Cross, rose on the third day, ascended into heaven, and will come again in glory.",
+   "scripture": "John 1:1–14; Philippians 2:6–11; 1 Corinthians 15:3–4",
+   "fathers": "St. Athanasius, On the Incarnation; the Council of Chalcedon (451)"
+  },
+  {
+   "title": "The Holy Spirit",
+   "text": "The Lord and Giver of Life, who proceeds from the Father, fills the Church and makes us holy.",
+   "scripture": "John 14:16–17; John 15:26; Acts 2:1–4",
+   "fathers": "St. Basil the Great, On the Holy Spirit"
+  },
+  {
+   "title": "The Theotokos and the saints",
+   "text": "Mary is honored as the Theotokos, the one who gave birth to God. Orthodox Christians honor her and all the saints and ask for their prayers, but worship God alone.",
+   "scripture": "Luke 1:28, 42–48; Hebrews 12:1; James 5:16",
+   "fathers": "The Council of Ephesus (431); St. John of Damascus, Homilies on the Dormition"
+  },
+  {
+   "title": "Holy Scripture and Holy Tradition",
+   "text": "The Bible is the heart of the Church's Tradition and is read within the life of the Church: the Creed, the councils, the writings of the Fathers, and the Church's worship.",
+   "scripture": "2 Thessalonians 2:15; 2 Timothy 3:14–17",
+   "fathers": "St. Irenaeus, Against Heresies, book 3; St. Basil the Great, On the Holy Spirit 27"
+  },
+  {
+   "title": "Salvation as union with God",
+   "text": "God became man so that we might share in His life. Salvation is healing and union with God, called theosis, received by grace through faith, the sacraments and a life of repentance and love.",
+   "scripture": "2 Peter 1:4; John 17:21–23; Ephesians 2:8–10",
+   "fathers": "St. Athanasius, On the Incarnation 54; St. Irenaeus, Against Heresies, book 3"
+  },
+  {
+   "title": "The Holy Mysteries",
+   "text": "The sacraments, through which God gives His grace: Baptism, Chrismation, Holy Communion, Confession, Holy Unction, Marriage and Holy Orders. The Eucharist, the Body and Blood of Christ, is the center of the Church's life.",
+   "scripture": "Matthew 28:19; Acts 8:14–17; John 6:53–56; John 20:22–23; James 5:14–16; Ephesians 5:31–32; 1 Timothy 4:14",
+   "fathers": "St. Ignatius of Antioch, Letter to the Smyrnaeans 7; St. Cyril of Jerusalem, Mystagogical Lectures"
+  },
+  {
+   "title": "Holy icons",
+   "text": "Because the invisible God became visible in Christ, He can be pictured. Orthodox Christians venerate icons, honoring the ones they show, and \"the honor given to the image passes to its original\" (St. Basil the Great).",
+   "scripture": "Colossians 1:15; John 1:14; Exodus 25:18–22",
+   "fathers": "St. John of Damascus, On the Divine Images; the Seventh Ecumenical Council (787)"
+  },
+  {
+   "title": "The Church",
+   "text": "The Body of Christ: one, holy, catholic and apostolic, with bishops in an unbroken line from the apostles.",
+   "scripture": "Matthew 16:18; 1 Corinthians 12:27; Ephesians 1:22–23",
+   "fathers": "St. Ignatius of Antioch, Letter to the Smyrnaeans 8; St. Cyprian, On the Unity of the Church"
+  },
+  {
+   "title": "The life to come",
+   "text": "Christ will come again to judge the living and the dead. We look for the resurrection of the dead and the life of the age to come, and we pray for those who have died.",
+   "scripture": "John 5:28–29; 1 Corinthians 15:20–22; Matthew 25:31–46; 2 Maccabees 12:43–45",
+   "fathers": "The Nicene Creed; St. John Chrysostom, Homilies on 1 Corinthians"
+  }
+ ],
+ "topics": [
+  {
+   "words": [
+    "fear",
+    "afraid",
+    "anxiety",
+    "anxious",
+    "worry",
+    "worried",
+    "scared"
+   ],
+   "refs": [
+    "Isaiah 41:10",
+    "Philippians 4:6-7",
+    "Matthew 6:34"
+   ]
+  },
+  {
+   "words": [
+    "peace",
+    "rest",
+    "calm",
+    "stress"
+   ],
+   "refs": [
+    "John 14:27",
+    "Matthew 11:28-30"
+   ]
+  },
+  {
+   "words": [
+    "grief",
+    "mourning",
+    "sorrow",
+    "death",
+    "dying",
+    "loss"
+   ],
+   "refs": [
+    "Matthew 5:4",
+    "John 11:25-26",
+    "Revelation 21:4"
+   ]
+  },
+  {
+   "words": [
+    "forgive",
+    "forgiveness",
+    "mercy",
+    "repent",
+    "repentance",
+    "confession"
+   ],
+   "refs": [
+    "1 John 1:9",
+    "Matthew 6:14-15",
+    "Psalms 51:10"
+   ]
+  },
+  {
+   "words": [
+    "love",
+    "loving",
+    "charity"
+   ],
+   "refs": [
+    "1 Corinthians 13:4-7",
+    "John 13:34-35",
+    "1 John 4:7-8"
+   ]
+  },
+  {
+   "words": [
+    "faith",
+    "believe",
+    "trust",
+    "doubt"
+   ],
+   "refs": [
+    "Hebrews 11:1",
+    "Proverbs 3:5-6",
+    "Mark 9:24"
+   ]
+  },
+  {
+   "words": [
+    "hope",
+    "hopeless",
+    "despair"
+   ],
+   "refs": [
+    "Romans 15:13",
+    "Lamentations 3:22-23",
+    "Jeremiah 29:11"
+   ]
+  },
+  {
+   "words": [
+    "prayer",
+    "pray",
+    "praying"
+   ],
+   "refs": [
+    "Matthew 6:9-13",
+    "1 Thessalonians 5:16-18",
+    "Luke 18:1"
+   ]
+  },
+  {
+   "words": [
+    "healing",
+    "sick",
+    "sickness",
+    "illness",
+    "health"
+   ],
+   "refs": [
+    "James 5:14-15",
+    "Psalms 147:3"
+   ]
+  },
+  {
+   "words": [
+    "money",
+    "wealth",
+    "rich",
+    "poor",
+    "poverty",
+    "greed"
+   ],
+   "refs": [
+    "Matthew 6:19-21",
+    "1 Timothy 6:10",
+    "Proverbs 19:17"
+   ]
+  },
+  {
+   "words": [
+    "work",
+    "job",
+    "labor"
+   ],
+   "refs": [
+    "Colossians 3:23",
+    "Proverbs 16:3"
+   ]
+  },
+  {
+   "words": [
+    "marriage",
+    "husband",
+    "wife",
+    "married"
+   ],
+   "refs": [
+    "Genesis 2:24",
+    "Ephesians 5:25",
+    "1 Corinthians 13:4-7"
+   ]
+  },
+  {
+   "words": [
+    "children",
+    "parents",
+    "family",
+    "father",
+    "mother"
+   ],
+   "refs": [
+    "Ephesians 6:1-4",
+    "Proverbs 22:6",
+    "Mark 10:14"
+   ]
+  },
+  {
+   "words": [
+    "anger",
+    "angry",
+    "temper"
+   ],
+   "refs": [
+    "James 1:19-20",
+    "Ephesians 4:26",
+    "Proverbs 15:1"
+   ]
+  },
+  {
+   "words": [
+    "temptation",
+    "tempted",
+    "sin"
+   ],
+   "refs": [
+    "1 Corinthians 10:13",
+    "James 1:12",
+    "Matthew 26:41"
+   ]
+  },
+  {
+   "words": [
+    "joy",
+    "happiness",
+    "rejoice"
+   ],
+   "refs": [
+    "Philippians 4:4",
+    "Nehemiah 8:10",
+    "John 15:11"
+   ]
+  },
+  {
+   "words": [
+    "thanks",
+    "thankful",
+    "gratitude",
+    "grateful"
+   ],
+   "refs": [
+    "1 Thessalonians 5:18",
+    "Psalms 107:1"
+   ]
+  },
+  {
+   "words": [
+    "strength",
+    "weak",
+    "weakness",
+    "tired"
+   ],
+   "refs": [
+    "Philippians 4:13",
+    "Isaiah 40:31",
+    "2 Corinthians 12:9"
+   ]
+  },
+  {
+   "words": [
+    "lonely",
+    "alone",
+    "loneliness",
+    "abandoned"
+   ],
+   "refs": [
+    "Deuteronomy 31:6",
+    "Psalms 34:18",
+    "Matthew 28:20"
+   ]
+  },
+  {
+   "words": [
+    "salvation",
+    "saved",
+    "eternal life",
+    "heaven"
+   ],
+   "refs": [
+    "John 3:16",
+    "Ephesians 2:8-9",
+    "John 14:2-3"
+   ]
+  },
+  {
+   "words": [
+    "resurrection",
+    "risen",
+    "pascha",
+    "easter"
+   ],
+   "refs": [
+    "1 Corinthians 15:20-22",
+    "John 11:25-26",
+    "Matthew 28:5-6"
+   ]
+  },
+  {
+   "words": [
+    "humility",
+    "humble",
+    "pride"
+   ],
+   "refs": [
+    "James 4:6",
+    "Philippians 2:3-4",
+    "Micah 6:8"
+   ]
+  },
+  {
+   "words": [
+    "neighbor",
+    "serve",
+    "service",
+    "helping",
+    "help the poor"
+   ],
+   "refs": [
+    "Matthew 25:35-40",
+    "Luke 10:27",
+    "Galatians 6:2"
+   ]
+  },
+  {
+   "words": [
+    "fasting",
+    "fast"
+   ],
+   "refs": [
+    "Matthew 6:16-18",
+    "Isaiah 58:6-7"
+   ]
+  },
+  {
+   "words": [
+    "wisdom",
+    "decision",
+    "guidance",
+    "direction"
+   ],
+   "refs": [
+    "James 1:5",
+    "Proverbs 3:5-6",
+    "Psalms 119:105"
+   ]
+  },
+  {
+   "words": [
+    "holy spirit",
+    "spirit",
+    "pentecost"
+   ],
+   "refs": [
+    "John 14:26",
+    "Acts 2:1-4",
+    "Galatians 5:22-23"
+   ]
+  },
+  {
+   "words": [
+    "theotokos",
+    "virgin mary",
+    "mother of god"
+   ],
+   "refs": [
+    "Luke 1:46-49",
+    "Luke 1:28",
+    "John 19:26-27"
+   ]
+  },
+  {
+   "words": [
+    "communion",
+    "eucharist",
+    "body and blood"
+   ],
+   "refs": [
+    "John 6:53-56",
+    "1 Corinthians 11:23-26"
+   ]
+  }
+ ]
+}

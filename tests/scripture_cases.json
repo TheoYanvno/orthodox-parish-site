@@ -1,0 +1,20 @@
+[
+ ["What does John 3:16 say?", "reference", "John 3:16"],
+ ["Read Psalm 23", "reference", "Psalms 23"],
+ ["1 Cor 13:4-7", "reference", "1 Corinthians 13:4-7"],
+ ["first John 4:8", "reference", "1 John 4:8"],
+ ["Gen 1:1", "reference", "Genesis 1:1"],
+ ["What is the book of Ruth about?", "book", "Ruth"],
+ ["What is the book of Tobit about?", "book", "Tobit"],
+ ["Who was Moses?", "person", "Moses"],
+ ["Who was Mary?", "person", "The Theotokos (Mary)"],
+ ["who was david", "person", "King David"],
+ ["What do Orthodox Christians believe about the saints?", "belief", "The Theotokos and the saints"],
+ ["What does the Church teach about icons?", "belief", "Holy icons"],
+ ["What does the Bible say about fear?", "topic", "fear"],
+ ["Bible verses about forgiveness", "topic", "forgive"],
+ ["When is the next service?", null, null],
+ ["Is there a job board?", null, null],
+ ["What is Orthodoxy?", null, null],
+ ["Who is the priest?", null, null]
+]

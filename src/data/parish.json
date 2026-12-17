@@ -120,7 +120,8 @@
  },
  "features": {
   "members": true,
-  "tickets": true
+  "tickets": true,
+  "youth": false
  },
  "readingsUrl": "",
  "volunteer": [
@@ -146,5 +147,21 @@
    "url": "",
    "sample": true
   }
- ]
+ ],
+ "safeguarding": {
+  "name": "Sample Safeguarding Team",
+  "email": "safeguarding@example.org",
+  "phone": "(407) 555-0123",
+  "about": "Independent of the parish clergy and of parents: the people the diocese or network names to receive safeguarding concerns."
+ },
+ "terms": {
+  "version": "1.0",
+  "approvedBy": "",
+  "approvedOn": ""
+ },
+ "captcha": {
+  "provider": "turnstile",
+  "siteKey": "1x00000000000000000000AA",
+  "note": "Cloudflare Turnstile. 1x00000000000000000000AA is Cloudflare's published test key, which always passes; replace it with the parish network's own site key, and the server checks each token with the secret key."
+ }
 }

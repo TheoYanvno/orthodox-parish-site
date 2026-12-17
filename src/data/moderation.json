@@ -3,41 +3,190 @@
  "categories": {
   "selfHarm": {
    "action": "support",
-   "message": "It sounds like you may be going through something very hard. You are not alone. Your message was not posted, and a parish moderator has been asked to reach out to you. If you are in danger or thinking about hurting yourself, call or text 988 (Suicide & Crisis Lifeline) now, or call 911.",
+   "message": "You are not alone. Your message was not posted to the room, and Leaf has sent you a private message with people you can reach right now. If you are in danger, call or text 988 (Suicide & Crisis Lifeline) or call 911.",
    "phrases": [
-    "kill myself", "want to die", "wanna die", "end my life", "end it all", "hurt myself", "cut myself", "suicide",
-    "suicidal", "no reason to live", "better off dead", "better off without me"
+    "kill myself",
+    "want to die",
+    "wanna die",
+    "end my life",
+    "end it all",
+    "hurt myself",
+    "cut myself",
+    "suicide",
+    "suicidal",
+    "no reason to live",
+    "better off dead",
+    "better off without me"
    ]
   },
   "threat": {
    "action": "block_and_report",
    "message": "This message was not posted. Threats are never allowed, and a moderator has been told.",
    "phrases": [
-    "kill you", "hurt you", "beat you up", "i will find you", "watch your back", "you will pay", "shoot you", "stab you"
+    "kill you",
+    "hurt you",
+    "beat you up",
+    "i will find you",
+    "watch your back",
+    "you will pay",
+    "shoot you",
+    "stab you"
    ]
   },
   "hurtful": {
    "action": "block_and_report",
    "message": "This message was not posted because it could hurt someone. Please speak to one another with love (Ephesians 4:29). A moderator may follow up.",
    "phrases": [
-    "kill yourself", "kys", "go die", "nobody likes you", "no one likes you", "everyone hates you", "you are worthless",
-    "youre worthless", "you're worthless", "you are useless", "you're useless", "you are pathetic", "you're pathetic",
-    "you are ugly", "you're ugly", "you are fat", "you're fat", "shut up", "loser", "idiot", "stupid", "moron", "dumb",
-    "retard", "retarded", "freak", "hate you", "go away", "you dont belong", "you don't belong", "nobody wants you",
-    "heretic", "fake christian", "going to hell", "burn in hell"
+    "kill yourself",
+    "kys",
+    "go die",
+    "nobody likes you",
+    "no one likes you",
+    "everyone hates you",
+    "you are worthless",
+    "youre worthless",
+    "you're worthless",
+    "you are useless",
+    "you're useless",
+    "you are pathetic",
+    "you're pathetic",
+    "you are ugly",
+    "you're ugly",
+    "you are fat",
+    "you're fat",
+    "shut up",
+    "loser",
+    "idiot",
+    "stupid",
+    "moron",
+    "dumb",
+    "retard",
+    "retarded",
+    "freak",
+    "hate you",
+    "go away",
+    "you dont belong",
+    "you don't belong",
+    "nobody wants you",
+    "heretic",
+    "fake christian",
+    "going to hell",
+    "burn in hell"
    ]
   },
   "profanity": {
    "action": "block",
    "message": "This message was not posted because it contains language that is not allowed here. Please reword it.",
    "words": [
-    "fuck", "fucking", "fucked", "fucker", "motherfucker", "fk", "fck", "fuk", "wtf", "stfu", "shit", "shitty", "bullshit",
-    "damn", "dammit", "goddamn", "hell no", "ass", "asshole", "jackass", "dumbass", "bitch", "bitches", "bastard",
-    "crap", "piss", "pissed", "dick", "dickhead", "cock", "pussy", "slut", "whore", "twat", "prick", "douche",
-    "douchebag", "bloody hell", "bollocks", "omfg"
+    "fuck",
+    "fucking",
+    "fucked",
+    "fucker",
+    "motherfucker",
+    "fk",
+    "fck",
+    "fuk",
+    "wtf",
+    "stfu",
+    "shit",
+    "shitty",
+    "bullshit",
+    "damn",
+    "dammit",
+    "goddamn",
+    "hell no",
+    "ass",
+    "asshole",
+    "jackass",
+    "dumbass",
+    "bitch",
+    "bitches",
+    "bastard",
+    "crap",
+    "piss",
+    "pissed",
+    "dick",
+    "dickhead",
+    "cock",
+    "pussy",
+    "slut",
+    "whore",
+    "twat",
+    "prick",
+    "douche",
+    "douchebag",
+    "bloody hell",
+    "bollocks",
+    "omfg"
+   ]
+  },
+  "contact": {
+   "action": "block_and_report",
+   "message": "For everyone's safety, please don't share phone numbers, email addresses or other apps in the chat, or ask others to. There are no private messages here on purpose. If you need to reach someone, the parish office can put you in touch.",
+   "phrases": [
+    "text me",
+    "dm me",
+    "message me on",
+    "add me on",
+    "follow me on",
+    "snap me",
+    "my snapchat",
+    "my snap",
+    "my insta",
+    "my instagram",
+    "my number",
+    "whatsapp me",
+    "kik me",
+    "my discord",
+    "call me at",
+    "meet me alone",
+    "dont tell your parents",
+    "don't tell your parents",
+    "our secret",
+    "keep this between us"
+   ],
+   "patterns": [
+    "\\+?1?[ .(-]*\\d{3}[ .)-]*\\d{3}[ .-]*\\d{4}",
+    "[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\\.[A-Za-z]{2,}"
    ]
   }
  },
- "order": ["selfHarm", "threat", "hurtful", "profanity"],
- "lookalikes": { "@": "a", "4": "a", "8": "b", "3": "e", "1": "i", "!": "i", "|": "i", "0": "o", "$": "s", "5": "s", "7": "t", "+": "t" }
+ "order": [
+  "selfHarm",
+  "threat",
+  "contact",
+  "hurtful",
+  "profanity"
+ ],
+ "lookalikes": {
+  "@": "a",
+  "4": "a",
+  "8": "b",
+  "3": "e",
+  "1": "i",
+  "!": "i",
+  "|": "i",
+  "0": "o",
+  "$": "s",
+  "5": "s",
+  "7": "t",
+  "+": "t"
+ },
+ "alerts": {
+  "about": "Who is told about a message, by category, and for a Seedlings (youth) member with 'Youth' added. Read by tools/moderation.py and src/lib/moderation.ts.",
+  "selfHarm": [
+   "clergy"
+  ],
+  "selfHarmYouth": [
+   "clergy",
+   "parent"
+  ],
+  "contact": [
+   "moderators"
+  ],
+  "contactYouth": [
+   "safeguarding",
+   "moderators"
+  ]
+ }
 }

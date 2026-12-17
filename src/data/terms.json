@@ -1,0 +1,77 @@
+{
+ "about": "The terms and agreements every member accepts when making an account, and every parent or guardian accepts when setting up a youth account. A draft for the clergy to review and change; the site shows it as a draft until the clergy approve it on the parish office page. {network}, {youth}, {adultAge}, {youthMin} and {youthMax} are filled in from parish.json.",
+ "title": "Terms and agreements",
+ "sections": [
+  {
+   "id": "joining",
+   "heading": "1. Who can join",
+   "points": [
+    "Accounts are for members and friends of the parishes in the network. Your home parish approves every account before you can take part, and may ask to confirm who you are.",
+    "{network}, the network chat, is for adults {adultAge} and older. {youth}, the youth chat, is for ages {youthMin} to {youthMax}.",
+    "You may have one account, in your own real name. Do not share your password or let anyone else use your account.",
+    "Approval as a member does not give anyone permission to supervise children. Only youth leaders appointed by the priest and screened under the diocese's safe-environment policy can read {youth}."
+   ]
+  },
+  {
+   "id": "conduct",
+   "heading": "2. How we speak to one another",
+   "points": [
+    "Speak to one another with love (Ephesians 4:29): no cursing, insults, bullying, threats or mocking anyone's faith.",
+    "Stay on topic: the faith, the parishes and parish life. Leave hard questions about faith to the clergy.",
+    "No advertising, fundraising for outside causes or political campaigning without the parish's blessing."
+   ]
+  },
+  {
+   "id": "private",
+   "heading": "3. No private messages, and no contact details",
+   "points": [
+    "There are no private messages between members. Every conversation happens in a room that its members and moderators can see.",
+    "Do not share phone numbers, email addresses, home addresses or other apps in the chat, and do not ask anyone for theirs. Leaf blocks these messages and tells a moderator.",
+    "Never ask a young person to keep a secret from their parents, to meet alone, or to talk somewhere else. Doing so ends your membership and is reported to the safeguarding team."
+   ]
+  },
+  {
+   "id": "moderation",
+   "heading": "4. Moderation and Leaf",
+   "points": [
+    "Leaf, the parish helper, checks every message before it is posted and blocks messages that break these terms. Leaf assists the moderators; people the parish chooses review every report and make the decisions.",
+    "Moderators may remove messages and pause or close accounts that break these terms. No one, including clergy, is exempt from these terms or from moderation.",
+    "Use /report to flag a message for a moderator, or /concern to tell the safeguarding team about anything that worried you, in confidence."
+   ]
+  },
+  {
+   "id": "support",
+   "heading": "5. If you are struggling",
+   "points": [
+    "If you write about hurting yourself, your message is not posted to the room. You will not be punished. Leaf sends you people you can reach right away and a prayer, and the clergy are told so someone can reach out to you. For a {youth} member, their parent or guardian is told too.",
+    "Leaf is not a priest, counselor or emergency service. If you or someone else is in danger, call 911, or call or text 988 (Suicide & Crisis Lifeline)."
+   ]
+  },
+  {
+   "id": "youth",
+   "heading": "6. Youth accounts and the guardian's agreement",
+   "points": [
+    "Only a parent or legal guardian can set up a {youth} account, from their own approved {network} account. The parish may ask to confirm that you are the child's parent or guardian.",
+    "As the guardian you agree to: keep the child's password safe; read the guardian dashboard and the safety notices Leaf sends you; tell the parish about anything that worries you; and pause or close the child's account if you are concerned.",
+    "Your child can talk to the safeguarding team in confidence, without you being told, and you agree to allow this. This protects every child, including from adults they know.",
+    "No adult can post in {youth} or read it except the screened youth leaders. {youth} conversations are never visible outside the network."
+   ]
+  },
+  {
+   "id": "privacy",
+   "heading": "7. Your information",
+   "points": [
+    "The network keeps your name, home parish, date of birth (to apply the age rules), profile picture and messages. Passwords are stored only in a scrambled (hashed) form.",
+    "Your information is never sold or shared outside the network, except with the authorities when the law requires it or to protect someone from harm.",
+    "You can ask your home parish to close your account and delete your information at any time. Reports about safety may be kept as the law and the diocese's policy require."
+   ]
+  },
+  {
+   "id": "changes",
+   "heading": "8. Changes to these terms",
+   "points": [
+    "The clergy approve these terms before the site goes live and approve any later change. Members are told about changes, and continuing to use the chat means accepting them."
+   ]
+  }
+ ]
+}

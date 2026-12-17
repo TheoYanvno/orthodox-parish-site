@@ -10,7 +10,7 @@ export function ageOn(birthdate, today = new Date()) {
 
 // Returns 'post', 'monitor' (read and remove only) or 'none'.
 export function access(room, person, today = new Date(), chat = parish.chat) {
-  if (!person.approved) return 'none';
+  if (!person.approved || person.paused || person.deactivated) return 'none'; // paused or closed by a guardian or moderator
   const age = ageOn(person.birthdate, today);
   if (room === 'network') return age >= chat.adultMinAge ? 'post' : 'none';
   if (room === 'youth') {

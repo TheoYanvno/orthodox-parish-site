@@ -20,14 +20,30 @@ function phrasePattern(phrase) {
 const COMPILED = rules.order.map((name) => {
   const cat = rules.categories[name];
   const terms = [...(cat.phrases || []), ...(cat.words || [])];
-  return { name, cat, patterns: terms.map((t) => [t, phrasePattern(t)]) };
+  // Patterns (phone numbers, email addresses) are checked on the message as typed.
+  return { name, cat, patterns: terms.map((t) => [t, phrasePattern(t)]), raw: (cat.patterns || []).map((p) => [p, new RegExp(p)]) };
 });
+
+/**
+ * Who Leaf tells about a message, the same as tools/moderation.py. Self-harm goes to the clergy, and for a
+ * Seedlings (youth) member also to the parent whose Branches account set theirs up. Sharing contact details
+ * goes to the moderators, and in Seedlings also to the safeguarding team.
+ */
+export function alertRecipients(category: string | null | undefined, youth: boolean, hasParent: boolean): string[] {
+  if (!category) return [];
+  const alerts = rules.alerts as Record<string, string[] | string>;
+  const list = (youth && alerts[`${category}Youth`]) || alerts[category] || [];
+  return (list as string[]).filter((r) => r !== 'parent' || hasParent);
+}
 
 export function checkMessage(text) {
   const clean = normalize(text);
-  for (const { name, cat, patterns } of COMPILED) {
+  for (const { name, cat, patterns, raw } of COMPILED) {
     for (const [term, re] of patterns) {
       if (re.test(clean)) return { allowed: false, category: name, action: cat.action, message: cat.message, match: term };
+    }
+    for (const [term, re] of raw) {
+      if (re.test(text)) return { allowed: false, category: name, action: cat.action, message: cat.message, match: term };
     }
   }
   return { allowed: true };
