@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { askLeaf, suggestions } from './lib/leaf';
 import parish from './data/parish.json';
+import TourGuide, { type Stop } from './TourGuide';
 import { classify, scriptureAnswer } from './lib/scripture';
 import { checkMessage } from './lib/moderation';
 import { savedLanguage } from './lib/language';
@@ -46,18 +47,21 @@ export function LeafText({ text }) {
   });
 }
 
-// The walkthrough Leaf offers on a first visit (or when someone asks for a tour): one stop per page.
-const TOUR: [route: string, text: string][] = [
-  ['', "This is the **home page**: the next service and how to get here, today's fast, the next feast, parish news and the saint of the week."],
-  ['visit', "**Plan a Visit** is for your first time: when to arrive, what to wear, what happens in the service and what to expect at Holy Communion."],
-  ['services', '**Services** has the weekly schedule, the feast calendar and fasting seasons, and how to arrange confession, baptisms, weddings and more.'],
-  ['live', "**Watch Live** plays the parish's livestream whenever a service is on, with recent services below."],
-  ['about', '**About** tells the story of the parish, its clergy and diocese, and what the Orthodox Church is.'],
-  ['life', '**Parish Life** shows the ministries, ways to serve, the weekly bulletin and recommended reading.'],
-  ['contact', '**Contact** has the address and map, office hours, and a private prayer request form for the clergy.'],
-  ['nearby', '**Nearby Parishes** links to the other Orthodox parishes in the network.'],
-  ['members', "**Members** is where approved members chat with the parish network. Accounts are approved by the parish."],
-  ['', "That's the tour! Use the **language** picker at the top to read the site in your language, and ask me anything at any time with the **Ask Leaf** button. Welcome!"],
+// The walkthrough Leaf offers on a first visit (or when someone asks for a tour): Leaf walks to each part of
+// the site and explains it in a thought bubble (src/TourGuide.tsx).
+const TOUR: Stop[] = [
+  ['', ['.nav .tabs', '.menu-btn', '.nav'], "Hello! I'm **Leaf**. Let me show you around. This **menu** takes you to every part of the parish website."],
+  ['', ['.card.next', '.hero'], "Here is the **next service**, with directions to the church and the full schedule."],
+  ['', ['.card.today', '.hero-side'], "**Today** shows the fast or feast, and a link to the day's Scripture readings."],
+  ['visit', ['.expect', 'main .card'], "**Plan a Visit** is for your first time: when to arrive, what to wear, and what happens in the service."],
+  ['services', ['.page-tabs', 'main .card'], "**Services** has the weekly schedule, the feast calendar and fasting seasons, confession and the sacraments. Use these tabs."],
+  ['live', ['.video', 'main .card'], "**Watch Live** plays the parish's livestream whenever a service is on, with recent services below."],
+  ['life', ['.ministries', '.tiles', 'main .card'], "**Parish Life** shows the ministries, ways to serve, the bulletin and recommended reading."],
+  ['contact', ['.contact-list', 'main .card'], "**Contact** has the address, phone, office hours and a map, plus a private prayer request form for the clergy."],
+  ['nearby', ['.nearby', 'main .card'], "**Nearby Parishes** links to the other Orthodox parishes in the network."],
+  ['members', ['.card.rooms', 'main .card'], "**Members** is where approved members chat across the parish network. Accounts are approved by the parish."],
+  ['', ['.lang'], "Pick your **language** here, or just write to me in your language and I'll switch the page for you."],
+  ['', ['.leaf-btn'], "That's the tour! Tap **Ask Leaf** any time to ask about the parish or about Scripture. Welcome!"],
 ];
 const tourSteps = () => TOUR.filter(([r]) => r !== 'members' || parish.features?.members);
 const VISITED = 'parish-demo-visited';
@@ -89,20 +93,18 @@ export default function Leaf() {
     return () => clearTimeout(t);
   }, []);
 
-  const go = (i: number | null) => {
+  // While touring, the chat panel steps aside so Leaf can walk around the page.
+  const go = (i: number) => {
+    setOpen(false);
     setStep(i);
-    if (i === null) return;
-    const [route, text] = tourSteps()[i];
-    window.location.hash = `#/${route}`;
-    setMsgs((m) => [...m, { from: 'leaf', kind: 'answer', text, actions: i < tourSteps().length - 1 ? ['next', 'end'] : [] }]);
-    if (i === tourSteps().length - 1) setStep(null);
+  };
+  const endTour = () => {
+    setStep(null);
+    setMsgs((m) => [...m, { from: 'leaf', kind: 'answer', text: 'Thanks for taking the tour! Say "give me a tour" any time to see it again.' }]);
   };
   const act = (a: string) => {
-    if (a === 'tour' || a === 'next') go(step === null || a === 'tour' ? 0 : step + 1);
-    else if (a === 'end' || a === 'no') {
-      setStep(null);
-      setMsgs((m) => [...m, { from: 'leaf', kind: 'answer', text: a === 'no' ? 'No problem! Ask me anything, or say "give me a tour" any time.' : 'Tour ended. Say "give me a tour" any time to start again.' }]);
-    }
+    if (a === 'tour') go(0);
+    else if (a === 'no') setMsgs((m) => [...m, { from: 'leaf', kind: 'answer', text: 'No problem! Ask me anything, or say "give me a tour" any time.' }]);
   };
   const touring = useRef(false);
   touring.current = step !== null;
@@ -153,7 +155,7 @@ export default function Leaf() {
                 {m.from === 'leaf' ? <LeafText text={m.text} /> : <p>{m.text}</p>}
                 {m.actions?.length > 0 && i === msgs.length - 1 && (
                   <div className="leaf-actions">
-                    {m.actions.map((a) => <button key={a} type="button" className={a === 'tour' || a === 'next' ? 'btn gold small-btn' : 'btn outline-dark small-btn'} onClick={() => act(a)}>{{ tour: 'Take the tour', no: 'No thanks', next: `Next (${(step ?? 0) + 2} of ${tourSteps().length})`, end: 'End tour' }[a]}</button>)}
+                    {m.actions.map((a) => <button key={a} type="button" className={a === 'tour' || a === 'next' ? 'btn gold small-btn' : 'btn outline-dark small-btn'} onClick={() => act(a)}>{{ tour: 'Take the tour', no: 'No thanks' }[a]}</button>)}
                   </div>
                 )}
               </div>
@@ -171,6 +173,7 @@ export default function Leaf() {
           <p className="leaf-note">Leaf answers from the parish's own information, and about Scripture from Abraham's Tree and the World English Bible. For spiritual questions, please talk with the priest.</p>
         </section>
       )}
+      {step !== null && <TourGuide stops={tourSteps()} at={step} onNext={() => setStep(step + 1)} onBack={() => setStep(step - 1)} onEnd={endTour} />}
       {!open && (
         <button type="button" className="leaf-btn" onClick={() => setOpen(true)}>
           <LeafAvatar size={30} /> Ask Leaf
