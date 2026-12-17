@@ -10,8 +10,8 @@ import { onSessionChange, sessionId } from './lib/session';
 import { SAMPLE, loadAccounts } from './pages/Members';
 import { detectLanguage, findLanguage, languageRequest, savedLanguage } from './lib/language';
 import { translateAnswer, translateText } from './lib/translate';
-import { siteMaker, ticketIntent } from './lib/tickets';
-import { fileTicket } from './lib/ticketStore';
+import { ticketIntent } from './lib/tickets';
+import ReportGuide from './ReportGuide';
 
 export function LeafIcon({ size = 22 }) {
   return (
@@ -134,10 +134,9 @@ export default function Leaf() {
     return () => { window.removeEventListener('hashchange', close); window.removeEventListener('open-leaf', show); };
   }, []);
 
-  // A problem report or update request Leaf is taking down: what kind, and what has been said so far.
-  const ticket = useRef<{ type: 'problem' | 'update'; step: 'details' | 'email'; details?: string } | null>(null);
+  // A problem report or update request: Leaf walks out onto the page for it, the way he does on the tour.
+  const [report, setReport] = useState<{ type: 'problem' | 'update'; details: string; lang: string | null } | null>(null);
   const signedIn = () => { const id = sessionId(); return id ? [...SAMPLE, ...loadAccounts()].find((p) => p.id === id) : null; };
-  const page = () => window.location.hash.replace(/^#\/?/, '').split(/[/?]/)[0] || 'home';
   // The language Leaf answers this message in (null: English).
   const speak = useRef<string | null>(null);
   const reply = async (text: string, extra: any = {}) => {
@@ -145,41 +144,28 @@ export default function Leaf() {
     const out = lang ? (await translateAnswer(text, 'en', lang)) ?? text : text;
     setMsgs((m) => [...m, { from: 'leaf', kind: 'answer', ...extra, text: out, ...(lang ? { lang } : {}) }]);
   };
+  const startReport = (type: 'problem' | 'update', details = '') => {
+    setOpen(false);
+    setReport({ type, details, lang: speak.current });
+  };
+  const endReport = (said?: string) => {
+    setReport(null);
+    if (said) setMsgs((m) => [...m, { from: 'leaf', kind: 'answer', text: said }]);
+  };
+  useEffect(() => { // "Report a problem" and "Request an update" on the Contact page
+    const go = (e: Event) => { speak.current = null; startReport((e as CustomEvent).detail === 'update' ? 'update' : 'problem'); };
+    window.addEventListener('leaf-report', go);
+    return () => window.removeEventListener('leaf-report', go);
+  }, []);
 
-  // Returns true when Leaf handled the message as part of filing a ticket. `text` is what they wrote and `en`
-  // the same in English (Leaf understands English; a ticket keeps both).
+  // Returns true when the message asks Leaf to report a problem or request an update. `text` is what they wrote
+  // and `en` the same in English; if it already says what's wrong, Leaf brings it along.
   const takeTicket = (text: string, en: string): boolean => {
-    const t = ticket.current;
-    const details = en !== text ? `${text}\n(In English: ${en})` : text;
-    if (t) {
-      if (/^(cancel|never ?mind|stop|no thanks?|forget it)\.?$/i.test(en)) { ticket.current = null; reply("All right, I won't send anything."); return true; }
-      const me = signedIn();
-      if (t.step === 'details') {
-        if (text.length < 10) { reply('Could you tell me a little more? Which page, and what happened or what should change?'); return true; }
-        if (me) { ticket.current = null; reply(fileTicket(t.type, details, me, page())); return true; }
-        ticket.current = { ...t, step: 'email', details };
-        reply('Thank you. What email address can we reply to? Or say "skip".');
-        return true;
-      }
-      const email = text.includes('@') ? text : '';
-      if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { reply('That doesn\'t look like an email address. Try again, or say "skip".'); return true; }
-      ticket.current = null;
-      reply(fileTicket(t.type, t.details, { email }, page()));
-      return true;
-    }
     const type = parish.features?.tickets ? ticketIntent(en) : null;
     if (!type) return false;
-    const me = signedIn();
-    // "The livestream isn't working" already says what's wrong; "I'd like to report a problem" doesn't yet.
     const justAsking = en.length < 30 || (en.length < 60 && /^(hi|hello|hey|leaf)?[,! ]*(i('d| would) like|i want|i need|can i|could i|may i|how (do|can) i|i'?m here)\b/i.test(en));
-    if (!justAsking) { reply(fileTicket(type, details, me || {}, page())); return true; }
-    ticket.current = { type, step: 'details' };
-    const home = me?.home || parish.shortName;
-    reply(type === 'update'
-      ? (me?.role === 'clergy'
-        ? `Of course. What would you like updated on the website? I'll send it straight to ${siteMaker}, who looks after the site.`
-        : `Of course. What would you like updated on the website? I'll send it to the clergy of ${home} to approve, and then on to ${siteMaker}, who looks after the site.`)
-      : `I'm sorry about that. What's wrong? Tell me which page and what happened, and I'll send it to ${siteMaker}, who looks after the website. (If it's about someone's safety, please contact the safeguarding team instead: ${parish.safeguarding.email}.)`);
+    reply(type === 'update' ? "Let's do it together. I'll walk you through it on the page." : "I'm sorry about that. Let's look at it together on the page.");
+    setTimeout(() => startReport(type, justAsking ? '' : text), 900);
     return true;
   };
 
@@ -201,7 +187,6 @@ export default function Leaf() {
     }
     // Checked as written and in English, so a curse or a cry for help in any language is caught.
     if (!checkMessage(text).allowed || !checkMessage(en).allowed) {
-      ticket.current = null;
       const r = askLeaf(checkMessage(text).allowed ? en : text, new Date(), current);
       reply(r.text, { kind: r.kind }); // the message itself is not shown back; Leaf's note explains why
       return;
@@ -277,8 +262,9 @@ export default function Leaf() {
           <p className="leaf-note">Leaf answers from the parish's own information, and about Scripture from Abraham's Tree and the World English Bible. For spiritual questions, please talk with the priest.</p>
         </section>
       )}
+      {report && <ReportGuide type={report.type} lang={report.lang} details={report.details} me={signedIn()} onClose={endReport} />}
       {step !== null && <TourGuide stops={tourSteps()} at={step} onNext={() => setStep(step + 1)} onBack={() => setStep(step - 1)} onEnd={endTour} />}
-      {!open && (
+      {!open && !report && (
         <button type="button" className="leaf-btn" onClick={() => setOpen(true)}>
           <LeafAvatar size={30} /> Ask Leaf
         </button>

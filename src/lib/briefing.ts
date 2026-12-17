@@ -28,7 +28,8 @@ export function clergyBriefing(name: string, items: InboxItem[], waiting: number
   const newcomers = count(['newcomer']);
   const messages = count(['message']);
   const updates = count(['update']);
-  const greeting = /^Bishop\b/.test(name) ? 'Bless, Master!' : /^Dn\.|Deacon/.test(name) ? `Good day, ${name}!` : 'Bless, Father!';
+  // Leaf greets them by the name on their account: "Bless, Fr. Sample Priest!" (a deacon: "Good day, Dn. …!").
+  const greeting = /^Dn\.|Deacon/.test(name) ? `Good day, ${name}!` : `Bless, ${name || 'Father'}!`;
   const lines: string[] = [`${greeting} Here is your update for ${formatDate(now, { weekday: 'long', month: 'long', day: 'numeric' })}.`];
 
   const news: string[] = [];

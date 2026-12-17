@@ -578,3 +578,10 @@ h2 .count { display: inline-block; margin-left: .5rem; background: var(--wine); 
 .chat-help summary { cursor: pointer; font-weight: 600; color: var(--wine); }
 .chat-help h2 { font-size: 1.1rem; }
 .profile .avatars { margin-top: 1rem; }
+
+/* Reporting a problem: Leaf walks out as on the tour; the part under the pointer lights up to be picked. */
+.tour-spot.hovering { box-shadow: 0 0 0 3px rgba(122, 28, 42, .35), 0 0 18px 4px rgba(236, 208, 138, .6); border-style: dashed; transition: top .12s, left .12s, width .12s, height .12s; }
+.report-form textarea { width: 100%; font: inherit; padding: .5rem .6rem; border: 1px solid var(--line); border-radius: 10px; margin: .2rem 0 .5rem; resize: vertical; }
+.report-email { display: block; font-size: .9rem; margin-bottom: .5rem; }
+.report-email input { width: 100%; font: inherit; padding: .4rem .6rem; border: 1px solid var(--line); border-radius: 10px; margin-top: .2rem; }
+.report-form .notice { margin: .3rem 0 .5rem; }

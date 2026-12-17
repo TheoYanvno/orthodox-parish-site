@@ -5,9 +5,9 @@ import { LeafText } from './Leaf';
 // in a thought bubble above his head. One stop = [page route, what to point at (first match wins), what Leaf says].
 export type Stop = [route: string, targets: string[], text: string];
 
-type Box = { top: number; left: number; width: number; height: number };
-const PAD = 8; // space around the lit-up area
-const ROBOT = 72; // Leaf's size on the screen
+export type Box = { top: number; left: number; width: number; height: number };
+export const PAD = 8; // space around the lit-up area
+export const ROBOT = 72; // Leaf's size on the screen
 
 function find(targets: string[]): HTMLElement | null {
   for (const t of targets) {
@@ -24,8 +24,7 @@ export default function TourGuide({ stops, at, onNext, onBack, onEnd }: {
   const [walking, setWalking] = useState(false);
   const next = useRef<HTMLButtonElement>(null);
   const bubble = useRef<HTMLDivElement>(null);
-  const [bubbleH, setBubbleH] = useState(150);
-  useLayoutEffect(() => { if (bubble.current) setBubbleH(bubble.current.offsetHeight); });
+  const [, setBubbleH] = useState(150);
   const [route, targets, text] = stops[at];
   const last = at === stops.length - 1;
 
@@ -68,6 +67,31 @@ export default function TourGuide({ stops, at, onNext, onBack, onEnd }: {
     return () => window.removeEventListener('keydown', key);
   }, [at]);
 
+  return (
+    <Walker box={box} walking={walking} label={`Site tour, stop ${at + 1} of ${stops.length}`} measure={setBubbleH} bubbleRef={bubble}>
+      <LeafText text={text} />
+      <div className="tour-buttons">
+        <span className="small">{at + 1} of {stops.length}</span>
+        {at > 0 && <button type="button" className="btn outline-dark small-btn" onClick={onBack}>Back</button>}
+        <button ref={next} type="button" className="btn gold small-btn" onClick={last ? onEnd : onNext}>{last ? 'Finish' : 'Next'}</button>
+        {!last && <button type="button" className="btn outline-dark small-btn" onClick={onEnd}>End tour</button>}
+      </div>
+    </Walker>
+  );
+}
+
+/**
+ * Leaf on the screen: he stands beside the lit-up part (box) and talks in a thought bubble above his head.
+ * The tour and the problem report both use him. `dim` darkens the page around the box; without it the page
+ * stays usable (for tapping the part that's wrong).
+ */
+export function Walker({ box, walking, label, children, bubbleRef, measure, dim = true, spotClass = '' }: {
+  box: Box | null; walking: boolean; label: string; children: any; bubbleRef?: any; measure?: (h: number) => void; dim?: boolean; spotClass?: string;
+}) {
+  const own = useRef<HTMLDivElement>(null);
+  const bubble = bubbleRef || own;
+  const [bubbleH, setBubbleH] = useState(150);
+  useLayoutEffect(() => { if (bubble.current && bubble.current.offsetHeight !== bubbleH) { setBubbleH(bubble.current.offsetHeight); measure?.(bubble.current.offsetHeight); } });
   // Where Leaf stands, so his bubble doesn't cover what he points at: beside the lit-up area when there is
   // room (right, then left), else just above it; if even that won't fit (a bar at the very top), just below
   // it with the bubble under him. With nothing to point at, the middle of the screen.
@@ -94,22 +118,16 @@ export default function TourGuide({ stops, at, onNext, onBack, onEnd }: {
   const bubbleSpot = { top: bubbleTop };
 
   return (
-    <div className="tour" role="dialog" aria-modal="false" aria-label={`Site tour, stop ${at + 1} of ${stops.length}`}>
+    <div className={`tour ${dim ? '' : 'no-dim'}`} role="dialog" aria-modal="false" aria-label={label}>
       {box
-        ? <div className="tour-spot" style={{ top: box.top, left: box.left, width: box.width, height: box.height }} />
-        : <div className="tour-dim" />}
+        ? <div className={`tour-spot ${spotClass}`} style={{ top: box.top, left: box.left, width: box.width, height: box.height }} />
+        : dim && <div className="tour-dim" />}
       <div className={`tour-leaf ${walking ? 'walking' : ''}`} style={{ left: x, top: y, width: ROBOT, height: ROBOT }}>
         <img src="img/leaf-avatar.svg" alt="" width={ROBOT} height={ROBOT} />
       </div>
       <div ref={bubble} className={`tour-bubble ${under ? 'under' : ''}`} aria-live="polite"
         style={{ left: bubbleLeft, ...bubbleSpot, width: bubbleW, ['--tail' as string]: `${x + ROBOT / 2 - bubbleLeft}px` }}>
-        <LeafText text={text} />
-        <div className="tour-buttons">
-          <span className="small">{at + 1} of {stops.length}</span>
-          {at > 0 && <button type="button" className="btn outline-dark small-btn" onClick={onBack}>Back</button>}
-          <button ref={next} type="button" className="btn gold small-btn" onClick={last ? onEnd : onNext}>{last ? 'Finish' : 'Next'}</button>
-          {!last && <button type="button" className="btn outline-dark small-btn" onClick={onEnd}>End tour</button>}
-        </div>
+        {children}
         <span className="tour-puff one" aria-hidden="true" style={{ left: `calc(var(--tail) - 8px)` }} />
         <span className="tour-puff two" aria-hidden="true" style={{ left: `calc(var(--tail) - 2px)` }} />
       </div>

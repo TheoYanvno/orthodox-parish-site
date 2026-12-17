@@ -17,7 +17,7 @@ test('the briefing lists what came in, most urgent first', () => {
     { kind: 'alert', at: '', text: 'z' }, { kind: 'report', at: '', text: 'w', done: true },
   ];
   const text = clergyBriefing('Fr. Sample Priest', items, 2, now);
-  assert.match(text, /^Bless, Father!/);
+  assert.match(text, /^Bless, Fr\. Sample Priest!/);
   assert.ok(text.indexOf('1 safety alert') < text.indexOf('2 prayer requests'));
   assert.match(text, /2 new members to approve/);
   assert.doesNotMatch(text, /flagged/); // the only report is already done
