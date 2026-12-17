@@ -125,6 +125,18 @@ export default function Leaf() {
       go(0);
       return;
     }
+    // Music only when asked: "play some music", "play chant", "/music"; "stop the music" turns it off.
+    if (/^\/music\b|\b(play|put on|start|hear|listen to)\b.*\b(music|chant|chants|hymns?|songs?|singing|choir)\b/i.test(q) && !/\b(stop|pause|turn off|off)\b/i.test(q)) {
+      const name = parish.music?.name;
+      window.dispatchEvent(new Event('play-music'));
+      setMsgs((m) => [...m, { from: 'you', text: q.trim() }, { from: 'leaf', kind: 'answer', text: name ? `🎶 Playing Orthodox chant from the **${name}**. The player is in the corner; press **Stop**, or tell me "stop the music", any time.` : 'This parish has not chosen any music yet.' }]);
+      return;
+    }
+    if (/\b(stop|pause|turn off|end)\b.*\b(music|chant|hymns?|songs?|singing)\b|^\/music stop$/i.test(q)) {
+      window.dispatchEvent(new Event('stop-music'));
+      setMsgs((m) => [...m, { from: 'you', text: q.trim() }, { from: 'leaf', kind: 'answer', text: 'The music is off.' }]);
+      return;
+    }
     // Questions about Scripture: answered from AbrahamsTree and the World English Bible.
     if (classify(q) && checkMessage(q).allowed) {
       setMsgs((m) => [...m, { from: 'you', text: q.trim() }]);

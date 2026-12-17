@@ -189,6 +189,8 @@ COMMANDS = [
                "It's sold on Amazon. [Recommended reading](#/resources)"},
     {"command": "/language", "about": "Show the website in another language, e.g. /language Greek",
      "answer": "Type the language after the command, for example: /language Greek, /language Русский or /language English"},
+    {"command": "/music", "about": "Play Orthodox chant (say \"stop the music\" to turn it off)",
+     "answer": "Ask me to \"play some music\" and I'll play Orthodox chant in a small player in the corner."},
     {"command": "/rules", "about": "Community guidelines",
      "answer": "Our guidelines:\n- Speak to one another with love (Ephesians 4:29): no cursing, insults or mocking anyone's faith.\n"
                "- No phone numbers, email addresses or other apps in the chat, and don't ask anyone for theirs. There are no private messages here; the parish office can put people in touch.\n- Stay on topic: faith, the parishes and parish life.\n"

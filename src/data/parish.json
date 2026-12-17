@@ -163,5 +163,10 @@
   "provider": "turnstile",
   "siteKey": "1x00000000000000000000AA",
   "note": "Cloudflare Turnstile. 1x00000000000000000000AA is Cloudflare's published test key, which always passes; replace it with the parish network's own site key, and the server checks each token with the secret key."
+ },
+ "music": {
+  "name": "Choir of Simonopetra Monastery",
+  "youtubeList": "https://www.youtube.com/channel/UC-niYhqYSfkMQdBf18FJ_8w",
+  "about": "Byzantine chant from the official YouTube channel of the Choir of the Holy Monastery of Simonopetra, Mount Athos."
  }
 }

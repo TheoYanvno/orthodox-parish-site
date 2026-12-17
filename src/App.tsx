@@ -18,6 +18,7 @@ import Leaf from './Leaf';
 import Icon from './Icons';
 import Resources from './pages/Resources';
 import Terms from './pages/Terms';
+import MusicPlayer from './MusicPlayer';
 import { LANGUAGES, browserLanguage, findLanguage, label, saveLanguage, savedLanguage, translateLink } from './lib/language';
 
 export const TABS: [id: string, label: string, page: (props?: any) => any][] = [
@@ -179,6 +180,7 @@ export default function App({ initialRoute }: { initialRoute?: string }) {
         <p className="made-by">Site made by Theo Yanvno</p>
       </footer>
       <Leaf />
+      <MusicPlayer />
     </>
   );
 }

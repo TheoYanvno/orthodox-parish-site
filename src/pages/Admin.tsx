@@ -4,6 +4,7 @@ import PageHead from './PageHead';
 import languages from '../data/languages.json';
 import { dayName } from '../lib/church';
 import { OTHERS, SAMPLE, loadAccounts } from './Members';
+import { playlistFrom } from '../MusicPlayer';
 import { badge, loadMemberChanges, memberFor, saveMemberChanges, tenureBadge, withChanges, type MemberChange } from '../lib/membership';
 
 // Titles and membership badges, set by the parish office. Saved as soon as they change.
@@ -205,6 +206,16 @@ export default function Admin() {
           <p className="small">Then press Save changes below.</p>
         </section>
       )}
+
+      <section className="card">
+        <h2>Music for Leaf</h2>
+        <p className="small">When a visitor asks Leaf to "play some music", Leaf plays these recordings of Orthodox chant from YouTube. Nothing plays unless someone asks. Paste a YouTube playlist link or a channel link (the parish choir's own channel is ideal).</p>
+        <div className="row">
+          <input value={s.music.name} onChange={(e) => set(['music', 'name'], e.target.value)} aria-label="Choir or recording name" placeholder="Choir name" />
+          <input value={s.music.youtubeList} onChange={(e) => set(['music', 'youtubeList'], e.target.value)} aria-label="YouTube playlist or channel link" placeholder="YouTube playlist or channel link" />
+        </div>
+        {s.music.youtubeList && !playlistFrom(s.music.youtubeList) && <p className="notice warn">That doesn't look like a YouTube playlist or channel link.</p>}
+      </section>
 
       <section className="card">
         <h2>Safeguarding contact</h2>
