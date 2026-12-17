@@ -282,7 +282,7 @@ function CreateAccount({ onCreate, taken }: { onCreate: (a: any) => void; taken:
       <Captcha onToken={setCaptcha} />
       {error && <p className="notice warn">{error}</p>}
       <button className="btn gold" type="submit">Create account</button>
-      <p className="small">Next, the <a href="#/terms" target="_blank" rel="noopener">terms and agreements</a> open for you to read and accept. Then your account goes to the clergy of your home parish for approval.</p>
+      <p className="small">Next, the terms and agreements open for you to read and accept. Then your account goes to the clergy of your home parish for approval.</p>
       {showTerms && <TermsDialog home={form.home} onAccept={accept} onCancel={() => setShowTerms(false)} />}
       <p className="small">Demo: the account stays in this browser only. On a real site, your home parish approves it and confirms your age, and nothing is shared outside the network.</p>
     </form>
@@ -292,8 +292,9 @@ function CreateAccount({ onCreate, taken }: { onCreate: (a: any) => void; taken:
 function AddChild({ parent, taken, onAdd }) {
   const [f, setF] = useState({ name: '', username: '', password: '', confirm: '', birthdate: '', avatar: 'tree-4', agree: false });
   const [problems, setProblems] = useState([]);
+  const [showTerms, setShowTerms] = useState(false);
   const set = (k) => (e) => setF({ ...f, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value });
-  const submit = async (e) => {
+  const submit = (e) => {
     e.preventDefault();
     const birthdate = f.birthdate ? new Date(`${f.birthdate}T12:00`) : null;
     const p = checkChild({ ...f, birthdate }, new Date(), taken, parish.chat.youth.minAge, parish.chat.youth.maxAge);
@@ -301,7 +302,11 @@ function AddChild({ parent, taken, onAdd }) {
     else if (!checkMessage(f.name).allowed || !checkMessage(f.username).allowed) p.unshift('Please choose a different name.');
     if (!f.agree) p.push('Please confirm you are the parent or guardian.');
     setProblems(p);
-    if (p.length) return;
+    if (!p.length) setShowTerms(true); // the terms open; the account is made only when the parent accepts
+  };
+  const accept = async () => {
+    setShowTerms(false);
+    const birthdate = new Date(`${f.birthdate}T12:00`);
     onAdd({
       id: `child-${Date.now()}`, name: f.name.trim(), username: f.username.trim().toLowerCase(), birthdate, avatar: f.avatar,
       home: parent.home, parentId: parent.id, parentConsent: true, approved: false, since: new Date(), posts: [],
@@ -326,11 +331,74 @@ function AddChild({ parent, taken, onAdd }) {
           </label>
         ))}
       </fieldset>
-      <label className="check"><input type="checkbox" checked={f.agree} onChange={set('agree')} /> <span>I am this child's parent or legal guardian. I agree to the <a href="#/terms" target="_blank" rel="noopener">terms and agreements</a> for them, including the guardian's agreement, and I consent to them joining {parish.chat.youth.name}.</span></label>
+      <label className="check"><input type="checkbox" checked={f.agree} onChange={set('agree')} /> <span>I am this child's parent or legal guardian, and I consent to them joining {parish.chat.youth.name}.</span></label>
       {problems.length > 0 && <ul className="notice warn">{problems.map((p) => <li key={p}>{p}</li>)}</ul>}
       <button className="btn gold" type="submit">Create youth account</button>
-      <p className="small">Your child signs in with this username and password. The account is linked to yours, and {parent.home} approves it before your child can chat. Demo: the password is not saved anywhere; on a real site only a scrambled (hashed) copy is kept.</p>
+      {showTerms && <TermsDialog home={parent.home} onAccept={accept} onCancel={() => setShowTerms(false)} acceptLabel="I accept for my child"
+        note={`By accepting, you agree to these terms for ${f.name.trim() || 'your child'}, including the guardian's agreement. The account then goes to a youth leader at ${parent.home} for approval.`} />}
+      <p className="small">Your child signs in with this username and password. The account is linked to yours, and a youth leader at {parent.home} approves it before your child can chat. Demo: the password is not saved anywhere; on a real site only a scrambled (hashed) copy is kept.</p>
     </form>
+  );
+}
+
+
+/** Leaf shares a prayer request in the network chat without the person's name (used from the Parish office). */
+export function shareInChat(request: string) {
+  const chat = loadChat();
+  const next = { ...chat, network: [...chat.network, { by: 'leaf', text: `🙏 **A member asks for your prayers:** ${request}\n\n${intercessionFor(request)}` }] };
+  try { localStorage.setItem(CHAT, JSON.stringify(next)); } catch { /* private window */ }
+}
+
+// The tabs each kind of account sees on the Account page.
+type TabId = 'signin' | 'create' | 'chat' | 'seedlings' | 'family' | 'profile' | 'office';
+const TAB_NAMES: Record<TabId, string> = {
+  signin: 'Sign in', create: 'Create an account', chat: `${parish.chat.networkName} chat`, seedlings: `${parish.chat.youth.name} chat`,
+  family: `My ${parish.chat.youth.name}`, profile: 'Profile settings', office: 'Parish office',
+};
+export function accountTabs(person: any, people: any[]): TabId[] {
+  if (!person) return ['signin', 'create'];
+  const role = person.role || (person.parentId ? 'youth' : 'member');
+  const hasChildren = people.some((c) => c.parentId === person.id);
+  if (role === 'youth') return [...(youthOpen() ? ['seedlings' as TabId] : []), 'profile'];
+  const tabs: TabId[] = ['chat'];
+  if ((role === 'youthLeader' || role === 'clergy') && youthOpen()) tabs.push('seedlings');
+  if (hasChildren) tabs.push('family');
+  tabs.push('profile');
+  if (role === 'clergy') tabs.push('office');
+  return tabs;
+}
+const tabFromHash = () => (typeof window === 'undefined' ? '' : window.location.hash.replace(/^#\/?/, '').split('?')[0].split('/')[1] || '') as TabId;
+
+function HowItWorks() {
+  return (
+    <>
+      <h2>How membership works</h2>
+      <ul className="list">
+        <li><strong>One account for the whole network:</strong> create it once, choose your home parish, and sign in on any parish's site.</li>
+        <li><strong>Approved by your parish:</strong> the clergy of your home parish approve each adult account and confirm the member's age. {parish.chat.youth.name} accounts ({parish.chat.youth.minAge} to {parish.chat.youth.maxAge}) are made by a parent or guardian from their own Profile settings and approved by a youth leader. Teens can't sign themselves up, and there are no accounts under {parish.chat.youth.minAge}.</li>
+        <li><strong>What you see after signing in:</strong> members get the {TAB_NAMES.chat}, Profile settings (badges, profile picture, adding a {parish.chat.youth.name} account) and, once they add one, {TAB_NAMES.family} to look after it. Youth leaders also read the {TAB_NAMES.seedlings}. The clergy see everything, plus the Parish office.</li>
+        <li><strong>Titles:</strong> clergy and parish roles show beside the name in the chat ({parish.chat.titles.join(', ')}). Only the parish office can give a title, so no one can pose as a priest or bishop.</li>
+        <li><strong>Membership and badges:</strong> your profile and your name in the chat show how long you have been a member. Each year you share in the chat earns that year's badge, from 🌱 Mustard Seed in year one to 🏕️ Oak of Mamre in year ten.</li>
+      </ul>
+      <SafetyList />
+    </>
+  );
+}
+
+function SafetyList() {
+  return (
+    <>
+      <h2>How the chat is kept safe</h2>
+      <ul className="list">
+        <li><strong>Leaf, the automatic moderator:</strong> every message is checked before it is posted. Curse words are blocked. Hurtful messages (insults, bullying, mocking someone's faith) and threats are blocked and reported to a moderator. Disguised spellings like "sh1t" or "f u c k" are caught too.</li>
+        <li><strong>No private messages, no contact details:</strong> every conversation is in a room its members and moderators can see. Phone numbers, email addresses and invitations to other apps are blocked and reported; in {parish.chat.youth.name} the safeguarding team is told.</li>
+        <li><strong>Someone who seems at risk:</strong> a message about self-harm is never posted and never punished. Leaf sends the writer crisis resources and a prayer, and the clergy are told so someone can reach out (for a {parish.chat.youth.name} member, the parent and the youth leaders too).</li>
+        <li><strong>Adults {parish.chat.adultMinAge}+ only</strong> in {parish.chat.networkName}, the network chat; <strong>{parish.chat.youth.minAge} to {parish.chat.youth.maxAge} only</strong> in {parish.chat.youth.name}, where no adult can post.</li>
+        <li><strong>Youth leaders and clergy</strong>, screened under the diocese's safe-environment policy, can read {parish.chat.youth.name} and remove messages.</li>
+        <li><strong>Ask Leaf:</strong> start a message with "@Leaf" to ask about service times, directions, fasting or Scripture. Leaf also introduces new members, posts a prayer and the saint of the day each morning, and reminds the room of services, feasts and events coming up.</li>
+        <li><strong>Commands:</strong> /help, /resources, /study, /rules, /new, /report (flag the last message for a moderator), /prayer (share a prayer request with the room), /anonymous (Leaf shares your prayer request without your name, with a prayer), /private (send a prayer request to the clergy only), /concern (tell the safeguarding team about something that worried you, in confidence) and /language (show the site in another language).</li>
+      </ul>
+    </>
   );
 }
 
@@ -343,8 +411,7 @@ export default function Members() {
   useEffect(() => onSessionChange(() => setWhoState(sessionId())), []);
   const setWho = (id: string | null) => setSession(id);
   const [site, setSite] = useState(SITES[0]);
-  const [tab, setTab] = useState('signin');
-  const [room, setRoom] = useState('network');
+  const [wanted, setWanted] = useState<TabId>(tabFromHash);
   const [msgs, setMsgs] = useState(loadChat);
   useEffect(() => { try { localStorage.setItem(CHAT, JSON.stringify(msgs)); } catch { /* private window */ } }, [msgs]);
   const [draft, setDraft] = useState('');
@@ -352,20 +419,34 @@ export default function Members() {
   const [greeted, setGreeted] = useState({});
   const [dailyDone, setDailyDone] = useState({});
   const [justCreated, setJustCreated] = useState<string | null>(null); // the home parish of an account just sent for approval
+  const [childAdded, setChildAdded] = useState<string | null>(null);
   // Reports, alerts, private prayer requests and concerns go to the shared inbox, for whoever should see them.
   const [inbox, setInbox] = useState(loadInbox);
   useEffect(() => onInboxChange(() => setInbox(loadInbox())), []);
-  // A youth leader moderates the youth room only; the clergy see every report.
-  const reports = inbox.filter((i) => i.kind === 'report' && (people.find((p) => p.id === who)?.role !== 'youthLeader' || i.room === 'youth'));
-  const concerns = inbox.filter((i) => i.kind === 'concern');
-  const privateRequests = inbox.filter((i) => i.kind === 'private');
   const alerts = inbox.filter((i) => i.kind === 'alert' || i.kind === 'contact');
 
   const person = people.find((p) => p.id === who) || null; // null: no one is signed in
   const age = person ? ageOn(person.birthdate) : 0;
-  const can = person ? access(room, person) : 'none';
   const role = person?.role || (person?.parentId ? 'youth' : 'member');
+  const tabs = accountTabs(person, people);
+  const tab: TabId = tabs.includes(wanted) ? wanted : tabs[0];
+  const pick = (id: TabId) => {
+    setWanted(id);
+    setVerdict(null);
+    try { history.replaceState(null, '', `#/account/${id}`); } catch { /* the tab still changes */ }
+  };
+  useEffect(() => { // a link to #/account/profile, or the back button, picks the tab
+    const onHash = () => { const t = tabFromHash(); if (t) setWanted(t); };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+  const room = tab === 'seedlings' ? 'youth' : tab === 'chat' ? 'network' : null;
+  // The clergy can read the youth room as moderators, like the youth leaders.
+  const can = person && room ? access(room, { ...person, youthLeader: person.youthLeader || role === 'clergy' }) : 'none';
+  // A youth leader moderates the youth room only; the clergy see every report.
+  const reports = inbox.filter((i) => i.kind === 'report' && (role !== 'youthLeader' || i.room === 'youth'));
   const everyone = { ...Object.fromEntries(Object.values(OTHERS).map((o) => [o.id, withChanges(o, changes)])), ...Object.fromEntries(people.map((p) => [p.id, p])) };
+  const taken = new Set(people.map((p) => p.username).filter(Boolean));
 
   const update = (id, change) => {
     if (!accounts.some((a) => a.id === id)) { // one of the sample accounts
@@ -381,6 +462,7 @@ export default function Members() {
 
   // Once a day in each room, Leaf posts the day's prayer and saint, and reminders of services and feasts coming up.
   useEffect(() => {
+    if (!room) return;
     const now = new Date();
     const key = `${room}-${now.toDateString()}`;
     if (can === 'none' || dailyDone[key]) return;
@@ -392,7 +474,7 @@ export default function Members() {
   // Leaf introduces each new member to the room the first time they open it, and welcomes others back.
   useEffect(() => {
     const key = `${who}-${room}`;
-    if (!person || can !== 'post' || greeted[key]) return;
+    if (!room || !person || can !== 'post' || greeted[key]) return;
     setGreeted((g) => ({ ...g, [key]: true }));
     const title = person.title ? `, ${person.title},` : '';
     const text = person.posts.length === 0
@@ -403,13 +485,10 @@ export default function Members() {
 
   // Leaf shares a prayer request with the room without the person's name, and offers a prayer with it.
   const anonymousPost = (request: string) => ({ by: 'leaf', text: `🙏 **A member asks for your prayers:** ${request}\n\n${intercessionFor(request)}` });
-  const shareAnonymously = (request: string, inRoom = room) => {
-    setMsgs((m) => ({ ...m, [inRoom]: [...m[inRoom], anonymousPost(request)] }));
-  };
 
   const send = (e) => {
     e.preventDefault();
-    if (!draft.trim()) return;
+    if (!draft.trim() || !room) return;
     const v = checkMessage(draft);
     setVerdict(v.allowed ? null : v);
     if (v.allowed) {
@@ -493,195 +572,176 @@ export default function Members() {
     setAccounts(next);
     saveAccounts(next);
     setWho(account.id); // signed in to the new account, which waits for approval
-    setTab('signin');
+    pick('profile');
     setJustCreated(account.home);
   };
 
-  return (
-    <>
-      <PageHead title="Members" lead="One account for every parish in the network: members-only, moderated chat rooms where parishioners get to know Orthodox Christians at neighboring parishes." icon="boris-gleb" symbol="people" />
-      {justCreated && <p className="notice" role="status">Thank you! Your account was created and sent to the clergy of {justCreated} for approval. You can look around now, and you can chat once they approve it.</p>}
+  const signOut = () => { setWho(null); setVerdict(null); setJustCreated(null); pick('signin'); };
 
-      <section className="card">
-        <div className="site-bar">
-          <span>You are on the website of</span>
-          <select value={site} onChange={(e) => setSite(e.target.value)} aria-label="Parish site">{SITES.map((s) => <option key={s}>{s}</option>)}</select>
-          <span className="small">Switch parishes: you stay signed in, because one account works on every parish site.</span>
-        </div>
-        <div className="switch" role="tablist">
-          <button type="button" className={tab === 'signin' ? 'on' : ''} onClick={() => setTab('signin')}>Sign in</button>
-          <button type="button" className={tab === 'create' ? 'on' : ''} onClick={() => setTab('create')}>Create an account</button>
-        </div>
-        {tab === 'create' ? (termsApproved() ? <CreateAccount onCreate={create} taken={new Set(people.map((p) => p.username).filter(Boolean))} /> : (
-          <p className="notice">New accounts open once the clergy have reviewed and approved the <a href="#/terms">terms and agreements</a>.</p>
-        )) : !person ? (
-          <SignIn people={people} onSignIn={(id) => { setWho(id); setVerdict(null); }} />
+  // One chat room: the Branches chat (network) or the Seedlings chat (youth).
+  const chatRoom = () => {
+    const info = ALL_ROOMS.find((r) => r.id === room);
+    const moderatorReports = reports.filter((r) => r.room === room);
+    return (
+      <section className="card chat-box">
+        <h2>{info.name}</h2>
+        <p className="small">{info.who}</p>
+        {can === 'none' ? (
+          <p className="notice">
+            {!person.approved ? (person.parentId ? 'Your account is waiting for a youth leader to approve it.' : 'Your account is waiting for the clergy to approve it.')
+              : person.paused ? 'Your parent or guardian has paused your chat for now.'
+              : room === 'network' ? `This room is for adults ${parish.chat.adultMinAge} and older.`
+              : `This room is for members ${parish.chat.youth.minAge} to ${parish.chat.youth.maxAge} with a parent's consent. No one ${parish.chat.adultMinAge} or older can join.`}
+          </p>
         ) : (
           <>
-            <div className="profile">
-              <div className="profile-head">
-                <Avatar id={person.avatar} size={84} />
-                <div>
-                <h2>{person.name}{person.title && <span className={`title-tag t-${person.title.toLowerCase().replace(/ /g, '-')}`}>{person.title}</span>}</h2>
-                <p>Home parish: <strong>{person.home}</strong>{site !== person.home && <span className="small"> · signed in on the {site} website</span>}</p>
-                <p>{memberFor(person.since)} · joined {formatDate(person.since, { month: 'long', year: 'numeric' })} · age {age}{person.username && <> · @{person.username}</>}</p>
-                <Badges person={person} />
-                </div>
-                <button type="button" className="btn outline-dark small-btn signout" onClick={() => { setWho(null); setVerdict(null); }}>Sign out</button>
-              </div>
-              {role === 'clergy' && <p className="notice">You're signed in as clergy. The <a href="#/admin"><strong>Parish office</strong></a> tab is in the menu: approve accounts, see prayer requests and safety alerts, and update the site.</p>}
-              {role === 'youthLeader' && <YouthApprovals people={people} leader={person} onApprove={(id) => update(id, { approved: true, approvedBy: person.name })} onDecline={(id) => update(id, { deactivated: true })} />}
-              {person.approved && age >= parish.chat.adultMinAge && !person.youthLeader && role !== 'clergy' && (
-                <div className="family">
-                  <h3>Your family</h3>
-                  {alerts.filter((a) => a.parentId === person.id && a.to.includes('parent')).map((a, i) => (
-                    <p key={i} className="notice support" role="alert">
-                      <strong>Leaf:</strong> {a.who} wrote something in the chat that sounds like they may be going through something very hard: "{a.text}". The clergy have been told too. Please check on {a.who} now. If they are in danger, call 911, or call or text 988 (Suicide &amp; Crisis Lifeline).
-                    </p>
-                  ))}
-                  {people.filter((c) => c.parentId === person.id).length === 0 && <p className="small">No youth accounts yet.</p>}
-                  {people.filter((c) => c.parentId === person.id).map((c) => (
-                    <GuardianCard key={c.id} child={c} reports={reports.filter((r) => r.who === c.name)} sent={msgs.youth.filter((m) => m.by === c.id).length}
-                      onChange={(change) => update(c.id, change)} />
-                  ))}
-                  {!youthOpen() && <p className="small">{parish.chat.youth.name}, the youth chat for ages {parish.chat.youth.minAge} to {parish.chat.youth.maxAge}, is closed for now by the clergy. Youth accounts are kept, and the room opens again when the clergy turn it back on.</p>}
-                  {youthOpen() && <AddChild parent={person} taken={new Set(people.map((p) => p.username).filter(Boolean))} onAdd={(child) => { const next = [...accounts, child]; setAccounts(next); saveAccounts(next); }} />}
-                </div>
-              )}
-              {!person.approved && (
-                <p className="notice">
-                  {/* Youth (Seedlings) accounts are approved by a youth leader; adult accounts by the clergy. */}
-                  {person.parentId ? `Waiting for a youth leader at ${person.home} to approve this account.` : `Waiting for the clergy of ${person.home} to approve this account.`}
-                  {' '}<span className="small">To try it, sign out and sign in as {person.parentId ? 'Peter, the youth leader' : 'Fr. Sample Priest'}.</span>
-                </p>
-              )}
-            </div>
+            {can === 'monitor' && <p className="notice">You are {role === 'clergy' ? 'clergy' : 'a youth leader'}: you can read this room and remove messages, but you cannot post here.</p>}
+            <ul className="chat">
+              {msgs[room].map((m, i) => {
+                if (m.only && m.only !== who) return null;
+                const p = everyone[m.by];
+                return (
+                  <li key={i} className={m.by === 'leaf' ? 'leaf-line' : ''}>
+                    {m.by === 'leaf'
+                      ? <strong className="who"><LeafAvatar size={26} />Leaf <span className="from">· parish helper</span></strong>
+                      : <strong className="who"><Avatar id={p?.avatar} size={26} />{p?.name}{p?.title && <span className={`title-tag t-${p.title.toLowerCase().replace(/ /g, '-')}`}>{p.title}</span>} <span className="from">· {p?.home} · {p && memberFor(p.since).replace('Member for ', '')}</span> {p && <Tenure person={p} />}</strong>}
+                    {m.by === 'leaf' ? <div><LeafText text={m.text} /></div> : <span>{m.text}</span>}
+                    {can === 'monitor' && m.by !== 'leaf' && <button className="remove" type="button" onClick={() => remove(i)}>Remove</button>}
+                  </li>
+                );
+              })}
+            </ul>
+            {can === 'post' && (
+              <form className="inline-form" onSubmit={send}>
+                <label className="sr-only" htmlFor="chat-msg">Message</label>
+                <input id="chat-msg" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder='Write a message, or ask "@Leaf when is confession?"' />
+                <button className="btn gold" type="submit">Send</button>
+              </form>
+            )}
+            {can === 'post' && room === 'youth' && <p className="small">Something worrying you, or someone made you uncomfortable? Type <strong>/concern</strong> and what happened. Only the safeguarding team sees it: not the room, and not your parents.</p>}
+            {verdict && <p className={`notice ${verdict.action === 'support' ? 'support' : 'warn'}`}><strong>Leaf:</strong> {verdict.message}</p>}
           </>
         )}
+        {(role === 'youthLeader' && room === 'youth') && moderatorReports.length > 0 && (
+          <div className="family">
+            <h3>Leaf's reports for the moderators</h3>
+            <ul className="list">{moderatorReports.map((r, i) => <li key={i}>{r.who}: {r.category}{r.about ? `, about ${r.about}` : ''}{r.text && r.category !== 'reported by a member' ? ` ("${r.text}")` : ''}</li>)}</ul>
+          </div>
+        )}
+        {role === 'clergy' && <p className="small">Reports, safety alerts and private prayer requests from this room go to the <a href="#/admin">Parish office</a> inbox.</p>}
+        <details className="chat-help"><summary>How the chat is kept safe, and Leaf's commands</summary><SafetyList /></details>
       </section>
+    );
+  };
 
-      {!person ? (
-        <section className="card"><h2>Chat rooms</h2><p>Sign in to see the {parish.chat.networkName} and {parish.chat.youth.name} rooms. Members only: the chat is never visible to the public.</p></section>
-      ) : (
-      <div className="chat-layout">
-        <aside className="card rooms">
-          <h2>Rooms</h2>
-          {roomsOpen().map((r) => {
-            const a = access(r.id, person);
-            return (
-              <button key={r.id} type="button" className={`room ${room === r.id ? 'on' : ''}`} onClick={() => { setRoom(r.id); setVerdict(null); }}>
-                <strong>{r.name}</strong>
-                <span className="small">{r.who}</span>
-                <span className={`tag ${a}`}>{a === 'post' ? 'You can chat' : a === 'monitor' ? 'You can monitor' : 'No access'}</span>
-              </button>
-            );
-          })}
-        </aside>
+  const children = person ? people.filter((c) => c.parentId === person.id) : [];
+  const adult = person && age >= parish.chat.adultMinAge && !person.parentId;
 
-        <section className="card chat-box">
-          <h2>{ALL_ROOMS.find((r) => r.id === room).name}</h2>
-          {can === 'none' ? (
-            <p className="notice">
-              {!person.approved ? (person.parentId ? 'Your account is waiting for a youth leader to approve it.' : 'Your account is waiting for the clergy to approve it.')
-                : room === 'network' ? `This room is for adults ${parish.chat.adultMinAge} and older.`
-                : `This room is for members ${parish.chat.youth.minAge} to ${parish.chat.youth.maxAge} with a parent's consent. No one ${parish.chat.adultMinAge} or older can join.`}
-            </p>
-          ) : (
-            <>
-              {can === 'monitor' && <p className="notice">You are a youth leader: you can read this room and remove messages, but you cannot post here.</p>}
-              <ul className="chat">
-                {msgs[room].map((m, i) => {
-                  if (m.only && m.only !== who) return null;
-                  const p = everyone[m.by];
-                  return (
-                    <li key={i} className={m.by === 'leaf' ? 'leaf-line' : ''}>
-                      {m.by === 'leaf'
-                        ? <strong className="who"><LeafAvatar size={26} />Leaf <span className="from">· parish helper</span></strong>
-                        : <strong className="who"><Avatar id={p?.avatar} size={26} />{p?.name}{p?.title && <span className={`title-tag t-${p.title.toLowerCase().replace(/ /g, '-')}`}>{p.title}</span>} <span className="from">· {p?.home} · {p && memberFor(p.since).replace('Member for ', '')}</span> {p && <Tenure person={p} />}</strong>}
-                      {m.by === 'leaf' ? <div><LeafText text={m.text} /></div> : <span>{m.text}</span>}
-                      {can === 'monitor' && m.by !== 'leaf' && <button className="remove" type="button" onClick={() => remove(i)}>Remove</button>}
-                    </li>
-                  );
-                })}
-              </ul>
-              {can === 'post' && (
-                <form className="inline-form" onSubmit={send}>
-                  <label className="sr-only" htmlFor="chat-msg">Message</label>
-                  <input id="chat-msg" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder='Write a message, or ask "@Leaf when is confession?"' />
-                  <button className="btn gold" type="submit">Send</button>
-                </form>
-              )}
-              {can === 'post' && room === 'youth' && <p className="small">Something worrying you, or someone made you uncomfortable? Type <strong>/concern</strong> and what happened. Only the safeguarding team sees it: not the room, and not your parents.</p>}
-              {verdict && <p className={`notice ${verdict.action === 'support' ? 'support' : 'warn'}`}><strong>Leaf:</strong> {verdict.message}</p>}
-            </>
+  return (
+    <>
+      <PageHead title="Account" lead={person ? `Signed in as ${person.name} (${ROLE_NAMES[role] || 'Member'}). One account works on every parish site in the network.` : 'Sign in, or create one account for every parish in the network: members-only, moderated chat with Orthodox Christians at neighboring parishes.'} icon="boris-gleb" symbol="people" />
+      {justCreated && <p className="notice" role="status">Thank you! Your account was created and sent to the clergy of {justCreated} for approval. You can set up your profile now, and you can chat once they approve it.</p>}
+
+      <div className="page-tabs account-tabs" role="tablist" aria-label="Account">
+        {tabs.map((id) => id === 'office'
+          ? <a key={id} className="tab-link" href="#/admin">{TAB_NAMES[id]} →</a>
+          : <button key={id} type="button" role="tab" aria-selected={tab === id} className={tab === id ? 'on' : ''} onClick={() => pick(id)}>{TAB_NAMES[id]}</button>)}
+        {person && <button type="button" className="tab-signout" onClick={signOut}>Sign out</button>}
+      </div>
+
+      {tab === 'signin' && (
+        <section className="card"><h2>Sign in</h2><SignIn people={people} onSignIn={(id) => { setWho(id); setVerdict(null); }} /></section>
+      )}
+      {tab === 'create' && (
+        <section className="card">
+          <h2>Create an account</h2>
+          {termsApproved() ? <CreateAccount onCreate={create} taken={taken} /> : (
+            <p className="notice">New accounts open once the clergy have reviewed and approved the terms and agreements.</p>
           )}
         </section>
-      </div>
+      )}
+      {!person && <section className="card"><HowItWorks /></section>}
+
+      {(tab === 'chat' || tab === 'seedlings') && person && (
+        <>
+          {tab === 'seedlings' && role === 'youthLeader' && (
+            <section className="card">
+              <YouthApprovals people={people} leader={person} onApprove={(id) => update(id, { approved: true, approvedBy: person.name })} onDecline={(id) => update(id, { deactivated: true })} />
+            </section>
+          )}
+          {chatRoom()}
+        </>
       )}
 
-      <section className="card">
-        <h2>How membership works</h2>
-        <ul className="list">
-          <li><strong>One account for the whole network:</strong> create it once, choose your home parish, and sign in on any parish's site.</li>
-          <li><strong>Approved by your parish:</strong> your home parish approves each account and confirms the member's age. Youth accounts ({parish.chat.youth.minAge} to {parish.chat.youth.maxAge}) are created by a parent or guardian from their own account, with a username and password for the child, and are linked to the parent's account. Teens can't sign themselves up, and there are no accounts under {parish.chat.youth.minAge}.</li>
-          <li><strong>Titles:</strong> clergy and parish roles show beside the name in the chat ({parish.chat.titles.join(', ')}). Only the parish office can give a title, so no one can pose as a priest or bishop.</li>
-          <li><strong>Membership and badges:</strong> your profile and your name in the chat show how long you have been a member. Each year you share in the chat earns that year's badge, from 🌱 Mustard Seed in year one to 🏕️ Oak of Mamre in year ten.</li>
-        </ul>
-        <h2>How the chat is kept safe</h2>
-        <ul className="list">
-          <li><strong>Leaf, the automatic moderator:</strong> every message is checked before it is posted. Curse words are blocked. Hurtful messages (insults, bullying, mocking someone's faith) and threats are blocked and reported to a moderator. Disguised spellings like "sh1t" or "f u c k" are caught too.</li>
-          <li><strong>No private messages, no contact details:</strong> every conversation is in a room its members and moderators can see. Phone numbers, email addresses and invitations to other apps are blocked and reported; in {parish.chat.youth.name} the safeguarding team is told.</li>
-          <li><strong>Someone who seems at risk:</strong> a message about self-harm is never posted and never punished. Leaf sends the writer crisis resources and a prayer, and the clergy are told so someone can reach out (for a {parish.chat.youth.name} member, the parent too).</li>
-          <li><strong>Adults {parish.chat.adultMinAge}+ only</strong> in {parish.chat.networkName}, the network chat; <strong>{parish.chat.youth.minAge} to {parish.chat.youth.maxAge} only</strong> in the {parish.chat.youth.name}, where no adult can post.</li>
-          <li><strong>Youth leaders</strong> appointed by the priest and screened under the diocese's safe-environment policy can read the {parish.chat.youth.name} and remove messages.</li>
-          <li><strong>People the parish chooses</strong> review every report.</li>
-          <li><strong>Ask Leaf:</strong> start a message with "@Leaf" to ask about service times, directions, fasting and more. Leaf also introduces new members, posts a prayer and the saint of the day each morning, and reminds the room of services and feasts coming up.</li>
-          <li><strong>Commands:</strong> /help, /resources, /study, /rules, /new, /report (flag the last message for a moderator), /prayer (share a prayer request with the room), /anonymous (Leaf shares your prayer request without your name, with a prayer), /private (send a prayer request to the clergy only), /concern (tell the safeguarding team about something that worried you, in confidence) and /language (show the site in another language).</li>
-        </ul>
-        {role === 'clergy' && privateRequests.length > 0 && (
-          <>
-            <h3>Private prayer requests (seen only by the clergy)</h3>
-            <ul className="list">
-              {privateRequests.map((r, i) => (
-                <li key={i}>
-                  {r.who} ({r.home}): {r.text}{' '}
-                  {r.shared ? <span className="small">· shared in the room without the name</span> : (
-                    <button type="button" className="btn outline-dark small-btn" onClick={() => {
-                      shareAnonymously(r.text, 'network');
-                      updateInbox(r.id, { shared: true });
-                    }}>Have Leaf share it without the name</button>
-                  )}
-                </li>
-              ))}
-            </ul>
-            <p className="small">With the person's blessing, the clergy can have Leaf share a request in {parish.chat.networkName} without the name, followed by a prayer.</p>
-          </>
-        )}
-        {role === 'clergy' && (concerns.length > 0 || alerts.some((a) => a.to.includes('safeguarding'))) && (
-          <p className="small">{concerns.length + alerts.filter((a) => a.to.includes('safeguarding')).length} confidential {concerns.length === 1 ? 'report has' : 'reports have'} gone to the independent safeguarding team ({parish.safeguarding.email}). The clergy don't see what they say.</p>
-        )}
-        {role === 'clergy' && alerts.some((a) => a.to.includes('clergy')) && (
-          <>
-            <h3>Safety alerts for the clergy</h3>
-            <p className="small">Every message about self-harm comes here, never to the room. Please reach out first; for a {parish.chat.youth.name} member, the parent is told too.</p>
-            <ul className="list alerts">
-              {alerts.filter((a) => a.to.includes('clergy')).map((a, i) => (
-                <li key={i}>
-                  <strong>{a.who}</strong> ({a.home}, in {a.room === 'youth' ? parish.chat.youth.name : parish.chat.networkName}): "{a.text}"
-                  <span className="small"> · told: {a.to.map((t) => (t === 'parent' ? `parent (${a.parentName})` : t)).join(', ')}</span>
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
-        {(role === 'clergy' || role === 'youthLeader') && reports.length > 0 && (
-          <>
-            <h3>Moderator reports</h3>
-            <p className="small">Leaf's summary for moderators: {reports.length} {reports.length === 1 ? 'item' : 'items'} to review{reports.some((r) => r.category === 'selfHarm') ? ', including someone who may need support: please reach out first' : ''}.</p>
-            <ul className="list">{reports.map((r, i) => <li key={i}>{r.who} in the {r.room === 'youth' ? parish.chat.youth.name : parish.chat.networkName}: {r.category === 'selfHarm' ? 'may need support' : r.category}{r.about ? `, about ${r.about}` : ''}</li>)}</ul>
-          </>
-        )}
-      </section>
+      {tab === 'family' && person && (
+        <section className="card family-tab">
+          <h2>{TAB_NAMES.family}</h2>
+          <p className="small">The {parish.chat.youth.name} accounts you set up. You can see each one's activity and any reports, pause their chat or close the account.</p>
+          {alerts.filter((a) => a.parentId === person.id && (a.to || []).includes('parent')).map((a, i) => (
+            <p key={i} className="notice support" role="alert">
+              <strong>Leaf:</strong> {a.who} wrote something in the chat that sounds like they may be going through something very hard: "{a.text}". The clergy have been told too. Please check on {a.who} now. If they are in danger, call 911, or call or text 988 (Suicide &amp; Crisis Lifeline).
+            </p>
+          ))}
+          {children.map((c) => (
+            <GuardianCard key={c.id} child={c} reports={reports.filter((r) => r.who === c.name)} sent={msgs.youth.filter((m) => m.by === c.id).length}
+              onChange={(change) => update(c.id, change)} />
+          ))}
+          {!youthOpen() && <p className="small">{parish.chat.youth.name}, the youth chat for ages {parish.chat.youth.minAge} to {parish.chat.youth.maxAge}, is closed for now by the clergy. Youth accounts are kept, and the room opens again when the clergy turn it back on.</p>}
+          <p className="small">To add another child, go to <button type="button" className="linklike" onClick={() => pick('profile')}>Profile settings</button>.</p>
+        </section>
+      )}
+
+      {tab === 'profile' && person && (
+        <section className="card profile">
+          <div className="profile-head">
+            <Avatar id={person.avatar} size={84} />
+            <div>
+              <h2>{person.name}{person.title && <span className={`title-tag t-${person.title.toLowerCase().replace(/ /g, '-')}`}>{person.title}</span>}</h2>
+              <p>Home parish: <strong>{person.home}</strong> · {ROLE_NAMES[role] || 'Member'}{person.username && <> · @{person.username}</>}</p>
+              <p>{memberFor(person.since)} · joined {formatDate(person.since, { month: 'long', year: 'numeric' })} · age {age}</p>
+            </div>
+          </div>
+          {!person.approved && (
+            <p className="notice">
+              {person.parentId ? `Waiting for a youth leader at ${person.home} to approve this account.` : `Waiting for the clergy of ${person.home} to approve this account.`}
+              {' '}<span className="small">To try it, sign out and sign in as {person.parentId ? 'Peter, the youth leader' : 'Fr. Sample Priest'}.</span>
+            </p>
+          )}
+          {role === 'clergy' && <p className="notice">You're signed in as clergy. The <a href="#/admin"><strong>Parish office</strong></a> is where you approve accounts, see prayer requests and safety alerts, and update the site.</p>}
+
+          <h3>Your badges</h3>
+          <Badges person={person} />
+          <p className="small">The icon beside your name in the chat shows how long you have been a member: {tenureBadge(person.since, new Date(), person.badgeYear).icon} {tenureBadge(person.since, new Date(), person.badgeYear).name}. Share in the chat during a membership year to earn that year's badge.</p>
+
+          <fieldset className="avatars">
+            <legend>Profile picture</legend>
+            {AVATARS.map(([id, label]) => (
+              <label key={id} className={person.avatar === id ? 'on' : ''} title={label}>
+                <input type="radio" name="my-avatar" value={id} checked={person.avatar === id} onChange={() => update(person.id, { avatar: id })} />
+                <Avatar id={id} size={64} />
+                <span className="sr-only">{label}</span>
+              </label>
+            ))}
+          </fieldset>
+          <p className="small">Your new picture shows in the chat right away.</p>
+
+          <div className="site-bar">
+            <span>You are on the website of</span>
+            <select value={site} onChange={(e) => setSite(e.target.value)} aria-label="Parish site">{SITES.map((s) => <option key={s}>{s}</option>)}</select>
+            <span className="small">Switch parishes: you stay signed in, because one account works on every parish site.</span>
+          </div>
+
+          {adult && person.approved && (
+            youthOpen()
+              ? <>
+                  {childAdded && <p className="notice" role="status">{childAdded}'s account was created and sent to a youth leader at {person.home} for approval. You can look after it under <button type="button" className="linklike" onClick={() => pick('family')}>{TAB_NAMES.family}</button>.</p>}
+                  <AddChild parent={person} taken={taken} onAdd={(child) => { const next = [...accounts, child]; setAccounts(next); saveAccounts(next); setChildAdded(child.name); }} />
+                </>
+              : <p className="small">{parish.chat.youth.name}, the youth chat, is closed for now by the clergy, so new youth accounts can't be added.</p>
+          )}
+          <p><button type="button" className="btn outline-dark small-btn" onClick={signOut}>Sign out</button></p>
+        </section>
+      )}
     </>
   );
 }

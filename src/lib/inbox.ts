@@ -10,7 +10,8 @@ export type InboxKind =
   | 'alert'       // a message about self-harm: the clergy (and a youth member's parent)
   | 'report'      // Leaf's reports for the moderators (the clergy)
   | 'contact'     // a blocked attempt to share contact details
-  | 'concern';    // /concern: the independent safeguarding team only
+  | 'concern'     // /concern: the independent safeguarding team only
+  | 'update';     // a request to update the website, filed by Leaf: the clergy approve it first
 
 export type InboxItem = { id: string; kind: InboxKind; at: string; from?: string; home?: string; text: string; [key: string]: any };
 

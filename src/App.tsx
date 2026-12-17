@@ -11,13 +11,11 @@ import Give from './pages/Give';
 import Nearby from './pages/Nearby';
 import Members, { useSignedIn } from './pages/Members';
 import Credits from './pages/Credits';
-import Support from './pages/Support';
 import Admin from './pages/Admin';
 import { liveNow } from './lib/church';
 import Leaf from './Leaf';
 import Icon from './Icons';
 import Resources from './pages/Resources';
-import Terms from './pages/Terms';
 import MusicPlayer from './MusicPlayer';
 import { LANGUAGES, browserLanguage, findLanguage, label, saveLanguage, savedLanguage, translateLink } from './lib/language';
 
@@ -31,14 +29,15 @@ export const TABS: [id: string, label: string, page: (props?: any) => any][] = [
   ['contact', 'Contact', Contact],
 ];
 
-const EXTRA = { give: Give, nearby: Nearby, members: Members, credits: Credits, support: Support, admin: Admin, resources: Resources, terms: Terms };
+const EXTRA = { give: Give, nearby: Nearby, account: Members, credits: Credits, admin: Admin, resources: Resources };
 
-export const ROUTES = ['home', 'visit', 'services', 'live', 'about', 'life', 'contact', 'give', 'nearby', 'members', 'credits', 'support', 'admin', 'resources', 'terms'];
+export const ROUTES = ['home', 'visit', 'services', 'live', 'about', 'life', 'contact', 'give', 'nearby', 'account', 'credits', 'admin', 'resources'];
 
 // The page to show: from the link's #/name, or from a pre-built page's folder (/visit/) when opened directly.
 const routeFromHash = () => {
   const hash = window.location.hash.replace(/^#\/?/, '').split('?')[0];
-  if (hash) return hash;
+  // #/account/profile opens the Account page on a tab; old #/members links open the Account page.
+  if (hash) { const page = hash.split('/')[0]; return page === 'members' ? 'account' : page; }
   const folder = window.location.pathname.replace(/\/(index\.html)?$/, '').split('/').pop();
   return ROUTES.includes(folder) ? folder : 'home';
 };
@@ -93,12 +92,12 @@ export default function App({ initialRoute }: { initialRoute?: string }) {
   }, []);
 
   const tab = TABS.find(([id]) => id === route);
-  const off = (route === 'members' && !parish.features?.members) || (route === 'support' && !parish.features?.tickets);
+  const off = (route === 'account' && !parish.features?.members);
   const Page = tab ? tab[2] : (!off && EXTRA[route]) || Home;
   const live = liveNow();
 
   useEffect(() => {
-    const label = tab ? tab[1] : { give: 'Give', nearby: 'Nearby Parishes', members: 'Members', credits: 'Image credits', support: 'Support', admin: 'Parish office', resources: 'Resources', terms: 'Terms and agreements' }[route];
+    const label = tab ? tab[1] : { give: 'Give', nearby: 'Nearby Parishes', account: 'Account', credits: 'Image credits', admin: 'Parish office', resources: 'Resources' }[route];
     document.title = label && route !== 'home' ? `${label} · ${parish.name}` : parish.name;
   }, [route]);
 
@@ -124,7 +123,7 @@ export default function App({ initialRoute }: { initialRoute?: string }) {
           </label>
           <a className="btn gold" href="#/give" lang={lang}><Icon name="heart" size={16} /> {t('give', 'Give')}</a>
           <a className="btn outline" href="#/nearby" lang={lang}><Icon name="pin" size={16} /> {t('nearby', 'Nearby Parishes')}</a>
-          {parish.features?.members && <a className="btn outline" href="#/members" lang={lang}><Icon name="people" size={16} /> {me ? 'My account' : t('members', 'Members')}</a>}
+          {parish.features?.members && <a className="btn outline" href="#/account" lang={lang}><Icon name="people" size={16} /> {t('account', 'Account')}</a>}
         </div>
         <button className="menu-btn" type="button" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
           {menuOpen ? 'Close' : 'Menu'}
@@ -153,7 +152,7 @@ export default function App({ initialRoute }: { initialRoute?: string }) {
         <div className="actions mobile-only">
           <a className="btn gold" href="#/give">{t('give', 'Give')}</a>
           <a className="btn outline" href="#/nearby">{t('nearby', 'Nearby Parishes')}</a>
-          {parish.features?.members && <a className="btn outline" href="#/members">{me ? 'My account' : t('members', 'Members')}</a>}
+          {parish.features?.members && <a className="btn outline" href="#/account">{t('account', 'Account')}</a>}
         </div>
         <button type="button" className="search-btn" onClick={() => window.dispatchEvent(new Event('open-leaf'))} aria-label="Search, or ask Leaf">
           <Icon name="search" size={20} /> <span>{t('search', 'Search')}</span>
@@ -175,7 +174,7 @@ export default function App({ initialRoute }: { initialRoute?: string }) {
           </div>
           <div>
             <strong>Connect</strong>
-            <p><a href="#/nearby">Nearby Parishes</a><br /><a href="#/contact">Contact</a><br />{parish.features?.tickets && <><a href="#/support">Report a problem or request an update</a><br /></>}{parish.features?.members && <><a href="#/terms">Terms and agreements</a><br /></>}{me?.role === 'clergy' && <><a href="#/admin">Parish office</a><br /></>}<a href="#/credits">Image credits</a></p>
+            <p><a href="#/nearby">Nearby Parishes</a><br /><a href="#/contact">Contact</a><br />{me?.role === 'clergy' && <><a href="#/admin">Parish office</a><br /></>}<a href="#/credits">Image credits</a></p>
           </div>
         </div>
         <p className="made-by">Site made by Theo Yanvno</p>

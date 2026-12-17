@@ -130,7 +130,7 @@ TOPICS = [
                      "youth group", "age", "rules", "branches", "seedlings"],
         "answer": "Branches, the network chat, is for adults 18 and older. Seedlings, the youth chat, is for ages 13 to 17: "
                   "a parent sets up each youth account, and the clergy can close the room at any time. The clergy approve adult accounts and a youth leader approves each Seedlings account, and I check every message for bad language "
-                  "and hurtful words. [Members](#/members)",
+                  "and hurtful words. [Account](#/account)",
     },
     {
         "id": "nearby",
@@ -141,8 +141,8 @@ TOPICS = [
         "id": "support",
         "keywords": ["problem", "broken", "bug", "error", "not working", "isnt working", "is broken", "doesnt work", "report a problem", "website", "site", "update the",
                      "change the", "ticket", "fix", "typo", "wrong"],
-        "answer": "Sorry about that! You can [submit a ticket](#/support) to report a problem or ask for an update, and "
-                  "you'll get a ticket number to follow it.",
+        "answer": "Sorry about that! Just tell me **\"I'd like to report a problem\"** or **\"I'd like to request an update\"**, "
+                  "and I'll send it to the right person with a ticket number to follow it.",
     },
     {
         "id": "readings",

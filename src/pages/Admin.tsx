@@ -6,6 +6,7 @@ import { dayName } from '../lib/church';
 import { OTHERS, SAMPLE, loadAccounts, useSignedIn } from './Members';
 import Tabs from './Tabs';
 import Inbox from './OfficeInbox';
+import { TermsDialog } from './Terms';
 import { playlistFrom } from '../MusicPlayer';
 import { badge, loadMemberChanges, memberFor, saveMemberChanges, tenureBadge, withChanges, type MemberChange } from '../lib/membership';
 
@@ -69,6 +70,7 @@ export default function Admin() {
   const [s, setS] = useState(() => clone(parish));
   const [saved, setSaved] = useState(false);
   const [problems, setProblems] = useState([]);
+  const [readTerms, setReadTerms] = useState(false); // the terms, in the same window members see
   const set = (path, value) => {
     const next = clone(s);
     let o = next;
@@ -116,7 +118,7 @@ export default function Admin() {
         <section className="card">
           <h2>For the clergy</h2>
           <p>The parish office is open to the clergy. Sign in with a clergy account to update announcements, events and service times, approve new members, and see prayer requests and safety alerts.</p>
-          <a className="btn gold" href="#/members">Sign in</a>
+          <a className="btn gold" href="#/account">Sign in</a>
           <p className="small">To try it, sign in as <strong>Fr. Sample Priest</strong> (username <strong>frsample</strong>, password <strong>demo</strong>).</p>
         </section>
       </>
@@ -243,12 +245,15 @@ export default function Admin() {
       {s.features.members && (
         <section className="card">
           <h2>Terms and agreements</h2>
-          <p>Every member agrees to the <a href="#/terms" target="_blank" rel="noopener">terms and agreements</a> when making an account, and parents agree to the guardian's agreement for a youth account. A member of the clergy reviews and approves them before the site goes live; new accounts open only after that.</p>
+          <p>Every member agrees to the terms and agreements in a window that opens when they make an account, and parents agree to the guardian's agreement for a youth account. A member of the clergy reviews and approves them before the site goes live; new accounts open only after that.</p>
           {s.terms.approvedBy && s.terms.approvedOn
             ? <p className="notice">Version {s.terms.version} approved by {s.terms.approvedBy} on {s.terms.approvedOn}. <button type="button" className="btn outline-dark small-btn" onClick={() => set(['terms'], { ...s.terms, approvedBy: '', approvedOn: '' })}>Withdraw approval</button></p>
             : (
-              <p><button type="button" className="btn gold" onClick={() => set(['terms'], { ...s.terms, approvedBy: me.name, approvedOn: new Date().toISOString().slice(0, 10) })}>I have read and approve these terms</button> <span className="small">as {me.name}</span></p>
+              <p><button type="button" className="btn gold" onClick={() => setReadTerms(true)}>Read and approve the terms</button> <span className="small">as {me.name}</span></p>
             )}
+          {s.terms.approvedBy && <p><button type="button" className="btn outline-dark small-btn" onClick={() => setReadTerms(true)}>Read the terms</button></p>}
+          {readTerms && <TermsDialog home={me.home} acceptLabel={s.terms.approvedBy ? 'Close' : 'I approve these terms'} note={s.terms.approvedBy ? 'These are the terms members see when they make an account.' : `By approving, you confirm the parish's terms as ${me.name}. New accounts open once you save.`}
+            onCancel={() => setReadTerms(false)} onAccept={() => { if (!s.terms.approvedBy) set(['terms'], { ...s.terms, approvedBy: me.name, approvedOn: new Date().toISOString().slice(0, 10) }); setReadTerms(false); }} />}
           <p className="small">Then press Save changes below.</p>
         </section>
       )}
@@ -274,7 +279,7 @@ export default function Admin() {
         <h2>Features</h2>
         <label className="check"><input type="checkbox" checked={s.features.members} onChange={(e) => set(['features', 'members'], e.target.checked)} /> <span>Members area and chat</span></label>
         <label className="check"><input type="checkbox" checked={Boolean(s.features.youth)} onChange={(e) => set(['features', 'youth'], e.target.checked)} /> <span>{s.chat.youth.name} youth chat (ages {s.chat.youth.minAge} to {s.chat.youth.maxAge}). <strong>The clergy can turn it off at any time</strong>, for example while a concern is looked into; youth accounts are kept and the room comes back when it is turned on again.</span></label>
-        <label className="check"><input type="checkbox" checked={s.features.tickets} onChange={(e) => set(['features', 'tickets'], e.target.checked)} /> <span>Support tickets</span></label>
+        <label className="check"><input type="checkbox" checked={s.features.tickets} onChange={(e) => set(['features', 'tickets'], e.target.checked)} /> <span>Leaf takes problem reports and update requests</span></label>
       </section>
             </>
           )}

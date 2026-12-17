@@ -18,7 +18,7 @@ await rm(out);
 
 const shell = await readFile('docs/index.html', 'utf8');
 const labels = Object.fromEntries(TABS.map(([id, label]) => [id, label]));
-Object.assign(labels, { give: 'Give', nearby: 'Nearby Parishes', members: 'Members', credits: 'Image credits', support: 'Support', admin: 'Parish office', resources: 'Resources' });
+Object.assign(labels, { give: 'Give', nearby: 'Nearby Parishes', account: 'Account', credits: 'Image credits', admin: 'Parish office', resources: 'Resources' });
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 for (const route of ROUTES) {

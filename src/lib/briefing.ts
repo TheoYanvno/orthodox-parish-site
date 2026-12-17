@@ -27,6 +27,7 @@ export function clergyBriefing(name: string, items: InboxItem[], waiting: number
   const reports = count(['report', 'contact']);
   const newcomers = count(['newcomer']);
   const messages = count(['message']);
+  const updates = count(['update']);
   const greeting = /^Bishop\b/.test(name) ? 'Bless, Master!' : /^Dn\.|Deacon/.test(name) ? `Good day, ${name}!` : 'Bless, Father!';
   const lines: string[] = [`${greeting} Here is your update for ${formatDate(now, { weekday: 'long', month: 'long', day: 'numeric' })}.`];
 
@@ -35,6 +36,7 @@ export function clergyBriefing(name: string, items: InboxItem[], waiting: number
   if (prayers) news.push(`🙏 **${prayers} prayer ${prayers === 1 ? 'request' : 'requests'}**`);
   if (reports) news.push(`🚩 **${reports} ${reports === 1 ? 'message' : 'messages'} Leaf flagged** (unkind words, threats or someone sharing contact details)`);
   if (waiting) news.push(`👤 **${waiting} new ${waiting === 1 ? 'member' : 'members'} to approve**`);
+  if (updates) news.push(`🛠️ **${updates} website update ${updates === 1 ? 'request' : 'requests'}** to approve`);
   if (newcomers) news.push(`👋 **${newcomers} ${newcomers === 1 ? 'newcomer' : 'newcomers'}** said hello from Plan a Visit`);
   if (messages) news.push(`✉️ **${messages} ${messages === 1 ? 'message' : 'messages'}** from the Contact page`);
   lines.push(news.length ? news.map((n) => `- ${n}`).join('\n') : 'Nothing new has come in: no prayer requests, alerts or flagged messages.');

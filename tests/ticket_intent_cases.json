@@ -1,0 +1,33 @@
+{
+ "about": "What Leaf does with a message: file a problem report, an update request, or neither (null); and who receives it. Checked by tests/test_tickets.py and tests/tickets.test.mjs.",
+ "intent": [
+  ["I would like to report a problem", "problem"],
+  ["I'd like to report a concern", "problem"],
+  ["Can I report a bug?", "problem"],
+  ["The livestream isn't working", "problem"],
+  ["Something is broken on the contact page", "problem"],
+  ["There's a problem with the website", "problem"],
+  ["I would like to request an update to the site", "update"],
+  ["I'd like to request an update", "update"],
+  ["Please add the retreat to the website", "update"],
+  ["Can we update the schedule?", "update"],
+  ["I want to suggest a change", "update"],
+  ["When is confession?", null],
+  ["Give me a tour", null],
+  ["What does John 3:16 say?", null]
+ ],
+ "route": [
+  ["problem", "member", "site"],
+  ["problem", "clergy", "site"],
+  ["problem", "", "site"],
+  ["update", "member", "clergy"],
+  ["update", "youthLeader", "clergy"],
+  ["update", "", "clergy"],
+  ["update", "clergy", "site"]
+ ],
+ "kind": [
+  ["problem", "The donate button does nothing", "broken"],
+  ["update", "Please add a photo of the new iconostasis", "content"],
+  ["update", "Vespers is cancelled this Saturday", "schedule"]
+ ]
+}

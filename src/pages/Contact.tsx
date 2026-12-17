@@ -46,7 +46,7 @@ export default function Contact() {
             <li><Icon name="clock" /><span>Office hours<br />{parish.officeHours}</span></li>
           </ul>
           <p className="small">For a sick call or a death in the family, call the priest at any hour.</p>
-          {parish.features?.tickets && <p className="small">A problem with this website, or something to update? <a className="link" href="#/support">Submit a ticket</a>.</p>}
+          {parish.features?.tickets && <p className="small">A problem with this website, or something to update? <button type="button" className="linklike" onClick={() => window.dispatchEvent(new Event('open-leaf'))}>Tell Leaf</button>, and Leaf will send it to the right person.</p>}
         </section>
         <section className="card">
           <h2>Send a message</h2>

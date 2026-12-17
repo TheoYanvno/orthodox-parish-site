@@ -8,7 +8,10 @@ import { clergyBriefing } from './lib/briefing';
 import { loadInbox } from './lib/inbox';
 import { onSessionChange, sessionId } from './lib/session';
 import { SAMPLE, loadAccounts } from './pages/Members';
-import { savedLanguage } from './lib/language';
+import { detectLanguage, findLanguage, languageRequest, savedLanguage } from './lib/language';
+import { translateAnswer, translateText } from './lib/translate';
+import { siteMaker, ticketIntent } from './lib/tickets';
+import { fileTicket } from './lib/ticketStore';
 
 export function LeafIcon({ size = 22 }) {
   return (
@@ -63,11 +66,11 @@ const TOUR: Stop[] = [
   ['life', ['.ministries', '.tiles', 'main .card'], "**Parish Life** shows the ministries, ways to serve, the bulletin and recommended reading."],
   ['contact', ['.contact-list', 'main .card'], "**Contact** has the address, phone, office hours and a map, plus a private prayer request form for the clergy."],
   ['nearby', ['.nearby', 'main .card'], "**Nearby Parishes** links to the other Orthodox parishes in the network."],
-  ['members', ['.card.rooms', 'main .card'], "**Members** is where approved members chat across the parish network. Accounts are approved by the parish."],
+  ['account', ['.account-tabs', 'main .card'], "**Account** is where you sign in or create an account. Members get the parish network chat and Profile settings; parents can add a Seedlings account for their teens."],
   ['', ['.lang'], "Pick your **language** here, or just write to me in your language and I'll switch the page for you."],
   ['', ['.leaf-btn'], "That's the tour! Tap **Ask Leaf** any time to ask about the parish or about Scripture. Welcome!"],
 ];
-const tourSteps = () => TOUR.filter(([r]) => r !== 'members' || parish.features?.members);
+const tourSteps = () => TOUR.filter(([r]) => r !== 'account' || parish.features?.members);
 const VISITED = 'parish-demo-visited';
 const firstVisit = () => {
   try {
@@ -131,38 +134,113 @@ export default function Leaf() {
     return () => { window.removeEventListener('hashchange', close); window.removeEventListener('open-leaf', show); };
   }, []);
 
+  // A problem report or update request Leaf is taking down: what kind, and what has been said so far.
+  const ticket = useRef<{ type: 'problem' | 'update'; step: 'details' | 'email'; details?: string } | null>(null);
+  const signedIn = () => { const id = sessionId(); return id ? [...SAMPLE, ...loadAccounts()].find((p) => p.id === id) : null; };
+  const page = () => window.location.hash.replace(/^#\/?/, '').split(/[/?]/)[0] || 'home';
+  // The language Leaf answers this message in (null: English).
+  const speak = useRef<string | null>(null);
+  const reply = async (text: string, extra: any = {}) => {
+    const lang = speak.current;
+    const out = lang ? (await translateAnswer(text, 'en', lang)) ?? text : text;
+    setMsgs((m) => [...m, { from: 'leaf', kind: 'answer', ...extra, text: out, ...(lang ? { lang } : {}) }]);
+  };
+
+  // Returns true when Leaf handled the message as part of filing a ticket. `text` is what they wrote and `en`
+  // the same in English (Leaf understands English; a ticket keeps both).
+  const takeTicket = (text: string, en: string): boolean => {
+    const t = ticket.current;
+    const details = en !== text ? `${text}\n(In English: ${en})` : text;
+    if (t) {
+      if (/^(cancel|never ?mind|stop|no thanks?|forget it)\.?$/i.test(en)) { ticket.current = null; reply("All right, I won't send anything."); return true; }
+      const me = signedIn();
+      if (t.step === 'details') {
+        if (text.length < 10) { reply('Could you tell me a little more? Which page, and what happened or what should change?'); return true; }
+        if (me) { ticket.current = null; reply(fileTicket(t.type, details, me, page())); return true; }
+        ticket.current = { ...t, step: 'email', details };
+        reply('Thank you. What email address can we reply to? Or say "skip".');
+        return true;
+      }
+      const email = text.includes('@') ? text : '';
+      if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { reply('That doesn\'t look like an email address. Try again, or say "skip".'); return true; }
+      ticket.current = null;
+      reply(fileTicket(t.type, t.details, { email }, page()));
+      return true;
+    }
+    const type = parish.features?.tickets ? ticketIntent(en) : null;
+    if (!type) return false;
+    const me = signedIn();
+    // "The livestream isn't working" already says what's wrong; "I'd like to report a problem" doesn't yet.
+    const justAsking = en.length < 30 || (en.length < 60 && /^(hi|hello|hey|leaf)?[,! ]*(i('d| would) like|i want|i need|can i|could i|may i|how (do|can) i|i'?m here)\b/i.test(en));
+    if (!justAsking) { reply(fileTicket(type, details, me || {}, page())); return true; }
+    ticket.current = { type, step: 'details' };
+    const home = me?.home || parish.shortName;
+    reply(type === 'update'
+      ? (me?.role === 'clergy'
+        ? `Of course. What would you like updated on the website? I'll send it straight to ${siteMaker}, who looks after the site.`
+        : `Of course. What would you like updated on the website? I'll send it to the clergy of ${home} to approve, and then on to ${siteMaker}, who looks after the site.`)
+      : `I'm sorry about that. What's wrong? Tell me which page and what happened, and I'll send it to ${siteMaker}, who looks after the website. (If it's about someone's safety, please contact the safeguarding team instead: ${parish.safeguarding.email}.)`);
+    return true;
+  };
+
   const ask = async (q) => {
-    if (!q.trim()) return;
+    const text = q.trim();
+    if (!text) return;
     setDraft('');
-    if (/\b(tour|walk ?through|show me around|how does this site work|how do i use this site)\b/i.test(q)) {
-      setMsgs((m) => [...m, { from: 'you', text: q.trim() }]);
+    // Written in another language? Leaf reads it in English with the browser's own translator, switches the
+    // page to that language and answers in it. With no translator, Leaf answers in English (see askLeaf).
+    const current = savedLanguage() || 'en';
+    const command = text.startsWith('/') || Boolean(languageRequest(text));
+    const detected = command ? null : detectLanguage(text);
+    const lang = command ? 'en' : detected || current; // a short message is taken to be in the page's language
+    let en = text;
+    speak.current = null;
+    if (lang !== 'en') {
+      const t = await translateText(text, lang, 'en');
+      if (t) { en = t; speak.current = lang; }
+    }
+    // Checked as written and in English, so a curse or a cry for help in any language is caught.
+    if (!checkMessage(text).allowed || !checkMessage(en).allowed) {
+      ticket.current = null;
+      const r = askLeaf(checkMessage(text).allowed ? en : text, new Date(), current);
+      reply(r.text, { kind: r.kind }); // the message itself is not shown back; Leaf's note explains why
+      return;
+    }
+    setMsgs((m) => [...m, { from: 'you', text }]);
+    if (speak.current && detected && detected !== current) {
+      window.dispatchEvent(new CustomEvent('set-language', { detail: detected }));
+      const l = findLanguage(detected);
+      await reply(`I switched the website to ${l.name}, and I'll answer you in ${l.name}. The **Google Translate** link at the top shows the whole page in ${l.name}.`);
+    }
+    if (takeTicket(text, en)) return;
+    if (/\b(tour|walk ?through|show me around|how does this site work|how do i use this site)\b/i.test(en)) {
       go(0);
       return;
     }
     // Music only when asked: "play some music", "play chant", "/music"; "stop the music" turns it off.
-    if (/^\/music\b|\b(play|put on|start|hear|listen to)\b.*\b(music|chant|chants|hymns?|songs?|singing|choir)\b/i.test(q) && !/\b(stop|pause|turn off|off)\b/i.test(q)) {
+    if (/^\/music\b|\b(play|put on|start|hear|listen to)\b.*\b(music|chant|chants|hymns?|songs?|singing|choir)\b/i.test(en) && !/\b(stop|pause|turn off|off)\b/i.test(en)) {
       const name = parish.music?.name;
       window.dispatchEvent(new Event('play-music'));
-      setMsgs((m) => [...m, { from: 'you', text: q.trim() }, { from: 'leaf', kind: 'answer', text: name ? `🎶 Playing Orthodox chant from the **${name}**. The player is in the corner; press **Stop**, or tell me "stop the music", any time.` : 'This parish has not chosen any music yet.' }]);
+      reply(name ? `🎶 Playing Orthodox chant from the **${name}**. The player is in the corner; press **Stop**, or tell me "stop the music", any time.` : 'This parish has not chosen any music yet.');
       return;
     }
-    if (/\b(stop|pause|turn off|end)\b.*\b(music|chant|hymns?|songs?|singing)\b|^\/music stop$/i.test(q)) {
+    if (/\b(stop|pause|turn off|end)\b.*\b(music|chant|hymns?|songs?|singing)\b|^\/music stop$/i.test(en)) {
       window.dispatchEvent(new Event('stop-music'));
-      setMsgs((m) => [...m, { from: 'you', text: q.trim() }, { from: 'leaf', kind: 'answer', text: 'The music is off.' }]);
+      reply('The music is off.');
       return;
     }
-    // Questions about Scripture: answered from AbrahamsTree and the World English Bible.
-    if (classify(q) && checkMessage(q).allowed) {
-      setMsgs((m) => [...m, { from: 'you', text: q.trim() }]);
-      const text = await scriptureAnswer(q).catch(() => "I couldn't open the Bible just now. Please try again in a moment.");
-      setMsgs((m) => [...m, { from: 'leaf', kind: 'answer', text }]);
+    // Questions about Scripture: answered from AbrahamsTree and the World English Bible. Scripture itself is
+    // never machine-translated: Leaf says so in the person's language and gives the passage in English.
+    if (classify(en)) {
+      const answer = await scriptureAnswer(en).catch(() => "I couldn't open the Bible just now. Please try again in a moment.");
+      if (speak.current) await reply("Here is the answer in English, from the World English Bible. I don't translate Scripture by machine; please ask the priest for a translation the Church uses in your language.");
+      setMsgs((m) => [...m, { from: 'leaf', kind: 'answer', text: answer }]);
       return;
     }
-    const reply = askLeaf(q, new Date(), savedLanguage() || 'en');
-    if (reply.language) window.dispatchEvent(new CustomEvent('set-language', { detail: reply.language }));
-    // A blocked question is not shown back; Leaf's note explains why.
-    setMsgs((m) => [...m, ...(reply.kind === 'blocked' || reply.kind === 'support' ? [] : [{ from: 'you', text: q.trim() }]), { from: 'leaf', ...reply }]);
-    setDraft('');
+    const r = askLeaf(en, new Date(), speak.current ? lang : current);
+    if (r.language) window.dispatchEvent(new CustomEvent('set-language', { detail: r.language }));
+    const { text: answer, ...rest } = r;
+    reply(answer, rest);
   };
 
   return (
@@ -176,7 +254,7 @@ export default function Leaf() {
           </header>
           <div className="leaf-msgs" aria-live="polite">
             {msgs.map((m, i) => (
-              <div key={i} className={`leaf-msg ${m.from} ${m.kind || ''}`}>
+              <div key={i} className={`leaf-msg ${m.from} ${m.kind || ''}`} lang={m.lang}>
                 {m.from === 'leaf' && i === 0 && <LeafAvatar size={56} />}
                 {m.from === 'leaf' ? <LeafText text={m.text} /> : <p>{m.text}</p>}
                 {m.actions?.length > 0 && i === msgs.length - 1 && (

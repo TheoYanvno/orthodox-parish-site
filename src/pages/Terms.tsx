@@ -14,38 +14,7 @@ export function fillTerms(text: string): string {
 /** Whether the clergy have approved the terms (parish office page). Accounts open only after that. */
 export const termsApproved = () => Boolean(parish.terms?.approvedBy && parish.terms?.approvedOn);
 
-// The terms and agreements every member accepts when making an account.
-export default function Terms() {
-  const approved = termsApproved();
-  return (
-    <>
-      <PageHead title={terms.title} lead={`What every member of ${parish.chat.networkName} agrees to, and what parents and guardians agree to for a youth account.`} symbol="book" />
-      {approved
-        ? <p className="notice">Version {parish.terms.version}, approved by {parish.terms.approvedBy} on {formatDate(new Date(`${parish.terms.approvedOn}T12:00`), { month: 'long', day: 'numeric', year: 'numeric' })}.</p>
-        : <p className="notice warn"><strong>Draft for clergy review.</strong> These terms are waiting for the clergy to review and approve them on the parish office page. New accounts open once they are approved.</p>}
-      <div className="with-side">
-        <nav className="side card" aria-label="Sections">
-          {terms.sections.map((s) => <a key={s.id} href={`#/terms?${s.id}`} onClick={(e) => { e.preventDefault(); document.getElementById(`terms-${s.id}`)?.scrollIntoView({ behavior: 'smooth' }); }}>{s.heading}</a>)}
-        </nav>
-        <div>
-          {terms.sections.map((s) => (
-            <section key={s.id} id={`terms-${s.id}`} className="card terms-section">
-              <h2>{s.heading}</h2>
-              <ul className="list">{s.points.map((p) => <li key={p}>{fillTerms(p)}</li>)}</ul>
-            </section>
-          ))}
-          <section className="card terms-section">
-            <h2>Safeguarding contact</h2>
-            <p>{parish.safeguarding.name}: {parish.safeguarding.email} · {parish.safeguarding.phone}</p>
-            <p className="small">{parish.safeguarding.about}</p>
-          </section>
-        </div>
-      </div>
-    </>
-  );
-}
-
-/** The terms themselves, for the page and for the sign-up window. */
+/** The terms themselves, for the window that opens when someone makes an account. */
 function TermsSections() {
   return (
     <>
@@ -67,7 +36,7 @@ function TermsSections() {
  * The terms in a window that opens when someone presses "Create account". "I accept" works only once they
  * have scrolled to the end; accepting creates the account and sends it to the clergy for approval.
  */
-export function TermsDialog({ home, onAccept, onCancel }: { home: string; onAccept: () => void; onCancel: () => void }) {
+export function TermsDialog({ home, onAccept, onCancel, acceptLabel = 'I accept', note }: { home: string; onAccept: () => void; onCancel: () => void; acceptLabel?: string; note?: string }) {
   const [read, setRead] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const check = () => {
@@ -89,10 +58,10 @@ export function TermsDialog({ home, onAccept, onCancel }: { home: string; onAcce
         <div className="terms-scroll" ref={box} onScroll={check} tabIndex={0} aria-label="Terms and agreements">
           <TermsSections />
         </div>
-        <p className="small">{read ? `By accepting, you agree to these terms. Your account then goes to the clergy of ${home} for approval.` : 'Scroll to the end to accept.'}</p>
+        <p className="small">{read ? (note || `By accepting, you agree to these terms. Your account then goes to the clergy of ${home} for approval.`) : 'Scroll to the end to accept.'}</p>
         <div className="modal-buttons">
           <button type="button" className="btn outline-dark" onClick={onCancel}>Cancel</button>
-          <button type="button" className="btn gold" disabled={!read} onClick={onAccept}>I accept</button>
+          <button type="button" className="btn gold" disabled={!read} onClick={onAccept}>{acceptLabel}</button>
         </div>
       </div>
     </div>

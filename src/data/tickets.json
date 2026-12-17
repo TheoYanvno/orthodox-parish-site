@@ -1,5 +1,5 @@
 {
- "about": "Kinds of support tickets and how fast each is answered. Read by tools/tickets.py and the site's Support page.",
+ "about": "Kinds of support tickets, how fast each is answered, and how Leaf recognizes a problem report or an update request and where it sends it. Read by tools/tickets.py and src/lib/tickets.ts.",
  "prefix": "PS",
  "kinds": [
   { "id": "broken", "name": "Something is broken", "hint": "A page, button, link, form or the livestream isn't working.", "priority": "urgent" },
@@ -15,5 +15,27 @@
   "normal": { "name": "Normal", "answer": "within 3 business days" },
   "low": { "name": "Low", "answer": "within 2 weeks" }
  },
- "order": ["urgent", "high", "normal", "low"]
+ "order": ["urgent", "high", "normal", "low"],
+ "siteMaker": "Theo Yanvno",
+ "leaf": {
+  "about": "Leaf files a ticket when someone asks. A problem or concern with the website goes to the site maker. A request to update the site goes to the clergy to approve first; a request from the clergy goes straight to the site maker. Patterns are checked in lower case, update first.",
+  "update": [
+   "\\b(request|ask for|make|suggest|submit|send|have) (an? )?(update|change|correction|edit)s?\\b",
+   "\\bupdate (to |on |for )?(the |our )?(web ?site|site|page|schedule|calendar|announcements?)\\b",
+   "\\b(change|fix|correct|add|remove|update) .*\\b(on|to|from) (the |our )?(web ?site|site)\\b"
+  ],
+  "problem": [
+   "\\breport (a |an )?(problem|issue|bug|concern|error)\\b",
+   "\\b(problem|issue|bug|concern|error) (with|on) (the |this )?(web ?site|site|page|livestream|chat)\\b",
+   "\\bsomething('?s| is) (broken|wrong|not working)\\b",
+   "\\b(isn'?t|is not|not|doesn'?t|does not|won'?t|can'?t) (work|working|load|loading|play|playing|open|opening)\\b",
+   "\\b(is|are) broken\\b"
+  ],
+  "kinds": {
+   "problem": "broken",
+   "update": "content",
+   "schedule": "schedule"
+  },
+  "scheduleWords": "\\b(schedule|service times?|calendar|vespers|liturgy|feast|cancel(led|ed)?)\\b"
+ }
 }

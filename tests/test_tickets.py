@@ -6,7 +6,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 
+import json  # noqa: E402
+
 import tickets  # noqa: E402
+
+CASES = json.loads((Path(__file__).resolve().parent / "ticket_intent_cases.json").read_text(encoding="utf-8"))
 
 GOOD = {"kind": "content", "name": "Fr. Sample", "email": "office@example.org", "details": "Please add the Lenten schedule."}
 
@@ -41,6 +45,19 @@ class TicketTest(unittest.TestCase):
         ])
         self.assertEqual([t["number"] for t in queue], ["PS-1003", "PS-1004", "PS-1002", "PS-1001"])
 
+
+class LeafTicketTest(unittest.TestCase):
+    def test_intent(self):
+        for text, want in CASES["intent"]:
+            self.assertEqual(tickets.ticket_intent(text), want, text)
+
+    def test_route(self):
+        for kind, role, want in CASES["route"]:
+            self.assertEqual(tickets.ticket_route(kind, role), want, (kind, role))
+
+    def test_kind(self):
+        for kind, details, want in CASES["kind"]:
+            self.assertEqual(tickets.ticket_kind(kind, details), want, details)
 
 if __name__ == "__main__":
     unittest.main()

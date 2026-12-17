@@ -21,3 +21,27 @@ export function priority(t) {
   if ((level === 'high' || level === 'normal') && /\b(today|tonight|this sunday|livestream (is )?down|can'?t log ?in)\b/.test(text)) return 'urgent';
   return level;
 }
+
+// Leaf files tickets when someone asks ("I'd like to report a problem", "I'd like to request an update").
+const UPDATE = rules.leaf.update.map((p) => new RegExp(p, 'i'));
+const PROBLEM = rules.leaf.problem.map((p) => new RegExp(p, 'i'));
+export const siteMaker = rules.siteMaker;
+
+/** 'update', 'problem' or null: whether a message asks Leaf to file a ticket. */
+export function ticketIntent(text: string): 'update' | 'problem' | null {
+  const t = text.toLowerCase();
+  if (UPDATE.some((r) => r.test(t))) return 'update';
+  if (PROBLEM.some((r) => r.test(t))) return 'problem';
+  return null;
+}
+
+/** Who receives it: 'site' (the site maker) or 'clergy' (to approve an update first). */
+export function ticketRoute(type: string, role = ''): 'site' | 'clergy' {
+  return type === 'update' && role !== 'clergy' ? 'clergy' : 'site';
+}
+
+/** The ticket kind (and so its priority) for what Leaf was told. */
+export function ticketKind(type: string, details: string): string {
+  if (type === 'problem') return rules.leaf.kinds.problem;
+  return new RegExp(rules.leaf.scheduleWords, 'i').test(details) ? rules.leaf.kinds.schedule : rules.leaf.kinds.update;
+}

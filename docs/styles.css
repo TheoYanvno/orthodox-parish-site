@@ -568,3 +568,13 @@ h2 .count { display: inline-block; margin-left: .5rem; background: var(--wine); 
 .signout { margin-left: auto; align-self: flex-start; }
 @media (max-width: 720px) { .signin { grid-template-columns: 1fr; } }
 .top-actions .btn { white-space: nowrap; }
+
+/* Account page: tabs change with who is signed in */
+.account-tabs { align-items: center; }
+.account-tabs .tab-link { font: 600 1.1rem var(--serif); padding: .6rem 1rem; color: var(--wine); white-space: nowrap; text-decoration: none; }
+.account-tabs .tab-signout { margin-left: auto; font: inherit; font-size: .9rem; background: none; border: 1px solid var(--line); border-radius: 20px; padding: .3rem .8rem; cursor: pointer; color: var(--muted); white-space: nowrap; }
+.linklike { background: none; border: 0; padding: 0; font: inherit; color: var(--wine); text-decoration: underline; cursor: pointer; }
+.chat-help { margin-top: 1rem; }
+.chat-help summary { cursor: pointer; font-weight: 600; color: var(--wine); }
+.chat-help h2 { font-size: 1.1rem; }
+.profile .avatars { margin-top: 1rem; }
