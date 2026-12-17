@@ -414,7 +414,7 @@ export default function Members() {
                     <GuardianCard key={c.id} child={c} reports={reports.filter((r) => r.who === c.name)} sent={msgs.youth.filter((m) => m.by === c.id).length}
                       onChange={(change) => update(c.id, change)} />
                   ))}
-                  {!youthOpen() && <p className="small">{parish.chat.youth.name}, the youth chat for ages {parish.chat.youth.minAge} to {parish.chat.youth.maxAge}, is not open yet. The parish will open it once its safeguarding policy, parent consent and screened youth leaders are in place.</p>}
+                  {!youthOpen() && <p className="small">{parish.chat.youth.name}, the youth chat for ages {parish.chat.youth.minAge} to {parish.chat.youth.maxAge}, is closed for now by the clergy. Youth accounts are kept, and the room opens again when the clergy turn it back on.</p>}
                   {youthOpen() && <AddChild parent={person} taken={new Set(people.map((p) => p.username).filter(Boolean))} onAdd={(child) => { const next = [...accounts, child]; setAccounts(next); saveAccounts(next); }} />}
                 </div>
               )}

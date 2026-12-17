@@ -121,7 +121,7 @@
  "features": {
   "members": true,
   "tickets": true,
-  "youth": false
+  "youth": true
  },
  "readingsUrl": "",
  "volunteer": [
