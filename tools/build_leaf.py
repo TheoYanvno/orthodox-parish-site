@@ -129,7 +129,7 @@ TOPICS = [
         "keywords": ["chat", "members", "member", "sign in", "log in", "login", "account", "join the chat",
                      "youth group", "age", "rules", "branches", "seedlings"],
         "answer": "Branches, the network chat, is for adults 18 and older. Seedlings, the youth chat, is for ages 13 to 17: "
-                  "a parent sets up each youth account, and the clergy can close the room at any time. The parish approves every account, and I check every message for bad language "
+                  "a parent sets up each youth account, and the clergy can close the room at any time. The clergy approve adult accounts and a youth leader approves each Seedlings account, and I check every message for bad language "
                   "and hurtful words. [Members](#/members)",
     },
     {

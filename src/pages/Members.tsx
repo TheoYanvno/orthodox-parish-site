@@ -11,7 +11,7 @@ import { formatDate } from '../lib/church';
 import { checkChild } from '../lib/accounts';
 import { supportResponse } from '../lib/support';
 import Captcha from '../Captcha';
-import { termsApproved } from './Terms';
+import { TermsDialog, termsApproved } from './Terms';
 import { classify, scriptureAnswer } from '../lib/scripture';
 import { LeafAvatar, LeafText } from '../Leaf';
 
@@ -98,7 +98,7 @@ function Tenure({ person }: { person: any }) {
 function GuardianCard({ child, reports, sent, onChange }: { child: any; reports: any[]; sent: number; onChange: (change: any) => void; key?: string }) {
   const [confirm, setConfirm] = useState(false);
   if (child.deactivated) return <div className="guardian-card"><strong>{child.name}</strong> · account closed. Ask the parish office if you want it opened again.</div>;
-  const status = !child.approved ? 'waiting for the parish to approve' : child.paused ? 'paused by you' : 'active';
+  const status = !child.approved ? 'waiting for a youth leader to approve' : child.paused ? 'paused by you' : 'active';
   return (
     <div className="guardian-card">
       <p><strong>{child.name}</strong> (age {ageOn(child.birthdate)}) · username <strong>{child.username}</strong> · {status}</p>
@@ -124,6 +124,7 @@ function CreateAccount({ onCreate }) {
   const [error, setError] = useState('');
   const [captcha, setCaptcha] = useState<string | null>(null);
   const [opened] = useState(() => Date.now()); // people take more than a few seconds to fill in the form; bots don't
+  const [showTerms, setShowTerms] = useState(false);
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value });
   const age = form.birthdate ? ageOn(new Date(`${form.birthdate}T12:00`)) : null;
   const minor = age !== null && age < parish.chat.adultMinAge;
@@ -135,14 +136,18 @@ function CreateAccount({ onCreate }) {
       return;
     }
     if (!checkMessage(form.name).allowed) { setError('Please choose a different name.'); return; }
-    if (!form.rules) { setError('Please read and agree to the terms and agreements.'); return; }
     // Bot checks: the hidden "website" box stays empty for people, the form takes people a few seconds, and the
     // captcha must pass. The live server checks the captcha token again with Cloudflare.
     if (form.website || Date.now() - opened < 3000) { setError('Something went wrong. Please wait a moment and try again.'); return; }
     if (!captcha) { setError('Please complete the "are you a person?" check.'); return; }
+    setError('');
+    setShowTerms(true); // the terms open; the account is made only when they accept
+  };
+  const accept = () => {
+    setShowTerms(false);
     onCreate({
       id: `new-${Date.now()}`, name: form.name.trim(), email: form.email, home: form.home, avatar: form.avatar, birthdate: new Date(`${form.birthdate}T12:00`),
-      approved: false, since: new Date(), posts: [],
+      approved: false, since: new Date(), posts: [], termsAccepted: { version: parish.terms.version, on: new Date().toISOString() },
     });
   };
 
@@ -166,10 +171,11 @@ function CreateAccount({ onCreate }) {
       </fieldset>
       {minor && <p className="notice">Members under {parish.chat.adultMinAge} don't sign up here. A parent or guardian signs in with their own account and adds a youth account with a username and password.</p>}
       <label className="hp" aria-hidden="true">Website<input tabIndex={-1} autoComplete="off" value={form.website} onChange={set('website')} /></label>
-      <label className="check"><input type="checkbox" checked={form.rules} onChange={set('rules')} /> I have read and agree to the <a href="#/terms" target="_blank" rel="noopener">terms and agreements</a>.</label>
       <Captcha onToken={setCaptcha} />
       {error && <p className="notice warn">{error}</p>}
       <button className="btn gold" type="submit">Create account</button>
+      <p className="small">Next, the <a href="#/terms" target="_blank" rel="noopener">terms and agreements</a> open for you to read and accept. Then your account goes to the clergy of your home parish for approval.</p>
+      {showTerms && <TermsDialog home={form.home} onAccept={accept} onCancel={() => setShowTerms(false)} />}
       <p className="small">Demo: the account stays in this browser only. On a real site, your home parish approves it and confirms your age, and nothing is shared outside the network.</p>
     </form>
   );
@@ -234,6 +240,7 @@ export default function Members() {
   const [greeted, setGreeted] = useState({});
   const [privateRequests, setPrivateRequests] = useState([]);
   const [dailyDone, setDailyDone] = useState({});
+  const [justCreated, setJustCreated] = useState<string | null>(null); // the home parish of an account just sent for approval
   const [concerns, setConcerns] = useState([]); // /concern: seen only by the safeguarding team
   const [alerts, setAlerts] = useState([]); // messages about self-harm, for the clergy (and a youth member's parent)
 
@@ -363,11 +370,13 @@ export default function Members() {
     saveAccounts(next);
     setWho(account.id);
     setTab('signin');
+    setJustCreated(account.home);
   };
 
   return (
     <>
-      <PageHead title="Members" lead="One account for every parish in the network: private, moderated chat rooms where parishioners get to know Orthodox Christians at neighboring parishes." icon="boris-gleb" symbol="people" />
+      <PageHead title="Members" lead="One account for every parish in the network: members-only, moderated chat rooms where parishioners get to know Orthodox Christians at neighboring parishes." icon="boris-gleb" symbol="people" />
+      {justCreated && <p className="notice" role="status">Thank you! Your account was created and sent to the clergy of {justCreated} for approval. You can look around now, and you can chat once they approve it.</p>}
 
       <section className="card">
         <div className="site-bar">
@@ -420,8 +429,10 @@ export default function Members() {
               )}
               {!person.approved && (
                 <div className="notice">
-                  Waiting for {person.home} to approve this account.
-                  <button className="btn outline-dark" type="button" onClick={() => update(person.id, { approved: true })}>Approve as the parish office (demo)</button>
+                  {/* Youth (Seedlings) accounts are approved by a youth leader; adult accounts by the clergy. */}
+                  {person.parentId
+                    ? <>Waiting for a youth leader at {person.home} to approve this account. <button className="btn outline-dark" type="button" onClick={() => update(person.id, { approved: true, approvedBy: 'youth leader' })}>Approve as a youth leader (demo)</button></>
+                    : <>Waiting for the clergy of {person.home} to approve this account. <button className="btn outline-dark" type="button" onClick={() => update(person.id, { approved: true, approvedBy: 'clergy' })}>Approve as the clergy (demo)</button></>}
                 </div>
               )}
             </div>
@@ -448,7 +459,7 @@ export default function Members() {
           <h2>{ALL_ROOMS.find((r) => r.id === room).name}</h2>
           {can === 'none' ? (
             <p className="notice">
-              {!person.approved ? 'Your account is waiting for your parish to approve it.'
+              {!person.approved ? (person.parentId ? 'Your account is waiting for a youth leader to approve it.' : 'Your account is waiting for the clergy to approve it.')
                 : room === 'network' ? `This room is for adults ${parish.chat.adultMinAge} and older.`
                 : `This room is for members ${parish.chat.youth.minAge} to ${parish.chat.youth.maxAge} with a parent's consent. No one ${parish.chat.adultMinAge} or older can join.`}
             </p>

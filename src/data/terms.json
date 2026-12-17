@@ -6,7 +6,7 @@
    "id": "joining",
    "heading": "1. Who can join",
    "points": [
-    "Accounts are for members and friends of the parishes in the network. Your home parish approves every account before you can take part, and may ask to confirm who you are.",
+    "Accounts are for members and friends of the parishes in the network. The clergy of your home parish approve every adult account before you can take part, and may ask to confirm who you are. A youth leader approves each {youth} account.",
     "{network}, the network chat, is for adults {adultAge} and older. {youth}, the youth chat, is for ages {youthMin} to {youthMax}.",
     "You may have one account, in your own real name. Do not share your password or let anyone else use your account.",
     "Approval as a member does not give anyone permission to supervise children. Only youth leaders appointed by the priest and screened under the diocese's safe-environment policy can read {youth}."

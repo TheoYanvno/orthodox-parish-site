@@ -529,3 +529,13 @@ a.live-card:not(.on) { background: linear-gradient(160deg, var(--wine), var(--wi
 @media (max-width: 900px) { .book-grid { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 560px) { .book-grid { grid-template-columns: repeat(2, 1fr); } }
 .book .buy { font-size: .85rem; color: var(--wine); margin-top: auto; }
+
+/* The terms window that opens when someone presses "Create account". */
+.modal-back { position: fixed; inset: 0; z-index: 70; background: rgba(30, 10, 14, .6); display: flex; align-items: center; justify-content: center; padding: 1rem; }
+.modal { background: var(--paper); border: 2px solid var(--gold); border-radius: 16px; box-shadow: 0 20px 50px rgba(0, 0, 0, .35); width: min(720px, 100%); max-height: calc(100vh - 2rem); display: flex; flex-direction: column; padding: 1.1rem 1.3rem 1rem; }
+.modal h2 { margin: 0 0 .2rem; }
+.terms-scroll { overflow-y: auto; border: 1px solid var(--line); border-radius: 10px; padding: .4rem 1rem; background: #fff; flex: 1; min-height: 200px; }
+.terms-scroll h3 { font-size: 1.05rem; margin: .9rem 0 .3rem; color: var(--wine-dark); }
+.terms-scroll .list { margin: 0; }
+.modal-buttons { display: flex; justify-content: flex-end; gap: .6rem; }
+.modal .btn[disabled] { opacity: .5; cursor: not-allowed; }
