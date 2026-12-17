@@ -1,8 +1,8 @@
 """Builds the Church calendar the site uses: Pascha, the Great Feasts and the fasting seasons.
 
 Writes src/data/calendar.json with every year from FIRST_YEAR to LAST_YEAR, worked out twice:
-for parishes on the New (Revised Julian) Calendar and for parishes on the Old (Julian) Calendar.
-All dates are civil (Gregorian) dates, so an Old Calendar Nativity shows as January 7.
+for parishes on the Revised Julian calendar and for parishes on the Julian calendar.
+All dates are civil (Gregorian) dates, so a Julian-calendar Nativity shows as January 7.
 
 Run it with:  python tools/build_calendar.py      (or: npm run calendar)
 """
@@ -53,7 +53,7 @@ def pascha(year: int) -> date:
 
 
 def church_day(year: int, month: int, day: int, style: str) -> date:
-    """The civil date of a fixed Church day: as written on the New Calendar, 13 days later on the Old."""
+    """The civil date of a fixed Church day: as written on the Revised Julian calendar, 13 days later on the Julian."""
     d = date(year, month, day)
     return d + timedelta(days=JULIAN_OFFSET) if style == "old" else d
 
@@ -65,7 +65,7 @@ def feasts(year: int, style: str) -> list[dict]:
         for n, name in MOVABLE_FEASTS
     ]
     # Fixed feasts of this church year, plus those of the next year that fall in this civil year
-    # (on the Old Calendar the Nativity of a church year lands on January 7 of the next).
+    # (on the Julian calendar the Nativity of a church year lands on January 7 of the next).
     for y in (year - 1, year):
         for m, dd, name in FIXED_FEASTS:
             d = church_day(y, m, dd, style)
@@ -165,7 +165,7 @@ def build() -> dict:
 def main() -> None:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(build(), indent=1) + "\n", encoding="utf-8", newline="\n")
-    print(f"Wrote {OUT.relative_to(OUT.parent.parent.parent)} ({FIRST_YEAR} to {LAST_YEAR}, New and Old Calendar)")
+    print(f"Wrote {OUT.relative_to(OUT.parent.parent.parent)} ({FIRST_YEAR} to {LAST_YEAR}, Revised Julian and Julian calendars)")
 
 
 if __name__ == "__main__":

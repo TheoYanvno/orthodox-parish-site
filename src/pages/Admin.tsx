@@ -146,8 +146,8 @@ export default function Admin() {
         <button type="button" className="btn gold" onClick={services.add}>Add a service</button>
         <label className="field">Calendar
           <select value={s.calendar} onChange={(e) => set(['calendar'], e.target.value)}>
-            <option value="new">New Calendar</option>
-            <option value="old">Old Calendar</option>
+            <option value="new">Revised Julian calendar</option>
+            <option value="old">Julian calendar</option>
           </select>
         </label>
         <fieldset className="field langs">

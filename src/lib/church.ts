@@ -80,7 +80,7 @@ export function fastingSeasons(now = new Date(), style = parish.calendar) {
   return all.map((f) => ({ ...f, from: parseDay(f.start), to: parseDay(f.end) })).filter((f) => f.to >= today).slice(0, 4);
 }
 
-// The saint whose feast comes next (feasts are kept by their New Calendar day; the Old Calendar keeps them 13 days later).
+// The saint whose feast comes next (feasts are kept by their Revised Julian calendar day; the Julian calendar keeps them 13 days later).
 export function saintOfTheWeek(now = new Date(), style = parish.calendar) {
   const today = startOfDay(now);
   const shift = style === 'old' ? 13 : 0;

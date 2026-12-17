@@ -45,8 +45,8 @@ export default function Services() {
 
       <div className="switch" role="group" aria-label="Church calendar">
         <span>Calendar:</span>
-        <button type="button" className={style === 'new' ? 'on' : ''} onClick={() => setStyle('new')}>New Calendar</button>
-        <button type="button" className={style === 'old' ? 'on' : ''} onClick={() => setStyle('old')}>Old Calendar</button>
+        <button type="button" className={style === 'new' ? 'on' : ''} onClick={() => setStyle('new')}>Revised Julian calendar</button>
+        <button type="button" className={style === 'old' ? 'on' : ''} onClick={() => setStyle('old')}>Julian calendar</button>
         <span className="small">Each parish site uses its own calendar. Shown here to compare.</span>
       </div>
 

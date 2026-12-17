@@ -91,7 +91,7 @@ export default function Home() {
         <div>
           <p className="eyebrow">Today · {formatDate(new Date(), { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}</p>
           <p className={`fast-line ${fastingOn().fast ? 'is-fast' : ''}`}>{fastingOn().text}</p>
-          <p className="small">General guidance for the {parish.calendar === 'old' ? 'Old' : 'New'} Calendar. Ask the priest how to keep the fast in your situation.</p>
+          <p className="small">General guidance for the {parish.calendar === 'old' ? 'Julian' : 'Revised Julian'} calendar. Ask the priest how to keep the fast in your situation.</p>
         </div>
         <a className="btn outline-dark" href={readingsLink()} target="_blank" rel="noopener">Today's readings and saints</a>
       </section>
