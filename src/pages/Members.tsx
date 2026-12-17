@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import parish from '../data/parish.json';
-import PageHead from './PageHead';
+import Shell from './Shell';
+import Icon from '../Icons';
 import { access, ageOn } from '../lib/access';
 import { alertRecipients, checkMessage } from '../lib/moderation';
 import { askLeaf } from '../lib/leaf';
@@ -77,10 +78,16 @@ export const saveAccounts = (list) => { try { localStorage.setItem(STORE, JSON.s
 export function useSignedIn() {
   const find = () => {
     const id = sessionId();
-    return id ? [...SAMPLE, ...loadAccounts()].find((p) => p.id === id && !p.deactivated) || null : null;
+    const p = id ? [...SAMPLE, ...loadAccounts()].find((x) => x.id === id && !x.deactivated) : null;
+    return p ? { ...p, ...(loadSampleState()[p.id] || {}) } : null; // with a new picture they chose, say
   };
   const [me, setMe] = useState(find);
-  useEffect(() => onSessionChange(() => setMe(find())), []);
+  useEffect(() => {
+    const again = () => setMe(find());
+    window.addEventListener('profile-change', again); // not a sign-in, so Leaf doesn't brief the clergy again
+    const off = onSessionChange(again);
+    return () => { off(); window.removeEventListener('profile-change', again); };
+  }, []);
   return me;
 }
 
@@ -367,6 +374,7 @@ export function accountTabs(person: any, people: any[]): TabId[] {
   if (role === 'clergy') tabs.push('office');
   return tabs;
 }
+const TAB_ICONS: Record<TabId, string> = { signin: 'user', create: 'edit', chat: 'chat', seedlings: 'sprout', family: 'family', profile: 'gear', office: 'door' };
 const tabFromHash = () => (typeof window === 'undefined' ? '' : window.location.hash.replace(/^#\/?/, '').split('?')[0].split('/')[1] || '') as TabId;
 
 function HowItWorks() {
@@ -453,11 +461,13 @@ export default function Members() {
       const next = { ...sampleState, [id]: { ...sampleState[id], ...change } };
       setSampleState(next);
       saveSampleState(next);
+      window.dispatchEvent(new Event('profile-change'));
       return;
     }
     const next = accounts.map((a) => (a.id === id ? { ...a, ...change } : a));
     setAccounts(next);
     saveAccounts(next);
+    window.dispatchEvent(new Event('profile-change'));
   };
 
   // Once a day in each room, Leaf posts the day's prayer and saint, and reminders of services and feasts coming up.
@@ -581,11 +591,17 @@ export default function Members() {
   // One chat room: the Branches chat (network) or the Seedlings chat (youth).
   const chatRoom = () => {
     const info = ALL_ROOMS.find((r) => r.id === room);
+    const readers = new Set([...people.filter((p) => access(room, { ...p, youthLeader: p.youthLeader || p.role === 'clergy' }) !== 'none').map((p) => p.id),
+      ...msgs[room].map((m) => m.by).filter((b) => b !== 'leaf')]);
+    const roomMembers = readers.size;
     const moderatorReports = reports.filter((r) => r.room === room);
     return (
       <section className="card chat-box">
-        <h2>{info.name}</h2>
-        <p className="small">{info.who}</p>
+        <header className="room-head">
+          <span className="room-icon"><Icon name={room === 'youth' ? 'sprout' : 'chat'} size={24} /></span>
+          <div><h2>{info.name}</h2><p className="small">{info.who}</p></div>
+          <span className="room-count" title="Members who can read this room"><Icon name="people" size={18} /> {roomMembers} members</span>
+        </header>
         {can === 'none' ? (
           <p className="notice">
             {!person.approved ? (person.parentId ? 'Your account is waiting for a youth leader to approve it.' : 'Your account is waiting for the clergy to approve it.')
@@ -601,21 +617,24 @@ export default function Members() {
                 if (m.only && m.only !== who) return null;
                 const p = everyone[m.by];
                 return (
-                  <li key={i} className={m.by === 'leaf' ? 'leaf-line' : ''}>
-                    {m.by === 'leaf'
-                      ? <strong className="who"><LeafAvatar size={26} />Leaf <span className="from">· parish helper</span></strong>
-                      : <strong className="who"><Avatar id={p?.avatar} size={26} />{p?.name}{p?.title && <span className={`title-tag t-${p.title.toLowerCase().replace(/ /g, '-')}`}>{p.title}</span>} <span className="from">· {p?.home} · {p && memberFor(p.since).replace('Member for ', '')}</span> {p && <Tenure person={p} />}</strong>}
-                    {m.by === 'leaf' ? <div><LeafText text={m.text} /></div> : <span>{m.text}</span>}
+                  <li key={i} className={`msg ${m.by === 'leaf' ? 'leaf-line' : ''} ${m.by === who ? 'mine' : ''}`}>
+                    {m.by === 'leaf' ? <LeafAvatar size={42} /> : <Avatar id={p?.avatar} size={42} />}
+                    <div className="msg-body">
+                      {m.by === 'leaf'
+                        ? <strong className="who">Leaf <span className="from">· parish helper</span></strong>
+                        : <strong className="who">{p?.name}{p?.title && <span className={`title-tag t-${p.title.toLowerCase().replace(/ /g, '-')}`}>{p.title}</span>} <span className="from">· {p?.home} · {p && memberFor(p.since).replace('Member for ', '')}</span> {p && <Tenure person={p} />}</strong>}
+                      {m.by === 'leaf' ? <div><LeafText text={m.text} /></div> : <p>{m.text}</p>}
+                    </div>
                     {can === 'monitor' && m.by !== 'leaf' && <button className="remove" type="button" onClick={() => remove(i)}>Remove</button>}
                   </li>
                 );
               })}
             </ul>
             {can === 'post' && (
-              <form className="inline-form" onSubmit={send}>
+              <form className="composer" onSubmit={send}>
                 <label className="sr-only" htmlFor="chat-msg">Message</label>
-                <input id="chat-msg" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder='Write a message, or ask "@Leaf when is confession?"' />
-                <button className="btn gold" type="submit">Send</button>
+                <input id="chat-msg" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder='Write a message, or ask "@Leaf when is confession?"' autoComplete="off" />
+                <button className="send" type="submit" aria-label="Send"><Icon name="send" size={20} /></button>
               </form>
             )}
             {can === 'post' && room === 'youth' && <p className="small">Something worrying you, or someone made you uncomfortable? Type <strong>/concern</strong> and what happened. Only the safeguarding team sees it: not the room, and not your parents.</p>}
@@ -639,15 +658,14 @@ export default function Members() {
 
   return (
     <>
-      <PageHead title="Account" lead={person ? `Signed in as ${person.name} (${ROLE_NAMES[role] || 'Member'}). One account works on every parish site in the network.` : 'Sign in, or create one account for every parish in the network: members-only, moderated chat with Orthodox Christians at neighboring parishes.'} icon="boris-gleb" symbol="people" />
+      <Shell title={person ? 'My account' : 'Account'} symbol="user"
+        lead={person ? `Signed in as ${person.name} (${ROLE_NAMES[role] || 'Member'}). One account works on every parish site in the network.` : 'Sign in, or create one account for every parish in the network: members-only, moderated chat with Orthodox Christians at neighboring parishes.'}
+        items={[
+          ...tabs.map((id) => ({ id, label: TAB_NAMES[id], icon: TAB_ICONS[id], ...(id === 'office' ? { href: '#/admin' } : {}) })),
+          ...(person ? [{ id: 'signout', label: 'Sign out', icon: 'door' }] : []),
+        ]}
+        active={tab} onPick={(id) => (id === 'signout' ? signOut() : pick(id as TabId))}>
       {justCreated && <p className="notice" role="status">Thank you! Your account was created and sent to the clergy of {justCreated} for approval. You can set up your profile now, and you can chat once they approve it.</p>}
-
-      <div className="page-tabs account-tabs" role="tablist" aria-label="Account">
-        {tabs.map((id) => id === 'office'
-          ? <a key={id} className="tab-link" href="#/admin">{TAB_NAMES[id]} →</a>
-          : <button key={id} type="button" role="tab" aria-selected={tab === id} className={tab === id ? 'on' : ''} onClick={() => pick(id)}>{TAB_NAMES[id]}</button>)}
-        {person && <button type="button" className="tab-signout" onClick={signOut}>Sign out</button>}
-      </div>
 
       {tab === 'signin' && (
         <section className="card"><h2>Sign in</h2><SignIn people={people} onSignIn={(id) => { setWho(id); setVerdict(null); }} /></section>
@@ -692,15 +710,37 @@ export default function Members() {
       )}
 
       {tab === 'profile' && person && (
-        <section className="card profile">
+        <>
+        <section className="card profile-card">
           <div className="profile-head">
-            <Avatar id={person.avatar} size={84} />
+            <span className="profile-pic"><Avatar id={person.avatar} size={96} />{person.approved && <i className="online" title="Approved" />}</span>
             <div>
-              <h2>{person.name}{person.title && <span className={`title-tag t-${person.title.toLowerCase().replace(/ /g, '-')}`}>{person.title}</span>}</h2>
-              <p>Home parish: <strong>{person.home}</strong> · {ROLE_NAMES[role] || 'Member'}{person.username && <> · @{person.username}</>}</p>
-              <p>{memberFor(person.since)} · joined {formatDate(person.since, { month: 'long', year: 'numeric' })} · age {age}</p>
+              <h2>{person.name} <span className={`role-tag r-${role}`}>{person.title || ROLE_NAMES[role] || 'Member'}</span></h2>
+              <p><Icon name="pin" size={16} /> {person.home}{person.username && <span className="small"> · @{person.username}</span>}</p>
+              <p><Icon name="calendar" size={16} /> Member since {formatDate(person.since, { month: 'short', year: 'numeric' })} <span className="small">· {memberFor(person.since).replace('Member for ', '')}</span></p>
             </div>
           </div>
+          <h3><Icon name="user" size={20} /> Account overview</h3>
+          <div className="overview">
+            <button type="button" onClick={() => tabs.includes('chat') && pick('chat')}><Icon name="chat" size={26} /><strong>{parish.chat.networkName}</strong>
+              <span className={access('network', person) !== 'none' ? 'ok' : ''}>{access('network', person) !== 'none' ? 'Active' : !person.approved ? 'Waiting' : 'Not for your age'}</span></button>
+            <button type="button" onClick={() => (tabs.includes('seedlings') ? pick('seedlings') : tabs.includes('family') && pick('family'))}><Icon name="sprout" size={26} /><strong>{parish.chat.youth.name}</strong>
+              <span className={youthOpen() && (role !== 'member' || children.length) ? 'ok' : ''}>{!youthOpen() ? 'Closed for now' : role === 'youth' ? (person.approved ? 'Active' : 'Waiting') : role === 'youthLeader' ? 'Moderator' : role === 'clergy' ? 'Moderator' : children.length ? 'Guardian' : 'Not joined'}</span></button>
+            <div><Icon name="star" size={26} /><strong>Badges</strong><span>{badgesEarned(person.since, person.posts).length}</span></div>
+            <div><Icon name="send" size={26} /><strong>Messages shared</strong><span>{person.posts.length}</span></div>
+          </div>
+          {person.posts.length > 0 && (
+            <>
+              <h3><Icon name="activity" size={20} /> Recent activity</h3>
+              <ul className="activity">
+                {[...person.posts].slice(-3).reverse().map((d, i) => <li key={i}><Icon name="chat" size={18} /><span>Shared in the chat</span><time>{formatDate(d, { month: 'short', day: 'numeric', year: 'numeric' })}</time></li>)}
+                <li><Icon name="user" size={18} /><span>Joined {person.home}</span><time>{formatDate(person.since, { month: 'short', day: 'numeric', year: 'numeric' })}</time></li>
+              </ul>
+            </>
+          )}
+        </section>
+        <section className="card profile">
+          <h2>Profile settings</h2>
           {!person.approved && (
             <p className="notice">
               {person.parentId ? `Waiting for a youth leader at ${person.home} to approve this account.` : `Waiting for the clergy of ${person.home} to approve this account.`}
@@ -741,7 +781,9 @@ export default function Members() {
           )}
           <p><button type="button" className="btn outline-dark small-btn" onClick={signOut}>Sign out</button></p>
         </section>
+        </>
       )}
+      </Shell>
     </>
   );
 }

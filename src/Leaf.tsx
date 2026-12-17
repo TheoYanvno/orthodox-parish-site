@@ -66,7 +66,7 @@ const TOUR: Stop[] = [
   ['life', ['.ministries', '.tiles', 'main .card'], "**Parish Life** shows the ministries, ways to serve, the bulletin and recommended reading."],
   ['contact', ['.contact-list', 'main .card'], "**Contact** has the address, phone, office hours and a map, plus a private prayer request form for the clergy."],
   ['nearby', ['.nearby', 'main .card'], "**Nearby Parishes** links to the other Orthodox parishes in the network."],
-  ['account', ['.account-tabs', 'main .card'], "**Account** is where you sign in or create an account. Members get the parish network chat and Profile settings; parents can add a Seedlings account for their teens."],
+  ['account', ['.shell-side', 'main .card'], "**Account** is where you sign in or create an account. Members get the parish network chat and Profile settings; parents can add a Seedlings account for their teens."],
   ['', ['.lang'], "Pick your **language** here, or just write to me in your language and I'll switch the page for you."],
   ['', ['.leaf-btn'], "That's the tour! Tap **Ask Leaf** any time to ask about the parish or about Scripture. Welcome!"],
 ];

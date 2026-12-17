@@ -13,6 +13,7 @@ import Members, { useSignedIn } from './pages/Members';
 import Credits from './pages/Credits';
 import Admin from './pages/Admin';
 import { liveNow } from './lib/church';
+import { loadInbox, onInboxChange } from './lib/inbox';
 import Leaf from './Leaf';
 import Icon from './Icons';
 import Resources from './pages/Resources';
@@ -59,6 +60,13 @@ export default function App({ initialRoute }: { initialRoute?: string }) {
   const [route, setRoute] = useState(() => initialRoute || routeFromHash());
   const me = useSignedIn(); // the Parish office tab appears when a member of the clergy is signed in
   const [menuOpen, setMenuOpen] = useState(false);
+  // For the clergy: a bell with how many new things are in the parish office inbox.
+  const [inboxNew, setInboxNew] = useState(0);
+  useEffect(() => {
+    const count = () => setInboxNew(loadInbox().filter((i) => !i.done && i.kind !== 'concern').length);
+    count();
+    return onInboxChange(count);
+  }, []);
   // A first visit opens in the browser's language when the site offers it; after that, the visitor's own choice.
   const [lang, setLang] = useState(() => (initialRoute ? 'en' : savedLanguage() || browserLanguage()));
   const language = findLanguage(lang);
@@ -123,7 +131,14 @@ export default function App({ initialRoute }: { initialRoute?: string }) {
           </label>
           <a className="btn gold" href="#/give" lang={lang}><Icon name="heart" size={16} /> {t('give', 'Give')}</a>
           <a className="btn outline" href="#/nearby" lang={lang}><Icon name="pin" size={16} /> {t('nearby', 'Nearby Parishes')}</a>
-          {parish.features?.members && <a className="btn outline" href="#/account" lang={lang}><Icon name="people" size={16} /> {t('account', 'Account')}</a>}
+          {me?.role === 'clergy' && (
+            <a className="bell" href="#/admin/inbox" aria-label={`Parish office inbox: ${inboxNew} new`}>
+              <Icon name="bell" size={22} />{inboxNew > 0 && <b>{inboxNew}</b>}
+            </a>
+          )}
+          {parish.features?.members && (me
+            ? <a className="btn outline user-chip" href="#/account/profile"><img src={`img/avatars/${me.avatar || 'tree-1'}.webp`} alt="" width={26} height={26} /> {me.name.split(' ').slice(0, 2).join(' ')}</a>
+            : <a className="btn outline" href="#/account" lang={lang}><Icon name="people" size={16} /> {t('account', 'Account')}</a>)}
         </div>
         <button className="menu-btn" type="button" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
           {menuOpen ? 'Close' : 'Menu'}

@@ -1,10 +1,12 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import parish, { original, saveSettings, resetSettings } from '../lib/settings';
 import PageHead from './PageHead';
 import languages from '../data/languages.json';
 import { dayName } from '../lib/church';
 import { OTHERS, SAMPLE, loadAccounts, useSignedIn } from './Members';
-import Tabs from './Tabs';
+import Shell from './Shell';
+import OfficeDashboard from './OfficeDashboard';
+import { loadInbox, onInboxChange } from '../lib/inbox';
 import Inbox from './OfficeInbox';
 import { TermsDialog } from './Terms';
 import { playlistFrom } from '../MusicPlayer';
@@ -71,6 +73,13 @@ export default function Admin() {
   const [saved, setSaved] = useState(false);
   const [problems, setProblems] = useState([]);
   const [readTerms, setReadTerms] = useState(false); // the terms, in the same window members see
+  // Which section is open: #/admin/inbox opens the inbox, and so on.
+  const [tab, setTab] = useState(() => (typeof window === 'undefined' ? '' : window.location.hash.split('/')[2]) || 'home');
+  const pick = (id: string) => { setTab(id); try { history.replaceState(null, '', `#/admin/${id}`); } catch { /* still changes */ } window.scrollTo(0, 0); };
+  const [inbox, setInbox] = useState(() => (typeof window === 'undefined' ? [] : loadInbox()));
+  useEffect(() => onInboxChange(() => setInbox(loadInbox())), []);
+  const inboxCount = inbox.filter((i) => !i.done && i.kind !== 'concern').length
+    + (typeof window === 'undefined' ? 0 : loadAccounts().filter((a) => !a.approved && !a.parentId && !a.deactivated && a.home === me?.home).length);
   const set = (path, value) => {
     const next = clone(s);
     let o = next;
@@ -127,10 +136,20 @@ export default function Admin() {
 
   return (
     <>
-      <PageHead title="Parish office" lead={`Welcome, ${me.name}. Keep the website up to date, see what has come in, and look after the members.`} symbol="door" />
-      <Tabs tabs={[['today', 'Inbox'], ['news', 'Announcements and events'], ['services', 'Services'], ['people', 'People'], ['settings', 'Settings']]}>{(tab) => (
+      <Shell title="Parish office" lead={`Welcome, ${me.name}. Keep the website up to date, see what has come in, and look after the members.`} symbol="door"
+        items={[
+          { id: 'home', label: 'Dashboard', icon: 'home' },
+          { id: 'inbox', label: 'Inbox', icon: 'inbox', count: inboxCount },
+          { id: 'news', label: 'Announcements & events', icon: 'megaphone' },
+          { id: 'services', label: 'Services & calendar', icon: 'calendar' },
+          { id: 'people', label: 'People', icon: 'people' },
+          { id: 'settings', label: 'Settings', icon: 'gear' },
+          { id: 'account', label: 'My account', icon: 'user', href: '#/account/profile' },
+        ]}
+        active={tab} onPick={pick} date>
         <>
-          {tab === 'today' && <Inbox me={me} />}
+          {tab === 'home' && <OfficeDashboard me={me} go={pick} />}
+          {tab === 'inbox' && <Inbox me={me} />}
           {tab === 'news' && (
             <>
       <section className="card">
@@ -283,7 +302,7 @@ export default function Admin() {
       </section>
             </>
           )}
-          {tab !== 'today' && (
+          {tab !== 'home' && tab !== 'inbox' && (
             <>
               {problems.length > 0 && <ul className="notice warn">{problems.map((p) => <li key={p}>{p}</li>)}</ul>}
               {saved && <p className="notice">Saved. The changes now show across the site. <a className="link" href="#/">See the home page</a></p>}
@@ -294,7 +313,7 @@ export default function Admin() {
             </>
           )}
         </>
-      )}</Tabs>
+      </Shell>
     </>
   );
 }
