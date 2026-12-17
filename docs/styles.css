@@ -514,3 +514,18 @@ a.live-card:not(.on) { background: linear-gradient(160deg, var(--wine), var(--wi
 .music-player iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; display: block; }
 .music-player .small { margin: .3rem 0 0; }
 @media (max-width: 720px) { .music-player { bottom: 4.6rem; } }
+
+/* Recommended reading: a grid of covers, four across (two on phones). */
+.book-grid { list-style: none; padding: 0; margin: 1rem 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem 1.1rem; }
+.book { display: flex; flex-direction: column; gap: .25rem; }
+.book .cover { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 4px 8px 8px 4px; background: var(--cream);
+  box-shadow: 0 6px 14px rgba(41, 37, 34, .25), inset 4px 0 0 rgba(0, 0, 0, .08); margin-bottom: .4rem; }
+.book .cover.plain { display: flex; flex-direction: column; justify-content: center; gap: .5rem; padding: 1rem .8rem; text-align: center;
+  background: linear-gradient(160deg, var(--wine), var(--wine-dark)); color: var(--gold-light); border: 2px solid var(--gold); box-sizing: border-box; }
+.book .cover.plain span { font: 600 1.05rem/1.25 var(--serif, Georgia, serif); }
+.book .cover.plain small { color: #f3e7c9; font-size: .8rem; }
+.book strong { font-size: 1rem; line-height: 1.25; }
+.book p { margin: .15rem 0; font-size: .9rem; }
+@media (max-width: 900px) { .book-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 560px) { .book-grid { grid-template-columns: repeat(2, 1fr); } }
+.book .buy { font-size: .85rem; color: var(--wine); margin-top: auto; }
