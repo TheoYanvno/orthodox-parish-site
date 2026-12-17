@@ -17,8 +17,8 @@ function find(targets: string[]): HTMLElement | null {
   return null;
 }
 
-export default function TourGuide({ stops, at, onNext, onBack, onEnd }: {
-  stops: Stop[]; at: number; onNext: () => void; onBack: () => void; onEnd: () => void;
+export default function TourGuide({ stops, at, onNext, onBack, onEnd, endText = 'End tour' }: {
+  stops: Stop[]; at: number; onNext: () => void; onBack: () => void; onEnd: () => void; endText?: string;
 }) {
   const [box, setBox] = useState<Box | null>(null);
   const [walking, setWalking] = useState(false);
@@ -74,7 +74,7 @@ export default function TourGuide({ stops, at, onNext, onBack, onEnd }: {
         <span className="small">{at + 1} of {stops.length}</span>
         {at > 0 && <button type="button" className="btn outline-dark small-btn" onClick={onBack}>Back</button>}
         <button ref={next} type="button" className="btn gold small-btn" onClick={last ? onEnd : onNext}>{last ? 'Finish' : 'Next'}</button>
-        {!last && <button type="button" className="btn outline-dark small-btn" onClick={onEnd}>End tour</button>}
+        {!last && <button type="button" className="btn outline-dark small-btn" onClick={onEnd}>{endText}</button>}
       </div>
     </Walker>
   );

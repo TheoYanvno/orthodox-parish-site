@@ -76,6 +76,11 @@ export default function Admin() {
   // Which section is open: #/admin/inbox opens the inbox, and so on.
   const [tab, setTab] = useState(() => (typeof window === 'undefined' ? '' : window.location.hash.split('/')[2]) || 'home');
   const pick = (id: string) => { setTab(id); try { history.replaceState(null, '', `#/admin/${id}`); } catch { /* still changes */ } window.scrollTo(0, 0); };
+  useEffect(() => {
+    const follow = () => { if (window.location.hash.startsWith('#/admin')) setTab(window.location.hash.split('/')[2] || 'home'); };
+    window.addEventListener('hashchange', follow);
+    return () => window.removeEventListener('hashchange', follow);
+  }, []);
   const [inbox, setInbox] = useState(() => (typeof window === 'undefined' ? [] : loadInbox()));
   useEffect(() => onInboxChange(() => setInbox(loadInbox())), []);
   const inboxCount = inbox.filter((i) => !i.done && i.kind !== 'concern').length

@@ -26,7 +26,7 @@ export function loadInbox(): InboxItem[] {
   }
 }
 
-function saveInbox(items: InboxItem[]): void {
+export function saveInbox(items: InboxItem[]): void {
   try {
     localStorage.setItem(KEY, JSON.stringify(items));
   } catch {

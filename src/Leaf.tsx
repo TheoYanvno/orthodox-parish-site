@@ -4,7 +4,7 @@ import parish from './data/parish.json';
 import TourGuide, { type Stop } from './TourGuide';
 import { classify, scriptureAnswer } from './lib/scripture';
 import { checkMessage } from './lib/moderation';
-import { clergyBriefing } from './lib/briefing';
+import { briefingStops, clergyBriefing } from './lib/briefing';
 import { loadInbox } from './lib/inbox';
 import { onSessionChange, sessionId } from './lib/session';
 import { SAMPLE, loadAccounts } from './pages/Members';
@@ -72,6 +72,7 @@ const TOUR: Stop[] = [
 ];
 const tourSteps = () => TOUR.filter(([r]) => r !== 'account' || parish.features?.members);
 const VISITED = 'parish-demo-visited';
+const BRIEFED = 'parish-demo-briefed'; // when Leaf last gave each priest an update
 const firstVisit = () => {
   try {
     if (localStorage.getItem(VISITED)) return false;
@@ -94,11 +95,23 @@ export default function Leaf() {
   useEffect(() => onSessionChange(() => {
     const id = sessionId();
     const me = id && [...SAMPLE, ...loadAccounts()].find((p) => p.id === id);
-    if (!me || me.role !== 'clergy') return;
-    const waiting = loadAccounts().filter((a) => !a.approved && !a.parentId && !a.deactivated && a.home === me.home).length;
-    setMsgs((m) => [...m, { from: 'leaf', kind: 'answer', text: clergyBriefing(me.name, loadInbox(), waiting) }]);
-    setOpen(true);
+    if (me?.role === 'clergy') setTimeout(() => giveUpdate(me), 600);
   }), []);
+
+  // Leaf's update for the clergy, walked through on the parish office dashboard like the tour: what's new since
+  // the last update (Leaf remembers when that was), who is waiting for approval, and the week ahead.
+  const giveUpdate = (me: any) => {
+    let seen: Record<string, string> = {};
+    try { seen = JSON.parse(localStorage.getItem(BRIEFED) || '{}'); } catch { /* private window */ }
+    const waiting = loadAccounts().filter((a) => !a.approved && !a.parentId && !a.deactivated && a.home === me.home);
+    const items = loadInbox();
+    const list = briefingStops(me.name, items, waiting, new Date(), seen[me.id] || null);
+    try { localStorage.setItem(BRIEFED, JSON.stringify({ ...seen, [me.id]: new Date().toISOString() })); } catch { /* private window */ }
+    setMsgs((m) => [...m, { from: 'leaf', kind: 'answer', text: clergyBriefing(me.name, items, waiting.length) }]); // a written copy stays in the chat
+    walk.current = 'update';
+    setStops(list);
+    go(0);
+  };
 
   // A first visit: Leaf says hello and offers the tour.
   useEffect(() => {
@@ -111,16 +124,21 @@ export default function Leaf() {
   }, []);
 
   // While touring, the chat panel steps aside so Leaf can walk around the page.
+  const [stops, setStops] = useState<Stop[]>(tourSteps);
+  const walk = useRef<'tour' | 'update'>('tour');
+  const startTour = () => { walk.current = 'tour'; setStops(tourSteps()); go(0); };
   const go = (i: number) => {
     setOpen(false);
     setStep(i);
   };
   const endTour = () => {
     setStep(null);
-    setMsgs((m) => [...m, { from: 'leaf', kind: 'answer', text: 'Thanks for taking the tour! Say "give me a tour" any time to see it again.' }]);
+    setMsgs((m) => [...m, { from: 'leaf', kind: 'answer', text: walk.current === 'update'
+      ? 'That\'s your update. Say "give me an update" any time and I\'ll tell you what\'s new.'
+      : 'Thanks for taking the tour! Say "give me a tour" any time to see it again.' }]);
   };
   const act = (a: string) => {
-    if (a === 'tour') go(0);
+    if (a === 'tour') startTour();
     else if (a === 'no') setMsgs((m) => [...m, { from: 'leaf', kind: 'answer', text: 'No problem! Ask me anything, or say "give me a tour" any time.' }]);
   };
   const touring = useRef(false);
@@ -197,9 +215,16 @@ export default function Leaf() {
       const l = findLanguage(detected);
       await reply(`I switched the website to ${l.name}, and I'll answer you in ${l.name}. The **Google Translate** link at the top shows the whole page in ${l.name}.`);
     }
+    // The clergy: "give me an update", "any news?", "what's new?" Leaf checks what has come in and walks them through it.
+    const me = signedIn();
+    if (me?.role === 'clergy' && !/\b(web ?site|site|page)\b/i.test(en)
+      && /\b(give|tell|show|send|get|need|want)\b.{0,25}\b(report|briefing|update|summary|rundown|news)\b|^(any |an |my )?(updates?|report|briefing|news)\b|\b(what'?s new|what is new|anything new|any news|catch me up|what did i miss|what have i missed)\b/i.test(en)) {
+      giveUpdate(me);
+      return;
+    }
     if (takeTicket(text, en)) return;
     if (/\b(tour|walk ?through|show me around|how does this site work|how do i use this site)\b/i.test(en)) {
-      go(0);
+      startTour();
       return;
     }
     // Music only when asked: "play some music", "play chant", "/music"; "stop the music" turns it off.
@@ -263,7 +288,7 @@ export default function Leaf() {
         </section>
       )}
       {report && <ReportGuide type={report.type} lang={report.lang} details={report.details} me={signedIn()} onClose={endReport} />}
-      {step !== null && <TourGuide stops={tourSteps()} at={step} onNext={() => setStep(step + 1)} onBack={() => setStep(step - 1)} onEnd={endTour} />}
+      {step !== null && <TourGuide stops={stops} at={step} endText={walk.current === 'update' ? 'Close' : 'End tour'} onNext={() => setStep(step + 1)} onBack={() => setStep(step - 1)} onEnd={endTour} />}
       {!open && !report && (
         <button type="button" className="leaf-btn" onClick={() => setOpen(true)}>
           <LeafAvatar size={30} /> Ask Leaf

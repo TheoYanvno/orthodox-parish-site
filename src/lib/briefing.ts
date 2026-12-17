@@ -52,3 +52,73 @@ export function clergyBriefing(name: string, items: InboxItem[], waiting: number
   lines.push('Everything is in the [Parish office](#/admin). May God bless your day!');
   return lines.join('\n\n');
 }
+
+// ---- Leaf's update, walked through on the parish office dashboard ----
+
+const LABEL: Record<string, string> = {
+  alert: '⚠️ Safety alert', private: '🙏 Private prayer request', prayer: '🙏 Prayer request', report: '🚩 Flagged message',
+  contact: '🚩 Contact details blocked', update: '🛠️ Website update request', newcomer: '👋 Newcomer', message: '✉️ Message', bulletin: '📰 Bulletin sign-up',
+};
+const ORDER = ['alert', 'private', 'prayer', 'report', 'contact', 'update', 'newcomer', 'message', 'bulletin'];
+const clip = (t: string, n = 80) => (t.length > n ? `${t.slice(0, n - 1)}…` : t);
+const at = (iso: string) => new Date(iso).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+
+/** What has come in since the last update (everything still open, the first time), most urgent first. */
+export function newSince(items: InboxItem[], since?: string | null): InboxItem[] {
+  return items
+    .filter((i) => !i.done && i.kind !== 'concern' && (!since || i.at > since))
+    .sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind) || (a.at < b.at ? 1 : -1));
+}
+
+/** One line about one new item: what it is, from whom, and the words (a safety alert keeps them for the inbox). */
+export function describeItem(i: InboxItem): string {
+  const from = i.from || i.who ? ` from **${i.from || i.who}**` : '';
+  const words = i.kind === 'alert' ? ' Please reach out first.' : i.text ? `: "${clip(i.text)}"` : '';
+  return `${LABEL[i.kind] || 'New item'}${from}${words}`;
+}
+
+export type BriefStop = [route: string, targets: string[], text: string];
+
+/**
+ * Leaf's update as stops on the parish office dashboard: hello and what's new, then each part with news
+ * (members to approve, prayer requests, safety, website updates, this week, coming up), then where it all is.
+ * `waiting` is the people waiting for approval; `since` is when Leaf last gave this priest an update.
+ */
+export function briefingStops(name: string, items: InboxItem[], waiting: { name: string }[], now = new Date(), since?: string | null): BriefStop[] {
+  const greeting = /^Dn\.|Deacon/.test(name) ? `Good day, ${name}!` : `Bless, ${name || 'Father'}!`;
+  const fresh = newSince(items, since);
+  const open = items.filter((i) => !i.done && i.kind !== 'concern');
+  const count = (kinds: string[]) => open.filter((i) => kinds.includes(i.kind));
+  const stops: BriefStop[] = [];
+  const when = since ? `since your last update at ${at(since)}` : 'waiting for you';
+  stops.push(['admin', ['.shell-head', 'main'], `${greeting} Here is your update for ${formatDate(now, { weekday: 'long', month: 'long', day: 'numeric' })}. ${
+    fresh.length ? `**${fresh.length} new ${fresh.length === 1 ? 'thing' : 'things'}** ${when}. Let me show you.` : `Nothing new has come in ${since ? `since your last update at ${at(since)}` : 'yet'}. Here is what is still open, and the week ahead.`}`]);
+
+  if (waiting.length) {
+    stops.push(['admin', ['[data-stat=waiting]', '.stats'], `👤 **${waiting.length} ${waiting.length === 1 ? 'person is' : 'people are'} waiting for you to approve** ${waiting.length === 1 ? 'an account' : 'their accounts'}: ${waiting.map((w) => w.name).join(', ')}. Open the **Inbox** to approve or decline.`]);
+  }
+  const showNew = (kinds: string[], target: string[], intro: string) => {
+    const list = fresh.filter((i) => kinds.includes(i.kind));
+    const stillOpen = count(kinds).length;
+    if (!list.length && !stillOpen) return;
+    const lines = list.slice(0, 4).map((i) => `- ${describeItem(i)}`);
+    const more = list.length > 4 ? `\n- …and ${list.length - 4} more in the inbox` : '';
+    const older = stillOpen - list.length;
+    stops.push(['admin', target, `${intro}${lines.length ? `\n${lines.join('\n')}${more}` : ''}${older > 0 ? `\n\n${older} earlier ${older === 1 ? 'one is' : 'ones are'} still open.` : ''}`]);
+  };
+  showNew(['alert', 'report', 'contact'], ['[data-stat=safety]', '.stats'], count(['alert']).length ? '**Safety first.** Someone may need you to reach out:' : '**Leaf flagged these in the chat:**');
+  showNew(['prayer', 'private'], ['[data-stat=prayers]', '.stats'], '**Prayer requests:**');
+  showNew(['update'], ['.dash-todo', '.dash-grid'], '**Website update requests** for you to approve or decline:');
+  showNew(['newcomer', 'message', 'bulletin'], ['.dash-activity', '.dash-grid'], '**Newcomers and messages:**');
+
+  const week = awayThisWeek(now).map((a) => `- 🗓️ ${a.kind}: ${a.who}, ${a.from === a.to || !a.to ? short(day(a.from)) : `${short(day(a.from))} to ${short(day(a.to))}`}${a.note ? ` (${a.note})` : ''}`);
+  stops.push(['admin', ['.dash-week', '.dash-grid'], `**This week** in services${week.length ? ', and who is away:' : '. No one is away.'}${week.length ? `\n${week.join('\n')}` : ''}`]);
+  const end = new Date(now.getTime() + 14 * 86400000);
+  const coming = [
+    ...upcomingFeasts(now, 3).filter((f) => f.day <= end).map((f) => ({ day: f.day, text: `- ✨ ${f.name}, ${short(f.day)}` })),
+    ...upcomingEvents(now, 5).filter((e) => e.day <= end).map((e) => ({ day: e.day, text: `- 📅 ${e.title}, ${short(e.day)}${e.time ? ` at ${formatTime(e.time)}` : ''}` })),
+  ].sort((a, b) => a.day.getTime() - b.day.getTime()).map((c) => c.text);
+  if (coming.length) stops.push(['admin', ['.dash-coming', '.dash-grid'], `**Coming up** in the next two weeks:\n${coming.join('\n')}`]);
+  stops.push(['admin', ['.shell-side', '.shell'], 'Everything is here in the **Parish office**: the inbox, announcements and events, services, people and settings. Ask me for an update any time, and I\'ll tell you what\'s new. May God bless your day!']);
+  return stops;
+}

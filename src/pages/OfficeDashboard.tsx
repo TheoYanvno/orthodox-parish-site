@@ -63,8 +63,8 @@ export default function OfficeDashboard({ me, go }: { me: any; go: (tab: string)
   ].sort((a, b) => a.day.getTime() - b.day.getTime()).slice(0, 4);
   const away = awayThisWeek(now);
 
-  const Stat = ({ icon, n, label, note, to }: { icon: string; n: number; label: string; note?: string; to: string }) => (
-    <button type="button" className={`stat ${n && to !== 'people' ? 'has' : ''}`} onClick={() => go(to)}>
+  const Stat = ({ icon, n, label, note, to, id }: { icon: string; n: number; label: string; note?: string; to: string; id: string }) => (
+    <button type="button" className={`stat ${n && to !== 'people' ? 'has' : ''}`} data-stat={id} onClick={() => go(to)}>
       <Icon name={icon} size={34} />
       <span><strong>{n}</strong><span>{label}</span>{note && <em>{note}</em>}</span>
     </button>
@@ -73,10 +73,10 @@ export default function OfficeDashboard({ me, go }: { me: any; go: (tab: string)
   return (
     <div className="dash">
       <div className="stats">
-        <Stat icon="people" n={members.length} label="Parish members" note={newThisWeek ? `▲ ${newThisWeek} this week` : undefined} to="people" />
-        <Stat icon="user" n={waiting} label="Waiting for approval" to="inbox" />
-        <Stat icon="hand" n={prayers} label="Prayer requests" to="inbox" />
-        <Stat icon="shield" n={safety} label="Safety reports" to="inbox" />
+        <Stat icon="people" n={members.length} label="Parish members" note={newThisWeek ? `▲ ${newThisWeek} this week` : undefined} to="people" id="members" />
+        <Stat icon="user" n={waiting} label="Waiting for approval" to="inbox" id="waiting" />
+        <Stat icon="hand" n={prayers} label="Prayer requests" to="inbox" id="prayers" />
+        <Stat icon="shield" n={safety} label="Safety reports" to="inbox" id="safety" />
       </div>
 
       <div className="dash-grid">
@@ -91,7 +91,7 @@ export default function OfficeDashboard({ me, go }: { me: any; go: (tab: string)
           <img className="dash-icon" src="img/icons/kyriaki.webp" alt="" />
         </section>
 
-        <section className="card">
+        <section className="card dash-week">
           <h2><Icon name="calendar" size={22} /> This week at a glance</h2>
           <ul className="glance-list">
             {week.map((s, i) => (
@@ -113,7 +113,7 @@ export default function OfficeDashboard({ me, go }: { me: any; go: (tab: string)
           ))}
         </section>
 
-        <section className="card">
+        <section className="card dash-activity">
           <h2><Icon name="activity" size={22} /> Recent activity</h2>
           {activity.length === 0 ? <p className="small">Nothing yet. Prayer requests, messages, sign-ups and Leaf's reports show up here.</p> : (
             <ul className="activity">
@@ -123,7 +123,7 @@ export default function OfficeDashboard({ me, go }: { me: any; go: (tab: string)
           <button type="button" className="more" onClick={() => go('inbox')}>Open the inbox →</button>
         </section>
 
-        <section className="card">
+        <section className="card dash-todo">
           <h2><Icon name="tasks" size={22} /> To do</h2>
           {tasks.length === 0 ? <p className="small">All caught up. God bless your day!</p> : (
             <ul className="todo">
@@ -137,7 +137,7 @@ export default function OfficeDashboard({ me, go }: { me: any; go: (tab: string)
           )}
         </section>
 
-        <section className="card">
+        <section className="card dash-coming">
           <h2><Icon name="star" size={22} /> Coming up</h2>
           <ul className="coming">
             {coming.map((c, i) => {
