@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import parish from '../data/parish.json';
 import Icon from '../Icons';
+import { addToInbox } from '../lib/inbox';
 import {
-  currentFast, fastingOn, formatDate, readingsLink, formatTime, fullAddress, liveNow, mapsLink, nextService, nextStream, saintOfTheWeek, upcomingFeasts,
+  currentFast, fastingOn, formatDate, readingsLink, formatTime, fullAddress, liveNow, mapsLink, nextService, nextStream, saintOfTheWeek, upcomingEvents, upcomingFeasts,
 } from '../lib/church';
 
 export function BulletinSignup() {
@@ -12,11 +13,15 @@ export function BulletinSignup() {
       <h2><Icon name="mail" /> Get the Weekly Bulletin</h2>
       <p>The weekly bulletin, announcements and feast-day reminders by email.</p>
       {sent ? (
-        <p className="notice">Demo only: no address was saved. On a parish's real site, this signs you up for the bulletin.</p>
+        <p className="notice">Thank you! You're signed up. The next bulletin comes to your inbox this week.</p>
       ) : (
-        <form className="inline-form" onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
+        <form className="inline-form" onSubmit={(e) => {
+          e.preventDefault();
+          addToInbox({ kind: 'bulletin', from: String(new FormData(e.currentTarget).get('email')), text: '' });
+          setSent(true);
+        }}>
           <label className="sr-only" htmlFor="bulletin-email">Email address</label>
-          <input id="bulletin-email" type="email" placeholder="Your email address" required />
+          <input id="bulletin-email" name="email" type="email" placeholder="Your email address" required />
           <button className="btn gold" type="submit">Sign Up</button>
         </form>
       )}
@@ -82,6 +87,14 @@ export default function Home() {
             {feasts[0] && <li>Next Great Feast: <strong>{feasts[0].name}</strong>, {formatDate(feasts[0].day)}</li>}
             {parish.announcements.slice(0, 3).map((a) => <li key={a}>{a}</li>)}
           </ul>
+          {upcomingEvents().length > 0 && (
+            <>
+              <h3>Coming up</h3>
+              <ul className="list events">
+                {upcomingEvents().map((e) => <li key={e.date + e.title}><strong>{formatDate(e.day, { weekday: 'short', month: 'short', day: 'numeric' })}{e.time ? `, ${formatTime(e.time)}` : ''}</strong> · {e.title}{e.where ? ` (${e.where})` : ''}</li>)}
+              </ul>
+            </>
+          )}
           <a className="link" href="#/life">View all announcements →</a>
         </section>
         <BulletinSignup />

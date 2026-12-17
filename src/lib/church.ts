@@ -117,3 +117,14 @@ export function readingsLink(style = parish.calendar) {
   if (parish.readingsUrl) return parish.readingsUrl;
   return style === 'old' ? 'https://www.holytrinityorthodox.com/htc/orthodox-calendar/' : 'https://www.oca.org/readings';
 }
+
+/** The parish's coming events (parish.json "events", set on the parish office page), soonest first. */
+export function upcomingEvents(now = new Date(), count = 3) {
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return ((parish as any).events || [])
+    .filter((e) => e.date && e.title)
+    .map((e) => ({ ...e, day: new Date(`${e.date}T12:00`) }))
+    .filter((e) => e.day >= today)
+    .sort((a, b) => a.day - b.day)
+    .slice(0, count);
+}

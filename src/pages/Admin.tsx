@@ -3,7 +3,9 @@ import parish, { original, saveSettings, resetSettings } from '../lib/settings';
 import PageHead from './PageHead';
 import languages from '../data/languages.json';
 import { dayName } from '../lib/church';
-import { OTHERS, SAMPLE, loadAccounts } from './Members';
+import { OTHERS, SAMPLE, loadAccounts, useSignedIn } from './Members';
+import Tabs from './Tabs';
+import Inbox from './OfficeInbox';
 import { playlistFrom } from '../MusicPlayer';
 import { badge, loadMemberChanges, memberFor, saveMemberChanges, tenureBadge, withChanges, type MemberChange } from '../lib/membership';
 
@@ -63,10 +65,10 @@ const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
 // The parish office's page: change announcements, service times, clergy and contact details
 // without touching any code. On a real site only parish office accounts can open it.
 export default function Admin() {
+  const me = useSignedIn(); // the parish office is open to the clergy only
   const [s, setS] = useState(() => clone(parish));
   const [saved, setSaved] = useState(false);
   const [problems, setProblems] = useState([]);
-  const [approver, setApprover] = useState('');
   const set = (path, value) => {
     const next = clone(s);
     let o = next;
@@ -104,12 +106,31 @@ export default function Admin() {
   const services = list('schedule', { day: 0, time: '10:00', name: '', minutes: 60 });
   const notes = list('announcements', '');
   const clergy = list('clergy', { name: '', role: '' });
+  const events = list('events', { date: '', time: '', title: '', where: '' });
+  const away = list('clergyCalendar', { who: '', from: '', to: '', kind: 'Time off', note: '' });
+
+  if (!me || me.role !== 'clergy') {
+    return (
+      <>
+        <PageHead title="Parish office" lead="Where the clergy keep the parish website up to date." symbol="door" />
+        <section className="card">
+          <h2>For the clergy</h2>
+          <p>The parish office is open to the clergy. Sign in with a clergy account to update announcements, events and service times, approve new members, and see prayer requests and safety alerts.</p>
+          <a className="btn gold" href="#/members">Sign in</a>
+          <p className="small">To try it, sign in as <strong>Fr. Sample Priest</strong> (username <strong>frsample</strong>, password <strong>demo</strong>).</p>
+        </section>
+      </>
+    );
+  }
 
   return (
     <>
-      <PageHead title="Parish office" lead="Update the website yourself: announcements, service times, clergy and contact details. Changes show on the site right away." symbol="door" />
-      <p className="notice">Demo: anyone can open this page, and changes are saved in this browser only. On a parish's real site, only parish office accounts can sign in here, and changes go live for everyone.</p>
-
+      <PageHead title="Parish office" lead={`Welcome, ${me.name}. Keep the website up to date, see what has come in, and look after the members.`} symbol="door" />
+      <Tabs tabs={[['today', 'Inbox'], ['news', 'Announcements and events'], ['services', 'Services'], ['people', 'People'], ['settings', 'Settings']]}>{(tab) => (
+        <>
+          {tab === 'today' && <Inbox me={me} />}
+          {tab === 'news' && (
+            <>
       <section className="card">
         <h2>Announcements</h2>
         {s.announcements.map((a, i) => (
@@ -120,7 +141,24 @@ export default function Admin() {
         ))}
         <button type="button" className="btn gold" onClick={notes.add}>Add an announcement</button>
       </section>
-
+      <section className="card">
+        <h2>Events</h2>
+        <p className="small">Feast-day meals, retreats, classes and work days. They show on the home page, and Leaf reminds the chat a few days before.</p>
+        {(s.events || []).map((ev, i) => (
+          <div key={i} className="row event-row">
+            <input type="date" value={ev.date} onChange={(e) => set(['events', i, 'date'], e.target.value)} aria-label="Date" />
+            <input type="time" value={ev.time || ''} onChange={(e) => set(['events', i, 'time'], e.target.value)} aria-label="Time" />
+            <input value={ev.title} onChange={(e) => set(['events', i, 'title'], e.target.value)} placeholder="What" aria-label="Event" />
+            <input value={ev.where || ''} onChange={(e) => set(['events', i, 'where'], e.target.value)} placeholder="Where" aria-label="Where" />
+            <button type="button" className="btn outline-dark" onClick={() => events.remove(i)}>Remove</button>
+          </div>
+        ))}
+        <button type="button" className="btn gold" onClick={events.add}>Add an event</button>
+      </section>
+            </>
+          )}
+          {tab === 'services' && (
+            <>
       <section className="card">
         <h2>Weekly services</h2>
         {s.schedule.map((x, i) => (
@@ -152,7 +190,27 @@ export default function Admin() {
           ))}
         </fieldset>
       </section>
-
+      <section className="card">
+        <h2>Clergy calendar</h2>
+        <p className="small">Time off, sick days, travel and holidays. Leaf reminds the clergy when they sign in, so the parish can plan who serves.</p>
+        {(s.clergyCalendar || []).map((a, i) => (
+          <div key={i} className="row event-row">
+            <input value={a.who} onChange={(e) => set(['clergyCalendar', i, 'who'], e.target.value)} placeholder="Who" aria-label="Who" />
+            <select value={a.kind} onChange={(e) => set(['clergyCalendar', i, 'kind'], e.target.value)} aria-label="Kind">
+              {['Time off', 'Sick day', 'Holiday', 'Travel', 'Retreat'].map((k) => <option key={k}>{k}</option>)}
+            </select>
+            <input type="date" value={a.from} onChange={(e) => set(['clergyCalendar', i, 'from'], e.target.value)} aria-label="From" />
+            <input type="date" value={a.to} onChange={(e) => set(['clergyCalendar', i, 'to'], e.target.value)} aria-label="To" />
+            <input value={a.note || ''} onChange={(e) => set(['clergyCalendar', i, 'note'], e.target.value)} placeholder="Note (who covers?)" aria-label="Note" />
+            <button type="button" className="btn outline-dark" onClick={() => away.remove(i)}>Remove</button>
+          </div>
+        ))}
+        <button type="button" className="btn gold" onClick={away.add}>Add time away</button>
+      </section>
+            </>
+          )}
+          {tab === 'people' && (
+            <>
       <div className="grid-2">
         <section className="card">
           <h2>Clergy</h2>
@@ -165,6 +223,13 @@ export default function Admin() {
           ))}
           <button type="button" className="btn gold" onClick={clergy.add}>Add clergy</button>
         </section>
+      </div>
+      {s.features.members && <MemberTitles />}
+            </>
+          )}
+          {tab === 'settings' && (
+            <>
+      <div className="grid-2">
         <section className="card">
           <h2>Contact and livestream</h2>
           <div className="stack-form">
@@ -175,9 +240,6 @@ export default function Admin() {
           </div>
         </section>
       </div>
-
-      {s.features.members && <MemberTitles />}
-
       {s.features.members && (
         <section className="card">
           <h2>Terms and agreements</h2>
@@ -185,20 +247,11 @@ export default function Admin() {
           {s.terms.approvedBy && s.terms.approvedOn
             ? <p className="notice">Version {s.terms.version} approved by {s.terms.approvedBy} on {s.terms.approvedOn}. <button type="button" className="btn outline-dark small-btn" onClick={() => set(['terms'], { ...s.terms, approvedBy: '', approvedOn: '' })}>Withdraw approval</button></p>
             : (
-              <div className="row">
-                <label className="field">Approved by (clergy)
-                  <select value={approver} onChange={(e) => setApprover(e.target.value)}>
-                    <option value="">Choose…</option>
-                    {s.clergy.map((c) => <option key={c.name} value={c.name}>{c.name}</option>)}
-                  </select>
-                </label>
-                <button type="button" className="btn gold" disabled={!approver} onClick={() => set(['terms'], { ...s.terms, approvedBy: approver, approvedOn: new Date().toISOString().slice(0, 10) })}>I have read and approve these terms</button>
-              </div>
+              <p><button type="button" className="btn gold" onClick={() => set(['terms'], { ...s.terms, approvedBy: me.name, approvedOn: new Date().toISOString().slice(0, 10) })}>I have read and approve these terms</button> <span className="small">as {me.name}</span></p>
             )}
           <p className="small">Then press Save changes below.</p>
         </section>
       )}
-
       <section className="card">
         <h2>Music for Leaf</h2>
         <p className="small">When a visitor asks Leaf to "play some music", Leaf plays these recordings of Orthodox chant from YouTube. Nothing plays unless someone asks. Paste a YouTube playlist link or a channel link (the parish choir's own channel is ideal).</p>
@@ -208,7 +261,6 @@ export default function Admin() {
         </div>
         {s.music.youtubeList && !playlistFrom(s.music.youtubeList) && <p className="notice warn">That doesn't look like a YouTube playlist or channel link.</p>}
       </section>
-
       <section className="card">
         <h2>Safeguarding contact</h2>
         <p className="small">The independent team that receives safeguarding concerns (/concern in the chat), named by the diocese or network. Needed before {s.chat.youth.name} can open.</p>
@@ -218,20 +270,26 @@ export default function Admin() {
           <input value={s.safeguarding.phone} onChange={(e) => set(['safeguarding', 'phone'], e.target.value)} aria-label="Safeguarding phone" placeholder="Phone" />
         </div>
       </section>
-
       <section className="card">
         <h2>Features</h2>
         <label className="check"><input type="checkbox" checked={s.features.members} onChange={(e) => set(['features', 'members'], e.target.checked)} /> <span>Members area and chat</span></label>
         <label className="check"><input type="checkbox" checked={Boolean(s.features.youth)} onChange={(e) => set(['features', 'youth'], e.target.checked)} /> <span>{s.chat.youth.name} youth chat (ages {s.chat.youth.minAge} to {s.chat.youth.maxAge}). <strong>The clergy can turn it off at any time</strong>, for example while a concern is looked into; youth accounts are kept and the room comes back when it is turned on again.</span></label>
         <label className="check"><input type="checkbox" checked={s.features.tickets} onChange={(e) => set(['features', 'tickets'], e.target.checked)} /> <span>Support tickets</span></label>
       </section>
-
-      {problems.length > 0 && <ul className="notice warn">{problems.map((p) => <li key={p}>{p}</li>)}</ul>}
-      {saved && <p className="notice">Saved. The changes now show across the site. <a className="link" href="#/">See the home page</a></p>}
-      <p className="admin-actions">
-        <button type="button" className="btn gold" onClick={save}>Save changes</button>
-        <button type="button" className="btn outline-dark" onClick={() => { resetSettings(); setS(clone(original)); setSaved(false); }}>Undo all my changes</button>
-      </p>
+            </>
+          )}
+          {tab !== 'today' && (
+            <>
+              {problems.length > 0 && <ul className="notice warn">{problems.map((p) => <li key={p}>{p}</li>)}</ul>}
+              {saved && <p className="notice">Saved. The changes now show across the site. <a className="link" href="#/">See the home page</a></p>}
+              <p className="admin-actions">
+                <button type="button" className="btn gold" onClick={save}>Save changes</button>
+                <button type="button" className="btn outline-dark" onClick={() => { resetSettings(); setS(clone(original)); setSaved(false); }}>Undo all my changes</button>
+              </p>
+            </>
+          )}
+        </>
+      )}</Tabs>
     </>
   );
 }

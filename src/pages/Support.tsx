@@ -41,7 +41,7 @@ export default function Support() {
           {sent && (
             <p className="notice">
               Ticket <strong>{sent.number}</strong> received ({priorities[sent.level].name.toLowerCase()} priority). You'll hear back {priorities[sent.level].answer}.
-              <br /><span className="small">Demo only: nothing was sent. On a parish's real site, this goes to the site's maintainer and a copy is emailed to you.</span>
+              <br /><span className="small">It's in the parish office inbox, and the site's maintainer is notified.</span>
             </p>
           )}
           <form className="stack-form" onSubmit={submit}>

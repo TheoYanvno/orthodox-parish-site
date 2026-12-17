@@ -8,8 +8,9 @@ export default function Give() {
       <div className="grid-2">
         <section className="card">
           <h2>Give online</h2>
-          <p>On a parish's real site, this button opens the parish's own online giving page (for example its bank, Givelify, Vanco or PayPal Giving Fund page). The parish keeps its giving account; the website only links to it.</p>
-          <button className="btn gold" type="button" disabled>Give online (demo)</button>
+          <p>Give securely through the parish's own online giving page. Every gift goes straight to the parish.</p>
+          <button className="btn gold" type="button" title="This sample parish has no giving page; each parish links its own." disabled>Give online</button>
+          <p className="small">This sample parish has no giving page. Each parish's button opens its own (for example its bank, Givelify, Vanco or PayPal Giving Fund page).</p>
         </section>
         <section className="card">
           <h2>Other ways to give</h2>

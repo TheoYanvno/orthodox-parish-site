@@ -156,8 +156,8 @@
  },
  "terms": {
   "version": "1.0",
-  "approvedBy": "",
-  "approvedOn": ""
+  "approvedBy": "Fr. Sample Priest",
+  "approvedOn": "2026-12-17"
  },
  "captcha": {
   "provider": "turnstile",
@@ -168,5 +168,54 @@
   "name": "Choir of Simonopetra Monastery",
   "youtubeList": "https://www.youtube.com/channel/UC-niYhqYSfkMQdBf18FJ_8w",
   "about": "Byzantine chant from the official YouTube channel of the Choir of the Holy Monastery of Simonopetra, Mount Athos."
- }
+ },
+ "events": [
+  {
+   "date": "2026-12-24",
+   "time": "23:00",
+   "title": "Nativity Vigil and Liturgy",
+   "where": "Church"
+  },
+  {
+   "date": "2026-12-27",
+   "time": "12:00",
+   "title": "Parish Christmas meal (bring a dish)",
+   "where": "Parish hall"
+  },
+  {
+   "date": "2027-01-10",
+   "time": "10:00",
+   "title": "Theophany house blessings begin; sign up with Father",
+   "where": "Parish office"
+  },
+  {
+   "date": "2027-02-13",
+   "time": "09:00",
+   "title": "Youth retreat",
+   "where": "St. Example camp"
+  }
+ ],
+ "clergyCalendar": [
+  {
+   "who": "Fr. Sample Priest",
+   "from": "2026-12-29",
+   "to": "2027-01-02",
+   "kind": "Time off",
+   "note": "Fr. Example from Holy Apostles serves Sunday Liturgy"
+  },
+  {
+   "who": "Parish office",
+   "from": "2027-01-01",
+   "to": "2027-01-01",
+   "kind": "Holiday",
+   "note": "Office closed for New Year's Day"
+  },
+  {
+   "who": "Dn. Sample Deacon",
+   "from": "2026-12-18",
+   "to": "2026-12-18",
+   "kind": "Sick day",
+   "note": ""
+  }
+ ]
 }

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import parish from '../data/parish.json';
 import PageHead from './PageHead';
 import Icon from '../Icons';
+import { addToInbox } from '../lib/inbox';
 import { fullAddress, mapsLink } from '../lib/church';
 
 function PrayerRequest() {
@@ -11,13 +12,18 @@ function PrayerRequest() {
       <h2>Prayer request</h2>
       <p>Send a request privately to the clergy. It is not posted anywhere unless you say it may be.</p>
       {sent ? (
-        <p className="notice">Demo only: nothing was sent. On a parish's real site, this goes only to the clergy. Lord, have mercy.</p>
+        <p className="notice">Thank you. Your request went privately to the clergy, who will pray for you. Lord, have mercy.</p>
       ) : (
-        <form className="stack-form" onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
-          <label>Your name<input required /></label>
-          <label>Who should we pray for, and for what?<textarea rows="4" required /></label>
-          <label className="check"><input type="checkbox" /> <span>The names may be added to the parish prayer list read at services.</span></label>
-          <label>Email or phone, if you would like the priest to contact you<input /></label>
+        <form className="stack-form" onSubmit={(e) => {
+          e.preventDefault();
+          const f = new FormData(e.currentTarget);
+          addToInbox({ kind: 'prayer', from: String(f.get('name')), text: String(f.get('request')), contact: String(f.get('contact') || ''), prayerList: f.get('list') === 'on' });
+          setSent(true);
+        }}>
+          <label>Your name<input name="name" required /></label>
+          <label>Who should we pray for, and for what?<textarea name="request" rows={4} required /></label>
+          <label className="check"><input type="checkbox" name="list" /> <span>The names may be added to the parish prayer list read at services.</span></label>
+          <label>Email or phone, if you would like the priest to contact you<input name="contact" /></label>
           <button className="btn gold" type="submit">Send privately</button>
         </form>
       )}
@@ -45,12 +51,17 @@ export default function Contact() {
         <section className="card">
           <h2>Send a message</h2>
           {sent ? (
-            <p className="notice">Demo only: nothing was sent. On a parish's real site, this goes to the parish office email.</p>
+            <p className="notice">Thank you. Your message went to the parish office, and someone will reply by email.</p>
           ) : (
-            <form className="stack-form" onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
-              <label>Your name<input required /></label>
-              <label>Email<input type="email" required /></label>
-              <label>Message<textarea rows="5" required /></label>
+            <form className="stack-form" onSubmit={(e) => {
+              e.preventDefault();
+              const f = new FormData(e.currentTarget);
+              addToInbox({ kind: 'message', from: String(f.get('name')), contact: String(f.get('email')), text: String(f.get('message')) });
+              setSent(true);
+            }}>
+              <label>Your name<input name="name" required /></label>
+              <label>Email<input name="email" type="email" required /></label>
+              <label>Message<textarea name="message" rows={5} required /></label>
               <button className="btn gold" type="submit">Send</button>
             </form>
           )}

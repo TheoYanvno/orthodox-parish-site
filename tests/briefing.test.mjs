@@ -1,0 +1,30 @@
+// Leaf's briefing for the clergy when they sign in.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
+import * as esbuild from 'esbuild';
+
+const built = await esbuild.build({
+  entryPoints: [fileURLToPath(new URL('../src/lib/briefing.ts', import.meta.url))],
+  bundle: true, write: false, format: 'esm', platform: 'node',
+});
+const { clergyBriefing, awayThisWeek } = await import(`data:text/javascript,${encodeURIComponent(built.outputFiles[0].text)}`);
+const now = new Date(2026, 11, 17, 9);
+
+test('the briefing lists what came in, most urgent first', () => {
+  const items = [
+    { kind: 'prayer', at: '', text: 'x' }, { kind: 'private', at: '', text: 'y' },
+    { kind: 'alert', at: '', text: 'z' }, { kind: 'report', at: '', text: 'w', done: true },
+  ];
+  const text = clergyBriefing('Fr. Sample Priest', items, 2, now);
+  assert.match(text, /^Bless, Father!/);
+  assert.ok(text.indexOf('1 safety alert') < text.indexOf('2 prayer requests'));
+  assert.match(text, /2 new members to approve/);
+  assert.doesNotMatch(text, /flagged/); // the only report is already done
+});
+
+test('nothing new says so, and time away this week is listed', () => {
+  assert.match(clergyBriefing('Fr. Sample Priest', [], 0, now), /Nothing new has come in/);
+  assert.deepEqual(awayThisWeek(now).map((a) => a.kind), ['Sick day']);
+  assert.ok(awayThisWeek(new Date(2026, 11, 28)).some((a) => a.kind === 'Time off'));
+});

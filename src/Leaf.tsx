@@ -4,6 +4,10 @@ import parish from './data/parish.json';
 import TourGuide, { type Stop } from './TourGuide';
 import { classify, scriptureAnswer } from './lib/scripture';
 import { checkMessage } from './lib/moderation';
+import { clergyBriefing } from './lib/briefing';
+import { loadInbox } from './lib/inbox';
+import { onSessionChange, sessionId } from './lib/session';
+import { SAMPLE, loadAccounts } from './pages/Members';
 import { savedLanguage } from './lib/language';
 
 export function LeafIcon({ size = 22 }) {
@@ -83,6 +87,16 @@ export default function Leaf() {
   const end = useRef(null);
 
   useEffect(() => { end.current?.scrollIntoView({ block: 'end' }); }, [msgs, open]);
+  // When a member of the clergy signs in, Leaf opens with a briefing: what has come in and what's coming up.
+  useEffect(() => onSessionChange(() => {
+    const id = sessionId();
+    const me = id && [...SAMPLE, ...loadAccounts()].find((p) => p.id === id);
+    if (!me || me.role !== 'clergy') return;
+    const waiting = loadAccounts().filter((a) => !a.approved && !a.parentId && !a.deactivated && a.home === me.home).length;
+    setMsgs((m) => [...m, { from: 'leaf', kind: 'answer', text: clergyBriefing(me.name, loadInbox(), waiting) }]);
+    setOpen(true);
+  }), []);
+
   // A first visit: Leaf says hello and offers the tour.
   useEffect(() => {
     if (!firstVisit()) return;

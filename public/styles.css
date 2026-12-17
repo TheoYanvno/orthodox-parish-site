@@ -545,3 +545,26 @@ a.live-card:not(.on) { background: linear-gradient(160deg, var(--wine), var(--wi
 .check > input[type=checkbox], .check > input[type=radio] { width: 1.1rem; height: 1.1rem; flex: none; margin: .2rem 0 0; }
 .check > span { flex: 1; min-width: 0; }
 .card > .check, .row .check { align-items: flex-start; }
+
+/* Parish office */
+.glance { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; }
+.glance strong { font-size: 1.6rem; color: var(--wine); margin-right: .3rem; }
+.inbox { list-style: none; padding: 0; margin: 0; }
+.inbox li { border-top: 1px solid var(--line); padding: .7rem 0; }
+.inbox li.done { opacity: .55; }
+.inbox p { margin: .3rem 0; }
+.inbox-actions { display: flex; gap: .4rem; margin-top: .35rem; flex-wrap: wrap; }
+h2 .count { display: inline-block; margin-left: .5rem; background: var(--wine); color: #fff; border-radius: 999px; font: 600 .85rem var(--sans); padding: .1rem .55rem; vertical-align: middle; }
+.event-row { flex-wrap: wrap; }
+.event-row input[type=date] { max-width: 11rem; }
+.event-row input[type=time] { max-width: 8rem; }
+.events li { margin-bottom: .2rem; }
+/* Sign in */
+.signin { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start; }
+.sample-accounts ul { list-style: none; padding: 0; margin: .5rem 0 0; display: grid; gap: .5rem; }
+.sample-accounts button { display: flex; align-items: center; gap: .7rem; width: 100%; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: .5rem .7rem; cursor: pointer; font: inherit; }
+.sample-accounts button:hover { border-color: var(--gold); }
+.profile-head { position: relative; }
+.signout { margin-left: auto; align-self: flex-start; }
+@media (max-width: 720px) { .signin { grid-template-columns: 1fr; } }
+.top-actions .btn { white-space: nowrap; }

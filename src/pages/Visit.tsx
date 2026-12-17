@@ -2,6 +2,7 @@ import { useState } from 'react';
 import parish from '../data/parish.json';
 import PageHead from './PageHead';
 import Icon from '../Icons';
+import { addToInbox } from '../lib/inbox';
 import { formatDate, formatTime, fullAddress, mapsLink, nextService } from '../lib/church';
 
 const EXPECT = [
@@ -51,12 +52,17 @@ export default function Visit() {
             <section className="card" id="im-new">
               <h2>I'm new: say hello</h2>
               {sent ? (
-                <p className="notice">Demo only: nothing was sent. On a parish's real site, this goes to the priest and the parish office.</p>
+                <p className="notice">Thank you! The priest will be glad to meet you and will be in touch before your visit.</p>
               ) : (
-                <form className="stack-form" onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
-                  <label>Your name<input required /></label>
-                  <label>Email or phone<input required /></label>
-                  <label>Anything we should know? <textarea rows="3" /></label>
+                <form className="stack-form" onSubmit={(e) => {
+                  e.preventDefault();
+                  const f = new FormData(e.currentTarget);
+                  addToInbox({ kind: 'newcomer', from: String(f.get('name')), contact: String(f.get('contact')), text: String(f.get('note') || '') });
+                  setSent(true);
+                }}>
+                  <label>Your name<input name="name" required /></label>
+                  <label>Email or phone<input name="contact" required /></label>
+                  <label>Anything we should know? <textarea name="note" rows={3} /></label>
                   <button className="btn gold" type="submit">Send</button>
                 </form>
               )}

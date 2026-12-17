@@ -3,7 +3,7 @@
 import leaf from '../data/leaf.json';
 import parish from '../data/parish.json';
 import { intercessionFor as prayerFor, pickPrayer } from './prayers';
-import { formatDate, formatTime, saintOfTheWeek, upcomingFeasts, upcomingServices } from './church';
+import { formatDate, formatTime, saintOfTheWeek, upcomingEvents, upcomingFeasts, upcomingServices } from './church';
 
 const sameDay = (a: Date, b: Date) => a.toDateString() === b.toDateString();
 const dayOfYear = (d: Date) => Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(d.getFullYear(), 0, 0)) / 86400000);
@@ -35,7 +35,10 @@ export function reminders(now = new Date()): string[] {
   const feasts = upcomingFeasts(now, 4)
     .filter((f) => f.day <= inThree)
     .map((f) => `✨ **${f.name}** is ${sameDay(f.day, now) ? 'today' : formatDate(f.day)}. See the [feast calendar](#/services) for services.`);
-  return [...services, ...feasts];
+  const events = upcomingEvents(now, 10)
+    .filter((e) => e.day <= inThree)
+    .map((e) => `📅 **${e.title}** ${sameDay(e.day, now) ? 'today' : formatDate(e.day, { weekday: 'long', month: 'long', day: 'numeric' })}${e.time ? ` at ${formatTime(e.time)}` : ''}${e.where ? ` (${e.where})` : ''}.`);
+  return [...services, ...feasts, ...events];
 }
 
 /** The general prayer Leaf offers when no prayer in the collection fits a request. */

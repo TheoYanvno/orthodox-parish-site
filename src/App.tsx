@@ -9,7 +9,7 @@ import ParishLife from './pages/ParishLife';
 import Contact from './pages/Contact';
 import Give from './pages/Give';
 import Nearby from './pages/Nearby';
-import Members from './pages/Members';
+import Members, { useSignedIn } from './pages/Members';
 import Credits from './pages/Credits';
 import Support from './pages/Support';
 import Admin from './pages/Admin';
@@ -58,6 +58,7 @@ export function Cross({ size = 40 }) {
 export default function App({ initialRoute }: { initialRoute?: string }) {
   // initialRoute is given when pages are pre-built as plain HTML (tools/prerender.mjs).
   const [route, setRoute] = useState(() => initialRoute || routeFromHash());
+  const me = useSignedIn(); // the Parish office tab appears when a member of the clergy is signed in
   const [menuOpen, setMenuOpen] = useState(false);
   // A first visit opens in the browser's language when the site offers it; after that, the visitor's own choice.
   const [lang, setLang] = useState(() => (initialRoute ? 'en' : savedLanguage() || browserLanguage()));
@@ -123,7 +124,7 @@ export default function App({ initialRoute }: { initialRoute?: string }) {
           </label>
           <a className="btn gold" href="#/give" lang={lang}><Icon name="heart" size={16} /> {t('give', 'Give')}</a>
           <a className="btn outline" href="#/nearby" lang={lang}><Icon name="pin" size={16} /> {t('nearby', 'Nearby Parishes')}</a>
-          {parish.features?.members && <a className="btn outline" href="#/members" lang={lang}><Icon name="people" size={16} /> {t('members', 'Members')}</a>}
+          {parish.features?.members && <a className="btn outline" href="#/members" lang={lang}><Icon name="people" size={16} /> {me ? 'My account' : t('members', 'Members')}</a>}
         </div>
         <button className="menu-btn" type="button" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
           {menuOpen ? 'Close' : 'Menu'}
@@ -140,7 +141,7 @@ export default function App({ initialRoute }: { initialRoute?: string }) {
       )}
       <nav className={`nav ${menuOpen ? 'open' : ''}`} aria-label="Main" lang={lang} dir={language.dir || 'ltr'}>
         <ul className="tabs">
-          {TABS.map(([id, label]) => (
+          {[...TABS, ...(me?.role === 'clergy' ? [['admin', 'Parish office'] as [string, string]] : [])].map(([id, label]) => (
             <li key={id}>
               <a href={`#/${id === 'home' ? '' : id}`} className={route === id ? 'active' : ''} aria-current={route === id ? 'page' : undefined}>
                 {t(id, label)}
@@ -152,7 +153,7 @@ export default function App({ initialRoute }: { initialRoute?: string }) {
         <div className="actions mobile-only">
           <a className="btn gold" href="#/give">{t('give', 'Give')}</a>
           <a className="btn outline" href="#/nearby">{t('nearby', 'Nearby Parishes')}</a>
-          {parish.features?.members && <a className="btn outline" href="#/members">{t('members', 'Members')}</a>}
+          {parish.features?.members && <a className="btn outline" href="#/members">{me ? 'My account' : t('members', 'Members')}</a>}
         </div>
         <button type="button" className="search-btn" onClick={() => window.dispatchEvent(new Event('open-leaf'))} aria-label="Search, or ask Leaf">
           <Icon name="search" size={20} /> <span>{t('search', 'Search')}</span>
@@ -174,7 +175,7 @@ export default function App({ initialRoute }: { initialRoute?: string }) {
           </div>
           <div>
             <strong>Connect</strong>
-            <p><a href="#/nearby">Nearby Parishes</a><br /><a href="#/contact">Contact</a><br />{parish.features?.tickets && <><a href="#/support">Report a problem or request an update</a><br /></>}{parish.features?.members && <><a href="#/terms">Terms and agreements</a><br /></>}<a href="#/admin">Parish office</a><br /><a href="#/credits">Image credits</a></p>
+            <p><a href="#/nearby">Nearby Parishes</a><br /><a href="#/contact">Contact</a><br />{parish.features?.tickets && <><a href="#/support">Report a problem or request an update</a><br /></>}{parish.features?.members && <><a href="#/terms">Terms and agreements</a><br /></>}{me?.role === 'clergy' && <><a href="#/admin">Parish office</a><br /></>}<a href="#/credits">Image credits</a></p>
           </div>
         </div>
         <p className="made-by">Site made by Theo Yanvno</p>
