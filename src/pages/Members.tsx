@@ -217,7 +217,7 @@ function AddChild({ parent, taken, onAdd }) {
           </label>
         ))}
       </fieldset>
-      <label className="check"><input type="checkbox" checked={f.agree} onChange={set('agree')} /> I am this child's parent or legal guardian. I agree to the <a href="#/terms" target="_blank" rel="noopener">terms and agreements</a> for them, including the guardian's agreement, and I consent to them joining {parish.chat.youth.name}.</label>
+      <label className="check"><input type="checkbox" checked={f.agree} onChange={set('agree')} /> <span>I am this child's parent or legal guardian. I agree to the <a href="#/terms" target="_blank" rel="noopener">terms and agreements</a> for them, including the guardian's agreement, and I consent to them joining {parish.chat.youth.name}.</span></label>
       {problems.length > 0 && <ul className="notice warn">{problems.map((p) => <li key={p}>{p}</li>)}</ul>}
       <button className="btn gold" type="submit">Create youth account</button>
       <p className="small">Your child signs in with this username and password. The account is linked to yours, and {parent.home} approves it before your child can chat. Demo: the password is not saved anywhere; on a real site only a scrambled (hashed) copy is kept.</p>

@@ -96,14 +96,6 @@ export default function Admin() {
     setSaved(true);
   };
 
-  const download = () => {
-    const url = URL.createObjectURL(new Blob([`${JSON.stringify(s, null, 1)}\n`], { type: 'application/json' }));
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'parish.json';
-    a.click();
-    URL.revokeObjectURL(url);
-  };
 
   const list = (key, blank) => ({
     add: () => set([key], [...s[key], clone(blank)]),
@@ -139,7 +131,7 @@ export default function Admin() {
             <input type="time" value={x.time} onChange={(e) => set(['schedule', i, 'time'], e.target.value)} aria-label="Time" />
             <input value={x.name} onChange={(e) => set(['schedule', i, 'name'], e.target.value)} placeholder="Divine Liturgy" aria-label="Service" />
             <input type="number" min="15" max="300" step="15" value={x.minutes || 60} onChange={(e) => set(['schedule', i, 'minutes'], Number(e.target.value))} aria-label="Minutes" title="How long, in minutes" />
-            <label className="check"><input type="checkbox" checked={!!x.streamed} onChange={(e) => set(['schedule', i, 'streamed'], e.target.checked)} /> Streamed</label>
+            <label className="check"><input type="checkbox" checked={!!x.streamed} onChange={(e) => set(['schedule', i, 'streamed'], e.target.checked)} /> <span>Streamed</span></label>
             <button type="button" className="btn outline-dark" onClick={() => services.remove(i)}>Remove</button>
           </div>
         ))}
@@ -229,16 +221,15 @@ export default function Admin() {
 
       <section className="card">
         <h2>Features</h2>
-        <label className="check"><input type="checkbox" checked={s.features.members} onChange={(e) => set(['features', 'members'], e.target.checked)} /> Members area and chat</label>
-        <label className="check"><input type="checkbox" checked={Boolean(s.features.youth)} onChange={(e) => set(['features', 'youth'], e.target.checked)} /> {s.chat.youth.name} youth chat (ages {s.chat.youth.minAge} to {s.chat.youth.maxAge}). <strong>The clergy can turn it off at any time</strong>, for example while a concern is looked into; youth accounts are kept and the room comes back when it is turned on again.</label>
-        <label className="check"><input type="checkbox" checked={s.features.tickets} onChange={(e) => set(['features', 'tickets'], e.target.checked)} /> Support tickets</label>
+        <label className="check"><input type="checkbox" checked={s.features.members} onChange={(e) => set(['features', 'members'], e.target.checked)} /> <span>Members area and chat</span></label>
+        <label className="check"><input type="checkbox" checked={Boolean(s.features.youth)} onChange={(e) => set(['features', 'youth'], e.target.checked)} /> <span>{s.chat.youth.name} youth chat (ages {s.chat.youth.minAge} to {s.chat.youth.maxAge}). <strong>The clergy can turn it off at any time</strong>, for example while a concern is looked into; youth accounts are kept and the room comes back when it is turned on again.</span></label>
+        <label className="check"><input type="checkbox" checked={s.features.tickets} onChange={(e) => set(['features', 'tickets'], e.target.checked)} /> <span>Support tickets</span></label>
       </section>
 
       {problems.length > 0 && <ul className="notice warn">{problems.map((p) => <li key={p}>{p}</li>)}</ul>}
       {saved && <p className="notice">Saved. The changes now show across the site. <a className="link" href="#/">See the home page</a></p>}
       <p className="admin-actions">
         <button type="button" className="btn gold" onClick={save}>Save changes</button>
-        <button type="button" className="btn outline-dark" onClick={download}>Download settings (parish.json)</button>
         <button type="button" className="btn outline-dark" onClick={() => { resetSettings(); setS(clone(original)); setSaved(false); }}>Undo all my changes</button>
       </p>
     </>

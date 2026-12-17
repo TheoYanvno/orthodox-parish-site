@@ -539,3 +539,9 @@ a.live-card:not(.on) { background: linear-gradient(160deg, var(--wine), var(--wi
 .terms-scroll .list { margin: 0; }
 .modal-buttons { display: flex; justify-content: flex-end; gap: .6rem; }
 .modal .btn[disabled] { opacity: .5; cursor: not-allowed; }
+
+/* Checkboxes and radio buttons beside their words: never stretched to the full width like text boxes. */
+.check { display: flex; gap: .55rem; align-items: flex-start; font-weight: 400; }
+.check > input[type=checkbox], .check > input[type=radio] { width: 1.1rem; height: 1.1rem; flex: none; margin: .2rem 0 0; }
+.check > span { flex: 1; min-width: 0; }
+.card > .check, .row .check { align-items: flex-start; }

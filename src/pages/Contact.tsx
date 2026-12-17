@@ -16,7 +16,7 @@ function PrayerRequest() {
         <form className="stack-form" onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
           <label>Your name<input required /></label>
           <label>Who should we pray for, and for what?<textarea rows="4" required /></label>
-          <label className="check"><input type="checkbox" /> The names may be added to the parish prayer list read at services.</label>
+          <label className="check"><input type="checkbox" /> <span>The names may be added to the parish prayer list read at services.</span></label>
           <label>Email or phone, if you would like the priest to contact you<input /></label>
           <button className="btn gold" type="submit">Send privately</button>
         </form>
