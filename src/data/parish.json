@@ -339,5 +339,15 @@
    "life": "St. Spyridon was a shepherd on the island of Cyprus in the 4th century, married and known for his kindness to the poor. After his wife died he was chosen bishop of the town of Trimythous, and he kept living simply, tending his sheep. He took part in the First Ecumenical Council at Nicaea in 325. The Church remembers him as a wonderworker and a humble shepherd of souls, and his relics rest on the Greek island of Corfu."
   },
   "inquirers": "A newcomers' class meets on the first and third Sundays of the month after coffee hour (sample). No sign-up needed; just come, or talk to Father."
+ },
+ "seasons": {
+  "on": true,
+  "off": [],
+  "priority": [
+   "holy",
+   "feasts",
+   "patronal",
+   "seasons"
+  ]
  }
 }

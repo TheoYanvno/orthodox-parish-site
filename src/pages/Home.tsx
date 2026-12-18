@@ -1,3 +1,5 @@
+import { currentTheme } from '../lib/seasons';
+import icons from '../data/icons.json';
 import { useState } from 'react';
 import parish from '../data/parish.json';
 import Icon from '../Icons';
@@ -31,6 +33,10 @@ export function BulletinSignup() {
 }
 
 export default function Home() {
+  // On the parish's patronal feast its own patron saint takes the place of honor (see src/lib/seasons.ts).
+  const patron = (parish as any).about?.patron || {};
+  const patronIcon = patron.icon && (icons as any)[patron.icon];
+  const patronDay = typeof window !== 'undefined' && currentTheme(parish) === 'patronal';
   const next = nextService();
   const live = liveNow();
   const stream = nextStream();
@@ -43,7 +49,9 @@ export default function Home() {
       <div className="hero-grid">
         <section className="hero">
           <figure className="hero-icon">
-            <img src="img/icons/gregory-palamas.webp" alt="Icon of St. Gregory Palamas, 15th century" width="300" height="394" />
+            {patronDay && patronIcon
+              ? <><img src={`img/icons/${patron.icon}.webp`} alt={`Icon of ${patronIcon.name}`} width={patronIcon.w} height={patronIcon.h} /><figcaption>Today is our patronal feast: {patron.name || patronIcon.name}</figcaption></>
+              : <img src="img/icons/gregory-palamas.webp" alt="Icon of St. Gregory Palamas, 15th century" width="300" height="394" />}
           </figure>
           <div className="hero-text">
             <h1>{parish.name}</h1>

@@ -1,0 +1,291 @@
+[
+ {
+  "date": "2026-12-18",
+  "calendar": "new",
+  "patron": null,
+  "settings": {},
+  "theme": "nativityFast",
+  "why": "the Nativity Fast"
+ },
+ {
+  "date": "2026-12-25",
+  "calendar": "new",
+  "patron": null,
+  "settings": {},
+  "theme": "nativity",
+  "why": "Christmas"
+ },
+ {
+  "date": "2026-12-25",
+  "calendar": "old",
+  "patron": null,
+  "settings": {},
+  "theme": "nativityFast",
+  "why": "Julian: still the fast (December 12)"
+ },
+ {
+  "date": "2026-12-25",
+  "calendar": "old",
+  "patron": "12-12",
+  "settings": {},
+  "theme": "patronal",
+  "why": "Julian: St. Spyridon's day beats the fast"
+ },
+ {
+  "date": "2026-12-12",
+  "calendar": "new",
+  "patron": "12-12",
+  "settings": {},
+  "theme": "patronal",
+  "why": "patronal feast inside the Nativity Fast"
+ },
+ {
+  "date": "2027-01-07",
+  "calendar": "old",
+  "patron": null,
+  "settings": {},
+  "theme": "nativity",
+  "why": "Julian Christmas"
+ },
+ {
+  "date": "2027-01-07",
+  "calendar": "new",
+  "patron": null,
+  "settings": {},
+  "theme": "theophany",
+  "why": "Revised Julian: Theophany's afterfeast"
+ },
+ {
+  "date": "2027-01-19",
+  "calendar": "old",
+  "patron": null,
+  "settings": {},
+  "theme": "theophany",
+  "why": "Julian Theophany"
+ },
+ {
+  "date": "2027-02-28",
+  "calendar": "new",
+  "patron": null,
+  "settings": {},
+  "theme": "preLent",
+  "why": "the weeks before Lent (Pascha May 2)"
+ },
+ {
+  "date": "2027-03-15",
+  "calendar": "new",
+  "patron": null,
+  "settings": {},
+  "theme": "greatLent",
+  "why": "Clean Monday"
+ },
+ {
+  "date": "2027-03-25",
+  "calendar": "new",
+  "patron": null,
+  "settings": {},
+  "theme": "theotokos",
+  "why": "the Annunciation in Lent"
+ },
+ {
+  "date": "2027-04-24",
+  "calendar": "new",
+  "patron": null,
+  "settings": {},
+  "theme": "lazarusPalm",
+  "why": "Lazarus Saturday"
+ },
+ {
+  "date": "2027-04-25",
+  "calendar": "old",
+  "patron": null,
+  "settings": {},
+  "theme": "lazarusPalm",
+  "why": "Palm Sunday, both calendars"
+ },
+ {
+  "date": "2027-04-28",
+  "calendar": "new",
+  "patron": null,
+  "settings": {},
+  "theme": "holyWeek",
+  "why": "Holy Wednesday"
+ },
+ {
+  "date": "2027-05-02",
+  "calendar": "old",
+  "patron": null,
+  "settings": {},
+  "theme": "pascha",
+  "why": "Pascha"
+ },
+ {
+  "date": "2027-06-09",
+  "calendar": "new",
+  "patron": null,
+  "settings": {},
+  "theme": "pascha",
+  "why": "the leave-taking of Pascha"
+ },
+ {
+  "date": "2027-06-10",
+  "calendar": "new",
+  "patron": null,
+  "settings": {},
+  "theme": "ascension",
+  "why": "the Ascension"
+ },
+ {
+  "date": "2027-06-20",
+  "calendar": "new",
+  "patron": null,
+  "settings": {},
+  "theme": "pentecost",
+  "why": "Pentecost"
+ },
+ {
+  "date": "2027-06-28",
+  "calendar": "new",
+  "patron": null,
+  "settings": {},
+  "theme": "apostlesFast",
+  "why": "a one-day Apostles' Fast"
+ },
+ {
+  "date": "2027-06-29",
+  "calendar": "new",
+  "patron": null,
+  "settings": {},
+  "theme": "ordinary",
+  "why": "Sts. Peter and Paul: no theme of its own"
+ },
+ {
+  "date": "2027-07-05",
+  "calendar": "old",
+  "patron": null,
+  "settings": {},
+  "theme": "apostlesFast",
+  "why": "Julian Apostles' Fast"
+ },
+ {
+  "date": "2027-08-03",
+  "calendar": "new",
+  "patron": null,
+  "settings": {},
+  "theme": "dormitionFast",
+  "why": "the Dormition Fast"
+ },
+ {
+  "date": "2027-08-10",
+  "calendar": "new",
+  "patron": null,
+  "settings": {},
+  "theme": "transfiguration",
+  "why": "the Transfiguration inside the fast"
+ },
+ {
+  "date": "2027-08-19",
+  "calendar": "old",
+  "patron": null,
+  "settings": {},
+  "theme": "transfiguration",
+  "why": "Julian Transfiguration"
+ },
+ {
+  "date": "2027-08-15",
+  "calendar": "new",
+  "patron": null,
+  "settings": {},
+  "theme": "theotokos",
+  "why": "the Dormition"
+ },
+ {
+  "date": "2027-09-15",
+  "calendar": "new",
+  "patron": null,
+  "settings": {},
+  "theme": "cross",
+  "why": "the Exaltation of the Cross"
+ },
+ {
+  "date": "2027-10-20",
+  "calendar": "new",
+  "patron": null,
+  "settings": {},
+  "theme": "ordinary",
+  "why": "ordinary time"
+ },
+ {
+  "date": "2028-03-25",
+  "calendar": "new",
+  "patron": null,
+  "settings": {},
+  "theme": "theotokos",
+  "why": "the Annunciation in Lent, 2028"
+ },
+ {
+  "date": "2029-03-25",
+  "calendar": "new",
+  "patron": null,
+  "settings": {},
+  "theme": "theotokos",
+  "why": "2029: the Annunciation"
+ },
+ {
+  "date": "2026-12-25",
+  "calendar": "new",
+  "patron": null,
+  "settings": {
+   "on": false
+  },
+  "theme": "ordinary",
+  "why": "seasonal themes turned off"
+ },
+ {
+  "date": "2026-12-25",
+  "calendar": "new",
+  "patron": null,
+  "settings": {
+   "off": [
+    "nativity"
+   ]
+  },
+  "theme": "ordinary",
+  "why": "Nativity theme turned off, nothing else applies"
+ },
+ {
+  "date": "2027-08-10",
+  "calendar": "new",
+  "patron": null,
+  "settings": {
+   "off": [
+    "transfiguration"
+   ]
+  },
+  "theme": "dormitionFast",
+  "why": "feast turned off, the fast shows"
+ },
+ {
+  "date": "2027-08-06",
+  "calendar": "new",
+  "patron": "08-06",
+  "settings": {},
+  "theme": "transfiguration",
+  "why": "a feast beats the patronal feast by default"
+ },
+ {
+  "date": "2027-08-06",
+  "calendar": "new",
+  "patron": "08-06",
+  "settings": {
+   "priority": [
+    "patronal",
+    "holy",
+    "feasts",
+    "seasons"
+   ]
+  },
+  "theme": "patronal",
+  "why": "a parish that puts its patron first"
+ }
+]

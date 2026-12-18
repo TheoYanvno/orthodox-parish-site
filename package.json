@@ -8,7 +8,7 @@
     "calendar": "node tools/py.mjs tools/build_calendar.py",
     "leaf": "node tools/py.mjs tools/saints.py && node tools/py.mjs tools/build_leaf.py",
     "check": "node tools/py.mjs tools/check_site.py",
-    "test": "npm run typecheck && node tools/py.mjs -m unittest discover tests && node --test tests/moderation.test.mjs tests/leaf.test.mjs tests/membership.test.mjs tests/tickets.test.mjs tests/daily.test.mjs tests/prayers.test.mjs tests/support.test.mjs tests/scripture.test.mjs tests/briefing.test.mjs tests/retention.test.mjs tests/ics.test.mjs tests/permissions.test.mjs tests/demo_build.test.mjs tests/notice.test.mjs tests/safeguarding.test.mjs tests/transfer.test.mjs tests/saints.test.mjs",
+    "test": "npm run typecheck && node tools/py.mjs -m unittest discover tests && node --test tests/moderation.test.mjs tests/leaf.test.mjs tests/membership.test.mjs tests/tickets.test.mjs tests/daily.test.mjs tests/prayers.test.mjs tests/support.test.mjs tests/scripture.test.mjs tests/briefing.test.mjs tests/retention.test.mjs tests/ics.test.mjs tests/permissions.test.mjs tests/demo_build.test.mjs tests/notice.test.mjs tests/safeguarding.test.mjs tests/transfer.test.mjs tests/saints.test.mjs tests/seasons.test.mjs",
     "tickets": "node tools/py.mjs tools/tickets.py",
     "moderate": "node tools/py.mjs tools/moderation.py",
     "build": "npm run calendar && npm run leaf && npm run check && node build.mjs",

@@ -17,6 +17,7 @@ import { loadInbox, onInboxChange } from './lib/inbox';
 import { canOpen, hasOffice, isSafeguardingPerson } from './lib/permissions';
 import { noticeShowing } from './lib/notice';
 import Leaf from './Leaf';
+import SeasonBand, { SeasonMark, useSeason } from './Season';
 import Icon from './Icons';
 import Resources from './pages/Resources';
 import MusicPlayer from './MusicPlayer';
@@ -86,6 +87,7 @@ export default function App({ initialRoute }: { initialRoute?: string }) {
   const [, redraw] = useState(0);
   useEffect(() => { const again = () => redraw((n) => n + 1); window.addEventListener('settings-change', again); return () => window.removeEventListener('settings-change', again); }, []);
   const notice = (parish as any).notice;
+  const season = useSeason(); // the colors and the season band follow the Church year
   const showNotice = noticeShowing(notice);
   const [leafHidden, setLeafHidden] = useState(false); // a visitor hid Leaf; the footer offers him back
   useEffect(() => {
@@ -148,6 +150,7 @@ export default function App({ initialRoute }: { initialRoute?: string }) {
         Demo site: a sample parish to show what each parish would get. Names, address and schedule are placeholders.
       </div>}
       <header className="masthead">
+        <SeasonMark id={season} />
         <a className="brand" href="#/">
           <Cross size={46} />
           <span>
@@ -223,6 +226,7 @@ export default function App({ initialRoute }: { initialRoute?: string }) {
           <a href="#/contact">Questions? Contact us →</a>
         </div>
       )}
+      <SeasonBand id={season} />
       {serverError && <p className="notice warn server-error" role="alert">{serverError}</p>}
       <main id="main">
         <Page />

@@ -9,6 +9,7 @@ import { useEffect } from 'react';
 import { LeafAvatar, LeafText } from '../Leaf';
 import parish from '../lib/settings';
 import Icon from '../Icons';
+import OfficeSeasons from './OfficeSeasons';
 
 // The Leaf section of the parish office: turn Leaf on or off for the whole site, and review the prayers he
 // uses. The clergy can approve each prayer, change its words, remove it, or add their own; and they can tell
@@ -83,7 +84,7 @@ export default function OfficeLeaf({ s, set, me }: { s: any; set: (path: (string
   const responses: ResponseReview & { approved: string[]; disabled: string[]; edited: Record<string, any>; added: any[]; approvals: Record<string, any> } =
     { approved: [], disabled: [], edited: {}, added: [], approvals: {}, ...(leaf.responses || {}) };
   const putResponses = (change: object) => put('responses', { ...responses, ...change });
-  const [tab, setTab] = useState<'responses' | 'prayers' | 'safety' | 'add' | 'missed'>('responses');
+  const [tab, setTab] = useState<'responses' | 'prayers' | 'safety' | 'add' | 'missed' | 'seasons'>('responses');
   const [missed, setMissed] = useState(loadMissed);
   useEffect(() => {
     const on = () => setMissed(loadMissed());
@@ -184,7 +185,7 @@ export default function OfficeLeaf({ s, set, me }: { s: any; set: (path: (string
       </section>
 
       <nav className="leafy-tabs" aria-label="Leaf sections">
-        {[['responses', 'chat', 'Answers'], ['missed', 'flag', `Unanswered${missed.length ? ` (${missed.length})` : ''}`], ['prayers', 'hand', 'Prayers'], ['safety', 'shield', 'Safety answers'], ['add', 'edit', 'Add your own']].map(([id, icon, label]) => (
+        {[['responses', 'chat', 'Answers'], ['missed', 'flag', `Unanswered${missed.length ? ` (${missed.length})` : ''}`], ['prayers', 'hand', 'Prayers'], ['safety', 'shield', 'Safety answers'], ['add', 'edit', 'Add your own'], ['seasons', 'calendar', 'Seasons']].map(([id, icon, label]) => (
           <button key={id} type="button" className={tab === id ? 'active' : ''} aria-pressed={tab === id} onClick={() => setTab(id as any)}><Icon name={icon} size={18} /> {label}</button>
         ))}
       </nav>
@@ -220,6 +221,7 @@ export default function OfficeLeaf({ s, set, me }: { s: any; set: (path: (string
             </section>
           )}
 
+          {tab === 'seasons' && <OfficeSeasons s={s} set={set} me={me} />}
           {tab === 'responses' && (
             <>
               <div className="stats leafy-stats">

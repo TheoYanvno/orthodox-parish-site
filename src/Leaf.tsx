@@ -503,7 +503,7 @@ export default function Leaf() {
           {hello && !quiet && (
             <div className="leaf-hello" role="dialog" aria-label="Leaf says hello">
               <button type="button" className="leaf-hello-x" aria-label="No thanks" onClick={greeted}>✕</button>
-              <p>Hello! I'm Leaf, the parish's automated helper. Is this your first visit?</p>
+              <p>{({ nativity: 'Christ is born! ', pascha: 'Christ is risen! ' } as Record<string, string>)[document.documentElement.dataset.season || ''] || 'Hello! '}I'm Leaf, the parish's automated helper. Is this your first visit?</p>
               <div className="leaf-hello-actions">
                 <button type="button" className="btn gold small-btn" onClick={() => { greeted(); startTour(); }}>Take the tour</button>
                 <button type="button" className="btn outline-dark small-btn" onClick={() => { greeted(); setOpen(true); }}>Ask a question</button>

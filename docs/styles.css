@@ -8,6 +8,8 @@
   --ink: #292522;
   --muted: #6b5a4a;
   --line: #e7d8b8;
+  --wine-bright: #8a2030;
+  --accent: #3a3532;
   --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --sans: 'Source Sans 3', 'Segoe UI', Arial, sans-serif;
 }
@@ -33,7 +35,7 @@ p { margin: 0 0 .8rem; }
 .masthead {
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
   padding: .9rem clamp(1rem, 4vw, 3rem);
-  background: linear-gradient(120deg, var(--wine-dark), var(--wine) 60%, #8a2030);
+  background: linear-gradient(120deg, var(--wine-dark), var(--wine) 60%, var(--wine-bright));
   border-bottom: 2px solid var(--gold);
 }
 .brand { display: flex; align-items: center; gap: .9rem; text-decoration: none; color: #fff; }
@@ -69,7 +71,7 @@ main { max-width: 1280px; margin: 0 auto; padding: 1.5rem clamp(1rem, 4vw, 2rem)
 /* Home */
 .hero {
   display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem; align-items: center;
-  background: radial-gradient(circle at 20% 20%, #8a2030, var(--wine-dark));
+  background: radial-gradient(circle at 20% 20%, var(--wine-bright), var(--wine-dark));
   color: #fff; border-radius: 14px; padding: clamp(1.5rem, 4vw, 3rem); margin-bottom: 1.5rem;
   border: 2px solid var(--gold);
 }
@@ -354,7 +356,7 @@ ul.notice { margin: 0; padding-left: 1.6rem; }
 /* ---------- Home ---------- */
 .hero-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1.2rem; margin-bottom: 1.2rem; }
 .hero { grid-template-columns: auto 1fr; gap: 2rem; margin: 0; padding: clamp(1.2rem, 3vw, 2rem);
-  background: radial-gradient(circle at 75% 30%, #7d2030, var(--wine-dark)); }
+  background: radial-gradient(circle at 75% 30%, var(--wine-bright), var(--wine-dark)); }
 .hero-icon img { width: clamp(170px, 22vw, 260px); border-radius: 10px; border: 4px solid var(--gold); box-shadow: 0 10px 26px rgba(0,0,0,.35); }
 .hero h1 { font-size: clamp(2rem, 4.2vw, 3.2rem); }
 .hero-sub { text-transform: uppercase; letter-spacing: .14em; color: var(--gold-light); font-size: .85rem; }
@@ -617,7 +619,7 @@ main:has(.shell) { max-width: 1340px; }
 .shell-head { display: flex; align-items: center; gap: 1rem; margin: .2rem 0 1.3rem; }
 .shell-head h1 { color: var(--wine); margin: 0; font-size: clamp(2rem, 4vw, 2.8rem); }
 .shell-head .lead { margin: .1rem 0 0; color: var(--muted); }
-.shell-symbol { flex: none; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #8a2030, var(--wine-dark)); color: var(--gold-light); border: 3px solid var(--gold); box-shadow: 0 4px 12px rgba(61, 14, 20, .3); }
+.shell-symbol { flex: none; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, var(--wine-bright), var(--wine-dark)); color: var(--gold-light); border: 3px solid var(--gold); box-shadow: 0 4px 12px rgba(61, 14, 20, .3); }
 .date-card { margin-left: auto; display: flex; align-items: center; gap: .8rem; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: .75rem 1.1rem; box-shadow: 0 2px 8px rgba(74, 13, 24, .06); color: var(--wine); white-space: nowrap; }
 .date-card strong { display: block; font: 600 1.15rem var(--serif); }
 .date-card span { display: block; font-size: .9rem; color: var(--muted); }
@@ -1017,8 +1019,8 @@ details.add-child-drop:not([open]) { width: fit-content; align-self: flex-start;
 
 /* Wide screens: the page grows with the window, and the margins get a soft gold and wine glow instead of bare cream */
 body { background:
-  radial-gradient(900px 700px at -8% 18%, rgba(201, 163, 78, .16), transparent 62%),
-  radial-gradient(900px 700px at 108% 72%, rgba(122, 26, 40, .09), transparent 62%),
+  radial-gradient(900px 700px at -8% 18%, color-mix(in srgb, var(--gold) 16%, transparent), transparent 62%),
+  radial-gradient(900px 700px at 108% 72%, color-mix(in srgb, var(--wine-bright) 9%, transparent), transparent 62%),
   var(--cream); background-attachment: fixed; }
 @media (min-width: 1500px) {
   main, main:has(.shell) { max-width: 1600px; }
@@ -1154,3 +1156,51 @@ body { background:
   .facts, .facts.wide { grid-template-columns: 1fr; gap: .1rem; }
   .facts dd { margin-bottom: .5rem; }
 }
+
+/* Seasonal themes (src/lib/seasons.ts sets the colors; src/Season.tsx draws the band and the ornaments) */
+.masthead { position: relative; overflow: hidden; }
+.masthead > :not(.season-mark) { position: relative; z-index: 1; }
+.season-mark { position: absolute; z-index: 0; left: 33%; top: 50%; transform: translateY(-50%); color: var(--gold); opacity: .16; pointer-events: none; }
+.season-band { display: flex; align-items: center; justify-content: center; gap: .8rem; padding: .45rem 3rem .45rem 1rem; position: relative;
+  background: linear-gradient(90deg, var(--paper), color-mix(in srgb, var(--gold) 14%, var(--paper)), var(--paper)); border-bottom: 1px solid var(--line); color: var(--ink); text-align: center; }
+.season-band svg { color: var(--gold); flex: none; filter: drop-shadow(0 0 0 transparent); }
+.season-band p { margin: 0; font-size: 1rem; }
+.season-band strong { font-family: var(--serif); font-size: 1.2rem; color: var(--wine); }
+.season-band span { color: var(--muted); font-style: italic; }
+.season-patron { border-radius: 4px; border: 2px solid var(--gold); flex: none; }
+.season-x { position: absolute; right: .6rem; top: 50%; transform: translateY(-50%); background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 1rem; padding: .4rem; }
+.season-nativity .season-band svg, .season-band.season-nativity svg, .season-band.season-pascha svg { animation: season-glow 3.5s ease-in-out infinite; }
+@keyframes season-glow { 50% { filter: drop-shadow(0 0 6px var(--gold)); } }
+/* Great Lent and Holy Week: plain, and quieter on the page */
+.season-calm .season-band { background: var(--paper); }
+.season-calm .leaf-figure *, .season-calm .leaf-standing, .season-calm .season-band svg { animation: none !important; }
+.season-calm * { transition-duration: .01s !important; }
+@media (max-width: 700px) {
+  .season-mark { right: -30px; opacity: .1; }
+  .season-band { justify-content: flex-start; text-align: left; }
+  .season-band svg { width: 28px; height: 28px; }
+  .season-band span { display: block; }
+  .season-band span::before { content: ''; }
+}
+@media (prefers-reduced-motion: reduce) { .season-band svg { animation: none !important; } }
+.seasons-office { display: grid; gap: 1rem; }
+.seasons-office .card { margin: 0; }
+.priority-list { margin: .4rem 0 .6rem; padding-left: 1.4rem; }
+.priority-list li { display: flex; justify-content: space-between; align-items: center; gap: .6rem; padding: .3rem 0; border-bottom: 1px dotted var(--line); }
+.priority-moves { display: flex; gap: .3rem; }
+.theme-list { list-style: none; margin: 0; padding: 0; }
+.theme-list li { display: grid; grid-template-columns: auto 1fr auto; gap: .8rem; align-items: center; padding: .6rem .4rem; border-bottom: 1px solid var(--line); }
+.theme-list li.today { background: color-mix(in srgb, var(--gold) 12%, transparent); border-radius: 8px; }
+.theme-list li.off > div { opacity: .55; }
+.theme-list strong { display: flex; align-items: center; gap: .35rem; }
+.theme-list strong svg { color: var(--gold); }
+.theme-list em { font-weight: 400; color: var(--muted); }
+.theme-list .small { display: block; }
+.theme-actions { display: flex; gap: .6rem; align-items: center; }
+.swatches { display: flex; }
+.swatches i { width: 18px; height: 30px; display: block; border: 1px solid rgba(0,0,0,.12); }
+.swatches i:first-child { border-radius: 6px 0 0 6px; }
+.swatches i:last-child { border-radius: 0 6px 6px 0; }
+@media (max-width: 600px) { .theme-list li { grid-template-columns: auto 1fr; } .theme-actions { grid-column: 1 / -1; } }
+.season-dot { font-weight: 400; color: var(--muted); }
+@media (max-width: 700px) { .season-dot { display: none; } }
