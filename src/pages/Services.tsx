@@ -23,7 +23,7 @@ export default function Services() {
   return (
     <>
       <PageHead title="Services" lead="Our weekly services, feasts, fasting seasons and sacraments." icon="gregory-nyssa" symbol="calendar" />
-      <Tabs tabs={[['week', 'Weekly Schedule'], ['feasts', 'Feast Calendar'], ['confession', 'Confession'], ['sacraments', 'Sacraments']]}>{(tab) => (<>
+      <Tabs id="services" tabs={[['week', 'Weekly Schedule'], ['feasts', 'Feast Calendar'], ['confession', 'Confession'], ['sacraments', 'Sacraments']]}>{(tab) => (<>
       {tab === 'week' && (
       <section className="card">
         <h2>Weekly schedule</h2>

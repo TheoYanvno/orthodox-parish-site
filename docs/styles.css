@@ -1119,3 +1119,38 @@ body { background:
 .my-reports li:last-child { border-bottom: 0; }
 .my-reports .status { margin-left: .4rem; }
 .pastoral-form select { width: 100%; }
+
+/* About page */
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: .45rem 1rem; margin: 0 0 1rem; }
+.facts dt { font-weight: 700; color: var(--wine); }
+.facts dd { margin: 0; }
+.facts.wide { grid-template-columns: 9.5rem 1fr; }
+.clergy-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.clergy-card { border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem; background: #fffdf8; }
+.clergy-card h3 { margin: 0; }
+.clergy-card .role { margin: .1rem 0 .6rem; color: var(--gold-dark, #8a6a1f); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; font-size: .85rem; }
+.lead-para { font-size: 1.1rem; }
+.timeline { list-style: none; padding: 0; margin: 1.2rem 0 0; border-left: 3px solid var(--gold); }
+.timeline li { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; padding: 0 0 1rem 1rem; position: relative; }
+.timeline li::before { content: ''; position: absolute; left: -9px; top: .45rem; width: 15px; height: 15px; border-radius: 50%; background: var(--wine); border: 3px solid #fffdf8; }
+.timeline .when { font-weight: 700; color: var(--wine); padding-top: .1rem; }
+.timeline h3 { margin: 0 0 .2rem; }
+.timeline p { margin: 0; }
+.glossary { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: .2rem 1.5rem; margin: 0; }
+.glossary > div { padding: .6rem 0; border-bottom: 1px dotted var(--line); }
+.glossary dt { font: 700 1.1rem var(--serif); color: var(--wine); }
+.glossary dd { margin: .15rem 0 0; }
+.steps-list { counter-reset: step; list-style: none; padding: 0; margin: 1rem 0; }
+.steps-list li { counter-increment: step; position: relative; padding: 0 0 1rem 3.2rem; }
+.steps-list li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--wine); color: #fff; display: grid; place-items: center; font-weight: 700; }
+.steps-list h3 { margin: .2rem 0 .2rem; }
+.steps-list p { margin: 0; }
+.about-next { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; background: linear-gradient(135deg, #fff8e8, #fffdf8); }
+.about-next h2 { margin: 0 0 .2rem; }
+.about-next p { margin: 0; }
+.about-next-links { display: flex; gap: .6rem; flex-wrap: wrap; }
+@media (max-width: 600px) {
+  .timeline li { grid-template-columns: 1fr; gap: .1rem; }
+  .facts, .facts.wide { grid-template-columns: 1fr; gap: .1rem; }
+  .facts dd { margin-bottom: .5rem; }
+}

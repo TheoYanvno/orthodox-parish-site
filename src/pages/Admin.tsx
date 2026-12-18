@@ -330,9 +330,21 @@ export default function Admin() {
               <input value={c.name} onChange={(e) => set(['clergy', i, 'name'], e.target.value)} placeholder="Fr. Name" aria-label="Name" />
               <input value={c.role} onChange={(e) => set(['clergy', i, 'role'], e.target.value)} placeholder="Rector" aria-label="Role" />
               <button type="button" className="btn outline-dark" onClick={() => clergy.remove(i)}>Remove</button>
+              <textarea rows={3} value={c.bio || ''} onChange={(e) => set(['clergy', i, 'bio'], e.target.value)} placeholder="A short introduction for newcomers (optional)" aria-label={`About ${c.name || 'this person'}`} style={{ flexBasis: '100%' }} />
             </div>
           ))}
           <button type="button" className="btn gold" onClick={clergy.add}>Add clergy</button>
+        </section>
+        <section className="card">
+          <h2>About page: our story</h2>
+          <p className="small">What newcomers read under About → Our Parish. Leave a box empty to leave it off the page.</p>
+          <label>Year founded<input value={s.about?.founded || ''} onChange={(e) => set(['about'], { ...(s.about || {}), founded: e.target.value })} /></label>
+          <label>Our story (a blank line starts a new paragraph)<textarea rows={6} value={(s.about?.story || []).join('\n\n')} onChange={(e) => set(['about'], { ...(s.about || {}), story: e.target.value.split(/\n\s*\n/) })} /></label>
+          <label>Parish life today (one per line)<textarea rows={4} value={(s.about?.today || []).join('\n')} onChange={(e) => set(['about'], { ...(s.about || {}), today: e.target.value.split('\n') })} /></label>
+          <label>Patron saint<input value={s.about?.patron?.name || ''} onChange={(e) => set(['about'], { ...(s.about || {}), patron: { ...(s.about?.patron || {}), name: e.target.value } })} /></label>
+          <label>Patron's feast (month-day, e.g. 12-12)<input value={s.about?.patron?.feast || ''} onChange={(e) => set(['about'], { ...(s.about || {}), patron: { ...(s.about?.patron || {}), feast: e.target.value } })} /></label>
+          <label>The patron's life, in a few sentences<textarea rows={4} value={s.about?.patron?.life || ''} onChange={(e) => set(['about'], { ...(s.about || {}), patron: { ...(s.about?.patron || {}), life: e.target.value } })} /></label>
+          <label>Classes for newcomers and inquirers<textarea rows={2} value={s.about?.inquirers || ''} onChange={(e) => set(['about'], { ...(s.about || {}), inquirers: e.target.value })} /></label>
         </section>
       </div>}
       {isTop(me) && <Safeguarding s={s} set={set} me={me} />}

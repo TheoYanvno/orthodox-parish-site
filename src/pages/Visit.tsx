@@ -39,6 +39,7 @@ export default function Visit() {
                 <div><h2>{q}</h2><p>{a}</p></div>
               </div>
             ))}
+            <p className="small">More questions? <a href="#/about/questions">Common questions about the Orthodox Church</a>, <a href="#/about/words">words you'll hear</a> and <a href="#/about/faith">what Orthodox Christians believe</a>.</p>
           </section>
           <div className="grid-2">
             <section className="card dark" id="directions">

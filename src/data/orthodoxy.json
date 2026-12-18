@@ -1,0 +1,63 @@
+{
+ "_note": "What every parish's About page says about the Orthodox faith, for newcomers. The same on every parish site; each parish's own story, clergy and patron saint are in parish.json under \"about\" and \"clergy\".",
+ "intro": "The Orthodox Church is the Church founded by Jesus Christ and spread by His apostles, which has kept their faith and worship from the first century to today. It is one of the oldest and largest Christian communions in the world. In America it is still often a well-kept secret, though Orthodox Christians have been here since 1794.",
+ "timeline": [
+  ["About AD 33", "Pentecost", "In Jerusalem the Holy Spirit comes down on the apostles, and the Church begins. The apostles carry the Gospel across the Roman world and beyond, founding churches in places such as Antioch, Alexandria, Greece and Rome."],
+  ["325 to 787", "The Ecumenical Councils", "Bishops from the whole Church meet seven times to settle what Christians believe about Christ and the Holy Trinity. The first two councils give us the Nicene Creed, still said at every Divine Liturgy."],
+  ["863 and 988", "To the Slavs", "Sts. Cyril and Methodius bring the Gospel and the services to the Slavic peoples in their own language. In 988 Prince Vladimir of Kyiv is baptized, and with him the people of Rus'."],
+  ["1054", "East and West divide", "After centuries of drifting apart, the Church of Rome and the Orthodox churches of the East break communion, a separation that has never been healed. The Orthodox Church kept the faith of the first thousand years without adding to it."],
+  ["1794", "Orthodoxy comes to America", "Monks from the Valaam Monastery in Russia arrive on Kodiak Island, Alaska, among them St. Herman. Later waves of Greek, Russian, Arab, Serbian, Romanian, Ukrainian and other immigrants build parishes across the country."],
+  ["Today", "An American Church", "Orthodox Christians in America worship in English and in the languages of their families, and many are converts who found the Church as adults. Parishes of every jurisdiction share one faith and one Holy Communion."]
+ ],
+ "beliefs": [
+  ["The Holy Trinity", "One God in three Persons: the Father, the Son and the Holy Spirit. God is love, and made us to share His life."],
+  ["Jesus Christ", "The Son of God became man, born of the Virgin Mary, truly God and truly human. By His Cross and Resurrection He destroyed death and opened the way to life."],
+  ["Becoming like God", "Salvation is healing and union with God, which the Church calls theosis. As St. Athanasius wrote, God became man so that we might become partakers of His divine life. It is the work of a whole lifetime, in prayer, worship, repentance and love."],
+  ["Scripture and Tradition", "The Bible is read in every service and lies on the altar. The Church reads it as the apostles taught it, together with the Creed, the councils, the services and the lives of the saints: one living Tradition."],
+  ["The Mother of God and the saints", "Mary is honored as the Theotokos, the one who gave birth to God. The saints are alive in Christ; Orthodox Christians ask their prayers, as we ask the prayers of friends."],
+  ["The mysteries", "God gives His grace through the sacraments, called mysteries: Baptism, Chrismation, Holy Communion, Confession, Marriage, Holy Orders and Holy Unction for the sick."]
+ ],
+ "worship": [
+  ["The Divine Liturgy", "The main service of Sunday morning and feast days, in which the Church receives Holy Communion. The Liturgy served on most Sundays bears the name of St. John Chrysostom, archbishop of Constantinople around the year 400."],
+  ["A day begins at sunset", "As in the Bible, the Church's day begins in the evening, so Sunday begins with Vespers on Saturday night. Many parishes also serve Matins (Orthros) before the Liturgy."],
+  ["Pascha and the feasts", "Pascha, the Resurrection, is the Feast of Feasts. Around it the year is arranged with twelve Great Feasts, from the Nativity of the Mother of God in September to the Dormition in August, and a saint for every day."],
+  ["Fasting", "Orthodox Christians fast as a help to prayer: most Wednesdays and Fridays, and in four seasons (Great Lent before Pascha, the Nativity Fast before Christmas, the Apostles' Fast and the Dormition Fast). The fast means simpler food, more prayer and more giving. Newcomers aren't expected to keep it; talk with the priest."],
+  ["The calendar", "Some parishes keep the feasts on the Revised Julian calendar, so Christmas is on December 25; others keep the older Julian calendar, which is now 13 days behind, so Christmas falls on January 7. Everyone keeps Pascha on the same day."]
+ ],
+ "questions": [
+  ["Is the Orthodox Church the same as the Catholic Church?", "No. The two shared one faith for the first thousand years and separated in 1054. The Orthodox Church has no pope; it is a family of self-governing churches led by bishops who meet in councils. The Orthodox and Roman Catholic churches have much in common, but differ in teaching and practice, and are not in communion."],
+  ["Is it only for Greeks or Russians?", "No. The Church is for everyone. Parishes often keep the customs of the people who founded them, but services in America are mostly in English, and many members found the Church as adults. You don't need any particular background to belong."],
+  ["Do Orthodox Christians worship icons or Mary?", "No. Worship belongs to God alone. Orthodox Christians honor (venerate) icons, kissing them as you might kiss a photograph of someone you love, and the honor passes to the person shown. The Seventh Ecumenical Council in 787 set this out."],
+  ["Why do people stand?", "Standing is the ancient posture of prayer and of the Resurrection. There are seats for anyone who needs them, and no one minds if you sit."],
+  ["Can I receive Holy Communion?", "Holy Communion is for Orthodox Christians who have prepared for it, because receiving it says that we share one faith. Everyone is welcome to come forward at the end of the Liturgy for a blessing and the blessed bread (antidoron)."],
+  ["Can priests marry?", "A married man can be ordained a deacon or priest, and most parish priests are married with families. A man can't marry after he is ordained. Bishops are chosen from among the monks."],
+  ["Will I know what to do?", "No one expects you to. Stand or sit, watch and listen, and join in as you feel ready. Someone near you will gladly help you find your place, and the priest is happy to answer questions after the service."],
+  ["Will I be asked for money?", "No. Visitors are guests. Members support the parish as they are able; it's called stewardship. The candles near the door have a box for an offering, but no one is asked to give."]
+ ],
+ "words": [
+  ["Akathist", "A hymn of praise sung standing, to Christ, the Mother of God or a saint."],
+  ["Antidoron", "The blessed bread given out at the end of the Liturgy, which anyone may receive."],
+  ["Axios!", "\"He is worthy!\", sung by the people at an ordination."],
+  ["Catechumen", "Someone preparing to be baptized or received into the Orthodox Church."],
+  ["Chrismation", "Anointing with holy oil (chrism), the gift of the Holy Spirit; usually right after Baptism."],
+  ["Christ is risen!", "The Paschal greeting, answered \"Indeed He is risen!\" From Pascha to the Ascension it replaces hello."],
+  ["Divine Liturgy", "The Sunday and feast-day service of Holy Communion."],
+  ["Feast day / name day", "The day a saint is remembered; Orthodox Christians celebrate the day of the saint they're named for."],
+  ["Iconostasis", "The wall of icons between the nave and the altar, with doors for the clergy."],
+  ["Lord, have mercy", "The most common prayer in the services; in Greek, Kyrie eleison; in Slavonic, Gospodi pomilui."],
+  ["Memorial (Panikhida)", "A short service of prayer for those who have died."],
+  ["Narthex and nave", "The entrance area of the church, where candles are lit, and the main space where the people stand."],
+  ["Pascha", "Easter, the Feast of the Resurrection, from the Hebrew word for Passover."],
+  ["Prosphora", "The bread baked by parishioners and offered for the Liturgy."],
+  ["Theotokos", "\"The one who gave birth to God\": the Virgin Mary's title in the Church."],
+  ["Troparion", "A short hymn for a feast or saint, sung at many services."],
+  ["Vespers", "The evening service, which begins the Church's day."]
+ ],
+ "becoming": [
+  ["Come and see", "Come to the services, as often as you can, for a while. The Orthodox faith is learned first by worshiping. Stay for coffee hour and meet people."],
+  ["Talk with the priest", "When you're ready, tell the priest you'd like to learn more. He'll get to know you and suggest what to read and which classes to come to. There's no pressure and no deadline."],
+  ["Become a catechumen", "When you and the priest agree, you're received as a catechumen with a short service of prayers. For several months to a year or more you learn the faith, pray with the Church and take part in parish life."],
+  ["Baptism or Chrismation", "You choose a patron saint and a sponsor (a godparent) from the parish. Those not yet baptized are baptized and chrismated. Those already baptized in another church are usually received by Chrismation, though the practice can differ by jurisdiction; the priest will explain."],
+  ["Your first Communion", "After you are received you come to Holy Communion for the first time, with your new parish family around you. The journey keeps going from there, for the rest of your life."]
+ ]
+}

@@ -22,11 +22,13 @@
  "clergy": [
   {
    "name": "Fr. Sample Priest",
-   "role": "Rector"
+   "role": "Rector",
+   "bio": "Sample biography. Here the rector introduces himself: where he grew up, how he came to the Orthodox Church, where he studied for the priesthood, when he was ordained and came to the parish, and his family. Most priests are married, and their wives are often called Presvytera (Greek), Khouria (Arabic) or Matushka (Russian)."
   },
   {
    "name": "Dn. Sample Deacon",
-   "role": "Deacon"
+   "role": "Deacon",
+   "bio": "Sample biography. The deacon serves at the altar with the priest, leads many of the petitions in the services, reads the Gospel and helps care for the sick and the poor of the parish."
   }
  ],
  "youtubeChannelId": "",
@@ -315,5 +317,27 @@
    "kind": "Sick day",
    "note": ""
   }
- ]
+ ],
+ "about": {
+  "founded": "1998",
+  "story": [
+   "Sample text for the demo. Each parish tells its own story here, in a few short paragraphs.",
+   "St. Example began in 1998, when a handful of Orthodox families started meeting for Vespers in a borrowed chapel. A priest drove in once a month to serve the Divine Liturgy. Within a few years the community had grown enough to rent a storefront, call its first full-time priest and paint its first icons.",
+   "In 2009 the parish bought a small brick church and its hall, and spent the next years filling it with icons and an iconostasis. Today families who have been Orthodox for generations worship side by side with people who found the Church as adults, and with visitors who are simply curious. Services are in English, with some hymns in Church Slavonic."
+  ],
+  "today": [
+   "Divine Liturgy every Sunday and on feast days, Vespers on Saturday evening",
+   "Church school for children during the school year",
+   "An adult class and a newcomers' class through the year",
+   "Coffee hour after every Sunday Liturgy",
+   "Food pantry and hospital visits with the clergy"
+  ],
+  "patron": {
+   "icon": "spyridon",
+   "name": "St. Spyridon the Wonderworker",
+   "feast": "12-12",
+   "life": "St. Spyridon was a shepherd on the island of Cyprus in the 4th century, married and known for his kindness to the poor. After his wife died he was chosen bishop of the town of Trimythous, and he kept living simply, tending his sheep. He took part in the First Ecumenical Council at Nicaea in 325. The Church remembers him as a wonderworker and a humble shepherd of souls, and his relics rest on the Greek island of Corfu."
+  },
+  "inquirers": "A newcomers' class meets on the first and third Sundays of the month after coffee hour (sample). No sign-up needed; just come, or talk to Father."
+ }
 }
