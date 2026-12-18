@@ -58,10 +58,13 @@ def load_rules() -> tuple[dict, list]:
     return rules, compiled
 
 
-def check_message(text: str) -> Verdict:
+def check_message(text: str, allow: tuple[str, ...] = ()) -> Verdict:
+    """allow: categories this room permits (the clergy's Trunk allows "contact": phone numbers and emails)."""
     rules, compiled = load_rules()
     clean = normalize(text, rules["lookalikes"])
     for name, cat, patterns, raw in compiled:
+        if name in allow:
+            continue
         for term, pattern in patterns:
             if pattern.search(clean):
                 return Verdict(False, name, cat["action"], cat["message"], term)

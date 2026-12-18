@@ -181,12 +181,14 @@
    "Parish council",
    "Moderator"
   ],
-  "networkName": "Branches"
+  "networkName": "Branches",
+  "trunkName": "The Trunk"
  },
  "features": {
   "members": true,
   "tickets": true,
-  "youth": true
+  "youth": true,
+  "trunk": true
  },
  "readingsUrl": "",
  "volunteer": [

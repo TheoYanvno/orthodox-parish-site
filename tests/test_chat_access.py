@@ -23,6 +23,13 @@ class AccessTest(unittest.TestCase):
         self.assertEqual(age_on(born(18), TODAY), 18)
         self.assertEqual(age_on(born(18, 1), TODAY), 17)  # turns 18 tomorrow
 
+    def test_trunk_is_for_the_clergy_only(self):
+        self.assertEqual(access("trunk", born(45), TODAY, approved=True, chat=CHAT, clergy=True), "post")
+        self.assertEqual(access("trunk", born(45), TODAY, approved=True, chat=CHAT), "none")
+        self.assertEqual(access("trunk", born(45), TODAY, approved=True, chat=CHAT, youth_leader=True), "none")
+        self.assertEqual(access("trunk", born(45), TODAY, approved=True, chat=CHAT, clergy=True, paused=True), "none")
+        self.assertEqual(access("trunk", born(45), TODAY, approved=True, chat=CHAT, clergy=True, home="St. Other", site="St. Example"), "none")
+
     def test_network_chat_is_adults_only(self):
         self.assertEqual(access("network", born(18), TODAY, approved=True, chat=CHAT), "post")
         self.assertEqual(access("network", born(18, 1), TODAY, approved=True, chat=CHAT), "none")

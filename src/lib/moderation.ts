@@ -36,9 +36,11 @@ export function alertRecipients(category: string | null | undefined, youth: bool
   return (list as string[]).filter((r) => r !== 'parent' || hasParent);
 }
 
-export function checkMessage(text) {
+// allow: categories this room permits (the clergy's Trunk allows 'contact': phone numbers and emails).
+export function checkMessage(text, allow: string[] = []) {
   const clean = normalize(text);
   for (const { name, cat, patterns, raw } of COMPILED) {
+    if (allow.includes(name)) continue;
     for (const [term, re] of patterns) {
       if (re.test(clean)) return { allowed: false, category: name, action: cat.action, message: cat.message, match: term };
     }

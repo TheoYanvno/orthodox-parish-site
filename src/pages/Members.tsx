@@ -134,15 +134,27 @@ export function useSignedIn() {
 
 const ALL_ROOMS = [
   { id: 'network', name: `${parish.chat.networkName} (${parish.chat.adultMinAge}+)`, who: `Members of ${parish.shortName}, ${parish.chat.adultMinAge} and older. Only this parish's members can read or post here.` },
+  { id: 'trunk', name: (parish.chat as any).trunkName || 'The Trunk', who: `The clergy of ${parish.shortName} only: to talk with one another, share announcements and plan the services. No one else can read it.` },
   { id: 'youth', name: `${parish.chat.youth.name} (${parish.chat.youth.minAge}–${parish.chat.youth.maxAge})`, who: `This parish's young people, ${parish.chat.youth.minAge} to ${parish.chat.youth.maxAge}; a parent sets up each account. No one ${parish.chat.adultMinAge} or older can join.` },
 ];
 
 // Seedlings stays closed until the parish has a safeguarding policy, verified parent consent and screened moderators.
 const youthOpen = () => Boolean(parish.features?.youth);
-const roomsOpen = () => ALL_ROOMS.filter((r) => r.id !== 'youth' || youthOpen());
+const roomsOpen = () => ALL_ROOMS.filter((r) => (r.id !== 'youth' || youthOpen()) && (r.id !== 'trunk' || trunkOpen()));
+// The Trunk, the clergy's own room, is on unless the parish turns it off.
+const trunkOpen = () => (parish.features as any)?.trunk !== false;
+// Who may use a room: youth leaders and the clergy read Seedlings; the parish's clergy have the Trunk.
+const roomAccess = (room: string, p: any) => access(room, { ...p, youthLeader: p.youthLeader || isClergy(p), clergy: isClergy(p) });
 
 const ago = (hours: number) => new Date(Date.now() - hours * 3600e3).toISOString();
-const START = () => (!__DEMO__ ? { network: [], youth: [] } : {
+const START = () => (!__DEMO__ ? { network: [], youth: [], trunk: [] } : {
+  trunk: [
+    { by: 'priest', pinned: true, text: 'Nativity schedule: Vigil and Liturgy on December 24 at 11 PM, Vesperal Liturgy for the Eve at 9 AM. Confessions after every service through the 23rd.', at: ago(24 * 6) },
+    { by: 'deacon', text: 'I can take the hospital visits on Tuesday. Mrs. Anna asked for Holy Communion at home before the feast.', at: ago(24 * 3) },
+    { by: 'frassist', text: "I'll bring her the Gifts on Wednesday after the Akathist. Father, do you want me to serve Saturday's Vespers so you can hear confessions?", at: ago(24 * 2) },
+    { by: 'priest', text: 'Yes, thank you. And please remember the Nikolaidis family; the funeral is Monday at 10.', at: ago(24 * 2 - 1) },
+    { by: 'priest', pinned: true, text: 'I am away December 29 to January 2. Fr. Example from Holy Apostles serves Sunday Liturgy; the deacon has the house blessings list.', at: ago(20) },
+  ],
   network: [
     { by: 'anna', text: 'Thank you all for the prayers for my father. The surgery went well.', at: ago(24 * 9) },
     { by: 'john', text: 'Glory to God! We will keep praying for his recovery.', at: ago(24 * 9 - 1) },
@@ -172,12 +184,12 @@ const tidy = (chat) => {
   const now = new Date().toISOString();
   const stamp = (list) => list.map((m) => (m.at ? m : { ...m, at: now }));
   // Past 30 days a message leaves the chat for the private archive, kept a year (src/lib/archive.ts).
-  return archiveOld({ network: stamp(chat.network), youth: stamp(chat.youth) });
+  return archiveOld({ network: stamp(chat.network), youth: stamp(chat.youth), trunk: stamp(chat.trunk || []) });
 };
 const loadChat = () => {
   try {
     const saved = JSON.parse(localStorage.getItem(CHAT) || 'null');
-    return tidy(saved && saved.network && saved.youth ? saved : START());
+    return tidy(saved && saved.network && saved.youth ? { ...saved, trunk: saved.trunk || START().trunk } : START());
   } catch { return tidy(START()); }
 };
 // When a message was posted: the time today, the weekday this week, the date before that.
@@ -564,9 +576,18 @@ function ChatRail({ room, people, onCommand }: { room: string; people: any[]; on
   const next = nextService();
   const saint = saintOfTheWeek();
   const youth = room === 'youth';
-  const commands: [string, string][] = [
-    ['/prayer ', 'Share a prayer request'], ['/private ', 'Ask the clergy privately'], ['@Leaf ', 'Ask Leaf a question'], ['/concern ', 'Tell the safeguarding person'],
-  ];
+  const trunk = room === 'trunk';
+  const commands: [string, string][] = trunk
+    ? [['/announce ', 'Pin an announcement'], ['@Leaf ', 'Ask Leaf a question'], ['/concern ', 'Tell the safeguarding person']]
+    : [['/prayer ', 'Share a prayer request'], ['/private ', 'Ask the clergy privately'], ['@Leaf ', 'Ask Leaf a question'], ['/concern ', 'Tell the safeguarding person']];
+  // For the clergy: who is away in the next few weeks, and what is waiting for them in the parish office.
+  const today = new Date().toISOString().slice(0, 10);
+  const soon = new Date(Date.now() + 28 * 864e5).toISOString().slice(0, 10);
+  const away = trunk ? (((parish as any).clergyCalendar || []) as any[]).filter((c) => c.to >= today && c.from <= soon).sort((a, b) => a.from.localeCompare(b.from)) : [];
+  const inbox = trunk ? loadInbox() : [];
+  const waitingPastoral = inbox.filter((i: any) => i.kind === 'pastoral' && i.status !== 'done').length;
+  const waitingPrayers = inbox.filter((i: any) => i.kind === 'private' && !i.done).length;
+  const short = (iso: string) => formatDate(new Date(`${iso}T12:00`), { month: 'short', day: 'numeric' });
   return (
     <aside className="chat-rail" aria-label="About this room">
       {next && (
@@ -577,7 +598,25 @@ function ChatRail({ room, people, onCommand }: { room: string; people: any[]; on
           <a className="small" href="#/services">All services →</a>
         </section>
       )}
-      {saint && (
+      {trunk && (
+        <section className="rail-card">
+          <h3><Icon name="calendar" size={18} /> Away in the next four weeks</h3>
+          {away.length === 0 ? <p className="small">Everyone is here.</p> : (
+            <ul className="rail-away small">
+              {away.map((c, i) => <li key={i}><strong>{c.who}</strong> · {c.kind}, {c.from === c.to ? short(c.from) : `${short(c.from)} to ${short(c.to)}`}{c.note ? <><br /><span>{c.note}</span></> : null}</li>)}
+            </ul>
+          )}
+          <a className="small" href="#/admin">Clergy calendar →</a>
+        </section>
+      )}
+      {trunk && (
+        <section className="rail-card">
+          <h3><Icon name="inbox" size={18} /> Waiting for the clergy</h3>
+          <p className="small"><strong>{waitingPastoral}</strong> pastoral {waitingPastoral === 1 ? 'request' : 'requests'} (confession, visits, sacraments)<br /><strong>{waitingPrayers}</strong> private prayer {waitingPrayers === 1 ? 'request' : 'requests'}</p>
+          <a className="small" href="#/admin">Open the inbox →</a>
+        </section>
+      )}
+      {saint && !trunk && (
         <section className="rail-card">
           <h3><Icon name="star" size={18} /> Saint of the week</h3>
           <p className="rail-big">{saint.name}</p>
@@ -602,10 +641,17 @@ function ChatRail({ room, people, onCommand }: { room: string; people: any[]; on
       <section className="rail-card rules">
         <h3><Icon name="shield" size={18} /> Room rules</h3>
         <ul className="small">
+          {trunk ? <>
+            <li>The parish's clergy only. No one else can read it, not even the parish council.</li>
+            <li>Phone numbers and emails are fine here.</li>
+            <li>Messages leave after {keepDays()} days, like the other rooms, and go to the private archive.</li>
+            <li>Pastoral matters stay pastoral: share only what the others need to know.</li>
+          </> : <>
           <li>Be kind; Leaf checks every message.</li>
           <li>No phone numbers, emails or other apps.</li>
           <li>{youth ? `Ages ${parish.chat.youth.minAge} to ${parish.chat.youth.maxAge}; youth leaders can read along.` : `Members ${parish.chat.adultMinAge} and older of ${parish.shortName}.`}</li>
           <li>Something wrong? Use the flag on a message.</li>
+          </>}
         </ul>
       </section>
     </aside>
@@ -613,9 +659,9 @@ function ChatRail({ room, people, onCommand }: { room: string; people: any[]; on
 }
 
 // The tabs each kind of account sees on the Account page.
-type TabId = 'signin' | 'create' | 'join' | 'overview' | 'chat' | 'seedlings' | 'family' | 'profile' | 'office';
+type TabId = 'signin' | 'create' | 'join' | 'overview' | 'chat' | 'trunk' | 'seedlings' | 'family' | 'profile' | 'office';
 const TAB_NAMES: Record<TabId, string> = {
-  signin: 'Sign in', create: 'Create an account', overview: 'Overview', join: `Join ${parish.shortName}`, chat: `${parish.chat.networkName} chat`, seedlings: `${parish.chat.youth.name} chat`,
+  signin: 'Sign in', create: 'Create an account', overview: 'Overview', join: `Join ${parish.shortName}`, chat: `${parish.chat.networkName} chat`, trunk: (parish.chat as any).trunkName || 'The Trunk', seedlings: `${parish.chat.youth.name} chat`,
   family: `My ${parish.chat.youth.name}`, profile: 'Profile settings', office: 'Parish office',
 };
 export function accountTabs(person: any, people: any[]): TabId[] {
@@ -625,13 +671,14 @@ export function accountTabs(person: any, people: any[]): TabId[] {
   const hasChildren = people.some((c) => c.parentId === person.id);
   if (role === 'youth') return ['overview', ...(youthOpen() ? ['seedlings' as TabId] : []), 'profile'];
   const tabs: TabId[] = ['overview', 'chat'];
+  if (isClergy(person) && trunkOpen() && person.home === parish.shortName) tabs.push('trunk');
   if ((role === 'youthLeader' || isClergy(person)) && youthOpen()) tabs.push('seedlings');
   if (hasChildren) tabs.push('family');
   tabs.push('profile');
   if (hasOffice(person) || isSafeguardingPerson(person, (parish as any).safeguarding)) tabs.push('office');
   return tabs;
 }
-const TAB_ICONS: Record<TabId, string> = { overview: 'home', signin: 'user', create: 'edit', join: 'people', chat: 'chat', seedlings: 'sprout', family: 'family', profile: 'gear', office: 'door' };
+const TAB_ICONS: Record<TabId, string> = { overview: 'home', signin: 'user', create: 'edit', join: 'people', chat: 'chat', trunk: 'trunk', seedlings: 'sprout', family: 'family', profile: 'gear', office: 'door' };
 const tabFromHash = () => (typeof window === 'undefined' ? '' : window.location.hash.replace(/^#\/?/, '').split('?')[0].split('/')[1] || '') as TabId;
 
 function HowItWorks() {
@@ -713,7 +760,7 @@ export default function Members({ view = 'account' }: { view?: 'account' | 'chat
   const role = person ? roleOf(person).id : 'member';
   const clergy = isClergy(person);
   // The chat rooms are their own page (Chat in the menu); the Account page has everything else.
-  const CHAT_TABS: TabId[] = ['chat', 'seedlings'];
+  const CHAT_TABS: TabId[] = ['chat', 'trunk', 'seedlings'];
   const tabs = accountTabs(person, people).filter((id) => (view === 'chat') === CHAT_TABS.includes(id));
   const tab: TabId = tabs.includes(wanted) ? wanted : tabs[0];
   const pick = (id: TabId) => {
@@ -727,9 +774,9 @@ export default function Members({ view = 'account' }: { view?: 'account' | 'chat
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
-  const room = tab === 'seedlings' ? 'youth' : tab === 'chat' ? 'network' : null;
+  const room = tab === 'seedlings' ? 'youth' : tab === 'trunk' ? 'trunk' : tab === 'chat' ? 'network' : null;
   // The clergy can read the youth room as moderators, like the youth leaders.
-  const can = person && room ? access(room, { ...person, youthLeader: person.youthLeader || clergy }) : 'none';
+  const can = person && room ? roomAccess(room, person) : 'none';
   // A youth leader moderates the youth room only; the clergy see every report.
   const reports = inbox.filter((i) => i.kind === 'report' && (role !== 'youthLeader' || i.room === 'youth'));
   const everyone = { ...Object.fromEntries(Object.values(OTHERS).map((o) => [o.id, withChanges(o, changes)])), ...Object.fromEntries(people.map((p) => [p.id, p])) };
@@ -757,7 +804,7 @@ export default function Members({ view = 'account' }: { view?: 'account' | 'chat
     if (!room) return;
     const now = new Date();
     const key = `${room}-${now.toDateString()}`;
-    if (can === 'none' || dailyDone[key] || (parish as any).leaf?.on === false) return;
+    if (can === 'none' || room === 'trunk' || dailyDone[key] || (parish as any).leaf?.on === false) return;
     setDailyDone((d) => ({ ...d, [key]: true }));
     const posts = [dailyPost(now), ...reminders(now)].map((text) => ({ by: 'leaf', text }));
     setMsgs((m) => ({ ...m, [room]: [...m[room], ...posts] }));
@@ -766,7 +813,7 @@ export default function Members({ view = 'account' }: { view?: 'account' | 'chat
   // Leaf introduces each new member to the room the first time they open it, and welcomes others back.
   useEffect(() => {
     const key = `${who}-${room}`;
-    if (!room || !person || can !== 'post' || greeted[key] || (parish as any).leaf?.on === false) return;
+    if (!room || room === 'trunk' || !person || can !== 'post' || greeted[key] || (parish as any).leaf?.on === false) return;
     setGreeted((g) => ({ ...g, [key]: true }));
     const title = person.title ? `, ${person.title},` : '';
     const text = person.posts.length === 0
@@ -781,13 +828,18 @@ export default function Members({ view = 'account' }: { view?: 'account' | 'chat
   const send = (e) => {
     e.preventDefault();
     if (!draft.trim() || !room) return;
-    const v = checkMessage(draft);
+    const v = checkMessage(draft, room === 'trunk' ? ['contact'] : []); // the clergy may share numbers with one another
     setVerdict(v.allowed ? null : v);
     if (v.allowed) {
       const text = draft.trim();
       let added;
       let shared = false;
-      if (text.startsWith('/')) {
+      if (room === 'trunk' && /^\/announce\b/i.test(text)) {
+        // An announcement for the clergy, pinned at the top of the Trunk until someone takes it down.
+        const rest = text.replace(/^\/announce\b\s*/i, '');
+        shared = Boolean(rest);
+        added = rest ? [{ by: who, text: rest, pinned: true }] : [{ by: 'leaf', only: who, text: 'Type the announcement after the command, for example: /announce Clergy meeting Thursday at 10 in the office.' }];
+      } else if (text.startsWith('/')) {
         // Commands: /help, /resources, /study, /rules, /new, /report, /prayer, /anonymous, /private, /language
         const reply = askLeaf(text);
         if (reply.command === '/report') {
@@ -835,7 +887,7 @@ export default function Members({ view = 'account' }: { view?: 'account' | 'chat
           added.push({ by: 'leaf', text: answer.text, ...(answer.kind === 'language' ? { only: who } : {}) });
         }
       }
-      if (shared) {
+      if (shared && room !== 'trunk') { // badges are for the members' rooms
         // Sharing in the chat earns this membership year's badge, once.
         const now = new Date();
         const year = membershipYear(person.since, now);
@@ -851,7 +903,7 @@ export default function Members({ view = 'account' }: { view?: 'account' | 'chat
       if (live) { // the real site: the person's own words go to the server, which checks them again and shares them
         const inRoom = room;
         for (const m of added.filter((x) => x.by === who)) {
-          call('POST', `/api/chat/${inRoom}`, { text: m.text }).then((r) => {
+          call('POST', `/api/chat/${inRoom}`, { text: m.text, ...(m.pinned ? { pin: true } : {}) }).then((r) => {
             if (!r.posted) setMsgs((cur) => ({ ...cur, [inRoom]: [...cur[inRoom].filter((x) => x !== m), { by: 'leaf', only: who, text: r.reply }] }));
             window.dispatchEvent(new Event('parish-pull'));
           }).catch((err) => setMsgs((cur) => ({ ...cur, [inRoom]: [...cur[inRoom].filter((x) => x !== m), { by: 'leaf', only: who, text: err.message }] })));
@@ -880,6 +932,12 @@ export default function Members({ view = 'account' }: { view?: 'account' | 'chat
     if (live && m?.id) call('DELETE', `/api/chat/${room}/${m.id}`).catch(() => {});
     setMsgs({ ...msgs, [room]: msgs[room].filter((_, j) => j !== i) });
   };
+  // In the Trunk, any of the clergy can pin a message as an announcement or take it down.
+  const pin = (i: number, on: boolean) => {
+    const m = msgs[room][i];
+    if (live && m?.id) call('PATCH', `/api/chat/${room}/${m.id}`, { pinned: on }).catch(() => {});
+    setMsgs({ ...msgs, [room]: msgs[room].map((x, j) => (j === i ? { ...x, pinned: on } : x)) });
+  };
   // Any member can report a message to the moderators with one tap; it goes to the parish office inbox.
   const [flagged, setFlagged] = useState<Record<string, boolean>>({});
   const flag = (i, m) => {
@@ -903,14 +961,14 @@ export default function Members({ view = 'account' }: { view?: 'account' | 'chat
   // One chat room: the Branches chat (network) or the Seedlings chat (youth).
   const chatRoom = () => {
     const info = ALL_ROOMS.find((r) => r.id === room);
-    const readers = new Set([...people.filter((p) => access(room, { ...p, youthLeader: p.youthLeader || isClergy(p) }) !== 'none').map((p) => p.id),
+    const readers = new Set([...people.filter((p) => roomAccess(room, p) !== 'none').map((p) => p.id),
       ...msgs[room].map((m) => m.by).filter((b) => b !== 'leaf')]);
     const roomMembers = readers.size;
     const moderatorReports = reports.filter((r) => r.room === room);
     return (
       <section className="card chat-box">
         <header className="room-head">
-          <span className="room-icon"><Icon name={room === 'youth' ? 'sprout' : 'chat'} size={24} /></span>
+          <span className="room-icon"><Icon name={room === 'youth' ? 'sprout' : room === 'trunk' ? 'trunk' : 'chat'} size={24} /></span>
           <div><h2>{info.name}</h2><p className="small">{info.who}</p></div>
           <span className="room-count" title="Members who can read this room"><Icon name="people" size={18} /> {roomMembers} members</span>
         </header>
@@ -918,12 +976,26 @@ export default function Members({ view = 'account' }: { view?: 'account' | 'chat
           <p className="notice">
             {!person.approved ? (person.parentId ? 'Your account is waiting for a youth leader to approve it.' : 'Your account is waiting for the clergy to approve it.')
               : person.paused ? 'Your parent or guardian has paused your chat for now.'
+              : room === 'trunk' ? `This room is for the clergy of ${parish.shortName}.`
               : room === 'network' ? `This room is for adults ${parish.chat.adultMinAge} and older.`
               : `This room is for members ${parish.chat.youth.minAge} to ${parish.chat.youth.maxAge} with a parent's consent. No one ${parish.chat.adultMinAge} or older can join.`}
           </p>
         ) : (
           <>
             {can === 'monitor' && <p className="notice">You are {clergy ? 'clergy' : 'a youth leader'}: you can read this room and remove messages, but you cannot post here.</p>}
+            {room === 'trunk' && msgs.trunk.some((m) => m.pinned) && (
+              <section className="pinned" aria-label="Announcements">
+                <h3><Icon name="megaphone" size={18} /> Announcements</h3>
+                <ul>
+                  {msgs.trunk.map((m, i) => m.pinned && (
+                    <li key={i}>
+                      <p>{m.text}</p>
+                      <span className="small">{everyone[m.by]?.name} · {posted(m.at)} <button type="button" className="linklike" onClick={() => pin(i, false)}>Take down</button></span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
             <ul className="chat chat-scroll" ref={chatEnd} tabIndex={0} aria-label={`Messages in ${info.name}`}>
               {msgs[room].map((m, i) => {
                 if (m.only && m.only !== who) return null;
@@ -938,7 +1010,8 @@ export default function Members({ view = 'account' }: { view?: 'account' | 'chat
                       {m.by === 'leaf' ? <div><LeafText text={m.text} /></div> : <p>{m.text}</p>}
                     </div>
                     {can === 'monitor' && m.by !== 'leaf' && <button className="remove" type="button" onClick={() => remove(i)}>Remove</button>}
-                    {can === 'post' && m.by !== 'leaf' && m.by !== who && (
+                    {room === 'trunk' && m.by !== 'leaf' && !m.pinned && <button className="flag pin" type="button" onClick={() => pin(i, true)} aria-label="Pin as an announcement" title="Pin as an announcement"><Icon name="megaphone" size={16} /></button>}
+                    {can === 'post' && room !== 'trunk' && m.by !== 'leaf' && m.by !== who && (
                       flagged[`${room}-${i}`]
                         ? <span className="flagged small" role="status">Reported. Thank you.</span>
                         : <button className="flag" type="button" onClick={() => flag(i, m)} aria-label={`Report this message from ${p?.name || 'a member'}`} title="Report this message to a moderator"><Icon name="flag" size={16} /></button>
@@ -955,6 +1028,7 @@ export default function Members({ view = 'account' }: { view?: 'account' | 'chat
               </form>
             )}
             <p className="small chat-keep">Messages leave the chat after {keepDays()} days. The parish keeps a private copy for {Math.round(archiveDays() / 30.4) >= 12 ? 'a year' : `${archiveDays()} days`} in case it's needed for a safety or legal matter; only the rector and the safeguarding person can open it.</p>
+            {can === 'post' && room === 'trunk' && <p className="small">Type <strong>/announce</strong> and your message to pin it at the top for the other clergy, or tap the megaphone on any message. Phone numbers and emails are fine here. Leaf still watches for anyone in crisis.</p>}
             {can === 'post' && room === 'youth' && <p className="small">Something worrying you, or someone made you uncomfortable? Type <strong>/concern</strong> and what happened. Only the safeguarding team sees it: not the room, and not your parents.</p>}
             {verdict && <p className={`notice ${verdict.action === 'support' ? 'support' : 'warn'}`}><strong>Leaf:</strong> {verdict.message}</p>}
           </>
@@ -1013,7 +1087,7 @@ export default function Members({ view = 'account' }: { view?: 'account' | 'chat
       {tab === 'overview' && person && <AccountOverview person={person} />}
       {tab === 'join' && person && <JoinParish person={person} kids={people.filter((c) => c.parentId === person.id && !c.deactivated)} />}
 
-      {(tab === 'chat' || tab === 'seedlings') && person && (
+      {(tab === 'chat' || tab === 'trunk' || tab === 'seedlings') && person && (
         <>
           {tab === 'seedlings' && role === 'youthLeader' && (
             <section className="card">
@@ -1023,7 +1097,7 @@ export default function Members({ view = 'account' }: { view?: 'account' | 'chat
           )}
           <div className="chat-layout">
             {chatRoom()}
-            {room && can !== 'none' && <ChatRail room={room} people={people.filter((p) => p.home === parish.shortName && access(room, { ...p, youthLeader: p.youthLeader || isClergy(p) }) !== 'none')}
+            {room && can !== 'none' && <ChatRail room={room} people={people.filter((p) => p.home === parish.shortName && roomAccess(room, p) !== 'none')}
               onCommand={(text) => setDraft(text)} />}
           </div>
         </>

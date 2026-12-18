@@ -1204,3 +1204,16 @@ body { background:
 @media (max-width: 600px) { .theme-list li { grid-template-columns: auto 1fr; } .theme-actions { grid-column: 1 / -1; } }
 .season-dot { font-weight: 400; color: var(--muted); }
 @media (max-width: 700px) { .season-dot { display: none; } }
+
+/* The Trunk: the clergy's room */
+.pinned { border: 1px solid var(--gold); background: color-mix(in srgb, var(--gold) 10%, var(--paper)); border-radius: 12px; padding: .7rem 1rem; margin-bottom: .8rem; }
+.pinned h3 { display: flex; align-items: center; gap: .4rem; margin: 0 0 .4rem; font-size: 1.1rem; color: var(--wine); }
+.pinned ul { list-style: none; margin: 0; padding: 0; }
+.pinned li { padding: .45rem 0; border-top: 1px dotted var(--line); }
+.pinned li:first-child { border-top: 0; }
+.pinned p { margin: 0 0 .15rem; }
+.rail-away { list-style: none; margin: 0 0 .5rem; padding: 0; }
+.rail-away li { padding: .3rem 0; border-bottom: 1px dotted var(--line); }
+.rail-away span { color: var(--muted); }
+.msg .pin { opacity: .55; }
+.msg .pin:hover { opacity: 1; }

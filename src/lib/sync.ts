@@ -6,6 +6,7 @@ import parish from './settings';
 import { call, live, setToken, token } from './api';
 import { saveInbox, loadInbox } from './inbox';
 import { sessionId, setSession } from './session';
+import { isClergy } from './permissions';
 
 const ACCOUNTS = 'parish-demo-accounts';
 const CHAT = 'parish-demo-chat';
@@ -67,23 +68,25 @@ async function doPull() {
   const office = me.office || [];
   const leader = me.role === 'youthLeader';
   const people = office.includes('people') || office.includes('approve') || leader ? await call('GET', '/api/people').then((r) => r.people).catch(() => []) : [];
-  const rooms: Record<string, any[]> = { network: [], youth: [] };
-  for (const room of ['network', 'youth']) {
-    const allowed = room === 'network' ? !me.visiting && me.approved && !me.parentId : !me.visiting && me.approved && (Boolean(me.parentId) || leader || office.length > 0);
+  const rooms: Record<string, any[]> = { network: [], youth: [], trunk: [] };
+  for (const room of ['network', 'youth', 'trunk']) {
+    const allowed = room === 'network' ? !me.visiting && me.approved && !me.parentId
+      : room === 'trunk' ? !me.visiting && me.approved && !me.needsTwoStep && isClergy({ role: me.homeRole || me.role }) // the clergy's own room
+      : !me.visiting && me.approved && (Boolean(me.parentId) || leader || office.length > 0);
     rooms[room] = allowed ? await call('GET', `/api/chat/${room}`).then((r) => r.messages).catch(() => []) : [];
   }
   // Everyone the page may need a name for: the person, the parish's people, and whoever wrote in the chat.
   // Until two-step sign-in is on, an office account is a plain member on this site (the server says the same).
   const byId = new Map<string, any>([[me.id, asAccount(me.needsTwoStep ? { ...me, homeRole: 'member' } : me)], ...people.map((p) => [p.id, asAccount(p)] as [string, any])]);
-  for (const m of [...rooms.network, ...rooms.youth]) {
+  for (const m of [...rooms.network, ...rooms.youth, ...rooms.trunk]) {
     if (m.by !== 'leaf' && !byId.has(m.by)) byId.set(m.by, asAccount({ id: m.by, name: m.name, avatar: m.avatar, role: 'member', home: parish.shortName, approved: true }));
   }
   const changed = [put(ACCOUNTS, [...byId.values()]), put(CHANGES, {})].some(Boolean);
   // The chat: the server's messages, plus Leaf's notes that were shown only on this screen.
   let local: any = {};
   try { local = JSON.parse(localStorage.getItem(CHAT) || '{}'); } catch { /* none */ }
-  const chat = Object.fromEntries(['network', 'youth'].map((room) => [room, [
-    ...rooms[room].map((m) => ({ id: m.id, by: m.by, text: m.text, at: m.at, ...(m.only ? { only: m.only } : {}) })),
+  const chat = Object.fromEntries(['network', 'youth', 'trunk'].map((room) => [room, [
+    ...rooms[room].map((m) => ({ id: m.id, by: m.by, text: m.text, at: m.at, ...(m.only ? { only: m.only } : {}), ...(m.pinned ? { pinned: true } : {}) })),
     ...(local[room] || []).filter((m: any) => m.local && Date.now() - new Date(m.at || 0).getTime() < 864e5)
       .filter((m: any, i: number, all: any[]) => all.findIndex((x) => x.text === m.text) === i), // once each
   ].sort((a, b) => String(a.at).localeCompare(String(b.at)))]));

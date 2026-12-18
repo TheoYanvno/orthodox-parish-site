@@ -6,6 +6,8 @@ applies the same rules (src/lib/access.ts).
 - Youth leaders, adults the priest appoints and the parish has screened under its diocese's
   safe-environment policy, can read the youth room and remove messages, but cannot post in it.
   Set "youthMonitors" to false to turn this off.
+- The Trunk is the clergy's own room: the parish's priests and deacons, to talk with one another and
+  share announcements. No one else can read it.
 - Every account is approved by the parish, which confirms the person's age; members under 18
   also need a parent's or guardian's consent.
 """
@@ -29,7 +31,7 @@ def rules() -> dict:
 
 def access(room: str, birthdate: date, today: date, *, approved: bool, parent_consent: bool = False,
            youth_leader: bool = False, paused: bool = False, chat: dict | None = None,
-           home: str | None = None, site: str | None = None) -> str:
+           home: str | None = None, site: str | None = None, clergy: bool = False) -> str:
     """Returns "post", "monitor" (read and remove only) or "none". A paused or closed account (by a guardian
     or a moderator) gets nothing."""
     chat = chat or rules()
@@ -38,6 +40,8 @@ def access(room: str, birthdate: date, today: date, *, approved: bool, parent_co
     if home and site and home != site:  # a member of another parish, visiting with their account
         return "none"
     age = age_on(birthdate, today)
+    if room == "trunk":
+        return "post" if clergy and age >= chat["adultMinAge"] else "none"
     if room == "network":
         return "post" if age >= chat["adultMinAge"] else "none"
     if room == "youth":

@@ -144,9 +144,10 @@ class ParishServer:
             ("POST", r"/api/approvals/(?P<id>[\w-]+)", self.decide_account),
             ("POST", r"/api/join", self.request_join),
             ("POST", r"/api/join/(?P<id>[\w-]+)", self.decide_join),
-            ("GET", r"/api/chat/(?P<room>network|youth)", self.read_chat),
-            ("POST", r"/api/chat/(?P<room>network|youth)", self.post_chat),
-            ("DELETE", r"/api/chat/(?P<room>network|youth)/(?P<id>[\w-]+)", self.remove_message),
+            ("GET", r"/api/chat/(?P<room>network|youth|trunk)", self.read_chat),
+            ("POST", r"/api/chat/(?P<room>network|youth|trunk)", self.post_chat),
+            ("PATCH", r"/api/chat/(?P<room>trunk)/(?P<id>[\w-]+)", self.pin_message),
+            ("DELETE", r"/api/chat/(?P<room>network|youth|trunk)/(?P<id>[\w-]+)", self.remove_message),
             ("POST", r"/api/forms/(?P<kind>\w+)", self.public_form),
             ("GET", r"/api/inbox", self.read_inbox),
             ("PATCH", r"/api/inbox/(?P<id>[\w-]+)", self.patch_inbox),
@@ -613,10 +614,13 @@ class ParishServer:
         s = self.settings(ctx["parish"])
         if room == "youth" and not s["features"].get("youth"):
             return "none"
-        p = self.here(ctx)
+        if room == "trunk" and s["features"].get("trunk") is False:
+            return "none"
+        p = self.here(ctx)  # an office role without two-step sign-in is a plain member: no Trunk
         return chat_access.access(room, date.fromisoformat(a["birthdate"]), date.today(), approved=bool(a["approved"]),
                                   parent_consent=bool(a["parent_consent"]), youth_leader=p["role"] == "youthLeader" or permissions.is_clergy(p),
-                                  paused=bool(a["paused"]), chat=s["chat"], home=a["home"], site=ctx["parish"]["short_name"])
+                                  paused=bool(a["paused"]), chat=s["chat"], home=a["home"], site=ctx["parish"]["short_name"],
+                                  clergy=permissions.is_clergy(p))
 
     def read_chat(self, ctx):
         room = ctx["params"]["room"]
@@ -628,7 +632,7 @@ class ParishServer:
                              "WHERE m.parish = ? AND m.room = ? AND m.removed = 0 AND m.at > ? AND (m.only_for IS NULL OR m.only_for = ?) ORDER BY m.at",
                              ctx["parish"]["slug"], room, since, ctx["account"]["id"])
         return 200, {"access": can, "messages": [{"id": r["id"], "by": r["author"], "name": r["name"] or "Leaf", "avatar": r["avatar"],
-                                                  "text": r["text"], "at": r["at"], "only": r["only_for"]} for r in rows]}
+                                                  "text": r["text"], "at": r["at"], "only": r["only_for"], "pinned": bool(r.get("pinned"))} for r in rows]}
 
     def post_chat(self, ctx):
         room = ctx["params"]["room"]
@@ -636,7 +640,7 @@ class ParishServer:
         a, slug = ctx["account"], ctx["parish"]["slug"]
         text = str(ctx["body"].get("text", "")).strip()[:MAX_TEXT]
         need(bool(text), 400, "Write something first.")
-        verdict = moderation.check_message(text)
+        verdict = moderation.check_message(text, ("contact",) if room == "trunk" else ())  # the clergy may share numbers
         if not verdict.allowed:
             youth = room == "youth"
             told = moderation.alert_recipients(verdict.category, youth, bool(a["parent_id"]))
@@ -658,8 +662,17 @@ class ParishServer:
                 self.copy_outside(ctx, f"{a['name']} tried to share contact details in Seedlings.")
             return 200, {"posted": False, "blocked": True, "reply": verdict.message}
         message_id = new_id("m-")
-        self.db.run("INSERT INTO messages (id, parish, room, author, text, at) VALUES (?, ?, ?, ?, ?, ?)", message_id, slug, room, a["id"], text, iso())
+        pinned = 1 if room == "trunk" and ctx["body"].get("pin") else 0  # an announcement, kept at the top of the Trunk
+        self.db.run("INSERT INTO messages (id, parish, room, author, text, at, pinned) VALUES (?, ?, ?, ?, ?, ?, ?)", message_id, slug, room, a["id"], text, iso(), pinned)
         return 201, {"posted": True, "id": message_id}
+
+    def pin_message(self, ctx):
+        """Pins a message in the Trunk as an announcement, or takes it down. Any of the parish's clergy can."""
+        room = ctx["params"]["room"]
+        need(self.room_access(ctx, room) == "post", 403, "This room isn't open to you.")
+        self.db.run("UPDATE messages SET pinned = ? WHERE id = ? AND parish = ? AND room = ?", 1 if ctx["body"].get("pinned") else 0,
+                    ctx["params"]["id"], ctx["parish"]["slug"], room)
+        return 200, {"ok": True}
 
     def remove_message(self, ctx):
         room = ctx["params"]["room"]

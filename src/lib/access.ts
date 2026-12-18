@@ -14,6 +14,8 @@ export function access(room, person, today = new Date(), chat = parish.chat, sit
   if (!person.approved || person.paused || person.deactivated) return 'none'; // paused or closed by a guardian or moderator
   if (person.home && site && person.home !== site) return 'none';
   const age = ageOn(person.birthdate, today);
+  // The Trunk: the parish's clergy only (the caller passes clergy: true for a priest or deacon of this parish).
+  if (room === 'trunk') return person.clergy && age >= chat.adultMinAge ? 'post' : 'none';
   if (room === 'network') return age >= chat.adultMinAge ? 'post' : 'none';
   if (room === 'youth') {
     if (age >= chat.youth.minAge && age <= chat.youth.maxAge) return person.parentConsent ? 'post' : 'none';

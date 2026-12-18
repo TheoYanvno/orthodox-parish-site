@@ -52,7 +52,7 @@ export default function OfficeArchive({ me }: { me: any }) {
       ) : (
         <>
           <div className="review-filters">
-            <select value={room} onChange={(e) => setRoom(e.target.value)} aria-label="Room"><option value="">Both rooms</option><option value="network">{parish.chat.networkName}</option><option value="youth">{parish.chat.youth.name}</option></select>
+            <select value={room} onChange={(e) => setRoom(e.target.value)} aria-label="Room"><option value="">All rooms</option><option value="network">{parish.chat.networkName}</option><option value="youth">{parish.chat.youth.name}</option><option value="trunk">{(parish.chat as any).trunkName || 'The Trunk'}</option></select>
             <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search names and words" aria-label="Search the archive" />
           </div>
           {items.length === 0 ? <p className="small">No archived messages{search || room ? ' match' : ' yet: messages move here 30 days after they are posted'}.</p> : (

@@ -158,6 +158,25 @@ class ServerTest(unittest.TestCase):
         other.login("deacon")
         self.assertFalse(any(m["only"] for m in other.call("GET", "/api/chat/network")[1]["messages"]))  # Leaf's reply is private
 
+    def test_the_trunk_is_for_the_clergy(self):
+        self.c.login("maria")
+        self.assertEqual(self.c.call("GET", "/api/chat/trunk")[0], 403)
+        self.assertEqual(self.c.call("POST", "/api/chat/trunk", {"text": "hello"})[0], 403)
+        rector = Client(self.app)
+        rector.login("frtest")
+        status, data, _ = rector.call("POST", "/api/chat/trunk", {"text": "Lenten schedule: Presanctified on Wednesdays at 6 PM.", "pin": True})
+        self.assertEqual(status, 201)
+        self.assertEqual(rector.call("POST", "/api/chat/trunk", {"text": "Call me at 407-555-0123 about the hospital visit"})[0], 201)
+        deacon = Client(self.app)
+        deacon.login("deacon")
+        msgs = deacon.call("GET", "/api/chat/trunk")[1]["messages"]
+        self.assertEqual([m["pinned"] for m in msgs], [True, False])
+        self.assertEqual(deacon.call("PATCH", f"/api/chat/trunk/{data['id']}", {"pinned": False})[0], 200)
+        self.assertFalse(deacon.call("GET", "/api/chat/trunk")[1]["messages"][0]["pinned"])
+        self.assertEqual(self.c.call("PATCH", f"/api/chat/trunk/{data['id']}", {"pinned": True})[0], 403)
+        # still checked for crisis and abuse
+        self.assertTrue(deacon.call("POST", "/api/chat/trunk", {"text": "I want to kill myself"})[1]["support"])
+
     def test_teens_only_in_seedlings_and_reports_cannot_be_deleted(self):
         teen = Client(self.app)
         teen.login("theodora")

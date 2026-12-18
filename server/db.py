@@ -54,6 +54,7 @@ SCHEMA = [
 MIGRATIONS = [
     "ALTER TABLE accounts ADD COLUMN totp_secret TEXT",
     "ALTER TABLE accounts ADD COLUMN totp_on INTEGER NOT NULL DEFAULT 0",
+    "ALTER TABLE messages ADD COLUMN pinned INTEGER NOT NULL DEFAULT 0",
 ]
 
 
