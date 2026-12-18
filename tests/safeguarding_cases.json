@@ -1,0 +1,26 @@
+{
+ "people": [
+  {"id": "bishop", "role": "bishop"}, {"id": "frsample", "role": "rector"}, {"id": "deacon", "role": "deacon"},
+  {"id": "peter", "role": "youthLeader"}, {"id": "maria", "role": "member"}, {"id": "theodora", "role": "member", "parentId": "maria"},
+  {"id": "old", "role": "clergy"}
+ ],
+ "items": [
+  {"id": "c1", "kind": "concern", "named": ["peter"], "room": "youth"},
+  {"id": "c2", "kind": "concern", "named": ["maria"], "closed": true},
+  {"id": "c3", "kind": "concern", "named": ["deacon"], "room": "branches"},
+  {"id": "r1", "kind": "report", "named": ["frsample"]}
+ ],
+ "frozen": ["deacon", "peter"],
+ "archive": [["peter", true, false], ["frsample", true, true], ["deacon", true, false], ["maria", false, false]],
+ "replaceWithOpen": false,
+ "replaceWhenClosed": true,
+ "outside": [
+  [{"kind": "concern", "room": "youth", "named": []}, true],
+  [{"kind": "concern", "room": "branches", "named": ["maria"]}, false],
+  [{"kind": "concern", "room": "branches", "named": ["frsample"]}, true],
+  [{"kind": "concern", "named": ["bishop"]}, true],
+  [{"kind": "concern", "named": ["old"]}, true],
+  [{"kind": "concern", "named": ["theodora"]}, false],
+  [{"kind": "concern", "named": ["peter"]}, false]
+ ]
+}

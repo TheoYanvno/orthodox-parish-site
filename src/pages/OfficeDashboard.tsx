@@ -4,7 +4,8 @@ import Icon from '../Icons';
 import { formatDate, formatTime, nextService, upcomingEvents, upcomingFeasts, upcomingServices } from '../lib/church';
 import { loadInbox, onInboxChange } from '../lib/inbox';
 import { loadTickets, onTicketsChange } from '../lib/ticketStore';
-import { awayThisWeek } from '../lib/briefing';
+import { awayLine, awayThisWeek } from '../lib/briefing';
+import { isTop } from '../lib/permissions';
 import { SAMPLE, loadAccounts } from './Members';
 
 // The first thing the clergy see in the parish office: what needs them, what's coming, and one-tap ways to
@@ -97,14 +98,14 @@ export default function OfficeDashboard({ me, go }: { me: any; go: (tab: string)
             {week.map((s, i) => (
               <li key={i}><span className="day-pill">{s.start.toLocaleDateString('en-US', { weekday: 'short' })}</span>{s.name} · {formatTime(s.time)}</li>
             ))}
-            {away.map((a, i) => <li key={`a${i}`} className="away"><span className="day-pill">{a.kind === 'Sick day' ? '🤒' : '🗓️'}</span>{a.kind}: {a.who}{a.note ? ` (${a.note})` : ''}</li>)}
+            {away.map((a, i) => <li key={`a${i}`} className="away"><span className="day-pill">{isTop(me) && a.kind === 'Sick day' ? '🤒' : '🗓️'}</span>{awayLine(a, isTop(me))}</li>)}
           </ul>
         </section>
 
         <section className="card quick-actions">
           <h2><Icon name="bolt" size={22} /> Quick actions</h2>
           {[
-            ['megaphone', 'Write an announcement', 'news'], ['calendar', 'Add an event', 'news'], ['clock', 'Change service times', 'services'],
+            ['bell', 'Post an urgent notice', 'news'], ['megaphone', 'Write an announcement', 'news'], ['calendar', 'Add an event', 'news'], ['clock', 'Change service times', 'services'],
             ['user', 'Approve members', 'inbox'], ['edit', 'Request a website update', 'leaf'],
           ].map(([icon, label, to]) => (
             <button key={label} type="button" onClick={() => (to === 'leaf' ? window.dispatchEvent(new CustomEvent('leaf-report', { detail: 'update' })) : go(to))}>

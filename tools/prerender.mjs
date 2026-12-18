@@ -2,6 +2,7 @@
 // by search engines, link previews and readers that don't run JavaScript. The app then takes over in the browser.
 // Run by `npm run build` after build.mjs. Works the same on Windows, macOS and Linux.
 import * as esbuild from 'esbuild';
+import { readFileSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
@@ -10,7 +11,7 @@ const out = path.resolve('docs', '.prerender.mjs');
 await esbuild.build({
   entryPoints: ['src/prerender.tsx'], bundle: true, platform: 'node', format: 'esm', outfile: out, packages: 'external',
   jsx: 'automatic', loader: { '.json': 'json' }, logLevel: 'warning',
-  define: { 'process.env.NODE_ENV': '"production"' },
+  define: { 'process.env.NODE_ENV': '"production"', __DEMO__: String(JSON.parse(readFileSync('src/data/parish.json', 'utf8')).demo === true) },
 });
 const { render, ROUTES, TABS, parish } = await import(pathToFileURL(out).href);
 const { rm } = await import('node:fs/promises');

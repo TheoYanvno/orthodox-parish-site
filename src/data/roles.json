@@ -1,0 +1,30 @@
+{
+ "about": "The order of a parish, from the bishop down, and what each role can open in the parish office. A person can change only the people below them in their own parish; the rector (the parish priest) can change everything about anyone in his parish, and the bishop about anyone in his diocese. Read by tools/permissions.py and src/lib/permissions.ts.",
+ "sections": {
+  "home": "Dashboard",
+  "inbox": "Inbox (prayer requests, messages, safety alerts)",
+  "approve": "Approve new members",
+  "news": "Announcements, events and urgent notices",
+  "services": "Services and the clergy calendar",
+  "people": "People and roles",
+  "leaf": "Leaf and prayers",
+  "settings": "Settings (contact, terms, features)",
+  "activity": "Activity log (who changed what)",
+  "archive": "Chat archive (a year of past messages, for safety or legal matters)"
+ },
+ "roles": [
+  { "id": "bishop", "name": "Bishop", "title": "Bishop", "rank": 100, "clergy": true, "office": ["*"], "about": "The ruling bishop of the diocese: over every parish in it." },
+  { "id": "rector", "name": "Rector", "title": "Priest", "rank": 90, "clergy": true, "office": ["*"], "about": "The parish priest: over everyone in the parish." },
+  { "id": "priest", "name": "Assistant priest", "title": "Priest", "rank": 80, "clergy": true, "office": ["home", "inbox", "approve", "news", "services", "people", "leaf"], "about": "A second or attached priest, under the rector." },
+  { "id": "deacon", "name": "Deacon", "title": "Deacon", "rank": 70, "clergy": true, "office": ["home", "inbox", "news", "services"], "about": "Serves with the priest; helps with the parish's prayer and its people." },
+  { "id": "subdeacon", "name": "Subdeacon", "title": "Subdeacon", "rank": 60, "clergy": false, "office": ["home", "services"], "about": "Minor orders: serves in the altar." },
+  { "id": "reader", "name": "Reader", "title": "Reader", "rank": 55, "clergy": false, "office": ["home", "services"], "about": "Minor orders: reads in services." },
+  { "id": "council", "name": "Parish council president", "title": "Parish council", "rank": 50, "clergy": false, "office": ["home", "news", "services", "people"], "about": "Leads the parish council: the parish's practical life, with the rector." },
+  { "id": "councilMember", "name": "Parish council member", "title": "Parish council", "rank": 45, "clergy": false, "office": ["home", "news"], "about": "Treasurer, secretary or member of the parish council." },
+  { "id": "youthLeader", "name": "Youth leader", "title": "Youth leader", "rank": 40, "clergy": false, "office": [], "about": "Approves and looks after Seedlings accounts; reads the Seedlings chat." },
+  { "id": "ministryLeader", "name": "Ministry leader", "title": "Ministry leader", "rank": 40, "clergy": false, "office": ["home", "news"], "about": "Leads a ministry (choir, Philoptochos, outreach); posts its events." },
+  { "id": "member", "name": "Member", "title": "", "rank": 20, "clergy": false, "office": [], "about": "An approved adult member of the parish." },
+  { "id": "youth", "name": "Seedlings member", "title": "", "rank": 10, "clergy": false, "office": [], "about": "Ages 13 to 17, with a parent's consent." }
+ ],
+ "aliases": { "clergy": "rector" }
+}

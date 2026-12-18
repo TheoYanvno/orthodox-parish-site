@@ -37,6 +37,7 @@ const PATHS = {
   family: 'M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM17 10a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM2 21v-3a6 6 0 0 1 12 0v3M14 21v-2.5a4 4 0 0 1 8 0V21',
   edit: 'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4',
   check: 'M5 12l4.5 4.5L19 7',
+  flag: 'M5 21V4M5 4h11l-2 4 2 4H5',
 };
 
 export default function Icon({ name, size = 22, className = '' }) {

@@ -10,7 +10,7 @@ const hoursAgo = (h: number) => new Date(Date.now() - h * 3600e3).toISOString();
 
 export function seedDemo() {
   try {
-    if (typeof localStorage === 'undefined' || localStorage.getItem(DONE)) return;
+    if (!__DEMO__ || typeof localStorage === 'undefined' || localStorage.getItem(DONE)) return;
     localStorage.setItem(DONE, '1');
 
     const accounts = JSON.parse(localStorage.getItem('parish-demo-accounts') || '[]');
@@ -34,9 +34,20 @@ export function seedDemo() {
       { id: 'demo-2', kind: 'prayer', at: hoursAgo(2), from: 'Helen', home: 'St. Example', text: 'For my sister and her newborn son, Nicholas.', contact: 'helen@example.com', prayerList: true },
       { id: 'demo-3', kind: 'newcomer', at: hoursAgo(4), from: 'Mark and Elena', text: "We're moving to Orlando next month and would like to visit on Sunday with our two children.", contact: 'mark@example.com' },
       { id: 'demo-4', kind: 'message', at: hoursAgo(7), from: 'George', text: 'Could I schedule a house blessing after Theophany?', contact: '(407) 555-0142' },
-      { id: 'demo-5', kind: 'report', at: hoursAgo(9), from: 'John', who: 'John', home: 'Holy Apostles', room: 'network', category: 'hurtful', text: 'Nobody cares what you think.' },
+      { id: 'demo-5', kind: 'report', at: hoursAgo(9), from: 'John', who: 'John', home: 'St. Example', room: 'branches', category: 'hurtful', text: 'Nobody cares what you think.' },
       { id: 'demo-6', kind: 'update', at: hoursAgo(20), from: 'Maria', home: 'St. Example', text: 'Please add the photos from the St. Nicholas Day dinner to Parish Life.', ticket: number },
     ];
     saveInbox([...items, ...loadInbox()]);
   } catch { /* private window: the sample site still works, just empty */ }
+}
+
+// A confidential concern for the safeguarding person to look at, added once (a separate key, so browsers that
+// already have the other sample items get it too). Only Helen, the sample safeguarding person, can open it.
+export function seedSafeguardingDemo(outside?: string) {
+  try {
+    if (!__DEMO__ || typeof localStorage === 'undefined' || localStorage.getItem('parish-demo-seeded-safeguarding')) return;
+    localStorage.setItem('parish-demo-seeded-safeguarding', '1');
+    saveInbox([{ id: 'demo-concern-1', kind: 'concern', at: hoursAgo(6), from: 'Theodora', who: 'Theodora', home: 'St. Example', room: 'youth',
+      text: 'Someone in Seedlings keeps asking me to talk on Snapchat instead and said not to tell my mom.', named: [], notes: [], ...(outside ? { copiedTo: outside } : {}) }, ...loadInbox()]);
+  } catch { /* nothing saved */ }
 }

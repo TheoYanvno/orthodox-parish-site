@@ -15,6 +15,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import leaf_knowledge  # noqa: E402
+
 OUT = Path(__file__).resolve().parent.parent / "src" / "data" / "leaf.json"
 
 # Each topic: keywords (a phrase counts double, "weak" words half), the answer, and buttons for what people often ask next.
@@ -22,8 +25,24 @@ TOPICS = [
     {
         "id": "greeting",
         "keywords": ["hi", "hello", "hey", "good morning", "good evening", "christ is risen", "bless", "leaf"],
-        "answer": "Hello, I'm Leaf, the parish helper. Ask me about service times, directions, the livestream, "
+        "answer": "Hello, I'm Leaf, the parish's automated helper. Ask me about service times, directions, the livestream, "
                   "fasting and feasts, or what to expect on a first visit.",
+    },
+    {
+        "id": "abilities",
+        "keywords": ["what can you do", "what do you do", "who are you", "what are you", "what can i ask", "how do you work",
+                     "what can you help", "how can you help", "your name", "commands", "abilities", "what can leaf do",
+                     "what does leaf do", "how do i use you"],
+        "weak": ["help"],
+        "answer": "I'm Leaf, the parish's automated helper (a computer program, not a person). Here's what I can do:\n"
+                  "- **Answer questions** about service times, directions, the livestream, fasting, feasts, confession and Communion\n"
+                  "- **Scripture:** ask \"What does John 3:16 say?\" or \"Who was Moses?\"\n"
+                  "- **Show you around:** say \"give me a tour\"\n"
+                  "- **Report a problem or request an update** to the website: I'll walk you through it on the page\n"
+                  "- **Change the language:** write to me in your language, or say \"switch to Greek\"\n"
+                  "- **Play Orthodox chant:** say \"play some music\"\n"
+                  "- **In the members' chat:** I keep the rooms kind, post the daily prayer and saint, and share prayer requests (type /help there)\n"
+                  "- **For the clergy:** say \"give me an update\" and I'll walk you through what's new",
     },
     {
         "id": "services",
@@ -128,14 +147,14 @@ TOPICS = [
         "id": "members",
         "keywords": ["chat", "members", "member", "sign in", "log in", "login", "account", "join the chat",
                      "youth group", "age", "rules", "branches", "seedlings"],
-        "answer": "Branches, the network chat, is for adults 18 and older. Seedlings, the youth chat, is for ages 13 to 17: "
+        "answer": "Branches, the parish's own chat, is for adults 18 and older, and only this parish's members can join. Seedlings, the youth chat, is for ages 13 to 17: "
                   "a parent sets up each youth account, and the clergy can close the room at any time. The clergy approve adult accounts and a youth leader approves each Seedlings account, and I check every message for bad language "
                   "and hurtful words. [Account](#/account)",
     },
     {
         "id": "nearby",
         "keywords": ["nearby", "other parishes", "other churches", "near me", "traveling", "travelling", "another church"],
-        "answer": "Every parish in the network has its own site. [See nearby parishes](#/nearby)",
+        "answer": "Every parish has its own website. [See nearby parishes](#/nearby)",
     },
     {
         "id": "support",
@@ -206,8 +225,9 @@ COMMANDS = [
     {"command": "/anonymous", "about": "Ask Leaf to share a prayer request with the room without your name",
      "answer": "I shared your prayer request with the room without your name, and offered a prayer with it. Lord, have mercy."},
     {"command": "/concern", "about": "Tell the safeguarding team about something that worried you, in confidence",
-     "answer": "Thank you for telling us. Only the safeguarding team can see this: not the room, not other members and not "
-               "your parents. Someone will look into it. If anyone is in danger right now, call 911."},
+     "answer": "Thank you for telling us. Only the parish's safeguarding person can see this: not the room, not other "
+               "members, not the clergy and not your parents. Someone will look into it. You can also go outside the parish "
+               "at any time:\n{outsideHelp}"},
     {"command": "/private", "about": "Send a prayer request privately to the clergy only",
      "answer": "Your prayer request was sent privately to the clergy. No one else can see it. Lord, have mercy."},
 ]
@@ -226,8 +246,12 @@ def tokens(text: str) -> tuple[str, list[str]]:
 
 
 def best_topic(question: str, topics: list[dict] = TOPICS) -> str | None:
-    """The topic whose keywords match best: a phrase is worth 2, a word 1 and a common "weak" word like "when" 0.5
-    (plural 's' allowed). Ties go to the earlier topic."""
+    return best_topic_scored(question, topics)[0]
+
+
+def best_topic_scored(question: str, topics: list[dict] = TOPICS) -> tuple[str | None, float]:
+    """The topic whose keywords match best, with its score: a phrase is worth 2, a word 1 and a common "weak" word
+    like "when" 0.5 (plural 's' allowed). Ties go to the earlier topic."""
     clean, words = tokens(question)
     best, best_score = None, 0
     for t in topics:
@@ -241,7 +265,7 @@ def best_topic(question: str, topics: list[dict] = TOPICS) -> str | None:
         score += sum(0.5 for k in t.get("weak", []) if k in words)
         if score > best_score:
             best, best_score = t["id"], score
-    return best
+    return best, best_score
 
 
 # Short traditional prayers Leaf shares in the chat rooms, one each day in turn.
@@ -276,9 +300,9 @@ def main() -> None:
         return
     OUT.write_text(json.dumps({"name": "Leaf", "topics": TOPICS, "commands": COMMANDS, "fallback": FALLBACK,
                                "suggestions": SUGGESTIONS, "prayers": PRAYERS,
-                               "prayerForRequest": PRAYER_FOR_REQUEST},
+                               "prayerForRequest": PRAYER_FOR_REQUEST, "knowledge": leaf_knowledge.load()},
                               indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
-    print(f"Wrote src/data/leaf.json ({len(TOPICS)} topics)")
+    print(f"Wrote src/data/leaf.json ({len(TOPICS)} topics, {len(leaf_knowledge.load())} knowledge-base answers)")
 
 
 if __name__ == "__main__":

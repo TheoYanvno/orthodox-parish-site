@@ -28,11 +28,14 @@ def rules() -> dict:
 
 
 def access(room: str, birthdate: date, today: date, *, approved: bool, parent_consent: bool = False,
-           youth_leader: bool = False, paused: bool = False, chat: dict | None = None) -> str:
+           youth_leader: bool = False, paused: bool = False, chat: dict | None = None,
+           home: str | None = None, site: str | None = None) -> str:
     """Returns "post", "monitor" (read and remove only) or "none". A paused or closed account (by a guardian
     or a moderator) gets nothing."""
     chat = chat or rules()
     if not approved or paused:
+        return "none"
+    if home and site and home != site:  # a member of another parish, visiting with their account
         return "none"
     age = age_on(birthdate, today)
     if room == "network":

@@ -7,7 +7,8 @@ import { formatDate } from '../lib/church';
 /** Fills in the room names and ages from the parish settings. */
 export function fillTerms(text: string): string {
   const c = parish.chat;
-  const v = { network: c.networkName, youth: c.youth.name, adultAge: c.adultMinAge, youthMin: c.youth.minAge, youthMax: c.youth.maxAge };
+  const v = { network: c.networkName, youth: c.youth.name, adultAge: c.adultMinAge, youthMin: c.youth.minAge, youthMax: c.youth.maxAge, keepDays: (c as any).keepDays || 30, archiveDays: (c as any).archiveDays || 365,
+    outsideContact: (parish as any).safeguarding?.outside?.name || 'the diocese', outsideHelp: ((parish as any).safeguarding?.outsideHelp || []).map((h) => `${h.name}, ${h.how}`).join('; ') + '.' };
   return text.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ''));
 }
 

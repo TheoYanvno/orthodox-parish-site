@@ -35,11 +35,31 @@ def score(request: str, keywords: list[str]) -> float:
     return total
 
 
-def pick(request: str, data: dict | None = None) -> dict | None:
+def reviewed(occasions: list[dict], review: dict | None = None, only_approved: bool = False) -> list[dict]:
+    """The prayers Leaf may use, the same as src/lib/prayers.ts: removed ones go, edits apply, the clergy's own
+    are added (their words are the intercession), and with only_approved only approved prayers and their own stay."""
+    review = review or {}
+    removed = set(review.get("removed", []))
+    approved = set(review.get("approved", []))
+    edited = review.get("edited", {})
+    kept = []
+    for o in occasions:
+        if o["number"] in removed or (only_approved and o["number"] not in approved):
+            continue
+        e = edited.get(str(o["number"]))
+        if e:
+            o = {**o, "title": e.get("title") or o["title"], "prayer": e.get("prayer") or o["prayer"],
+                 "intercession": e.get("prayer") or o["intercession"]}
+        kept.append(o)
+    own = [{**a, "intercession": a["prayer"], "own": True} for a in review.get("added", []) if a["number"] not in removed]
+    return kept + own
+
+
+def pick(request: str, data: dict | None = None, review: dict | None = None, only_approved: bool = False) -> dict | None:
     """The occasion that best fits the request, or None when nothing fits."""
     data = data or load()
     best, best_score = None, 0.0
-    for o in data["occasions"]:
+    for o in reviewed(data["occasions"], review, only_approved):
         s = score(request, o["keywords"])
         if s > best_score:
             best, best_score = o, s

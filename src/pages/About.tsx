@@ -41,7 +41,7 @@ export default function About() {
           <section className="card">
             <h2>Our Diocese</h2>
             <p>{parish.name} belongs to the {parish.jurisdiction}. Orthodox parishes in America belong to several jurisdictions that share one faith and one Holy Communion, and Orthodox Christians of any jurisdiction are at home in any of our parishes.</p>
-            <p><a className="link" href="#/nearby">Nearby parishes in our network →</a></p>
+            <p><a className="link" href="#/nearby">Nearby Orthodox parishes →</a></p>
           </section>
         )}
         {tab === 'faith' && (

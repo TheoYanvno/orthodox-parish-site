@@ -10,6 +10,15 @@ type Away = { who: string; from: string; to: string; kind: string; note?: string
 const day = (iso: string) => new Date(`${iso}T12:00`);
 const short = (d: Date) => formatDate(d, { weekday: 'short', month: 'short', day: 'numeric' });
 
+/**
+ * One line about someone away. Only the top of the parish (the rector, the bishop) sees why and the note; everyone
+ * else sees just "Away", so a sick day or a private reason stays private.
+ */
+export function awayLine(a: Away, full: boolean): string {
+  const when = a.from === a.to || !a.to ? short(day(a.from)) : `${short(day(a.from))} to ${short(day(a.to))}`;
+  return full ? `${a.kind}: ${a.who}, ${when}${a.note ? ` (${a.note})` : ''}` : `Away: ${a.who}, ${when}`;
+}
+
 /** Time off, sick days and holidays that overlap the next `days` days, soonest first. */
 export function awayThisWeek(now = new Date(), days = 7): Away[] {
   const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -19,7 +28,7 @@ export function awayThisWeek(now = new Date(), days = 7): Away[] {
     .sort((a, b) => day(a.from).getTime() - day(b.from).getTime());
 }
 
-export function clergyBriefing(name: string, items: InboxItem[], waiting: number, now = new Date()): string {
+export function clergyBriefing(name: string, items: InboxItem[], waiting: number, now = new Date(), full = true): string {
   const open = items.filter((i) => !i.done);
   const count = (kinds: string[]) => open.filter((i) => kinds.includes(i.kind)).length;
   const alerts = count(['alert']);
@@ -46,7 +55,7 @@ export function clergyBriefing(name: string, items: InboxItem[], waiting: number
   const week = new Date(now.getTime() + 7 * 86400000);
   for (const f of upcomingFeasts(now, 3).filter((f) => f.day <= week)) coming.push(`✨ ${f.name}, ${short(f.day)}`);
   for (const e of upcomingEvents(now, 10).filter((e) => e.day <= week)) coming.push(`📅 ${e.title}, ${short(e.day)}${e.time ? ` at ${formatTime(e.time)}` : ''}`);
-  for (const a of awayThisWeek(now)) coming.push(`🗓️ ${a.kind}: ${a.who}, ${a.from === a.to || !a.to ? short(day(a.from)) : `${short(day(a.from))} to ${short(day(a.to))}`}${a.note ? ` (${a.note})` : ''}`);
+  for (const a of awayThisWeek(now)) coming.push(`🗓️ ${awayLine(a, full)}`);
   if (coming.length) lines.push(`**This week**\n${coming.map((c) => `- ${c}`).join('\n')}`);
 
   lines.push('Everything is in the [Parish office](#/admin). May God bless your day!');
@@ -84,7 +93,7 @@ export type BriefStop = [route: string, targets: string[], text: string];
  * (members to approve, prayer requests, safety, website updates, this week, coming up), then where it all is.
  * `waiting` is the people waiting for approval; `since` is when Leaf last gave this priest an update.
  */
-export function briefingStops(name: string, items: InboxItem[], waiting: { name: string }[], now = new Date(), since?: string | null): BriefStop[] {
+export function briefingStops(name: string, items: InboxItem[], waiting: { name: string }[], now = new Date(), since?: string | null, full = true): BriefStop[] {
   const greeting = /^Dn\.|Deacon/.test(name) ? `Good day, ${name}!` : `Bless, ${name || 'Father'}!`;
   const fresh = newSince(items, since);
   const open = items.filter((i) => !i.done && i.kind !== 'concern');
@@ -111,7 +120,7 @@ export function briefingStops(name: string, items: InboxItem[], waiting: { name:
   showNew(['update'], ['.dash-todo', '.dash-grid'], '**Website update requests** for you to approve or decline:');
   showNew(['newcomer', 'message', 'bulletin'], ['.dash-activity', '.dash-grid'], '**Newcomers and messages:**');
 
-  const week = awayThisWeek(now).map((a) => `- 🗓️ ${a.kind}: ${a.who}, ${a.from === a.to || !a.to ? short(day(a.from)) : `${short(day(a.from))} to ${short(day(a.to))}`}${a.note ? ` (${a.note})` : ''}`);
+  const week = awayThisWeek(now).map((a) => `- 🗓️ ${awayLine(a, full)}`);
   stops.push(['admin', ['.dash-week', '.dash-grid'], `**This week** in services${week.length ? ', and who is away:' : '. No one is away.'}${week.length ? `\n${week.join('\n')}` : ''}`]);
   const end = new Date(now.getTime() + 14 * 86400000);
   const coming = [

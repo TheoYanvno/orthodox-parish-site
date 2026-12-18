@@ -5,6 +5,7 @@ import { Walker, PAD, type Box } from './TourGuide';
 import { checkMessage } from './lib/moderation';
 import { fileTicket } from './lib/ticketStore';
 import { siteMaker } from './lib/tickets';
+import { isClergy } from './lib/permissions';
 import { translateAnswer, translateText } from './lib/translate';
 
 // Reporting a problem or asking for an update, the way the tour works: Leaf walks out onto the page, the person
@@ -120,7 +121,7 @@ export default function ReportGuide({ type, lang, details = '', me, onClose }: {
     ? 'Show me what you would like changed: **tap that part of the page**. If it\'s on another page, go there first and ask me again.'
     : 'Show me where the problem is: **tap the part of the page** that isn\'t working. If it\'s on another page, go there first and ask me again.';
   const ask = update
-    ? (me?.role === 'clergy' ? `What should change? I'll send it straight to ${siteMaker}, who looks after the website.`
+    ? (isClergy(me) ? `What should change? I'll send it straight to ${siteMaker}, who looks after the website.`
       : `What should change? I'll send it to the clergy of ${me?.home || parish.shortName} to approve, then on to ${siteMaker}.`)
     : `What's wrong with it? I'll send it to ${siteMaker}, who looks after the website.`;
 

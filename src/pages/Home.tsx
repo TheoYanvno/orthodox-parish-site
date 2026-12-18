@@ -2,6 +2,7 @@ import { useState } from 'react';
 import parish from '../data/parish.json';
 import Icon from '../Icons';
 import { addToInbox } from '../lib/inbox';
+import { AddToCalendar, Countdown } from '../AddToCalendar';
 import {
   currentFast, fastingOn, formatDate, readingsLink, formatTime, fullAddress, liveNow, mapsLink, nextService, nextStream, saintOfTheWeek, upcomingEvents, upcomingFeasts,
 } from '../lib/church';
@@ -67,6 +68,7 @@ export default function Home() {
               <>
                 <p className="big">{next.name}</p>
                 <p className="when">{formatDate(next.start)} at {formatTime(next.time)}</p>
+                <Countdown start={next.start} minutes={next.minutes} />
                 {next.note && <p className="small">{next.note}</p>}
               </>
             )}
@@ -91,7 +93,11 @@ export default function Home() {
             <>
               <h3>Coming up</h3>
               <ul className="list events">
-                {upcomingEvents().map((e) => <li key={e.date + e.title}><strong>{formatDate(e.day, { weekday: 'short', month: 'short', day: 'numeric' })}{e.time ? `, ${formatTime(e.time)}` : ''}</strong> · {e.title}{e.where ? ` (${e.where})` : ''}</li>)}
+                {upcomingEvents().map((e) => {
+                  const [h, m] = (e.time || '00:00').split(':').map(Number);
+                  const start = new Date(e.day.getFullYear(), e.day.getMonth(), e.day.getDate(), h, m);
+                  return <li key={e.date + e.title}><strong>{formatDate(e.day, { weekday: 'short', month: 'short', day: 'numeric' })}{e.time ? `, ${formatTime(e.time)}` : ''}</strong> · {e.title}{e.where ? ` (${e.where})` : ''} <AddToCalendar name={e.title} items={[{ title: e.title, start, allDay: !e.time, minutes: 120, where: e.where || fullAddress() }]} /></li>;
+                })}
               </ul>
             </>
           )}

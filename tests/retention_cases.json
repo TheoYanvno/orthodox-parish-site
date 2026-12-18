@@ -1,0 +1,96 @@
+{
+ "about": "Which chat messages are kept a month after posting. Checked by tests/test_retention.py and tests/retention.test.mjs. 'now' is the moment of the check; 'kept' lists the ids that stay.",
+ "now": "2026-12-17T15:00:00Z",
+ "days": 30,
+ "messages": [
+  {
+   "id": "today",
+   "at": "2026-12-17T14:00:00Z"
+  },
+  {
+   "id": "last-week",
+   "at": "2026-12-10T09:00:00Z"
+  },
+  {
+   "id": "exactly-30-days",
+   "at": "2026-11-17T15:00:00Z"
+  },
+  {
+   "id": "31-days",
+   "at": "2026-11-16T15:00:00Z"
+  },
+  {
+   "id": "last-year",
+   "at": "2025-12-17T15:00:00Z"
+  },
+  {
+   "id": "over-a-year",
+   "at": "2025-11-01T15:00:00Z"
+  },
+  {
+   "id": "no-date"
+  }
+ ],
+ "kept": [
+  "today",
+  "last-week",
+  "exactly-30-days",
+  "no-date"
+ ],
+ "evidence": {
+  "about": "A message reported 40 days ago is gone from the chat, but its report stays in the parish office for a year.",
+  "chat": [
+   {
+    "id": "reported-message",
+    "at": "2026-11-07T15:00:00Z"
+   }
+  ],
+  "inbox": [
+   {
+    "id": "report-40-days",
+    "kind": "report",
+    "at": "2026-11-07T15:00:00Z"
+   },
+   {
+    "id": "alert-200-days",
+    "kind": "alert",
+    "at": "2026-05-31T15:00:00Z"
+   },
+   {
+    "id": "report-400-days",
+    "kind": "report",
+    "at": "2025-11-12T15:00:00Z"
+   },
+   {
+    "id": "prayer-400-days",
+    "kind": "prayer",
+    "at": "2025-11-12T15:00:00Z"
+   }
+  ],
+  "chatKept": [],
+  "inboxKept": [
+   "report-40-days",
+   "alert-200-days",
+   "prayer-400-days"
+  ]
+ },
+ "archive": {
+  "about": "Messages past 30 days leave the chat for the private archive; the archive keeps a year, then deletes.",
+  "chatKept": [
+   "today",
+   "last-week",
+   "exactly-30-days",
+   "no-date"
+  ],
+  "archived": [
+   "31-days",
+   "last-year",
+   "over-a-year"
+  ],
+  "archiveKept": [
+   "31-days",
+   "last-year"
+  ],
+  "archiveDays": 365
+ }
+}

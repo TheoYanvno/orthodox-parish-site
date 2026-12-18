@@ -1,0 +1,29 @@
+{
+ "site": "St. Example",
+ "items": [
+  {"kind": "join", "who": "pending", "home": "St. Example"},
+  {"kind": "join", "who": "old", "home": "St. Example", "done": true},
+  {"kind": "concern", "named": ["frozen"]}
+ ],
+ "checks": [
+  [null, "signed-out"],
+  [{"id": "maria", "home": "St. Example"}, "member"],
+  [{"id": "nina", "home": "Holy Trinity"}, "ok"],
+  [{"id": "kid", "home": "Holy Trinity", "parentId": "nina"}, "child"],
+  [{"id": "new", "home": "Holy Trinity", "approved": false}, "waiting-approval"],
+  [{"id": "pending", "home": "Holy Trinity"}, "pending"],
+  [{"id": "old", "home": "Holy Trinity"}, "ok"],
+  [{"id": "frozen", "home": "Holy Trinity"}, "frozen"],
+  [{"id": "closed", "home": "Holy Trinity", "deactivated": true}, "signed-out"]
+ ],
+ "move": {
+  "person": {"id": "nina", "home": "Holy Trinity", "role": "rector"},
+  "children": [{"id": "kid", "home": "Holy Trinity", "parentId": "nina"}, {"id": "other", "parentId": "someone"}, {"id": "gone", "parentId": "nina", "deactivated": true}],
+  "on": "2026-12-17",
+  "want": {
+   "nina": {"home": "St. Example", "role": "member", "approved": true, "paused": false, "movedFrom": "Holy Trinity", "movedOn": "2026-12-17"},
+   "kid": {"home": "St. Example", "approved": false, "movedFrom": "Holy Trinity", "movedOn": "2026-12-17"}
+  }
+ },
+ "bishop": {"id": "b", "home": "Holy Trinity", "role": "bishop"}
+}

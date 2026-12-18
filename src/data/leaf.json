@@ -13,7 +13,30 @@
     "bless",
     "leaf"
    ],
-   "answer": "Hello, I'm Leaf, the parish helper. Ask me about service times, directions, the livestream, fasting and feasts, or what to expect on a first visit."
+   "answer": "Hello, I'm Leaf, the parish's automated helper. Ask me about service times, directions, the livestream, fasting and feasts, or what to expect on a first visit."
+  },
+  {
+   "id": "abilities",
+   "keywords": [
+    "what can you do",
+    "what do you do",
+    "who are you",
+    "what are you",
+    "what can i ask",
+    "how do you work",
+    "what can you help",
+    "how can you help",
+    "your name",
+    "commands",
+    "abilities",
+    "what can leaf do",
+    "what does leaf do",
+    "how do i use you"
+   ],
+   "weak": [
+    "help"
+   ],
+   "answer": "I'm Leaf, the parish's automated helper (a computer program, not a person). Here's what I can do:\n- **Answer questions** about service times, directions, the livestream, fasting, feasts, confession and Communion\n- **Scripture:** ask \"What does John 3:16 say?\" or \"Who was Moses?\"\n- **Show you around:** say \"give me a tour\"\n- **Report a problem or request an update** to the website: I'll walk you through it on the page\n- **Change the language:** write to me in your language, or say \"switch to Greek\"\n- **Play Orthodox chant:** say \"play some music\"\n- **In the members' chat:** I keep the rooms kind, post the daily prayer and saint, and share prayer requests (type /help there)\n- **For the clergy:** say \"give me an update\" and I'll walk you through what's new"
   },
   {
    "id": "services",
@@ -284,7 +307,7 @@
     "branches",
     "seedlings"
    ],
-   "answer": "Branches, the network chat, is for adults 18 and older. Seedlings, the youth chat, is for ages 13 to 17: a parent sets up each youth account, and the clergy can close the room at any time. The clergy approve adult accounts and a youth leader approves each Seedlings account, and I check every message for bad language and hurtful words. [Account](#/account)"
+   "answer": "Branches, the parish's own chat, is for adults 18 and older, and only this parish's members can join. Seedlings, the youth chat, is for ages 13 to 17: a parent sets up each youth account, and the clergy can close the room at any time. The clergy approve adult accounts and a youth leader approves each Seedlings account, and I check every message for bad language and hurtful words. [Account](#/account)"
   },
   {
    "id": "nearby",
@@ -297,7 +320,7 @@
     "travelling",
     "another church"
    ],
-   "answer": "Every parish in the network has its own site. [See nearby parishes](#/nearby)"
+   "answer": "Every parish has its own website. [See nearby parishes](#/nearby)"
   },
   {
    "id": "support",
@@ -437,7 +460,7 @@
   {
    "command": "/concern",
    "about": "Tell the safeguarding team about something that worried you, in confidence",
-   "answer": "Thank you for telling us. Only the safeguarding team can see this: not the room, not other members and not your parents. Someone will look into it. If anyone is in danger right now, call 911."
+   "answer": "Thank you for telling us. Only the parish's safeguarding person can see this: not the room, not other members, not the clergy and not your parents. Someone will look into it. You can also go outside the parish at any time:\n{outsideHelp}"
   },
   {
    "command": "/private",
@@ -483,5 +506,6087 @@
    "text": "Lord, now lettest Thou Thy servant depart in peace, according to Thy word; for mine eyes have seen Thy salvation, which Thou hast prepared before the face of all people: a light to enlighten the Gentiles, and the glory of Thy people Israel."
   }
  ],
- "prayerForRequest": "O Lord our God, look down with mercy on Thy servants and on this need. Grant them healing, comfort and peace, and do with them according to Thy great mercy, for Thou art good and lovest mankind. Amen."
+ "prayerForRequest": "O Lord our God, look down with mercy on Thy servants and on this need. Grant them healing, comfort and peace, and do with them according to Thy great mercy, for Thou art good and lovest mankind. Amen.",
+ "knowledge": [
+  {
+   "id": "kb-0001",
+   "category": "Personality",
+   "subject": "who you are",
+   "examples": [
+    "Can you help me with who you are?",
+    "What should I know about who you are?",
+    "Could you explain who you are?",
+    "I have a question about who you are."
+   ],
+   "answer": "I'm Leaf, {parishName}'s automated helper (a computer program, not a person). I can help you find your way around parish life.",
+   "words": [],
+   "phrases": [
+    "who are you",
+    "what are you"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0005",
+   "category": "Personality",
+   "subject": "whether you are human",
+   "examples": [
+    "Can you help me with whether you are human?",
+    "What should I know about whether you are human?",
+    "Could you explain whether you are human?",
+    "I have a question about whether you are human."
+   ],
+   "answer": "I'm software, not a person, but I can still offer a friendly welcome.",
+   "words": [
+    "human"
+   ],
+   "phrases": [
+    "are you human",
+    "are you a person",
+    "are you real",
+    "are you a robot",
+    "are you a bot",
+    "are you ai",
+    "real person",
+    "talking to a person",
+    "talking to a human"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0009",
+   "category": "Personality",
+   "subject": "why you are named Leaf",
+   "examples": [
+    "Can you help me with why you are named Leaf?",
+    "What should I know about why you are named Leaf?",
+    "Could you explain why you are named Leaf?",
+    "I have a question about why you are named Leaf."
+   ],
+   "answer": "A leaf is a small part of a much bigger tree. That's how I like to describe my role here.",
+   "words": [
+    "nam",
+    "leaf"
+   ],
+   "phrases": [
+    "why leaf",
+    "called leaf",
+    "named leaf"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0013",
+   "category": "Personality",
+   "subject": "what you can do",
+   "examples": [
+    "Can you help me with what you can do?",
+    "What should I know about what you can do?",
+    "Could you explain what you can do?",
+    "I have a question about what you can do."
+   ],
+   "answer": "I can help with service times, directions, the livestream, fasting and feasts, prayers the clergy have approved, your account, and reporting a problem with the website. Say \"what can you do\" for the full list.",
+   "words": [],
+   "phrases": [],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0017",
+   "category": "Personality",
+   "subject": "whether you are a priest",
+   "examples": [
+    "Can you help me with whether you are a priest?",
+    "What should I know about whether you are a priest?",
+    "Could you explain whether you are a priest?",
+    "I have a question about whether you are a priest."
+   ],
+   "answer": "No. For confession, blessings or pastoral direction, please speak with your priest.",
+   "words": [
+    "priest"
+   ],
+   "phrases": [
+    "are you a priest",
+    "are you clergy"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0021",
+   "category": "Personality",
+   "subject": "whether you sleep",
+   "examples": [
+    "Can you help me with whether you sleep?",
+    "What should I know about whether you sleep?",
+    "Could you explain whether you sleep?",
+    "I have a question about whether you sleep."
+   ],
+   "answer": "No bedtime for this little leaf! I'm here whenever the website is open.",
+   "words": [
+    "sleep"
+   ],
+   "phrases": [
+    "do you sleep",
+    "go to sleep",
+    "always on"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0025",
+   "category": "Personality",
+   "subject": "whether you have feelings",
+   "examples": [
+    "Can you help me with whether you have feelings?",
+    "What should I know about whether you have feelings?",
+    "Could you explain whether you have feelings?",
+    "I have a question about whether you have feelings."
+   ],
+   "answer": "I don't experience feelings, but I can respond thoughtfully to yours.",
+   "words": [],
+   "phrases": [
+    "do you have feelings",
+    "can you feel",
+    "do you feel"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0029",
+   "category": "Personality",
+   "subject": "whether you can pray",
+   "examples": [
+    "Can you help me with whether you can pray?",
+    "What should I know about whether you can pray?",
+    "Could you explain whether you can pray?",
+    "I have a question about whether you can pray."
+   ],
+   "answer": "I can share a prayer for you to read; I don't pray as a person does.",
+   "words": [
+    "pray"
+   ],
+   "phrases": [],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0033",
+   "category": "Personality",
+   "subject": "whether you remember me",
+   "examples": [
+    "Can you help me with whether you remember me?",
+    "What should I know about whether you remember me?",
+    "Could you explain whether you remember me?",
+    "I have a question about whether you remember me."
+   ],
+   "answer": "I only know what's in this conversation. I don't keep a memory of you between visits.",
+   "words": [
+    "remember"
+   ],
+   "phrases": [
+    "remember me",
+    "do you remember",
+    "know who i am"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0037",
+   "category": "Personality",
+   "subject": "your favorite joke",
+   "examples": [
+    "Can you help me with your favorite joke?",
+    "What should I know about your favorite joke?",
+    "Could you explain your favorite joke?",
+    "I have a question about your favorite joke."
+   ],
+   "answer": "Why did the leaf visit the parish? It wanted to put down roots!",
+   "words": [
+    "favorit",
+    "jok"
+   ],
+   "phrases": [],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0041",
+   "category": "Newcomers",
+   "subject": "how to visit",
+   "examples": [
+    "Can you help me with how to visit?",
+    "What should I know about how to visit?",
+    "Could you explain how to visit?",
+    "I have a question about how to visit."
+   ],
+   "answer": "You're welcome to come! [Plan a Visit](#/visit) has directions and what to expect. The next service is {nextService}.",
+   "words": [
+    "visit"
+   ],
+   "phrases": [],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0045",
+   "category": "Newcomers",
+   "subject": "what to wear",
+   "examples": [
+    "Can you help me with what to wear?",
+    "What should I know about what to wear?",
+    "Could you explain what to wear?",
+    "I have a question about what to wear."
+   ],
+   "answer": "Comfortable, modest clothing is a good choice. Local customs vary.",
+   "words": [
+    "wear"
+   ],
+   "phrases": [
+    "dress code",
+    "what should i wear",
+    "what to wear",
+    "how to dress",
+    "head covering"
+   ],
+   "keywords": [
+    "skirt"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0049",
+   "category": "Newcomers",
+   "subject": "when to arrive",
+   "examples": [
+    "Can you help me with when to arrive?",
+    "What should I know about when to arrive?",
+    "Could you explain when to arrive?",
+    "I have a question about when to arrive."
+   ],
+   "answer": "Try arriving 10–15 minutes early, and ask a greeter where to stand or sit.",
+   "words": [
+    "arriv"
+   ],
+   "phrases": [
+    "what time should i arrive",
+    "how early",
+    "come early",
+    "arrive late",
+    "running late"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0053",
+   "category": "Newcomers",
+   "subject": "whether visitors can attend",
+   "examples": [
+    "Can you help me with whether visitors can attend?",
+    "What should I know about whether visitors can attend?",
+    "Could you explain whether visitors can attend?",
+    "I have a question about whether visitors can attend."
+   ],
+   "answer": "Absolutely. You don't need to be Orthodox to attend a service.",
+   "words": [
+    "visitor",
+    "attend"
+   ],
+   "phrases": [
+    "not orthodox",
+    "non orthodox",
+    "anyone come",
+    "can visitors"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0057",
+   "category": "Newcomers",
+   "subject": "whether children are welcome",
+   "examples": [
+    "Can you help me with whether children are welcome?",
+    "What should I know about whether children are welcome?",
+    "Could you explain whether children are welcome?",
+    "I have a question about whether children are welcome."
+   ],
+   "answer": "Children are welcome; ask the parish about its facilities and local customs.",
+   "words": [
+    "children",
+    "welcom"
+   ],
+   "phrases": [
+    "bring my baby"
+   ],
+   "keywords": [
+    "kid",
+    "children",
+    "toddler",
+    "cry"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0061",
+   "category": "Newcomers",
+   "subject": "whether to stand",
+   "examples": [
+    "Can you help me with whether to stand?",
+    "What should I know about whether to stand?",
+    "Could you explain whether to stand?",
+    "I have a question about whether to stand."
+   ],
+   "answer": "Standing is customary, but sit when you need to. Follow local guidance.",
+   "words": [
+    "stand"
+   ],
+   "phrases": [
+    "do i have to stand",
+    "sit down",
+    "can i sit"
+   ],
+   "keywords": [
+    "chair",
+    "pew"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0065",
+   "category": "Newcomers",
+   "subject": "what language is used",
+   "examples": [
+    "Can you help me with what language is used?",
+    "What should I know about what language is used?",
+    "Could you explain what language is used?",
+    "I have a question about what language is used."
+   ],
+   "answer": "[Services](#/services) lists the services, and the office can tell you which languages are used: {phone}.",
+   "words": [
+    "languag",
+    "used"
+   ],
+   "phrases": [
+    "what language"
+   ],
+   "keywords": [
+    "english",
+    "greek",
+    "slavonic"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0069",
+   "category": "Newcomers",
+   "subject": "whether to bring anything",
+   "examples": [
+    "Can you help me with whether to bring anything?",
+    "What should I know about whether to bring anything?",
+    "Could you explain whether to bring anything?",
+    "I have a question about whether to bring anything."
+   ],
+   "answer": "You don't need to bring anything. Come as you are and ask questions afterward.",
+   "words": [
+    "bring",
+    "anyth"
+   ],
+   "phrases": [],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0073",
+   "category": "Newcomers",
+   "subject": "whether to venerate icons",
+   "examples": [
+    "Can you help me with whether to venerate icons?",
+    "What should I know about whether to venerate icons?",
+    "Could you explain whether to venerate icons?",
+    "I have a question about whether to venerate icons."
+   ],
+   "answer": "Visitors need not imitate unfamiliar gestures. You can observe respectfully.",
+   "words": [
+    "venerat",
+    "icon"
+   ],
+   "phrases": [
+    "kiss the icon",
+    "kissing icons",
+    "sign of the cross",
+    "cross myself"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0077",
+   "category": "Newcomers",
+   "subject": "how to meet the priest",
+   "examples": [
+    "Can you help me with how to meet the priest?",
+    "What should I know about how to meet the priest?",
+    "Could you explain how to meet the priest?",
+    "I have a question about how to meet the priest."
+   ],
+   "answer": "Introduce yourself after the service, or call the office at {phone} to set a time. {priest}",
+   "words": [
+    "meet",
+    "priest"
+   ],
+   "phrases": [
+    "meet the priest",
+    "talk to the priest",
+    "speak with the priest",
+    "meet father"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0081",
+   "category": "Services",
+   "subject": "the next service",
+   "examples": [
+    "Can you help me with the next service?",
+    "What should I know about the next service?",
+    "Could you explain the next service?",
+    "I have a question about the next service."
+   ],
+   "answer": "The next service is {nextService}. The full schedule is on [Services](#/services).",
+   "words": [
+    "next",
+    "servic"
+   ],
+   "phrases": [],
+   "keywords": [],
+   "priority": false,
+   "defer": "services"
+  },
+  {
+   "id": "kb-0085",
+   "category": "Services",
+   "subject": "Sunday worship",
+   "examples": [
+    "Can you help me with Sunday worship?",
+    "What should I know about Sunday worship?",
+    "Could you explain Sunday worship?",
+    "I have a question about Sunday worship."
+   ],
+   "answer": "The weekly schedule is on [Services](#/services):\n{schedule}\nCheck there for holiday changes.",
+   "words": [
+    "sunday",
+    "worship"
+   ],
+   "phrases": [],
+   "keywords": [],
+   "priority": false,
+   "defer": "services"
+  },
+  {
+   "id": "kb-0089",
+   "category": "Services",
+   "subject": "Vespers",
+   "examples": [
+    "Can you help me with Vespers?",
+    "What should I know about Vespers?",
+    "Could you explain Vespers?",
+    "I have a question about Vespers."
+   ],
+   "answer": "Vespers is an evening service of prayer and psalmody.",
+   "words": [
+    "vesper"
+   ],
+   "phrases": [],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0093",
+   "category": "Services",
+   "subject": "Matins",
+   "examples": [
+    "Can you help me with Matins?",
+    "What should I know about Matins?",
+    "Could you explain Matins?",
+    "I have a question about Matins."
+   ],
+   "answer": "Matins, also called Orthros, is a morning service.",
+   "words": [
+    "matin"
+   ],
+   "phrases": [],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0097",
+   "category": "Services",
+   "subject": "Divine Liturgy",
+   "examples": [
+    "Can you help me with Divine Liturgy?",
+    "What should I know about Divine Liturgy?",
+    "Could you explain Divine Liturgy?",
+    "I have a question about Divine Liturgy."
+   ],
+   "answer": "The Divine Liturgy is the central Eucharistic worship of the Orthodox Church.",
+   "words": [
+    "divin",
+    "liturgy"
+   ],
+   "phrases": [],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0101",
+   "category": "Services",
+   "subject": "service length",
+   "examples": [
+    "Can you help me with service length?",
+    "What should I know about service length?",
+    "Could you explain service length?",
+    "I have a question about service length."
+   ],
+   "answer": "It depends on the service: Vespers is usually about an hour and the Divine Liturgy about an hour and a half. The office can tell you more: {phone}.",
+   "words": [
+    "servic",
+    "length"
+   ],
+   "phrases": [
+    "how long",
+    "how many hours",
+    "long is"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0105",
+   "category": "Services",
+   "subject": "service cancellations",
+   "examples": [
+    "Can you help me with service cancellations?",
+    "What should I know about service cancellations?",
+    "Could you explain service cancellations?",
+    "I have a question about service cancellations."
+   ],
+   "answer": "{notice}",
+   "words": [
+    "servic",
+    "cancellation"
+   ],
+   "phrases": [],
+   "keywords": [
+    "cancell",
+    "cancel",
+    "cancel",
+    "clos",
+    "snow",
+    "storm",
+    "hurrican"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0109",
+   "category": "Services",
+   "subject": "weekday services",
+   "examples": [
+    "Can you help me with weekday services?",
+    "What should I know about weekday services?",
+    "Could you explain weekday services?",
+    "I have a question about weekday services."
+   ],
+   "answer": "[Services](#/services) lists the weekday services and special days:\n{schedule}",
+   "words": [
+    "weekday",
+    "servic"
+   ],
+   "phrases": [],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0113",
+   "category": "Services",
+   "subject": "confession times",
+   "examples": [
+    "Can you help me with confession times?",
+    "What should I know about confession times?",
+    "Could you explain confession times?",
+    "I have a question about confession times."
+   ],
+   "answer": "Confession is heard after Saturday Vespers, or by appointment with the priest: {phone} or {email}.",
+   "words": [
+    "confession",
+    "tim"
+   ],
+   "phrases": [
+    "when is confession",
+    "confession times",
+    "go to confession"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": "confession"
+  },
+  {
+   "id": "kb-0117",
+   "category": "Services",
+   "subject": "adding services to a calendar",
+   "examples": [
+    "Can you help me with adding services to a calendar?",
+    "What should I know about adding services to a calendar?",
+    "Could you explain adding services to a calendar?",
+    "I have a question about adding services to a calendar."
+   ],
+   "answer": "On [Services](#/services), press **Add to calendar** and choose Google, Apple or Outlook.",
+   "words": [
+    "add",
+    "servic",
+    "calendar"
+   ],
+   "phrases": [
+    "add to my calendar",
+    "add to calendar",
+    "google calendar",
+    "apple calendar"
+   ],
+   "keywords": [
+    "outlook"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0121",
+   "category": "Communion and sacraments",
+   "subject": "receiving Communion",
+   "examples": [
+    "Can you help me with receiving Communion?",
+    "What should I know about receiving Communion?",
+    "Could you explain receiving Communion?",
+    "I have a question about receiving Communion."
+   ],
+   "answer": "Holy Communion is ordinarily for Orthodox Christians prepared according to their priest's guidance. Ask the priest before approaching.",
+   "words": [
+    "receiv",
+    "communion"
+   ],
+   "phrases": [
+    "take communion",
+    "receive communion",
+    "can i receive"
+   ],
+   "keywords": [
+    "eucharist"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0125",
+   "category": "Communion and sacraments",
+   "subject": "blessed bread",
+   "examples": [
+    "Can you help me with blessed bread?",
+    "What should I know about blessed bread?",
+    "Could you explain blessed bread?",
+    "I have a question about blessed bread."
+   ],
+   "answer": "Antidoron is blessed bread, distinct from Communion. Ask about the parish's practice for visitors.",
+   "words": [
+    "bless",
+    "bread"
+   ],
+   "phrases": [
+    "blessed bread",
+    "bread at the end"
+   ],
+   "keywords": [
+    "antidoron"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0129",
+   "category": "Communion and sacraments",
+   "subject": "baptism",
+   "examples": [
+    "Can you help me with baptism?",
+    "What should I know about baptism?",
+    "Could you explain baptism?",
+    "I have a question about baptism."
+   ],
+   "answer": "Contact the priest to discuss preparation and scheduling.",
+   "words": [
+    "baptism"
+   ],
+   "phrases": [
+    "get baptized",
+    "baptize my"
+   ],
+   "keywords": [
+    "baptiz",
+    "baptis",
+    "baptiz",
+    "baptism",
+    "christen"
+   ],
+   "priority": false,
+   "defer": "sacraments"
+  },
+  {
+   "id": "kb-0133",
+   "category": "Communion and sacraments",
+   "subject": "chrismation",
+   "examples": [
+    "Can you help me with chrismation?",
+    "What should I know about chrismation?",
+    "Could you explain chrismation?",
+    "I have a question about chrismation."
+   ],
+   "answer": "Chrismation is an anointing with holy chrism; ask the priest about reception into the Church.",
+   "words": [
+    "chrismation"
+   ],
+   "phrases": [],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0137",
+   "category": "Communion and sacraments",
+   "subject": "confession",
+   "examples": [
+    "Can you help me with confession?",
+    "What should I know about confession?",
+    "Could you explain confession?",
+    "I have a question about confession."
+   ],
+   "answer": "Confession is a sacrament of repentance. Arrange it directly with the priest.",
+   "words": [
+    "confession"
+   ],
+   "phrases": [],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0141",
+   "category": "Communion and sacraments",
+   "subject": "marriage",
+   "examples": [
+    "Can you help me with marriage?",
+    "What should I know about marriage?",
+    "Could you explain marriage?",
+    "I have a question about marriage."
+   ],
+   "answer": "Speak with the priest before making wedding arrangements; requirements vary.",
+   "words": [
+    "marriag"
+   ],
+   "phrases": [
+    "get married"
+   ],
+   "keywords": [
+    "wedd",
+    "marry"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0145",
+   "category": "Communion and sacraments",
+   "subject": "anointing",
+   "examples": [
+    "Can you help me with anointing?",
+    "What should I know about anointing?",
+    "Could you explain anointing?",
+    "I have a question about anointing."
+   ],
+   "answer": "Ask the priest about Holy Unction and pastoral care for illness.",
+   "words": [
+    "anoint"
+   ],
+   "phrases": [
+    "holy oil"
+   ],
+   "keywords": [
+    "unction",
+    "anoint"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0149",
+   "category": "Communion and sacraments",
+   "subject": "house blessings",
+   "examples": [
+    "Can you help me with house blessings?",
+    "What should I know about house blessings?",
+    "Could you explain house blessings?",
+    "I have a question about house blessings."
+   ],
+   "answer": "The office can set up a house blessing: {phone} or {email}. Theophany season, after January 6, is the traditional time.",
+   "words": [
+    "hous",
+    "bless"
+   ],
+   "phrases": [
+    "bless my house",
+    "bless my home",
+    "house blessing",
+    "home blessing",
+    "bless our home"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0153",
+   "category": "Communion and sacraments",
+   "subject": "funerals",
+   "examples": [
+    "Can you help me with funerals?",
+    "What should I know about funerals?",
+    "Could you explain funerals?",
+    "I have a question about funerals."
+   ],
+   "answer": "I'm sorry for your loss. Contact the priest promptly to discuss arrangements.",
+   "words": [
+    "funeral"
+   ],
+   "phrases": [
+    "plan a funeral"
+   ],
+   "keywords": [
+    "funeral"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0157",
+   "category": "Communion and sacraments",
+   "subject": "godparents",
+   "examples": [
+    "Can you help me with godparents?",
+    "What should I know about godparents?",
+    "Could you explain godparents?",
+    "I have a question about godparents."
+   ],
+   "answer": "Ask the priest about eligibility and responsibilities before choosing a sponsor.",
+   "words": [
+    "godparent"
+   ],
+   "phrases": [],
+   "keywords": [
+    "godparent",
+    "godfather",
+    "godmother",
+    "sponsor"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0161",
+   "category": "Orthodox beliefs",
+   "subject": "the Trinity",
+   "examples": [
+    "Can you help me with the Trinity?",
+    "What should I know about the Trinity?",
+    "Could you explain the Trinity?",
+    "I have a question about the Trinity."
+   ],
+   "answer": "Orthodox Christians confess one God in three Persons: Father, Son and Holy Spirit.",
+   "words": [
+    "trinity"
+   ],
+   "phrases": [
+    "holy trinity",
+    "three persons"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0165",
+   "category": "Orthodox beliefs",
+   "subject": "Jesus Christ",
+   "examples": [
+    "Can you help me with Jesus Christ?",
+    "What should I know about Jesus Christ?",
+    "Could you explain Jesus Christ?",
+    "I have a question about Jesus Christ."
+   ],
+   "answer": "The Church confesses Jesus Christ as truly God and truly human.",
+   "words": [
+    "jesu",
+    "christ"
+   ],
+   "phrases": [
+    "who is jesus",
+    "son of god"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0169",
+   "category": "Orthodox beliefs",
+   "subject": "the Holy Spirit",
+   "examples": [
+    "Can you help me with the Holy Spirit?",
+    "What should I know about the Holy Spirit?",
+    "Could you explain the Holy Spirit?",
+    "I have a question about the Holy Spirit."
+   ],
+   "answer": "The Holy Spirit is the Lord and giver of life, confessed in the Nicene Creed.",
+   "words": [
+    "holy",
+    "spirit"
+   ],
+   "phrases": [],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0173",
+   "category": "Orthodox beliefs",
+   "subject": "theosis",
+   "examples": [
+    "Can you help me with theosis?",
+    "What should I know about theosis?",
+    "Could you explain theosis?",
+    "I have a question about theosis."
+   ],
+   "answer": "Theosis means growing in communion with God by grace, not becoming God by nature.",
+   "words": [
+    "theosi"
+   ],
+   "phrases": [
+    "become like god"
+   ],
+   "keywords": [
+    "deification"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0177",
+   "category": "Orthodox beliefs",
+   "subject": "salvation",
+   "examples": [
+    "Can you help me with salvation?",
+    "What should I know about salvation?",
+    "Could you explain salvation?",
+    "I have a question about salvation."
+   ],
+   "answer": "Orthodox teaching emphasizes salvation in Christ and a life of faith, repentance and love.",
+   "words": [
+    "salvation"
+   ],
+   "phrases": [
+    "how are we saved",
+    "how to be saved"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0181",
+   "category": "Orthodox beliefs",
+   "subject": "the resurrection",
+   "examples": [
+    "Can you help me with the resurrection?",
+    "What should I know about the resurrection?",
+    "Could you explain the resurrection?",
+    "I have a question about the resurrection."
+   ],
+   "answer": "Christ's resurrection is central to Orthodox faith and the celebration of Pascha.",
+   "words": [
+    "resurrection"
+   ],
+   "phrases": [],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0185",
+   "category": "Orthodox beliefs",
+   "subject": "the Creed",
+   "examples": [
+    "Can you help me with the Creed?",
+    "What should I know about the Creed?",
+    "Could you explain the Creed?",
+    "I have a question about the Creed."
+   ],
+   "answer": "The Nicene-Constantinopolitan Creed summarizes central Christian beliefs.",
+   "words": [
+    "cre"
+   ],
+   "phrases": [
+    "nicene creed",
+    "symbol of faith"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0189",
+   "category": "Orthodox beliefs",
+   "subject": "sin",
+   "examples": [
+    "Can you help me with sin?",
+    "What should I know about sin?",
+    "Could you explain sin?",
+    "I have a question about sin."
+   ],
+   "answer": "Sin damages our relationship with God and others; repentance turns us toward healing.",
+   "words": [
+    "sin"
+   ],
+   "phrases": [],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0193",
+   "category": "Orthodox beliefs",
+   "subject": "grace",
+   "examples": [
+    "Can you help me with grace?",
+    "What should I know about grace?",
+    "Could you explain grace?",
+    "I have a question about grace."
+   ],
+   "answer": "Grace is God's gift and presence, not something we earn.",
+   "words": [
+    "grac"
+   ],
+   "phrases": [],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0197",
+   "category": "Orthodox beliefs",
+   "subject": "tradition",
+   "examples": [
+    "Can you help me with tradition?",
+    "What should I know about tradition?",
+    "Could you explain tradition?",
+    "I have a question about tradition."
+   ],
+   "answer": "Holy Tradition is the living transmission of the Church's faith, including Scripture.",
+   "words": [
+    "tradition"
+   ],
+   "phrases": [],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0201",
+   "category": "Scripture",
+   "subject": "where to start reading",
+   "examples": [
+    "Can you help me with where to start reading?",
+    "What should I know about where to start reading?",
+    "Could you explain where to start reading?",
+    "I have a question about where to start reading."
+   ],
+   "answer": "The Gospel of Mark is a manageable starting point; read slowly and ask questions.",
+   "words": [
+    "start",
+    "read"
+   ],
+   "phrases": [
+    "start reading the bible",
+    "where do i start",
+    "begin reading",
+    "new to the bible"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0205",
+   "category": "Scripture",
+   "subject": "the Old Testament",
+   "examples": [
+    "Can you help me with the Old Testament?",
+    "What should I know about the Old Testament?",
+    "Could you explain the Old Testament?",
+    "I have a question about the Old Testament."
+   ],
+   "answer": "It tells of creation, covenant, Israel and God's saving work, read in light of Christ.",
+   "words": [
+    "old",
+    "testament"
+   ],
+   "phrases": [],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0209",
+   "category": "Scripture",
+   "subject": "the New Testament",
+   "examples": [
+    "Can you help me with the New Testament?",
+    "What should I know about the New Testament?",
+    "Could you explain the New Testament?",
+    "I have a question about the New Testament."
+   ],
+   "answer": "It contains the Gospels, Acts, epistles and Revelation.",
+   "words": [
+    "new",
+    "testament"
+   ],
+   "phrases": [],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0213",
+   "category": "Scripture",
+   "subject": "the Psalms",
+   "examples": [
+    "Can you help me with the Psalms?",
+    "What should I know about the Psalms?",
+    "Could you explain the Psalms?",
+    "I have a question about the Psalms."
+   ],
+   "answer": "The Psalms give words to praise, grief, repentance and hope.",
+   "words": [
+    "psalm"
+   ],
+   "phrases": [],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0217",
+   "category": "Scripture",
+   "subject": "the Sermon on the Mount",
+   "examples": [
+    "Can you help me with the Sermon on the Mount?",
+    "What should I know about the Sermon on the Mount?",
+    "Could you explain the Sermon on the Mount?",
+    "I have a question about the Sermon on the Mount."
+   ],
+   "answer": "Read Matthew 5–7 for Christ's teaching on life in God's kingdom.",
+   "words": [
+    "sermon",
+    "mount"
+   ],
+   "phrases": [],
+   "keywords": [
+    "beatitud",
+    "matthew"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0221",
+   "category": "Scripture",
+   "subject": "the Good Samaritan",
+   "examples": [
+    "Can you help me with the Good Samaritan?",
+    "What should I know about the Good Samaritan?",
+    "Could you explain the Good Samaritan?",
+    "I have a question about the Good Samaritan."
+   ],
+   "answer": "Luke 10:25–37 calls us to show mercy across social boundaries.",
+   "words": [
+    "good",
+    "samaritan"
+   ],
+   "phrases": [
+    "good samaritan"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0225",
+   "category": "Scripture",
+   "subject": "the Prodigal Son",
+   "examples": [
+    "Can you help me with the Prodigal Son?",
+    "What should I know about the Prodigal Son?",
+    "Could you explain the Prodigal Son?",
+    "I have a question about the Prodigal Son."
+   ],
+   "answer": "Luke 15:11–32 depicts repentance and the father's welcoming love.",
+   "words": [
+    "prodigal",
+    "son"
+   ],
+   "phrases": [
+    "prodigal son"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0229",
+   "category": "Scripture",
+   "subject": "the Bible translation",
+   "examples": [
+    "Can you help me with the Bible translation?",
+    "What should I know about the Bible translation?",
+    "Could you explain the Bible translation?",
+    "I have a question about the Bible translation."
+   ],
+   "answer": "Ask the parish for its recommended translation and canon.",
+   "words": [
+    "bibl",
+    "translation"
+   ],
+   "phrases": [
+    "which bible",
+    "what bible"
+   ],
+   "keywords": [
+    "translation",
+    "septuagint"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0233",
+   "category": "Scripture",
+   "subject": "daily readings",
+   "examples": [
+    "Can you help me with daily readings?",
+    "What should I know about daily readings?",
+    "Could you explain daily readings?",
+    "I have a question about daily readings."
+   ],
+   "answer": "Today's readings are here: [daily readings]({readingsLink}).",
+   "words": [
+    "daily",
+    "read"
+   ],
+   "phrases": [
+    "todays readings",
+    "daily readings",
+    "readings today",
+    "reading for today"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": "readings"
+  },
+  {
+   "id": "kb-0237",
+   "category": "Scripture",
+   "subject": "a study Bible",
+   "examples": [
+    "Can you help me with Abraham’s Tree Study Bible?",
+    "What should I know about Abraham’s Tree Study Bible?",
+    "Could you explain Abraham’s Tree Study Bible?",
+    "I have a question about Abraham’s Tree Study Bible."
+   ],
+   "answer": "[Resources](#/resources) lists the study Bibles and reading guides the parish recommends.",
+   "words": [
+    "study",
+    "bibl"
+   ],
+   "phrases": [
+    "study bible",
+    "orthodox study bible"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0241",
+   "category": "Prayer",
+   "subject": "morning prayer",
+   "examples": [
+    "Can you help me with morning prayer?",
+    "What should I know about morning prayer?",
+    "Could you explain morning prayer?",
+    "I have a question about morning prayer."
+   ],
+   "answer": "Lord, guide my thoughts and actions today, and teach me to love my neighbor. Amen.",
+   "words": [
+    "morn",
+    "prayer"
+   ],
+   "phrases": [],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0245",
+   "category": "Prayer",
+   "subject": "evening prayer",
+   "examples": [
+    "Can you help me with evening prayer?",
+    "What should I know about evening prayer?",
+    "Could you explain evening prayer?",
+    "I have a question about evening prayer."
+   ],
+   "answer": "Lord, thank You for this day. Forgive my failures and grant peaceful rest. Amen.",
+   "words": [
+    "even",
+    "prayer"
+   ],
+   "phrases": [],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0249",
+   "category": "Prayer",
+   "subject": "the Jesus Prayer",
+   "examples": [
+    "Can you help me with the Jesus Prayer?",
+    "What should I know about the Jesus Prayer?",
+    "Could you explain the Jesus Prayer?",
+    "I have a question about the Jesus Prayer."
+   ],
+   "answer": "A common form is: Lord Jesus Christ, Son of God, have mercy on me, a sinner.",
+   "words": [
+    "jesu",
+    "prayer"
+   ],
+   "phrases": [
+    "jesus prayer",
+    "prayer rope"
+   ],
+   "keywords": [
+    "komboskini",
+    "chotki"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0253",
+   "category": "Prayer",
+   "subject": "praying without words",
+   "examples": [
+    "Can you help me with praying without words?",
+    "What should I know about praying without words?",
+    "Could you explain praying without words?",
+    "I have a question about praying without words."
+   ],
+   "answer": "You can sit quietly before God. Ask your priest for guidance on a prayer rule.",
+   "words": [
+    "pray",
+    "without",
+    "word"
+   ],
+   "phrases": [
+    "dont know how to pray",
+    "how do i pray",
+    "how to pray"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0257",
+   "category": "Prayer",
+   "subject": "praying for family",
+   "examples": [
+    "Can you help me with praying for family?",
+    "What should I know about praying for family?",
+    "Could you explain praying for family?",
+    "I have a question about praying for family."
+   ],
+   "answer": "Lord, guard my family and help us treat one another with patience and love. Amen.",
+   "words": [
+    "pray",
+    "family"
+   ],
+   "phrases": [],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0261",
+   "category": "Prayer",
+   "subject": "praying before work",
+   "examples": [
+    "Can you help me with praying before work?",
+    "What should I know about praying before work?",
+    "Could you explain praying before work?",
+    "I have a question about praying before work."
+   ],
+   "answer": "Lord, grant me diligence, honesty and kindness in my work. Amen.",
+   "words": [
+    "pray",
+    "befor",
+    "work"
+   ],
+   "phrases": [],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0265",
+   "category": "Prayer",
+   "subject": "praying before meals",
+   "examples": [
+    "Can you help me with praying before meals?",
+    "What should I know about praying before meals?",
+    "Could you explain praying before meals?",
+    "I have a question about praying before meals."
+   ],
+   "answer": "Lord, bless this food and remember those who hunger. Amen.",
+   "words": [
+    "pray",
+    "befor",
+    "meal"
+   ],
+   "phrases": [],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0269",
+   "category": "Prayer",
+   "subject": "praying while traveling",
+   "examples": [
+    "Can you help me with praying while traveling?",
+    "What should I know about praying while traveling?",
+    "Could you explain praying while traveling?",
+    "I have a question about praying while traveling."
+   ],
+   "answer": "Lord, grant us safe travel and wisdom along the way. Amen.",
+   "words": [
+    "pray",
+    "whil",
+    "travel"
+   ],
+   "phrases": [],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0273",
+   "category": "Prayer",
+   "subject": "praying when distracted",
+   "examples": [
+    "Can you help me with praying when distracted?",
+    "What should I know about praying when distracted?",
+    "Could you explain praying when distracted?",
+    "I have a question about praying when distracted."
+   ],
+   "answer": "Begin again gently; a short attentive prayer is a good place to start.",
+   "words": [
+    "pray",
+    "distract"
+   ],
+   "phrases": [],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0277",
+   "category": "Prayer",
+   "subject": "finding more prayers",
+   "examples": [
+    "Can you help me with finding more prayers?",
+    "What should I know about finding more prayers?",
+    "Could you explain finding more prayers?",
+    "I have a question about finding more prayers."
+   ],
+   "answer": "Ask me for one, like \"a prayer for my exam\" or \"a prayer for my mother's surgery\", and I'll share a prayer the clergy have approved. [Resources](#/resources) has more.",
+   "words": [
+    "find",
+    "prayer"
+   ],
+   "phrases": [
+    "more prayers",
+    "prayer book",
+    "find prayers"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0281",
+   "category": "Saints and icons",
+   "subject": "the Theotokos",
+   "examples": [
+    "Can you help me with the Theotokos?",
+    "What should I know about the Theotokos?",
+    "Could you explain the Theotokos?",
+    "I have a question about the Theotokos."
+   ],
+   "answer": "Theotokos means God-bearer, a title for Mary affirming who Christ is.",
+   "words": [
+    "theotoko"
+   ],
+   "phrases": [
+    "virgin mary",
+    "mother of god"
+   ],
+   "keywords": [
+    "theotoko",
+    "panagia"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0285",
+   "category": "Saints and icons",
+   "subject": "why saints are honored",
+   "examples": [
+    "Can you help me with why saints are honored?",
+    "What should I know about why saints are honored?",
+    "Could you explain why saints are honored?",
+    "I have a question about why saints are honored."
+   ],
+   "answer": "Orthodox Christians honor saints as examples of holiness and ask for their intercessions.",
+   "words": [
+    "saint",
+    "honor"
+   ],
+   "phrases": [],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0289",
+   "category": "Saints and icons",
+   "subject": "why icons are used",
+   "examples": [
+    "Can you help me with why icons are used?",
+    "What should I know about why icons are used?",
+    "Could you explain why icons are used?",
+    "I have a question about why icons are used."
+   ],
+   "answer": "Icons bear witness to the Incarnation and help direct attention toward the holy persons depicted.",
+   "words": [
+    "icon",
+    "used"
+   ],
+   "phrases": [],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0293",
+   "category": "Saints and icons",
+   "subject": "whether icons are worshiped",
+   "examples": [
+    "Can you help me with whether icons are worshiped?",
+    "What should I know about whether icons are worshiped?",
+    "Could you explain whether icons are worshiped?",
+    "I have a question about whether icons are worshiped."
+   ],
+   "answer": "Worship belongs to God alone; Orthodox practice distinguishes veneration from worship.",
+   "words": [
+    "icon",
+    "worship"
+   ],
+   "phrases": [
+    "worship icons",
+    "worship mary"
+   ],
+   "keywords": [
+    "idol",
+    "idolatry"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0297",
+   "category": "Saints and icons",
+   "subject": "a patron saint",
+   "examples": [
+    "Can you help me with a patron saint?",
+    "What should I know about a patron saint?",
+    "Could you explain a patron saint?",
+    "I have a question about a patron saint."
+   ],
+   "answer": "[About](#/about) tells the story of the parish and its patron saint.",
+   "words": [
+    "patron",
+    "saint"
+   ],
+   "phrases": [
+    "patron saint",
+    "who is the church named"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0301",
+   "category": "Saints and icons",
+   "subject": "a name day",
+   "examples": [
+    "Can you help me with a name day?",
+    "What should I know about a name day?",
+    "Could you explain a name day?",
+    "I have a question about a name day."
+   ],
+   "answer": "A name day commemorates a person's patron saint; check the appropriate calendar.",
+   "words": [
+    "nam",
+    "day"
+   ],
+   "phrases": [
+    "name day",
+    "feast day of my saint"
+   ],
+   "keywords": [
+    "nameday"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0305",
+   "category": "Saints and icons",
+   "subject": "Saint Nicholas",
+   "examples": [
+    "Can you help me with Saint Nicholas?",
+    "What should I know about Saint Nicholas?",
+    "Could you explain Saint Nicholas?",
+    "I have a question about Saint Nicholas."
+   ],
+   "answer": "He is remembered as a bishop of Myra and for generosity.",
+   "words": [
+    "saint",
+    "nichola"
+   ],
+   "phrases": [],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0309",
+   "category": "Saints and icons",
+   "subject": "Saint George",
+   "examples": [
+    "Can you help me with Saint George?",
+    "What should I know about Saint George?",
+    "Could you explain Saint George?",
+    "I have a question about Saint George."
+   ],
+   "answer": "He is honored as a martyr and witness to Christ.",
+   "words": [
+    "saint",
+    "georg"
+   ],
+   "phrases": [],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0313",
+   "category": "Saints and icons",
+   "subject": "Saint Mary of Egypt",
+   "examples": [
+    "Can you help me with Saint Mary of Egypt?",
+    "What should I know about Saint Mary of Egypt?",
+    "Could you explain Saint Mary of Egypt?",
+    "I have a question about Saint Mary of Egypt."
+   ],
+   "answer": "Her life is remembered as an example of repentance.",
+   "words": [
+    "saint",
+    "mary",
+    "egypt"
+   ],
+   "phrases": [],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0317",
+   "category": "Saints and icons",
+   "subject": "setting up an icon corner",
+   "examples": [
+    "Can you help me with setting up an icon corner?",
+    "What should I know about setting up an icon corner?",
+    "Could you explain setting up an icon corner?",
+    "I have a question about setting up an icon corner."
+   ],
+   "answer": "A simple, respectful place for prayer is enough; ask your priest for local guidance.",
+   "words": [
+    "sett",
+    "up",
+    "icon",
+    "corner"
+   ],
+   "phrases": [
+    "icon corner",
+    "prayer corner",
+    "home altar"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0321",
+   "category": "Feasts and fasting",
+   "subject": "Pascha",
+   "examples": [
+    "Can you help me with Pascha?",
+    "What should I know about Pascha?",
+    "Could you explain Pascha?",
+    "I have a question about Pascha."
+   ],
+   "answer": "Pascha celebrates Christ's resurrection. This year it is on {pascha}. Check [Services](#/services) for Holy Week.",
+   "words": [
+    "pascha"
+   ],
+   "phrases": [],
+   "keywords": [
+    "easter",
+    "pascha"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0325",
+   "category": "Feasts and fasting",
+   "subject": "Nativity",
+   "examples": [
+    "Can you help me with Nativity?",
+    "What should I know about Nativity?",
+    "Could you explain Nativity?",
+    "I have a question about Nativity."
+   ],
+   "answer": "The Nativity celebrates the birth of Jesus Christ.",
+   "words": [
+    "nativity"
+   ],
+   "phrases": [
+    "nativity of christ"
+   ],
+   "keywords": [
+    "christma"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0329",
+   "category": "Feasts and fasting",
+   "subject": "Theophany",
+   "examples": [
+    "Can you help me with Theophany?",
+    "What should I know about Theophany?",
+    "Could you explain Theophany?",
+    "I have a question about Theophany."
+   ],
+   "answer": "Theophany commemorates Christ's baptism and the manifestation of the Trinity.",
+   "words": [
+    "theophany"
+   ],
+   "phrases": [
+    "blessing of the waters"
+   ],
+   "keywords": [
+    "epiphany",
+    "theophany"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0333",
+   "category": "Feasts and fasting",
+   "subject": "Pentecost",
+   "examples": [
+    "Can you help me with Pentecost?",
+    "What should I know about Pentecost?",
+    "Could you explain Pentecost?",
+    "I have a question about Pentecost."
+   ],
+   "answer": "Pentecost celebrates the descent of the Holy Spirit.",
+   "words": [
+    "pentecost"
+   ],
+   "phrases": [],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0337",
+   "category": "Feasts and fasting",
+   "subject": "Dormition",
+   "examples": [
+    "Can you help me with Dormition?",
+    "What should I know about Dormition?",
+    "Could you explain Dormition?",
+    "I have a question about Dormition."
+   ],
+   "answer": "The Dormition commemorates the falling asleep of the Theotokos.",
+   "words": [
+    "dormition"
+   ],
+   "phrases": [],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0341",
+   "category": "Feasts and fasting",
+   "subject": "Great Lent",
+   "examples": [
+    "Can you help me with Great Lent?",
+    "What should I know about Great Lent?",
+    "Could you explain Great Lent?",
+    "I have a question about Great Lent."
+   ],
+   "answer": "Great Lent is a season of prayer, fasting, repentance and preparation for Pascha.",
+   "words": [
+    "great",
+    "lent"
+   ],
+   "phrases": [
+    "great lent"
+   ],
+   "keywords": [
+    "lent"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0345",
+   "category": "Feasts and fasting",
+   "subject": "the Nativity fast",
+   "examples": [
+    "Can you help me with the Nativity fast?",
+    "What should I know about the Nativity fast?",
+    "Could you explain the Nativity fast?",
+    "I have a question about the Nativity fast."
+   ],
+   "answer": "The Nativity Fast prepares for Christ's Nativity. {currentFast}",
+   "words": [
+    "nativity",
+    "fast"
+   ],
+   "phrases": [
+    "nativity fast",
+    "christmas fast"
+   ],
+   "keywords": [
+    "advent"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0349",
+   "category": "Feasts and fasting",
+   "subject": "fasting while ill",
+   "examples": [
+    "Can you help me with fasting while ill?",
+    "What should I know about fasting while ill?",
+    "Could you explain fasting while ill?",
+    "I have a question about fasting while ill."
+   ],
+   "answer": "Health matters. Speak with your clinician and priest about an appropriate fasting practice.",
+   "words": [
+    "fast",
+    "whil",
+    "ill"
+   ],
+   "phrases": [
+    "sick and fasting",
+    "fast if i am sick",
+    "medication and fasting"
+   ],
+   "keywords": [
+    "pregnant",
+    "diabetic",
+    "diabet"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0353",
+   "category": "Feasts and fasting",
+   "subject": "fasting rules",
+   "examples": [
+    "Can you help me with fasting rules?",
+    "What should I know about fasting rules?",
+    "Could you explain fasting rules?",
+    "I have a question about fasting rules."
+   ],
+   "answer": "{currentFast} Fasting rules are applied with pastoral care, so ask your priest what is right for you. {today}",
+   "words": [
+    "fast",
+    "rul"
+   ],
+   "phrases": [],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0357",
+   "category": "Feasts and fasting",
+   "subject": "Old and New Calendars",
+   "examples": [
+    "Can you help me with Old and New Calendars?",
+    "What should I know about Old and New Calendars?",
+    "Could you explain Old and New Calendars?",
+    "I have a question about Old and New Calendars."
+   ],
+   "answer": "Some parishes keep the Revised Julian calendar and some the Julian, which moves the fixed feasts by 13 days. [Services](#/services) uses this parish's own dates.",
+   "words": [
+    "old",
+    "new",
+    "calendar"
+   ],
+   "phrases": [
+    "old calendar",
+    "new calendar",
+    "revised julian"
+   ],
+   "keywords": [
+    "julian"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0361",
+   "category": "Parish information",
+   "subject": "the parish address",
+   "examples": [
+    "Can you help me with the parish address?",
+    "What should I know about the parish address?",
+    "Could you explain the parish address?",
+    "I have a question about the parish address."
+   ],
+   "answer": "We're at {address}. [Get directions]({mapsLink}).",
+   "words": [
+    "parish",
+    "address"
+   ],
+   "phrases": [
+    "where are you located",
+    "where is the church"
+   ],
+   "keywords": [
+    "address"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0365",
+   "category": "Parish information",
+   "subject": "parking",
+   "examples": [
+    "Can you help me with parking?",
+    "What should I know about parking?",
+    "Could you explain parking?",
+    "I have a question about parking."
+   ],
+   "answer": "[Plan a Visit](#/visit) has the parking details.",
+   "words": [
+    "park"
+   ],
+   "phrases": [],
+   "keywords": [
+    "park",
+    "park"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0369",
+   "category": "Parish information",
+   "subject": "office hours",
+   "examples": [
+    "Can you help me with office hours?",
+    "What should I know about office hours?",
+    "Could you explain office hours?",
+    "I have a question about office hours."
+   ],
+   "answer": "The office hours are {officeHours}. Holidays may differ.",
+   "words": [
+    "offic",
+    "hour"
+   ],
+   "phrases": [
+    "office hours",
+    "office open"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0373",
+   "category": "Parish information",
+   "subject": "the phone number",
+   "examples": [
+    "Can you help me with the phone number?",
+    "What should I know about the phone number?",
+    "Could you explain the phone number?",
+    "I have a question about the phone number."
+   ],
+   "answer": "The parish office number is {phone}.",
+   "words": [
+    "phon",
+    "number"
+   ],
+   "phrases": [
+    "phone number",
+    "call the church",
+    "call the office"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0377",
+   "category": "Parish information",
+   "subject": "the email address",
+   "examples": [
+    "Can you help me with the email address?",
+    "What should I know about the email address?",
+    "Could you explain the email address?",
+    "I have a question about the email address."
+   ],
+   "answer": "The parish office email is {email}.",
+   "words": [
+    "email",
+    "address"
+   ],
+   "phrases": [
+    "email address",
+    "email the church",
+    "email the office"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0381",
+   "category": "Parish information",
+   "subject": "accessibility",
+   "examples": [
+    "Can you help me with accessibility?",
+    "What should I know about accessibility?",
+    "Could you explain accessibility?",
+    "I have a question about accessibility."
+   ],
+   "answer": "[Plan a Visit](#/visit) has the visiting details. For a wheelchair, hearing help or anything else, call the office at {phone} so they can get ready for you.",
+   "words": [
+    "accessibility"
+   ],
+   "phrases": [
+    "hearing loop"
+   ],
+   "keywords": [
+    "wheelchair",
+    "accessibl",
+    "ramp",
+    "disability",
+    "elevator"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0385",
+   "category": "Parish information",
+   "subject": "the rector",
+   "examples": [
+    "Can you help me with the rector?",
+    "What should I know about the rector?",
+    "Could you explain the rector?",
+    "I have a question about the rector."
+   ],
+   "answer": "{priest} More on [About](#/about).",
+   "words": [
+    "rector"
+   ],
+   "phrases": [
+    "who is the priest",
+    "who is your priest"
+   ],
+   "keywords": [
+    "rector",
+    "pastor"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0389",
+   "category": "Parish information",
+   "subject": "the diocese",
+   "examples": [
+    "Can you help me with the diocese?",
+    "What should I know about the diocese?",
+    "Could you explain the diocese?",
+    "I have a question about the diocese."
+   ],
+   "answer": "[About](#/about) lists the parish's diocese and jurisdiction.",
+   "words": [
+    "dioces"
+   ],
+   "phrases": [],
+   "keywords": [
+    "dioces",
+    "jurisdiction",
+    "bishop",
+    "metropoli",
+    "archdioces"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0393",
+   "category": "Parish information",
+   "subject": "parish history",
+   "examples": [
+    "Can you help me with parish history?",
+    "What should I know about parish history?",
+    "Could you explain parish history?",
+    "I have a question about parish history."
+   ],
+   "answer": "[About](#/about) tells the parish's history.",
+   "words": [
+    "parish",
+    "history"
+   ],
+   "phrases": [
+    "parish history",
+    "when was the church founded",
+    "how old is the church"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0397",
+   "category": "Parish information",
+   "subject": "nearby churches",
+   "examples": [
+    "Can you help me with nearby churches?",
+    "What should I know about nearby churches?",
+    "Could you explain nearby churches?",
+    "I have a question about nearby churches."
+   ],
+   "answer": "[Nearby Parishes](#/nearby) links to neighboring Orthodox parishes and their websites.",
+   "words": [
+    "nearby",
+    "church"
+   ],
+   "phrases": [
+    "nearby churches",
+    "other orthodox churches",
+    "closest orthodox",
+    "nearby parishes"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0401",
+   "category": "Livestreams",
+   "subject": "watching live",
+   "examples": [
+    "Can you help me with watching live?",
+    "What should I know about watching live?",
+    "Could you explain watching live?",
+    "I have a question about watching live."
+   ],
+   "answer": "{streamInfo} Open [Watch Live](#/live).",
+   "words": [
+    "watch",
+    "liv"
+   ],
+   "phrases": [
+    "watch live",
+    "live stream",
+    "watch online"
+   ],
+   "keywords": [
+    "livestream"
+   ],
+   "priority": false,
+   "defer": "livestream"
+  },
+  {
+   "id": "kb-0405",
+   "category": "Livestreams",
+   "subject": "whether a service is live",
+   "examples": [
+    "Can you help me with whether a service is live?",
+    "What should I know about whether a service is live?",
+    "Could you explain whether a service is live?",
+    "I have a question about whether a service is live."
+   ],
+   "answer": "{streamInfo}",
+   "words": [
+    "servic",
+    "liv"
+   ],
+   "phrases": [
+    "live right now",
+    "streaming now",
+    "is it live"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0409",
+   "category": "Livestreams",
+   "subject": "a stream not working",
+   "examples": [
+    "Can you help me with a stream not working?",
+    "What should I know about a stream not working?",
+    "Could you explain a stream not working?",
+    "I have a question about a stream not working."
+   ],
+   "answer": "Try refreshing the page, or open the stream on the parish's YouTube channel from [Watch Live](#/live). If it still doesn't work, tell me \"report a problem\".",
+   "words": [
+    "stream",
+    "work"
+   ],
+   "phrases": [
+    "stream not working",
+    "stream working",
+    "stream wont load",
+    "stream is down",
+    "video not working",
+    "cant watch",
+    "black screen"
+   ],
+   "keywords": [
+    "buffer"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0413",
+   "category": "Livestreams",
+   "subject": "past services",
+   "examples": [
+    "Can you help me with past services?",
+    "What should I know about past services?",
+    "Could you explain past services?",
+    "I have a question about past services."
+   ],
+   "answer": "[Watch Live](#/live) shows past services when the parish has kept them.",
+   "words": [
+    "past",
+    "servic"
+   ],
+   "phrases": [
+    "past services",
+    "watch later",
+    "missed the service"
+   ],
+   "keywords": [
+    "record",
+    "replay"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0417",
+   "category": "Livestreams",
+   "subject": "watching without an account",
+   "examples": [
+    "Can you help me with watching without an account?",
+    "What should I know about watching without an account?",
+    "Could you explain watching without an account?",
+    "I have a question about watching without an account."
+   ],
+   "answer": "Public YouTube streams generally do not require a sign-in, though restrictions may apply.",
+   "words": [
+    "watch",
+    "without",
+    "account"
+   ],
+   "phrases": [],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0421",
+   "category": "Livestreams",
+   "subject": "watching on a television",
+   "examples": [
+    "Can you help me with watching on a television?",
+    "What should I know about watching on a television?",
+    "Could you explain watching on a television?",
+    "I have a question about watching on a television."
+   ],
+   "answer": "Open the parish's YouTube channel in the YouTube app on your TV. The link is on [Watch Live](#/live).",
+   "words": [
+    "watch",
+    "television"
+   ],
+   "phrases": [
+    "smart tv"
+   ],
+   "keywords": [
+    "television",
+    "chromecast",
+    "roku"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0425",
+   "category": "Livestreams",
+   "subject": "sound problems",
+   "examples": [
+    "Can you help me with sound problems?",
+    "What should I know about sound problems?",
+    "Could you explain sound problems?",
+    "I have a question about sound problems."
+   ],
+   "answer": "Check the player volume, device volume and audio output.",
+   "words": [
+    "sound",
+    "problem"
+   ],
+   "phrases": [
+    "no sound",
+    "cant hear",
+    "sound problem"
+   ],
+   "keywords": [
+    "audio"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0429",
+   "category": "Livestreams",
+   "subject": "watching another parish",
+   "examples": [
+    "Can you help me with watching another parish?",
+    "What should I know about watching another parish?",
+    "Could you explain watching another parish?",
+    "I have a question about watching another parish."
+   ],
+   "answer": "Each parish streams on its own website. [Nearby Parishes](#/nearby) links to neighboring parishes, and their sites show their own livestreams.",
+   "words": [
+    "watch",
+    "another",
+    "parish"
+   ],
+   "phrases": [],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0433",
+   "category": "Livestreams",
+   "subject": "whether watching replaces attendance",
+   "examples": [
+    "Can you help me with whether watching replaces attendance?",
+    "What should I know about whether watching replaces attendance?",
+    "Could you explain whether watching replaces attendance?",
+    "I have a question about whether watching replaces attendance."
+   ],
+   "answer": "A stream can help when you cannot attend; discuss sacramental and pastoral needs with your priest.",
+   "words": [
+    "watch",
+    "replac",
+    "attendanc"
+   ],
+   "phrases": [
+    "instead of going",
+    "count as going",
+    "watching instead"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0437",
+   "category": "Livestreams",
+   "subject": "stream captions",
+   "examples": [
+    "Can you help me with stream captions?",
+    "What should I know about stream captions?",
+    "Could you explain stream captions?",
+    "I have a question about stream captions."
+   ],
+   "answer": "Check the player for available captions; accuracy and availability vary.",
+   "words": [
+    "stream",
+    "caption"
+   ],
+   "phrases": [
+    "closed captioning"
+   ],
+   "keywords": [
+    "caption",
+    "subtitl"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0441",
+   "category": "Parish life",
+   "subject": "coffee hour",
+   "examples": [
+    "Can you help me with coffee hour?",
+    "What should I know about coffee hour?",
+    "Could you explain coffee hour?",
+    "I have a question about coffee hour."
+   ],
+   "answer": "Coffee hour follows the Sunday Liturgy. It's a good chance to meet people. More on [Parish Life](#/life).",
+   "words": [
+    "coffe",
+    "hour"
+   ],
+   "phrases": [
+    "coffee hour",
+    "fellowship hour",
+    "lunch after"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0445",
+   "category": "Parish life",
+   "subject": "church school",
+   "examples": [
+    "Can you help me with church school?",
+    "What should I know about church school?",
+    "Could you explain church school?",
+    "I have a question about church school."
+   ],
+   "answer": "[Parish Life](#/life) has church school details, or ask the office: {phone}.",
+   "words": [
+    "church",
+    "school"
+   ],
+   "phrases": [
+    "sunday school",
+    "church school"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0449",
+   "category": "Parish life",
+   "subject": "joining the choir",
+   "examples": [
+    "Can you help me with joining the choir?",
+    "What should I know about joining the choir?",
+    "Could you explain joining the choir?",
+    "I have a question about joining the choir."
+   ],
+   "answer": "[Parish Life](#/life) tells you about the choir, or ask the office to put you in touch with the choir director: {phone}.",
+   "words": [
+    "join",
+    "choir"
+   ],
+   "phrases": [
+    "sing in"
+   ],
+   "keywords": [
+    "choir",
+    "chanter",
+    "chant"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0453",
+   "category": "Parish life",
+   "subject": "volunteering",
+   "examples": [
+    "Can you help me with volunteering?",
+    "What should I know about volunteering?",
+    "Could you explain volunteering?",
+    "I have a question about volunteering."
+   ],
+   "answer": "[Parish Life](#/life) lists ways to help, with who to contact.",
+   "words": [
+    "volunteer"
+   ],
+   "phrases": [
+    "help out",
+    "serve at the church"
+   ],
+   "keywords": [
+    "volunteer"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0457",
+   "category": "Parish life",
+   "subject": "festivals",
+   "examples": [
+    "Can you help me with festivals?",
+    "What should I know about festivals?",
+    "Could you explain festivals?",
+    "I have a question about festivals."
+   ],
+   "answer": "Festivals and events are on [Parish Life](#/life) and in the announcements on the [Home page](#/).",
+   "words": [
+    "festival"
+   ],
+   "phrases": [
+    "greek festival",
+    "food festival"
+   ],
+   "keywords": [
+    "festival"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0461",
+   "category": "Parish life",
+   "subject": "Bible study",
+   "examples": [
+    "Can you help me with Bible study?",
+    "What should I know about Bible study?",
+    "Could you explain Bible study?",
+    "I have a question about Bible study."
+   ],
+   "answer": "[Parish Life](#/life) has the study group and when it meets.",
+   "words": [
+    "bibl",
+    "study"
+   ],
+   "phrases": [
+    "bible study",
+    "study group"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0465",
+   "category": "Parish life",
+   "subject": "youth activities",
+   "examples": [
+    "Can you help me with youth activities?",
+    "What should I know about youth activities?",
+    "Could you explain youth activities?",
+    "I have a question about youth activities."
+   ],
+   "answer": "[Parish Life](#/life) lists youth activities. A youth leader the parish approved runs them.",
+   "words": [
+    "youth",
+    "activity"
+   ],
+   "phrases": [
+    "youth group",
+    "youth activities",
+    "oca youth"
+   ],
+   "keywords": [
+    "teen",
+    "goya"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0469",
+   "category": "Parish life",
+   "subject": "the bulletin",
+   "examples": [
+    "Can you help me with the bulletin?",
+    "What should I know about the bulletin?",
+    "Could you explain the bulletin?",
+    "I have a question about the bulletin."
+   ],
+   "answer": "The latest bulletin is on [Parish Life](#/life).",
+   "words": [
+    "bulletin"
+   ],
+   "phrases": [],
+   "keywords": [
+    "bulletin",
+    "newsletter"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0473",
+   "category": "Parish life",
+   "subject": "subscribing to announcements",
+   "examples": [
+    "Can you help me with subscribing to announcements?",
+    "What should I know about subscribing to announcements?",
+    "Could you explain subscribing to announcements?",
+    "I have a question about subscribing to announcements."
+   ],
+   "answer": "Announcements are on the [Home page](#/) and in the bulletin on [Parish Life](#/life). The office can tell you about email updates: {email}.",
+   "words": [
+    "subscrib",
+    "announcement"
+   ],
+   "phrases": [
+    "email list",
+    "mailing list",
+    "sign up for news"
+   ],
+   "keywords": [
+    "subscrib"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0477",
+   "category": "Parish life",
+   "subject": "bringing food",
+   "examples": [
+    "Can you help me with bringing food?",
+    "What should I know about bringing food?",
+    "Could you explain bringing food?",
+    "I have a question about bringing food."
+   ],
+   "answer": "Ask the event organizer about dietary needs and what would be useful.",
+   "words": [
+    "bring",
+    "food"
+   ],
+   "phrases": [
+    "bring food",
+    "bring a dish"
+   ],
+   "keywords": [
+    "potluck"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0481",
+   "category": "Giving",
+   "subject": "donating online",
+   "examples": [
+    "Can you help me with donating online?",
+    "What should I know about donating online?",
+    "Could you explain donating online?",
+    "I have a question about donating online."
+   ],
+   "answer": "Use [Give](#/give) to reach the parish's donation page.",
+   "words": [
+    "donat",
+    "onlin"
+   ],
+   "phrases": [
+    "give online",
+    "make a donation"
+   ],
+   "keywords": [
+    "donat",
+    "donation",
+    "tith",
+    "stewardship"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0485",
+   "category": "Giving",
+   "subject": "giving by check",
+   "examples": [
+    "Can you help me with giving by check?",
+    "What should I know about giving by check?",
+    "Could you explain giving by check?",
+    "I have a question about giving by check."
+   ],
+   "answer": "Make the check out to {parishName} and mail it to {address}. The office can confirm: {phone}.",
+   "words": [
+    "giv",
+    "check"
+   ],
+   "phrases": [
+    "by check",
+    "mail a check",
+    "write a check"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0489",
+   "category": "Giving",
+   "subject": "recurring gifts",
+   "examples": [
+    "Can you help me with recurring gifts?",
+    "What should I know about recurring gifts?",
+    "Could you explain recurring gifts?",
+    "I have a question about recurring gifts."
+   ],
+   "answer": "[Give](#/give) leads to the parish's donation page, which has monthly giving if the parish offers it.",
+   "words": [
+    "recurr",
+    "gift"
+   ],
+   "phrases": [
+    "monthly donation",
+    "automatic giving"
+   ],
+   "keywords": [
+    "recurr"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0493",
+   "category": "Giving",
+   "subject": "donation receipts",
+   "examples": [
+    "Can you help me with donation receipts?",
+    "What should I know about donation receipts?",
+    "Could you explain donation receipts?",
+    "I have a question about donation receipts."
+   ],
+   "answer": "Ask the parish office for a giving statement: {email}.",
+   "words": [
+    "donation",
+    "receipt"
+   ],
+   "phrases": [
+    "tax receipt",
+    "donation receipt",
+    "giving statement"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0497",
+   "category": "Giving",
+   "subject": "anonymous gifts",
+   "examples": [
+    "Can you help me with anonymous gifts?",
+    "What should I know about anonymous gifts?",
+    "Could you explain anonymous gifts?",
+    "I have a question about anonymous gifts."
+   ],
+   "answer": "Ask the parish office what options there are: {email}.",
+   "words": [
+    "anonymou",
+    "gift"
+   ],
+   "phrases": [],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0501",
+   "category": "Giving",
+   "subject": "a failed donation",
+   "examples": [
+    "Can you help me with a failed donation?",
+    "What should I know about a failed donation?",
+    "Could you explain a failed donation?",
+    "I have a question about a failed donation."
+   ],
+   "answer": "Check with the payment provider before retrying to avoid duplicate charges.",
+   "words": [
+    "fail",
+    "donation"
+   ],
+   "phrases": [
+    "donation failed",
+    "payment failed",
+    "card declined"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0505",
+   "category": "Giving",
+   "subject": "refunds",
+   "examples": [
+    "Can you help me with refunds?",
+    "What should I know about refunds?",
+    "Could you explain refunds?",
+    "I have a question about refunds."
+   ],
+   "answer": "Contact the parish office about a refund: {email}.",
+   "words": [
+    "refund"
+   ],
+   "phrases": [],
+   "keywords": [
+    "refund"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0509",
+   "category": "Giving",
+   "subject": "financial hardship",
+   "examples": [
+    "Can you help me with financial hardship?",
+    "What should I know about financial hardship?",
+    "Could you explain financial hardship?",
+    "I have a question about financial hardship."
+   ],
+   "answer": "Giving should not come at the expense of basic needs; speak with the priest if concerned.",
+   "words": [
+    "financial",
+    "hardship"
+   ],
+   "phrases": [
+    "cant afford",
+    "cant give",
+    "money is tight"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0513",
+   "category": "Giving",
+   "subject": "where donations go",
+   "examples": [
+    "Can you help me with where donations go?",
+    "What should I know about where donations go?",
+    "Could you explain where donations go?",
+    "I have a question about where donations go."
+   ],
+   "answer": "Ask the parish office or the parish council for the stewardship report: {email}.",
+   "words": [
+    "donation"
+   ],
+   "phrases": [],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0517",
+   "category": "Giving",
+   "subject": "whether you take payments",
+   "examples": [
+    "Can you help me with whether you take payments?",
+    "What should I know about whether you take payments?",
+    "Could you explain whether you take payments?",
+    "I have a question about whether you take payments."
+   ],
+   "answer": "I don't take payments, and I never need your card details. Please use the official [Give](#/give) page.",
+   "words": [
+    "tak",
+    "payment"
+   ],
+   "phrases": [
+    "credit card",
+    "card number",
+    "pay you",
+    "take payments"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0521",
+   "category": "Accounts",
+   "subject": "creating an account",
+   "examples": [
+    "Can you help me with creating an account?",
+    "What should I know about creating an account?",
+    "Could you explain creating an account?",
+    "I have a question about creating an account."
+   ],
+   "answer": "Press **Account** at the top and choose Create an account. Someone at the parish approves each new account.",
+   "words": [
+    "creat",
+    "account"
+   ],
+   "phrases": [
+    "create an account",
+    "make an account",
+    "sign up",
+    "join the site"
+   ],
+   "keywords": [
+    "register"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0525",
+   "category": "Accounts",
+   "subject": "waiting for approval",
+   "examples": [
+    "Can you help me with waiting for approval?",
+    "What should I know about waiting for approval?",
+    "Could you explain waiting for approval?",
+    "I have a question about waiting for approval."
+   ],
+   "answer": "Someone at the parish reviews each new account. If it's taking a while, contact the office: {phone} or {email}.",
+   "words": [
+    "wait",
+    "approval"
+   ],
+   "phrases": [
+    "waiting for approval",
+    "not approved",
+    "account pending",
+    "still pending"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0529",
+   "category": "Accounts",
+   "subject": "signing in",
+   "examples": [
+    "Can you help me with signing in?",
+    "What should I know about signing in?",
+    "Could you explain signing in?",
+    "I have a question about signing in."
+   ],
+   "answer": "Press **Account** at the top and sign in with your username and password.",
+   "words": [
+    "sign"
+   ],
+   "phrases": [
+    "sign in",
+    "log in"
+   ],
+   "keywords": [
+    "login",
+    "signin"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0533",
+   "category": "Accounts",
+   "subject": "forgotten passwords",
+   "examples": [
+    "Can you help me with forgotten passwords?",
+    "What should I know about forgotten passwords?",
+    "Could you explain forgotten passwords?",
+    "I have a question about forgotten passwords."
+   ],
+   "answer": "Contact the parish office to reset it: {email}. Never send your password to me or post it in the chat.",
+   "words": [
+    "forgotten",
+    "password"
+   ],
+   "phrases": [
+    "forgot my password",
+    "reset my password",
+    "forgot password",
+    "lost my password"
+   ],
+   "keywords": [
+    "password"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0537",
+   "category": "Accounts",
+   "subject": "changing a profile picture",
+   "examples": [
+    "Can you help me with changing a profile picture?",
+    "What should I know about changing a profile picture?",
+    "Could you explain changing a profile picture?",
+    "I have a question about changing a profile picture."
+   ],
+   "answer": "Open **Account**, then **Profile**, and choose a new picture.",
+   "words": [
+    "chang",
+    "profil",
+    "pictur"
+   ],
+   "phrases": [
+    "profile picture",
+    "profile pic",
+    "change my picture"
+   ],
+   "keywords": [
+    "avatar"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0541",
+   "category": "Accounts",
+   "subject": "changing a name",
+   "examples": [
+    "Can you help me with changing a name?",
+    "What should I know about changing a name?",
+    "Could you explain changing a name?",
+    "I have a question about changing a name."
+   ],
+   "answer": "Ask the parish office to change the name on your account: {email}.",
+   "words": [
+    "chang",
+    "nam"
+   ],
+   "phrases": [
+    "change my name",
+    "change my username",
+    "wrong name"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0545",
+   "category": "Accounts",
+   "subject": "changing a parish",
+   "examples": [
+    "Can you help me with changing a parish?",
+    "What should I know about changing a parish?",
+    "Could you explain changing a parish?",
+    "I have a question about changing a parish."
+   ],
+   "answer": "Your account works on every parish website built from this template. Sign in on the other parish's website and press **Request to join**. Once its clergy approve you, it becomes your parish: you get its chat and leave {parishName}'s. Seedlings accounts move with their parent.",
+   "words": [
+    "chang",
+    "parish"
+   ],
+   "phrases": [
+    "switch parish",
+    "change parish",
+    "another parish",
+    "different parish"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0549",
+   "category": "Accounts",
+   "subject": "deleting an account",
+   "examples": [
+    "Can you help me with deleting an account?",
+    "What should I know about deleting an account?",
+    "Could you explain deleting an account?",
+    "I have a question about deleting an account."
+   ],
+   "answer": "Ask the parish office to close your account: {email}.",
+   "words": [
+    "delet",
+    "account"
+   ],
+   "phrases": [
+    "delete my account",
+    "close my account",
+    "remove my account"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0553",
+   "category": "Accounts",
+   "subject": "signing out",
+   "examples": [
+    "Can you help me with signing out?",
+    "What should I know about signing out?",
+    "Could you explain signing out?",
+    "I have a question about signing out."
+   ],
+   "answer": "Use **Sign out** on your [Account](#/account) page, especially on a shared device.",
+   "words": [
+    "sign",
+    "out"
+   ],
+   "phrases": [
+    "sign out",
+    "log out"
+   ],
+   "keywords": [
+    "logout"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0557",
+   "category": "Accounts",
+   "subject": "using another parish site",
+   "examples": [
+    "Can you help me with using another parish site?",
+    "What should I know about using another parish site?",
+    "Could you explain using another parish site?",
+    "I have a question about using another parish site."
+   ],
+   "answer": "Yes. Your account works on every parish website built from this template, but you belong to one parish at a time. On another parish's site you're a visitor: its chat is for its own members. To move, press **Request to join** there; once its clergy approve, you get its chat and leave your old parish's.",
+   "words": [
+    "using",
+    "another",
+    "parish",
+    "sit"
+   ],
+   "phrases": [
+    "same account",
+    "one account",
+    "other parish sites",
+    "other parish websites"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0561",
+   "category": "Branches",
+   "subject": "joining adult chat",
+   "examples": [
+    "Can you help me with joining adult chat?",
+    "What should I know about joining adult chat?",
+    "Could you explain joining adult chat?",
+    "I have a question about joining adult chat."
+   ],
+   "answer": "Branches is the chat for members of {parishName} who are 18 or older, once the parish approves their account. Only this parish's members can see it. A member of another parish can ask to join {parishName} from the Account page.",
+   "words": [
+    "join",
+    "adult",
+    "chat"
+   ],
+   "phrases": [
+    "adult chat",
+    "members chat"
+   ],
+   "keywords": [
+    "branch"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0565",
+   "category": "Branches",
+   "subject": "private messages",
+   "examples": [
+    "Can you help me with private messages?",
+    "What should I know about private messages?",
+    "Could you explain private messages?",
+    "I have a question about private messages."
+   ],
+   "answer": "There are no private messages. Members talk in the parish's chat rooms, where moderators and I help keep things kind.",
+   "words": [
+    "privat",
+    "messag"
+   ],
+   "phrases": [
+    "private message",
+    "direct message",
+    "message someone privately"
+   ],
+   "keywords": [
+    "dm"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0569",
+   "category": "Branches",
+   "subject": "reporting a post",
+   "examples": [
+    "Can you help me with reporting a post?",
+    "What should I know about reporting a post?",
+    "Could you explain reporting a post?",
+    "I have a question about reporting a post."
+   ],
+   "answer": "Use the flag on the message. A moderator will review it.",
+   "words": [
+    "report",
+    "post"
+   ],
+   "phrases": [
+    "report a post",
+    "report a message",
+    "flag a message",
+    "flag a post",
+    "inappropriate post"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0573",
+   "category": "Branches",
+   "subject": "message retention",
+   "examples": [
+    "Can you help me with message retention?",
+    "What should I know about message retention?",
+    "Could you explain message retention?",
+    "I have a question about message retention."
+   ],
+   "answer": "Messages leave the chat after 30 days. The parish keeps a private copy for a year in case it's needed for a safety or legal matter, and reports are kept for at least a year.",
+   "words": [
+    "messag",
+    "retention"
+   ],
+   "phrases": [
+    "how long are messages kept",
+    "messages deleted",
+    "chat history",
+    "old messages",
+    "message retention"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0577",
+   "category": "Branches",
+   "subject": "posting personal details",
+   "examples": [
+    "Can you help me with posting personal details?",
+    "What should I know about posting personal details?",
+    "Could you explain posting personal details?",
+    "I have a question about posting personal details."
+   ],
+   "answer": "Please avoid sharing addresses, phone numbers or other sensitive details in chat.",
+   "words": [
+    "post",
+    "personal",
+    "detail"
+   ],
+   "phrases": [
+    "share my address",
+    "share my phone",
+    "post my number",
+    "personal information"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0581",
+   "category": "Branches",
+   "subject": "disagreeing respectfully",
+   "examples": [
+    "Can you help me with disagreeing respectfully?",
+    "What should I know about disagreeing respectfully?",
+    "Could you explain disagreeing respectfully?",
+    "I have a question about disagreeing respectfully."
+   ],
+   "answer": "Discuss ideas without insulting people. It's fine to pause a heated conversation.",
+   "words": [
+    "disagre",
+    "respectfully"
+   ],
+   "phrases": [],
+   "keywords": [
+    "disagre",
+    "argument",
+    "argu"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0585",
+   "category": "Branches",
+   "subject": "asking for a ride",
+   "examples": [
+    "Can you help me with asking for a ride?",
+    "What should I know about asking for a ride?",
+    "Could you explain asking for a ride?",
+    "I have a question about asking for a ride."
+   ],
+   "answer": "Use public discussion without posting private addresses; arrange details through safe parish channels.",
+   "words": [
+    "ask",
+    "rid"
+   ],
+   "phrases": [
+    "need a ride",
+    "ride to church"
+   ],
+   "keywords": [
+    "carpool"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0589",
+   "category": "Branches",
+   "subject": "posting advertisements",
+   "examples": [
+    "Can you help me with posting advertisements?",
+    "What should I know about posting advertisements?",
+    "Could you explain posting advertisements?",
+    "I have a question about posting advertisements."
+   ],
+   "answer": "Check community rules and ask moderators before posting promotions.",
+   "words": [
+    "post",
+    "advertisement"
+   ],
+   "phrases": [
+    "sell something",
+    "promote my business"
+   ],
+   "keywords": [
+    "advertis",
+    "advertisement"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0593",
+   "category": "Branches",
+   "subject": "a paused account",
+   "examples": [
+    "Can you help me with a paused account?",
+    "What should I know about a paused account?",
+    "Could you explain a paused account?",
+    "I have a question about a paused account."
+   ],
+   "answer": "Contact the parish office and someone will review it: {email}.",
+   "words": [
+    "paus",
+    "account"
+   ],
+   "phrases": [
+    "account paused"
+   ],
+   "keywords": [
+    "paus",
+    "suspend",
+    "bann",
+    "mut"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0597",
+   "category": "Branches",
+   "subject": "who can see posts",
+   "examples": [
+    "Can you help me with who can see posts?",
+    "What should I know about who can see posts?",
+    "Could you explain who can see posts?",
+    "I have a question about who can see posts."
+   ],
+   "answer": "Only approved members of {parishName} in that room, and the parish's moderators. Members of other parishes can't see it.",
+   "words": [
+    "see",
+    "post"
+   ],
+   "phrases": [
+    "who can see",
+    "who reads",
+    "is the chat private"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0601",
+   "category": "Seedlings",
+   "subject": "creating a youth account",
+   "examples": [
+    "Can you help me with creating a youth account?",
+    "What should I know about creating a youth account?",
+    "Could you explain creating a youth account?",
+    "I have a question about creating a youth account."
+   ],
+   "answer": "A parent or guardian opens **Account**, then presses the 🌱 + button to add a Seedlings account. A youth leader approves it.",
+   "words": [
+    "creat",
+    "youth",
+    "account"
+   ],
+   "phrases": [
+    "youth account",
+    "seedlings account",
+    "account for my child",
+    "account for my kid",
+    "account for my son",
+    "account for my daughter",
+    "for my daughter",
+    "for my son",
+    "for my child",
+    "for my kid"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0605",
+   "category": "Seedlings",
+   "subject": "joining as an adult",
+   "examples": [
+    "Can you help me with joining as an adult?",
+    "What should I know about joining as an adult?",
+    "Could you explain joining as an adult?",
+    "I have a question about joining as an adult."
+   ],
+   "answer": "Seedlings is only for young people and the youth leaders the parish has approved.",
+   "words": [
+    "join",
+    "adult"
+   ],
+   "phrases": [
+    "join seedlings",
+    "adult in seedlings",
+    "see the youth chat"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0609",
+   "category": "Seedlings",
+   "subject": "sharing a school name",
+   "examples": [
+    "Can you help me with sharing a school name?",
+    "What should I know about sharing a school name?",
+    "Could you explain sharing a school name?",
+    "I have a question about sharing a school name."
+   ],
+   "answer": "Please don't post your school, address or daily routine in chat.",
+   "words": [
+    "shar",
+    "school",
+    "nam"
+   ],
+   "phrases": [
+    "my school",
+    "school name"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0613",
+   "category": "Seedlings",
+   "subject": "sharing a photograph",
+   "examples": [
+    "Can you help me with sharing a photograph?",
+    "What should I know about sharing a photograph?",
+    "Could you explain sharing a photograph?",
+    "I have a question about sharing a photograph."
+   ],
+   "answer": "Follow youth-space rules; avoid images revealing your identity or location.",
+   "words": [
+    "shar",
+    "photograph"
+   ],
+   "phrases": [
+    "post a picture",
+    "post a photo",
+    "share a photo"
+   ],
+   "keywords": [
+    "selfi"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0617",
+   "category": "Seedlings",
+   "subject": "someone asking for a secret",
+   "examples": [
+    "Can you help me with someone asking for a secret?",
+    "What should I know about someone asking for a secret?",
+    "Could you explain someone asking for a secret?",
+    "I have a question about someone asking for a secret."
+   ],
+   "answer": "You don't have to keep a secret that makes you uncomfortable. Tell a parent, a trusted adult or the parish safeguarding person: {safeguarding}. You can also type /concern in the chat.",
+   "words": [
+    "someon",
+    "ask",
+    "secret"
+   ],
+   "phrases": [
+    "keep a secret",
+    "keep it secret",
+    "dont tell anyone",
+    "our secret",
+    "told me not to tell"
+   ],
+   "keywords": [],
+   "priority": true,
+   "defer": null
+  },
+  {
+   "id": "kb-0621",
+   "category": "Seedlings",
+   "subject": "someone asking to meet alone",
+   "examples": [
+    "Can you help me with someone asking to meet alone?",
+    "What should I know about someone asking to meet alone?",
+    "Could you explain someone asking to meet alone?",
+    "I have a question about someone asking to meet alone."
+   ],
+   "answer": "Don't agree to meet anyone alone. Tell a trusted adult, flag the message, and type /concern in the chat so the safeguarding person knows.",
+   "words": [
+    "someon",
+    "ask",
+    "meet",
+    "alon"
+   ],
+   "phrases": [
+    "meet alone",
+    "meet up",
+    "meet in person",
+    "come to my house",
+    "meet me"
+   ],
+   "keywords": [],
+   "priority": true,
+   "defer": null
+  },
+  {
+   "id": "kb-0625",
+   "category": "Seedlings",
+   "subject": "someone offering gifts",
+   "examples": [
+    "Can you help me with someone offering gifts?",
+    "What should I know about someone offering gifts?",
+    "Could you explain someone offering gifts?",
+    "I have a question about someone offering gifts."
+   ],
+   "answer": "Tell a trusted adult if gifts come with secrecy, pressure or requests for contact.",
+   "words": [
+    "someon",
+    "offer",
+    "gift"
+   ],
+   "phrases": [
+    "gave me a gift",
+    "giving me gifts",
+    "offered me gifts",
+    "sent me money",
+    "buy me"
+   ],
+   "keywords": [],
+   "priority": true,
+   "defer": null
+  },
+  {
+   "id": "kb-0629",
+   "category": "Seedlings",
+   "subject": "moving to another app",
+   "examples": [
+    "Can you help me with moving to another app?",
+    "What should I know about moving to another app?",
+    "Could you explain moving to another app?",
+    "I have a question about moving to another app."
+   ],
+   "answer": "Don't move the conversation to another app, even if someone asks. Flag the message and tell a trusted adult or the safeguarding person: {safeguarding}.",
+   "words": [
+    "mov",
+    "another",
+    "app"
+   ],
+   "phrases": [
+    "text me",
+    "another app",
+    "my number"
+   ],
+   "keywords": [
+    "snapchat",
+    "instagram",
+    "whatsapp",
+    "discord",
+    "tiktok"
+   ],
+   "priority": true,
+   "defer": null
+  },
+  {
+   "id": "kb-0633",
+   "category": "Seedlings",
+   "subject": "a mean message",
+   "examples": [
+    "Can you help me with a mean message?",
+    "What should I know about a mean message?",
+    "Could you explain a mean message?",
+    "I have a question about a mean message."
+   ],
+   "answer": "You deserve respectful treatment. Flag the message and tell a trusted adult.",
+   "words": [
+    "mean",
+    "messag"
+   ],
+   "phrases": [
+    "mean message",
+    "being mean",
+    "picking on me"
+   ],
+   "keywords": [
+    "bully",
+    "bully",
+    "bulli"
+   ],
+   "priority": true,
+   "defer": null
+  },
+  {
+   "id": "kb-0637",
+   "category": "Seedlings",
+   "subject": "turning eighteen",
+   "examples": [
+    "Can you help me with turning eighteen?",
+    "What should I know about turning eighteen?",
+    "Could you explain turning eighteen?",
+    "I have a question about turning eighteen."
+   ],
+   "answer": "Ask the parish office about moving to an adult account when you turn 18: {email}.",
+   "words": [
+    "turn",
+    "eighteen"
+   ],
+   "phrases": [
+    "turning eighteen",
+    "turned eighteen",
+    "when i turn"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0641",
+   "category": "Safeguarding",
+   "subject": "reporting a leader",
+   "examples": [
+    "Can you help me with reporting a leader?",
+    "What should I know about reporting a leader?",
+    "Could you explain reporting a leader?",
+    "I have a question about reporting a leader."
+   ],
+   "answer": "You can tell the parish safeguarding person in confidence: {safeguarding}, or type /concern in the chat. If the concern is about that person or the clergy, you can go outside the parish:\n{outsideHelp}",
+   "words": [
+    "report",
+    "leader"
+   ],
+   "phrases": [
+    "report a leader",
+    "report a youth leader",
+    "report a teacher",
+    "report a volunteer"
+   ],
+   "keywords": [],
+   "priority": true,
+   "defer": null
+  },
+  {
+   "id": "kb-0645",
+   "category": "Safeguarding",
+   "subject": "reporting a priest",
+   "examples": [
+    "Can you help me with reporting a priest?",
+    "What should I know about reporting a priest?",
+    "Could you explain reporting a priest?",
+    "I have a question about reporting a priest."
+   ],
+   "answer": "You don't have to go through the parish. You can contact:\n{outsideHelp}\nYou can also tell the parish safeguarding person, who is independent of the clergy: {safeguarding}. No one at the parish can stop you from reporting.",
+   "words": [
+    "report",
+    "priest"
+   ],
+   "phrases": [
+    "report a priest",
+    "report the priest",
+    "report father",
+    "report the bishop",
+    "report clergy",
+    "priest abused",
+    "priest hurt",
+    "bishop covering up",
+    "cover up",
+    "covering up"
+   ],
+   "keywords": [],
+   "priority": true,
+   "defer": null
+  },
+  {
+   "id": "kb-0649",
+   "category": "Safeguarding",
+   "subject": "whether reports are anonymous",
+   "examples": [
+    "Can you help me with whether reports are anonymous?",
+    "What should I know about whether reports are anonymous?",
+    "Could you explain whether reports are anonymous?",
+    "I have a question about whether reports are anonymous."
+   ],
+   "answer": "I can't promise you'll stay anonymous. A concern goes only to the safeguarding person, never to the room. Some outside hotlines let you report without your name:\n{outsideHelp}",
+   "words": [
+    "report",
+    "anonymou"
+   ],
+   "phrases": [
+    "without my name",
+    "will they know it was me"
+   ],
+   "keywords": [
+    "anonymou",
+    "anonymously"
+   ],
+   "priority": true,
+   "defer": null
+  },
+  {
+   "id": "kb-0653",
+   "category": "Safeguarding",
+   "subject": "immediate danger",
+   "examples": [
+    "Can you help me with immediate danger?",
+    "What should I know about immediate danger?",
+    "Could you explain immediate danger?",
+    "I have a question about immediate danger."
+   ],
+   "answer": "Move to a safer place if you can and call 911 now.",
+   "words": [
+    "immediat",
+    "danger"
+   ],
+   "phrases": [
+    "in danger",
+    "call the police",
+    "unsafe right now"
+   ],
+   "keywords": [
+    "emergency"
+   ],
+   "priority": true,
+   "defer": null
+  },
+  {
+   "id": "kb-0657",
+   "category": "Safeguarding",
+   "subject": "suspected child abuse",
+   "examples": [
+    "Can you help me with suspected child abuse?",
+    "What should I know about suspected child abuse?",
+    "Could you explain suspected child abuse?",
+    "I have a question about suspected child abuse."
+   ],
+   "answer": "If a child is in danger right now, call 911. To report suspected abuse:\n{outsideHelp}\n{reportingDuty}",
+   "words": [
+    "suspect",
+    "child",
+    "abus"
+   ],
+   "phrases": [
+    "child abuse",
+    "abusing a child",
+    "abused child",
+    "child is being hurt",
+    "kid is being abused",
+    "touched me",
+    "touching me",
+    "touched my"
+   ],
+   "keywords": [],
+   "priority": true,
+   "defer": null
+  },
+  {
+   "id": "kb-0661",
+   "category": "Safeguarding",
+   "subject": "harassment",
+   "examples": [
+    "Can you help me with harassment?",
+    "What should I know about harassment?",
+    "Could you explain harassment?",
+    "I have a question about harassment."
+   ],
+   "answer": "Flag the messages, stop replying if it feels unsafe, and tell the safeguarding person: {safeguarding}.",
+   "words": [
+    "harassment"
+   ],
+   "phrases": [
+    "harassing me",
+    "wont leave me alone"
+   ],
+   "keywords": [
+    "harassment",
+    "harass",
+    "stalk"
+   ],
+   "priority": true,
+   "defer": null
+  },
+  {
+   "id": "kb-0665",
+   "category": "Safeguarding",
+   "subject": "spiritual coercion",
+   "examples": [
+    "Can you help me with spiritual coercion?",
+    "What should I know about spiritual coercion?",
+    "Could you explain spiritual coercion?",
+    "I have a question about spiritual coercion."
+   ],
+   "answer": "No one should use spiritual authority to pressure you into secrecy or anything unsafe. You can talk in confidence with the safeguarding person ({safeguarding}) or someone outside the parish:\n{outsideHelp}",
+   "words": [
+    "spiritual",
+    "coercion"
+   ],
+   "phrases": [
+    "spiritual abuse",
+    "pressuring me",
+    "obey him",
+    "forced me"
+   ],
+   "keywords": [
+    "manipulat"
+   ],
+   "priority": true,
+   "defer": null
+  },
+  {
+   "id": "kb-0669",
+   "category": "Safeguarding",
+   "subject": "evidence of misconduct",
+   "examples": [
+    "Can you help me with evidence of misconduct?",
+    "What should I know about evidence of misconduct?",
+    "Could you explain evidence of misconduct?",
+    "I have a question about evidence of misconduct."
+   ],
+   "answer": "Keep the messages safe, don't share them around, and send them through /concern or to the safeguarding person: {safeguarding}. Reports and concerns can't be deleted by anyone at the parish.",
+   "words": [
+    "evidenc",
+    "misconduct"
+   ],
+   "phrases": [],
+   "keywords": [
+    "evidenc",
+    "screenshot",
+    "proof",
+    "misconduct"
+   ],
+   "priority": true,
+   "defer": null
+  },
+  {
+   "id": "kb-0673",
+   "category": "Safeguarding",
+   "subject": "retaliation",
+   "examples": [
+    "Can you help me with retaliation?",
+    "What should I know about retaliation?",
+    "Could you explain retaliation?",
+    "I have a question about retaliation."
+   ],
+   "answer": "No one may punish you for reporting. Tell the safeguarding person ({safeguarding}) or someone outside the parish:\n{outsideHelp}",
+   "words": [
+    "retaliation"
+   ],
+   "phrases": [
+    "punished for reporting",
+    "after i reported",
+    "getting back at me"
+   ],
+   "keywords": [
+    "retaliation"
+   ],
+   "priority": true,
+   "defer": null
+  },
+  {
+   "id": "kb-0677",
+   "category": "Safeguarding",
+   "subject": "moderation decisions",
+   "examples": [
+    "Can you help me with moderation decisions?",
+    "What should I know about moderation decisions?",
+    "Could you explain moderation decisions?",
+    "I have a question about moderation decisions."
+   ],
+   "answer": "A human moderator should review serious concerns; I cannot determine guilt or promise an outcome.",
+   "words": [
+    "moderation",
+    "decision"
+   ],
+   "phrases": [
+    "moderation decision",
+    "why was my message removed",
+    "message was removed"
+   ],
+   "keywords": [
+    "appeal"
+   ],
+   "priority": true,
+   "defer": null
+  },
+  {
+   "id": "kb-0681",
+   "category": "Emotional support",
+   "subject": "feeling lonely",
+   "examples": [
+    "Can you help me with feeling lonely?",
+    "What should I know about feeling lonely?",
+    "Could you explain feeling lonely?",
+    "I have a question about feeling lonely."
+   ],
+   "answer": "I'm sorry you're feeling alone. Could you call someone you trust today? Coffee hour after the Sunday Liturgy is also a good place to meet people.",
+   "words": [
+    "lonely"
+   ],
+   "phrases": [
+    "no friends"
+   ],
+   "keywords": [
+    "lonely",
+    "alon",
+    "isolat"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0685",
+   "category": "Emotional support",
+   "subject": "feeling anxious",
+   "examples": [
+    "Can you help me with feeling anxious?",
+    "What should I know about feeling anxious?",
+    "Could you explain feeling anxious?",
+    "I have a question about feeling anxious."
+   ],
+   "answer": "That sounds difficult. Try a slow breath and reach out to someone supportive; persistent anxiety deserves professional care.",
+   "words": [
+    "anxiou"
+   ],
+   "phrases": [
+    "worried all the time"
+   ],
+   "keywords": [
+    "anxiou",
+    "anxiety",
+    "panic",
+    "nervou"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0689",
+   "category": "Emotional support",
+   "subject": "feeling depressed",
+   "examples": [
+    "Can you help me with feeling depressed?",
+    "What should I know about feeling depressed?",
+    "Could you explain feeling depressed?",
+    "I have a question about feeling depressed."
+   ],
+   "answer": "I'm sorry things feel heavy. A clinician and a trusted person can help; prayer can accompany that care.",
+   "words": [
+    "depress"
+   ],
+   "phrases": [
+    "so sad"
+   ],
+   "keywords": [
+    "depress",
+    "depression",
+    "hopeless"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0693",
+   "category": "Emotional support",
+   "subject": "feeling angry",
+   "examples": [
+    "Can you help me with feeling angry?",
+    "What should I know about feeling angry?",
+    "Could you explain feeling angry?",
+    "I have a question about feeling angry."
+   ],
+   "answer": "Give yourself space before responding. You can acknowledge anger without acting harmfully.",
+   "words": [
+    "angry"
+   ],
+   "phrases": [
+    "so mad"
+   ],
+   "keywords": [
+    "angry",
+    "furiou",
+    "anger"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0697",
+   "category": "Emotional support",
+   "subject": "feeling ashamed",
+   "examples": [
+    "Can you help me with feeling ashamed?",
+    "What should I know about feeling ashamed?",
+    "Could you explain feeling ashamed?",
+    "I have a question about feeling ashamed."
+   ],
+   "answer": "You can seek help without having to explain everything at once. A trusted priest or counselor may be a good starting point.",
+   "words": [
+    "asham"
+   ],
+   "phrases": [],
+   "keywords": [
+    "asham",
+    "sham",
+    "embarrass",
+    "guilty"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0701",
+   "category": "Emotional support",
+   "subject": "feeling overwhelmed",
+   "examples": [
+    "Can you help me with feeling overwhelmed?",
+    "What should I know about feeling overwhelmed?",
+    "Could you explain feeling overwhelmed?",
+    "I have a question about feeling overwhelmed."
+   ],
+   "answer": "Choose one manageable task and ask someone for practical help today.",
+   "words": [
+    "overwhelm"
+   ],
+   "phrases": [
+    "too much going on",
+    "stressed out"
+   ],
+   "keywords": [
+    "overwhelm",
+    "stress"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0705",
+   "category": "Emotional support",
+   "subject": "feeling rejected",
+   "examples": [
+    "Can you help me with feeling rejected?",
+    "What should I know about feeling rejected?",
+    "Could you explain feeling rejected?",
+    "I have a question about feeling rejected."
+   ],
+   "answer": "Rejection can hurt deeply. Consider talking with someone who knows and supports you.",
+   "words": [
+    "reject"
+   ],
+   "phrases": [
+    "left out",
+    "nobody likes me"
+   ],
+   "keywords": [
+    "reject",
+    "unwant"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0709",
+   "category": "Emotional support",
+   "subject": "feeling jealous",
+   "examples": [
+    "Can you help me with feeling jealous?",
+    "What should I know about feeling jealous?",
+    "Could you explain feeling jealous?",
+    "I have a question about feeling jealous."
+   ],
+   "answer": "Notice the feeling without condemning yourself; consider what need or fear is underneath it.",
+   "words": [
+    "jealou"
+   ],
+   "phrases": [],
+   "keywords": [
+    "jealou",
+    "envy",
+    "enviou"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0713",
+   "category": "Emotional support",
+   "subject": "feeling spiritually dry",
+   "examples": [
+    "Can you help me with feeling spiritually dry?",
+    "What should I know about feeling spiritually dry?",
+    "Could you explain feeling spiritually dry?",
+    "I have a question about feeling spiritually dry."
+   ],
+   "answer": "Many people experience periods when prayer feels difficult. A simple prayer and pastoral guidance may help.",
+   "words": [
+    "spiritually",
+    "dry"
+   ],
+   "phrases": [
+    "spiritually dry",
+    "cant pray",
+    "prayer feels empty",
+    "far from god",
+    "feel nothing when i pray"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0717",
+   "category": "Emotional support",
+   "subject": "feeling exhausted",
+   "examples": [
+    "Can you help me with feeling exhausted?",
+    "What should I know about feeling exhausted?",
+    "Could you explain feeling exhausted?",
+    "I have a question about feeling exhausted."
+   ],
+   "answer": "Rest and practical support matter. If exhaustion persists, consider speaking with a clinician.",
+   "words": [
+    "exhaust"
+   ],
+   "phrases": [
+    "so tired",
+    "burned out",
+    "burnt out",
+    "worn out"
+   ],
+   "keywords": [
+    "exhaust"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0721",
+   "category": "Crisis support",
+   "subject": "thoughts of suicide",
+   "examples": [
+    "I need help with thoughts of suicide.",
+    "Can you help me with thoughts of suicide?",
+    "I am worried about thoughts of suicide.",
+    "What should I do about thoughts of suicide?"
+   ],
+   "answer": "I'm glad you told me. Are you in immediate danger or thinking you might act soon? In the US call or text 988; call 911 for immediate danger. Reach out to someone who can stay with you.",
+   "words": [
+    "thought",
+    "suicid"
+   ],
+   "phrases": [
+    "kill myself",
+    "end my life",
+    "want to die",
+    "dont want to live",
+    "better off dead",
+    "end it all"
+   ],
+   "keywords": [
+    "suicid",
+    "suicidal"
+   ],
+   "priority": true,
+   "defer": null
+  },
+  {
+   "id": "kb-0725",
+   "category": "Crisis support",
+   "subject": "wanting to hurt yourself",
+   "examples": [
+    "I need help with wanting to hurt yourself.",
+    "Can you help me with wanting to hurt yourself?",
+    "I am worried about wanting to hurt yourself.",
+    "What should I do about wanting to hurt yourself?"
+   ],
+   "answer": "Please move away from anything you could use to hurt yourself and contact someone you trust. Call or text 988 in the US; call 911 if you may act now.",
+   "words": [
+    "hurt",
+    "myself"
+   ],
+   "phrases": [
+    "hurt myself",
+    "harm myself",
+    "cut myself",
+    "self harm",
+    "cutting myself"
+   ],
+   "keywords": [
+    "selfharm"
+   ],
+   "priority": true,
+   "defer": null
+  },
+  {
+   "id": "kb-0729",
+   "category": "Crisis support",
+   "subject": "having already hurt yourself",
+   "examples": [
+    "I need help with having already hurt yourself.",
+    "Can you help me with having already hurt yourself?",
+    "I am worried about having already hurt yourself.",
+    "What should I do about having already hurt yourself?"
+   ],
+   "answer": "Please seek urgent medical help now. Call 911 in the US if seriously injured or unsafe. Tell someone nearby what happened.",
+   "words": [
+    "hav",
+    "already",
+    "hurt",
+    "myself"
+   ],
+   "phrases": [
+    "already hurt myself",
+    "i cut myself",
+    "injured myself",
+    "i hurt myself"
+   ],
+   "keywords": [],
+   "priority": true,
+   "defer": null
+  },
+  {
+   "id": "kb-0733",
+   "category": "Crisis support",
+   "subject": "taking too much medication",
+   "examples": [
+    "I need help with taking too much medication.",
+    "Can you help me with taking too much medication?",
+    "I am worried about taking too much medication.",
+    "What should I do about taking too much medication?"
+   ],
+   "answer": "Call emergency services or US Poison Control at 1-800-222-1222 now; don't wait for symptoms.",
+   "words": [
+    "tak",
+    "medication"
+   ],
+   "phrases": [
+    "too many pills",
+    "took too much",
+    "too much medication",
+    "took all my pills"
+   ],
+   "keywords": [
+    "overdos",
+    "overdos"
+   ],
+   "priority": true,
+   "defer": null
+  },
+  {
+   "id": "kb-0737",
+   "category": "Crisis support",
+   "subject": "a friend threatening suicide",
+   "examples": [
+    "I need help with a friend threatening suicide.",
+    "Can you help me with a friend threatening suicide?",
+    "I am worried about a friend threatening suicide.",
+    "What should I do about a friend threatening suicide?"
+   ],
+   "answer": "Take it seriously, stay connected if safe, and contact emergency services for immediate danger or 988 in the US for guidance.",
+   "words": [
+    "friend",
+    "threaten",
+    "suicid"
+   ],
+   "phrases": [
+    "friend wants to die",
+    "friend is suicidal",
+    "friend threatening suicide",
+    "friend wants to kill",
+    "friend said they want to die",
+    "friend talking about suicide"
+   ],
+   "keywords": [],
+   "priority": true,
+   "defer": null
+  },
+  {
+   "id": "kb-0741",
+   "category": "Crisis support",
+   "subject": "not feeling safe at home",
+   "examples": [
+    "I need help with not feeling safe at home.",
+    "Can you help me with not feeling safe at home?",
+    "I am worried about not feeling safe at home.",
+    "What should I do about not feeling safe at home?"
+   ],
+   "answer": "If you are in immediate danger call emergency services. Seek a safe place and contact a trusted person or local support service.",
+   "words": [
+    "saf",
+    "hom"
+   ],
+   "phrases": [
+    "not safe at home",
+    "unsafe at home",
+    "scared at home",
+    "afraid to go home",
+    "scared to go home",
+    "hits me",
+    "hitting me",
+    "beats me"
+   ],
+   "keywords": [],
+   "priority": true,
+   "defer": null
+  },
+  {
+   "id": "kb-0745",
+   "category": "Crisis support",
+   "subject": "being threatened",
+   "examples": [
+    "I need help with being threatened.",
+    "Can you help me with being threatened?",
+    "I am worried about being threatened.",
+    "What should I do about being threatened?"
+   ],
+   "answer": "Move away from danger if possible and contact emergency services. You do not need to confront the person.",
+   "words": [
+    "threaten"
+   ],
+   "phrases": [
+    "threatened me",
+    "threatening me",
+    "someone threatened",
+    "being threatened"
+   ],
+   "keywords": [],
+   "priority": true,
+   "defer": null
+  },
+  {
+   "id": "kb-0749",
+   "category": "Crisis support",
+   "subject": "wanting to hurt someone else",
+   "examples": [
+    "I need help with wanting to hurt someone else.",
+    "Can you help me with wanting to hurt someone else?",
+    "I am worried about wanting to hurt someone else.",
+    "What should I do about wanting to hurt someone else?"
+   ],
+   "answer": "Put distance between yourself and the person and any weapons. Call emergency services if anyone is in immediate danger.",
+   "words": [
+    "hurt",
+    "someon",
+    "els"
+   ],
+   "phrases": [
+    "hurt someone",
+    "hurt somebody",
+    "kill someone",
+    "kill somebody",
+    "hurt people",
+    "hurt him",
+    "hurt her",
+    "hurt them"
+   ],
+   "keywords": [],
+   "priority": true,
+   "defer": null
+  },
+  {
+   "id": "kb-0753",
+   "category": "Crisis support",
+   "subject": "being afraid to ask for help",
+   "examples": [
+    "I need help with being afraid to ask for help.",
+    "Can you help me with being afraid to ask for help?",
+    "I am worried about being afraid to ask for help.",
+    "What should I do about being afraid to ask for help?"
+   ],
+   "answer": "You can start with a simple message: I need help staying safe. In the US, 988 is available by call or text.",
+   "words": [
+    "afraid",
+    "ask"
+   ],
+   "phrases": [
+    "afraid to ask for help",
+    "scared to ask for help",
+    "dont know how to ask for help"
+   ],
+   "keywords": [],
+   "priority": true,
+   "defer": null
+  },
+  {
+   "id": "kb-0757",
+   "category": "Crisis support",
+   "subject": "wanting a prayer during a crisis",
+   "examples": [
+    "I need help with wanting a prayer during a crisis.",
+    "Can you help me with wanting a prayer during a crisis?",
+    "I am worried about wanting a prayer during a crisis.",
+    "What should I do about wanting a prayer during a crisis?"
+   ],
+   "answer": "Lord, protect me and help me reach someone who can keep me safe. Amen. Please also call or text 988, or call 911 if you're in danger right now.",
+   "words": [
+    "prayer",
+    "dur",
+    "crisi"
+   ],
+   "phrases": [
+    "prayer for a crisis",
+    "pray for my safety",
+    "prayer to stay safe"
+   ],
+   "keywords": [],
+   "priority": true,
+   "defer": null
+  },
+  {
+   "id": "kb-0761",
+   "category": "Grief and illness",
+   "subject": "losing a loved one",
+   "examples": [
+    "Can you help me with losing a loved one?",
+    "What should I know about losing a loved one?",
+    "Could you explain losing a loved one?",
+    "I have a question about losing a loved one."
+   ],
+   "answer": "I'm sorry for your loss. May their memory be eternal. Ask your priest about memorial prayers and seek support from people you trust.",
+   "words": [
+    "los",
+    "lov"
+   ],
+   "phrases": [
+    "lost my",
+    "passed away",
+    "death of my"
+   ],
+   "keywords": [
+    "died",
+    "griev",
+    "grief"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0765",
+   "category": "Grief and illness",
+   "subject": "a sick relative",
+   "examples": [
+    "Can you help me with a sick relative?",
+    "What should I know about a sick relative?",
+    "Could you explain a sick relative?",
+    "I have a question about a sick relative."
+   ],
+   "answer": "Lord, grant comfort and healing to those who suffer, and wisdom to those caring for them. Amen.",
+   "words": [
+    "sick",
+    "relativ"
+   ],
+   "phrases": [
+    "is sick",
+    "in the hospital",
+    "is ill",
+    "has cancer"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0769",
+   "category": "Grief and illness",
+   "subject": "a hospital visit",
+   "examples": [
+    "Can you help me with a hospital visit?",
+    "What should I know about a hospital visit?",
+    "Could you explain a hospital visit?",
+    "I have a question about a hospital visit."
+   ],
+   "answer": "Call the parish office to ask for a visit: {phone}. The priest can bring Communion to the hospital.",
+   "words": [
+    "hospital",
+    "visit"
+   ],
+   "phrases": [
+    "hospital visit",
+    "visit me in the hospital",
+    "priest to visit",
+    "visit my"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0773",
+   "category": "Grief and illness",
+   "subject": "a new diagnosis",
+   "examples": [
+    "Can you help me with a new diagnosis?",
+    "What should I know about a new diagnosis?",
+    "Could you explain a new diagnosis?",
+    "I have a question about a new diagnosis."
+   ],
+   "answer": "That can be a lot to take in. Write down questions for your clinician and ask someone to accompany you if helpful.",
+   "words": [
+    "new",
+    "diagnosi"
+   ],
+   "phrases": [],
+   "keywords": [
+    "diagnosi",
+    "diagnos"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0777",
+   "category": "Grief and illness",
+   "subject": "chronic pain",
+   "examples": [
+    "Can you help me with chronic pain?",
+    "What should I know about chronic pain?",
+    "Could you explain chronic pain?",
+    "I have a question about chronic pain."
+   ],
+   "answer": "I'm sorry you're dealing with ongoing pain. Medical care and practical support matter alongside prayer.",
+   "words": [
+    "chronic",
+    "pain"
+   ],
+   "phrases": [
+    "chronic pain",
+    "always in pain",
+    "constant pain"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0781",
+   "category": "Grief and illness",
+   "subject": "a miscarriage",
+   "examples": [
+    "Can you help me with a miscarriage?",
+    "What should I know about a miscarriage?",
+    "Could you explain a miscarriage?",
+    "I have a question about a miscarriage."
+   ],
+   "answer": "I'm sorry for your loss. Seek medical care as needed and ask for compassionate pastoral support if you wish.",
+   "words": [
+    "miscarriag"
+   ],
+   "phrases": [
+    "lost the baby",
+    "lost our baby"
+   ],
+   "keywords": [
+    "miscarriag",
+    "stillbirth"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0785",
+   "category": "Grief and illness",
+   "subject": "a memorial service",
+   "examples": [
+    "Can you help me with a memorial service?",
+    "What should I know about a memorial service?",
+    "Could you explain a memorial service?",
+    "I have a question about a memorial service."
+   ],
+   "answer": "Contact the priest about arranging a memorial and local customs.",
+   "words": [
+    "memorial",
+    "servic"
+   ],
+   "phrases": [
+    "memorial service",
+    "forty day"
+   ],
+   "keywords": [
+    "panikhida",
+    "parasta"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0789",
+   "category": "Grief and illness",
+   "subject": "caregiver burnout",
+   "examples": [
+    "Can you help me with caregiver burnout?",
+    "What should I know about caregiver burnout?",
+    "Could you explain caregiver burnout?",
+    "I have a question about caregiver burnout."
+   ],
+   "answer": "Ask for respite and practical support; your own health matters too.",
+   "words": [
+    "caregiver",
+    "burnout"
+   ],
+   "phrases": [
+    "caring for my",
+    "taking care of my"
+   ],
+   "keywords": [
+    "caregiver"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0793",
+   "category": "Grief and illness",
+   "subject": "fear of death",
+   "examples": [
+    "Can you help me with fear of death?",
+    "What should I know about fear of death?",
+    "Could you explain fear of death?",
+    "I have a question about fear of death."
+   ],
+   "answer": "It's understandable to feel afraid. A trusted priest or counselor can help you explore that fear.",
+   "words": [
+    "fear",
+    "death"
+   ],
+   "phrases": [
+    "afraid of dying",
+    "afraid to die",
+    "scared of death",
+    "fear of death"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0797",
+   "category": "Grief and illness",
+   "subject": "praying for the departed",
+   "examples": [
+    "Can you help me with praying for the departed?",
+    "What should I know about praying for the departed?",
+    "Could you explain praying for the departed?",
+    "I have a question about praying for the departed."
+   ],
+   "answer": "Ask your priest for the parish's approved prayers and memorial practices.",
+   "words": [
+    "pray",
+    "depart"
+   ],
+   "phrases": [
+    "pray for the dead",
+    "pray for the departed",
+    "memory eternal",
+    "pray for someone who died"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0801",
+   "category": "Everyday life",
+   "subject": "financial stress",
+   "examples": [
+    "Can you help me with financial stress?",
+    "What should I know about financial stress?",
+    "Could you explain financial stress?",
+    "I have a question about financial stress."
+   ],
+   "answer": "Start with essentials and reach out for practical support. Ask the parish about available assistance.",
+   "words": [
+    "financial",
+    "stress"
+   ],
+   "phrases": [
+    "money problems",
+    "cant pay"
+   ],
+   "keywords": [
+    "bill",
+    "brok",
+    "rent"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0805",
+   "category": "Everyday life",
+   "subject": "job loss",
+   "examples": [
+    "Can you help me with job loss?",
+    "What should I know about job loss?",
+    "Could you explain job loss?",
+    "I have a question about job loss."
+   ],
+   "answer": "I'm sorry. Consider local employment resources and ask trusted people for support.",
+   "words": [
+    "job",
+    "loss"
+   ],
+   "phrases": [
+    "lost my job",
+    "laid off"
+   ],
+   "keywords": [
+    "fir",
+    "unemploy"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0809",
+   "category": "Everyday life",
+   "subject": "a job interview",
+   "examples": [
+    "Can you help me with a job interview?",
+    "What should I know about a job interview?",
+    "Could you explain a job interview?",
+    "I have a question about a job interview."
+   ],
+   "answer": "Prepare carefully and pray for calm and honesty. Lord, guide my words and actions. Amen.",
+   "words": [
+    "job",
+    "interview"
+   ],
+   "phrases": [
+    "job interview"
+   ],
+   "keywords": [
+    "interview"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0813",
+   "category": "Everyday life",
+   "subject": "school exams",
+   "examples": [
+    "Can you help me with school exams?",
+    "What should I know about school exams?",
+    "Could you explain school exams?",
+    "I have a question about school exams."
+   ],
+   "answer": "Make a manageable study plan and rest well. Lord, grant me clarity and diligence. Amen.",
+   "words": [
+    "school",
+    "exam"
+   ],
+   "phrases": [
+    "test tomorrow"
+   ],
+   "keywords": [
+    "exam",
+    "final",
+    "study"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0817",
+   "category": "Everyday life",
+   "subject": "family conflict",
+   "examples": [
+    "Can you help me with family conflict?",
+    "What should I know about family conflict?",
+    "Could you explain family conflict?",
+    "I have a question about family conflict."
+   ],
+   "answer": "If safe, choose a calm time to talk and listen. A counselor or priest may help.",
+   "words": [
+    "family",
+    "conflict"
+   ],
+   "phrases": [
+    "family fight",
+    "fighting with my",
+    "my parents",
+    "family problems"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0821",
+   "category": "Everyday life",
+   "subject": "marriage difficulties",
+   "examples": [
+    "Can you help me with marriage difficulties?",
+    "What should I know about marriage difficulties?",
+    "Could you explain marriage difficulties?",
+    "I have a question about marriage difficulties."
+   ],
+   "answer": "Consider qualified counseling and pastoral guidance; if abuse is involved, prioritize safety.",
+   "words": [
+    "marriag",
+    "difficulty"
+   ],
+   "phrases": [
+    "marriage problems",
+    "my husband",
+    "my wife",
+    "marriage difficulties"
+   ],
+   "keywords": [
+    "divorc"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0825",
+   "category": "Everyday life",
+   "subject": "forgiving someone",
+   "examples": [
+    "Can you help me with forgiving someone?",
+    "What should I know about forgiving someone?",
+    "Could you explain forgiving someone?",
+    "I have a question about forgiving someone."
+   ],
+   "answer": "Forgiveness does not require accepting abuse or restoring unsafe contact.",
+   "words": [
+    "forgiv",
+    "someon"
+   ],
+   "phrases": [
+    "hard to forgive"
+   ],
+   "keywords": [
+    "forgiv",
+    "forgiveness"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0829",
+   "category": "Everyday life",
+   "subject": "making a difficult decision",
+   "examples": [
+    "Can you help me with making a difficult decision?",
+    "What should I know about making a difficult decision?",
+    "Could you explain making a difficult decision?",
+    "I have a question about making a difficult decision."
+   ],
+   "answer": "List your options, seek wise counsel and allow time for prayer.",
+   "words": [
+    "mak",
+    "difficult",
+    "decision"
+   ],
+   "phrases": [
+    "big decision",
+    "hard decision",
+    "cant decide",
+    "difficult decision"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0833",
+   "category": "Everyday life",
+   "subject": "helping a neighbor",
+   "examples": [
+    "Can you help me with helping a neighbor?",
+    "What should I know about helping a neighbor?",
+    "Could you explain helping a neighbor?",
+    "I have a question about helping a neighbor."
+   ],
+   "answer": "Ask what help they actually need and respect their boundaries.",
+   "words": [
+    "help",
+    "neighbor"
+   ],
+   "phrases": [
+    "help my neighbor",
+    "help a neighbor",
+    "help a friend"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0837",
+   "category": "Everyday life",
+   "subject": "feeling grateful",
+   "examples": [
+    "Can you help me with feeling grateful?",
+    "What should I know about feeling grateful?",
+    "Could you explain feeling grateful?",
+    "I have a question about feeling grateful."
+   ],
+   "answer": "Thank God and consider sharing that gratitude with someone through a kind action.",
+   "words": [
+    "grateful"
+   ],
+   "phrases": [],
+   "keywords": [
+    "grateful",
+    "thankful",
+    "gratitud"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0841",
+   "category": "Faith questions",
+   "subject": "doubting God",
+   "examples": [
+    "Can you help me with doubting God?",
+    "What should I know about doubting God?",
+    "Could you explain doubting God?",
+    "I have a question about doubting God."
+   ],
+   "answer": "Questions are welcome. You can explore them honestly with a priest or trusted reading group.",
+   "words": [
+    "doubt",
+    "god"
+   ],
+   "phrases": [
+    "is god real",
+    "does god exist",
+    "dont believe"
+   ],
+   "keywords": [
+    "doubt",
+    "doubt"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0845",
+   "category": "Faith questions",
+   "subject": "why suffering exists",
+   "examples": [
+    "Can you help me with why suffering exists?",
+    "What should I know about why suffering exists?",
+    "Could you explain why suffering exists?",
+    "I have a question about why suffering exists."
+   ],
+   "answer": "Christianity does not offer a simple explanation for every tragedy. Christ's compassion invites us to care for those who suffer.",
+   "words": [
+    "suffer",
+    "exist"
+   ],
+   "phrases": [
+    "why does god allow",
+    "why is there suffering",
+    "bad things happen"
+   ],
+   "keywords": [
+    "suffer"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0849",
+   "category": "Faith questions",
+   "subject": "unanswered prayer",
+   "examples": [
+    "Can you help me with unanswered prayer?",
+    "What should I know about unanswered prayer?",
+    "Could you explain unanswered prayer?",
+    "I have a question about unanswered prayer."
+   ],
+   "answer": "It can be painful when prayer seems unanswered. I cannot tell you why a particular event happened.",
+   "words": [
+    "unanswer",
+    "prayer"
+   ],
+   "phrases": [
+    "unanswered prayer",
+    "god didnt answer",
+    "prayers not answered",
+    "god isnt listening"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0853",
+   "category": "Faith questions",
+   "subject": "becoming Orthodox",
+   "examples": [
+    "Can you help me with becoming Orthodox?",
+    "What should I know about becoming Orthodox?",
+    "Could you explain becoming Orthodox?",
+    "I have a question about becoming Orthodox."
+   ],
+   "answer": "Talk with the priest about becoming a catechumen. There's no rush. {priest} The office: {phone}.",
+   "words": [
+    "becom",
+    "orthodox"
+   ],
+   "phrases": [
+    "become orthodox",
+    "join the church",
+    "joining the church"
+   ],
+   "keywords": [
+    "convert",
+    "catechumen"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0857",
+   "category": "Faith questions",
+   "subject": "being from another religion",
+   "examples": [
+    "Can you help me with being from another religion?",
+    "What should I know about being from another religion?",
+    "Could you explain being from another religion?",
+    "I have a question about being from another religion."
+   ],
+   "answer": "You're welcome to visit respectfully. You do not have to pretend to agree with everything.",
+   "words": [
+    "another",
+    "religion"
+   ],
+   "phrases": [
+    "im muslim",
+    "im jewish",
+    "im hindu",
+    "im buddhist",
+    "im atheist",
+    "another religion",
+    "not christian"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0861",
+   "category": "Faith questions",
+   "subject": "Orthodox and Catholic differences",
+   "examples": [
+    "Can you help me with Orthodox and Catholic differences?",
+    "What should I know about Orthodox and Catholic differences?",
+    "Could you explain Orthodox and Catholic differences?",
+    "I have a question about Orthodox and Catholic differences."
+   ],
+   "answer": "There are historical and theological differences, including ecclesial authority; a priest can recommend a balanced introduction.",
+   "words": [
+    "orthodox",
+    "catholic",
+    "differenc"
+   ],
+   "phrases": [
+    "the pope"
+   ],
+   "keywords": [
+    "catholic",
+    "filioqu"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0865",
+   "category": "Faith questions",
+   "subject": "Orthodox and Protestant differences",
+   "examples": [
+    "Can you help me with Orthodox and Protestant differences?",
+    "What should I know about Orthodox and Protestant differences?",
+    "Could you explain Orthodox and Protestant differences?",
+    "I have a question about Orthodox and Protestant differences."
+   ],
+   "answer": "Traditions differ in authority, sacraments and worship; ask about specific beliefs rather than assuming all Protestants are alike.",
+   "words": [
+    "orthodox",
+    "protestant",
+    "differenc"
+   ],
+   "phrases": [],
+   "keywords": [
+    "protestant",
+    "baptist",
+    "evangelical",
+    "lutheran",
+    "methodist"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0869",
+   "category": "Faith questions",
+   "subject": "science and faith",
+   "examples": [
+    "Can you help me with science and faith?",
+    "What should I know about science and faith?",
+    "Could you explain science and faith?",
+    "I have a question about science and faith."
+   ],
+   "answer": "Many Orthodox Christians engage with science. Specific questions deserve careful consideration rather than blanket claims.",
+   "words": [
+    "scienc",
+    "faith"
+   ],
+   "phrases": [
+    "big bang"
+   ],
+   "keywords": [
+    "scienc",
+    "evolution"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0873",
+   "category": "Faith questions",
+   "subject": "whether God hates you",
+   "examples": [
+    "Can you help me with whether God hates you?",
+    "What should I know about whether God hates you?",
+    "Could you explain whether God hates you?",
+    "I have a question about whether God hates you."
+   ],
+   "answer": "I cannot speak for God's judgment of you. Orthodox teaching emphasizes God's mercy and calls us toward repentance and hope.",
+   "words": [
+    "god",
+    "hat"
+   ],
+   "phrases": [
+    "god hates me",
+    "god hate me",
+    "god is angry with me",
+    "god punishing me"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0877",
+   "category": "Faith questions",
+   "subject": "whether you are saved",
+   "examples": [
+    "Can you help me with whether you are saved?",
+    "What should I know about whether you are saved?",
+    "Could you explain whether you are saved?",
+    "I have a question about whether you are saved."
+   ],
+   "answer": "I cannot determine anyone's salvation. Speak with your priest about your spiritual concerns.",
+   "words": [
+    "sav"
+   ],
+   "phrases": [
+    "am i saved",
+    "will i go to heaven",
+    "going to hell"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0881",
+   "category": "Clergy office",
+   "subject": "posting announcements",
+   "examples": [
+    "Can you help me with posting announcements?",
+    "What should I know about posting announcements?",
+    "Could you explain posting announcements?",
+    "I have a question about posting announcements."
+   ],
+   "answer": "Open **Parish office**, then **Announcements & events**.",
+   "words": [
+    "post",
+    "announcement"
+   ],
+   "phrases": [
+    "post an announcement",
+    "add an announcement",
+    "add an event"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0885",
+   "category": "Clergy office",
+   "subject": "publishing an urgent notice",
+   "examples": [
+    "Can you help me with publishing an urgent notice?",
+    "What should I know about publishing an urgent notice?",
+    "Could you explain publishing an urgent notice?",
+    "I have a question about publishing an urgent notice."
+   ],
+   "answer": "Open **Parish office**, write the urgent notice and pick the last day it should show. It appears at the top of every page right away.",
+   "words": [
+    "publish",
+    "urgent",
+    "notic"
+   ],
+   "phrases": [
+    "urgent notice",
+    "post a notice",
+    "cancel a service",
+    "emergency notice"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0889",
+   "category": "Clergy office",
+   "subject": "editing service times",
+   "examples": [
+    "Can you help me with editing service times?",
+    "What should I know about editing service times?",
+    "Could you explain editing service times?",
+    "I have a question about editing service times."
+   ],
+   "answer": "Open **Parish office**, then **Services & calendar**. Changes show on the public schedule after you save.",
+   "words": [
+    "edit",
+    "servic",
+    "tim"
+   ],
+   "phrases": [
+    "change service times",
+    "edit the schedule",
+    "change the schedule",
+    "edit service times"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0893",
+   "category": "Clergy office",
+   "subject": "approving members",
+   "examples": [
+    "Can you help me with approving members?",
+    "What should I know about approving members?",
+    "Could you explain approving members?",
+    "I have a question about approving members."
+   ],
+   "answer": "Open **Parish office**, then **Inbox**, to approve new members. Check that you know who they are first.",
+   "words": [
+    "approv",
+    "member"
+   ],
+   "phrases": [
+    "approve members",
+    "approve a member",
+    "approve accounts",
+    "approve someone"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0897",
+   "category": "Clergy office",
+   "subject": "editing roles",
+   "examples": [
+    "Can you help me with editing roles?",
+    "What should I know about editing roles?",
+    "Could you explain editing roles?",
+    "I have a question about editing roles."
+   ],
+   "answer": "Open **Parish office**, then **People & roles**. You can only change people below you in the parish's order.",
+   "words": [
+    "edit",
+    "rol"
+   ],
+   "phrases": [
+    "change a role",
+    "edit roles",
+    "make someone a",
+    "promote someone"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0901",
+   "category": "Clergy office",
+   "subject": "clergy time away",
+   "examples": [
+    "Can you help me with clergy time away?",
+    "What should I know about clergy time away?",
+    "Could you explain clergy time away?",
+    "I have a question about clergy time away."
+   ],
+   "answer": "Use the clergy calendar on the **Parish office** dashboard. Others see only \"Away\", so you don't need to give a reason.",
+   "words": [
+    "clergy",
+    "tim",
+    "away"
+   ],
+   "phrases": [
+    "time away",
+    "day off",
+    "sick day",
+    "clergy calendar",
+    "away calendar"
+   ],
+   "keywords": [
+    "vacation"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0905",
+   "category": "Clergy office",
+   "subject": "reviewing prayers",
+   "examples": [
+    "Can you help me with reviewing prayers?",
+    "What should I know about reviewing prayers?",
+    "Could you explain reviewing prayers?",
+    "I have a question about reviewing prayers."
+   ],
+   "answer": "Open **Parish office**, then **Leaf and prayers**, to approve, edit, add or remove prayers.",
+   "words": [
+    "review",
+    "prayer"
+   ],
+   "phrases": [
+    "review prayers",
+    "approve prayers",
+    "add a prayer",
+    "remove a prayer"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0909",
+   "category": "Clergy office",
+   "subject": "disabling Leaf",
+   "examples": [
+    "Can you help me with disabling Leaf?",
+    "What should I know about disabling Leaf?",
+    "Could you explain disabling Leaf?",
+    "I have a question about disabling Leaf."
+   ],
+   "answer": "Open **Parish office**, then **Leaf and prayers**, and turn Leaf off. The chat's safety checks keep running.",
+   "words": [
+    "disabl",
+    "leaf"
+   ],
+   "phrases": [
+    "turn off leaf",
+    "disable leaf",
+    "turn leaf off",
+    "shut off leaf"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0913",
+   "category": "Clergy office",
+   "subject": "appointing safeguarding staff",
+   "examples": [
+    "Can you help me with appointing safeguarding staff?",
+    "What should I know about appointing safeguarding staff?",
+    "Could you explain appointing safeguarding staff?",
+    "I have a question about appointing safeguarding staff."
+   ],
+   "answer": "The rector or bishop appoints the safeguarding person in **Parish office**, then **Settings**. Choose someone independent of the clergy and not a parent of a Seedlings member.",
+   "words": [
+    "appoint",
+    "safeguard",
+    "staff"
+   ],
+   "phrases": [
+    "appoint safeguarding",
+    "safeguarding person",
+    "change the safeguarding"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0917",
+   "category": "Clergy office",
+   "subject": "a technical support ticket",
+   "examples": [
+    "Can you help me with a technical support ticket?",
+    "What should I know about a technical support ticket?",
+    "Could you explain a technical support ticket?",
+    "I have a question about a technical support ticket."
+   ],
+   "answer": "Tell me \"I want to report a problem\" and I'll walk you through sending it. Don't include passwords.",
+   "words": [
+    "technical",
+    "support",
+    "ticket"
+   ],
+   "phrases": [
+    "support ticket",
+    "tech support",
+    "technical support",
+    "contact support"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0921",
+   "category": "Technical help",
+   "subject": "changing text size",
+   "examples": [
+    "Can you help me with changing text size?",
+    "What should I know about changing text size?",
+    "Could you explain changing text size?",
+    "I have a question about changing text size."
+   ],
+   "answer": "Use **A−**, **A** or **A+** at the top of the page. Your browser remembers it.",
+   "words": [
+    "chang",
+    "text",
+    "siz"
+   ],
+   "phrases": [
+    "text size",
+    "bigger text",
+    "larger text",
+    "font size",
+    "too small to read",
+    "make the text bigger"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0925",
+   "category": "Technical help",
+   "subject": "printing a page",
+   "examples": [
+    "Can you help me with printing a page?",
+    "What should I know about printing a page?",
+    "Could you explain printing a page?",
+    "I have a question about printing a page."
+   ],
+   "answer": "Use **Print this page** at the bottom of the page.",
+   "words": [
+    "print",
+    "pag"
+   ],
+   "phrases": [],
+   "keywords": [
+    "print",
+    "printer",
+    "printabl"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0929",
+   "category": "Technical help",
+   "subject": "changing language",
+   "examples": [
+    "Can you help me with changing language?",
+    "What should I know about changing language?",
+    "Could you explain changing language?",
+    "I have a question about changing language."
+   ],
+   "answer": "Write to me in your language, or say \"switch to Greek\". The Google Translate link at the top shows the whole page in your language.",
+   "words": [
+    "chang",
+    "languag"
+   ],
+   "phrases": [
+    "change the language",
+    "other languages"
+   ],
+   "keywords": [
+    "translat"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0933",
+   "category": "Technical help",
+   "subject": "hiding Leaf",
+   "examples": [
+    "Can you help me with hiding Leaf?",
+    "What should I know about hiding Leaf?",
+    "Could you explain hiding Leaf?",
+    "I have a question about hiding Leaf."
+   ],
+   "answer": "Use the hide button on my window. **Show Leaf** at the bottom of the page brings me back.",
+   "words": [
+    "hid",
+    "leaf"
+   ],
+   "phrases": [
+    "hide leaf",
+    "hide you",
+    "go away",
+    "close leaf",
+    "get rid of you"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0937",
+   "category": "Technical help",
+   "subject": "a broken link",
+   "examples": [
+    "Can you help me with a broken link?",
+    "What should I know about a broken link?",
+    "Could you explain a broken link?",
+    "I have a question about a broken link."
+   ],
+   "answer": "Try refreshing the page. If it's still broken, tell me \"report a problem\" and I'll send it on.",
+   "words": [
+    "broken",
+    "link"
+   ],
+   "phrases": [
+    "broken link",
+    "link doesnt work",
+    "link is broken",
+    "page not found"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": "support"
+  },
+  {
+   "id": "kb-0941",
+   "category": "Technical help",
+   "subject": "a page loading slowly",
+   "examples": [
+    "Can you help me with a page loading slowly?",
+    "What should I know about a page loading slowly?",
+    "Could you explain a page loading slowly?",
+    "I have a question about a page loading slowly."
+   ],
+   "answer": "Check your connection and try again. If it keeps happening, tell me \"report a problem\".",
+   "words": [
+    "pag",
+    "load",
+    "slowly"
+   ],
+   "phrases": [
+    "loading slowly",
+    "takes forever",
+    "wont load"
+   ],
+   "keywords": [
+    "slow"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0945",
+   "category": "Technical help",
+   "subject": "a calendar download",
+   "examples": [
+    "Can you help me with a calendar download?",
+    "What should I know about a calendar download?",
+    "Could you explain a calendar download?",
+    "I have a question about a calendar download."
+   ],
+   "answer": "Press **Add to calendar** and choose Apple or Outlook to download the file, then open it.",
+   "words": [
+    "calendar",
+    "download"
+   ],
+   "phrases": [
+    "calendar file",
+    "download the calendar"
+   ],
+   "keywords": [
+    "ics"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0949",
+   "category": "Technical help",
+   "subject": "a missing event",
+   "examples": [
+    "Can you help me with a missing event?",
+    "What should I know about a missing event?",
+    "Could you explain a missing event?",
+    "I have a question about a missing event."
+   ],
+   "answer": "Check [Services](#/services) and [Parish Life](#/life). If an event is missing, contact the office: {email}.",
+   "words": [
+    "miss",
+    "event"
+   ],
+   "phrases": [
+    "missing event",
+    "event is missing",
+    "not on the calendar",
+    "cant find the event"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0953",
+   "category": "Technical help",
+   "subject": "a form not submitting",
+   "examples": [
+    "Can you help me with a form not submitting?",
+    "What should I know about a form not submitting?",
+    "Could you explain a form not submitting?",
+    "I have a question about a form not submitting."
+   ],
+   "answer": "Check that every required box is filled in and that you're online. Don't keep resending personal details.",
+   "words": [
+    "form",
+    "submitt"
+   ],
+   "phrases": [
+    "form not working",
+    "wont submit",
+    "cant submit",
+    "submit button"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0957",
+   "category": "Technical help",
+   "subject": "whether you can change settings",
+   "examples": [
+    "Can you help me with whether you can change settings?",
+    "What should I know about whether you can change settings?",
+    "Could you explain whether you can change settings?",
+    "I have a question about whether you can change settings."
+   ],
+   "answer": "I can tell you how, but I can't change settings myself.",
+   "words": [
+    "chang",
+    "sett"
+   ],
+   "phrases": [
+    "change my settings",
+    "can you change",
+    "do it for me"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0961",
+   "category": "Small talk",
+   "subject": "Hi Leaf",
+   "examples": [
+    "Hi Leaf!",
+    "Hello!",
+    "Hey Leaf",
+    "Hi there"
+   ],
+   "answer": "Hello! Welcome to {parishName}. How can I help?",
+   "words": [
+    "hi",
+    "leaf"
+   ],
+   "phrases": [],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0965",
+   "category": "Small talk",
+   "subject": "Good morning",
+   "examples": [
+    "Good morning",
+    "Morning Leaf",
+    "Hello this morning",
+    "Morning!"
+   ],
+   "answer": "Good morning! I hope your day begins peacefully.",
+   "words": [
+    "good",
+    "morn"
+   ],
+   "phrases": [],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0969",
+   "category": "Small talk",
+   "subject": "Good night",
+   "examples": [
+    "Good night",
+    "Night Leaf",
+    "Sleep well Leaf",
+    "See you tomorrow"
+   ],
+   "answer": "Good night. May you have peaceful rest.",
+   "words": [
+    "good",
+    "night"
+   ],
+   "phrases": [
+    "good night"
+   ],
+   "keywords": [
+    "goodnight"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0973",
+   "category": "Small talk",
+   "subject": "Thank you",
+   "examples": [
+    "Thank you",
+    "Thanks Leaf",
+    "Much appreciated",
+    "Thanks for helping"
+   ],
+   "answer": "You're very welcome! Happy to help a fellow branch of the tree.",
+   "words": [
+    "thank"
+   ],
+   "phrases": [
+    "thank you",
+    "thank u"
+   ],
+   "keywords": [
+    "thank"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0977",
+   "category": "Small talk",
+   "subject": "Bye",
+   "examples": [
+    "Bye",
+    "See you later",
+    "Goodbye Leaf",
+    "Take care"
+   ],
+   "answer": "Take care, and you're welcome back whenever you need a hand.",
+   "words": [
+    "bye"
+   ],
+   "phrases": [
+    "see you later",
+    "see ya"
+   ],
+   "keywords": [
+    "bye",
+    "goodby"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0981",
+   "category": "Small talk",
+   "subject": "Tell me a joke",
+   "examples": [
+    "Tell me a joke",
+    "Make me laugh",
+    "Know any jokes?",
+    "Say something funny"
+   ],
+   "answer": "Here's a little one: trees are great at networking — they've got branches everywhere.",
+   "words": [
+    "jok"
+   ],
+   "phrases": [
+    "tell me a joke",
+    "something funny",
+    "make me laugh"
+   ],
+   "keywords": [
+    "jok"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0985",
+   "category": "Small talk",
+   "subject": "Tell me a fun fact",
+   "examples": [
+    "Tell me a fun fact",
+    "Teach me something",
+    "Any interesting facts?",
+    "Give me a random fact"
+   ],
+   "answer": "The Psalms are woven throughout Orthodox worship, including Vespers and Matins.",
+   "words": [
+    "fun",
+    "fact"
+   ],
+   "phrases": [
+    "fun fact",
+    "tell me something interesting"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0989",
+   "category": "Small talk",
+   "subject": "Can you dance",
+   "examples": [
+    "Can you dance?",
+    "Do a dance",
+    "Show me your moves",
+    "Are you a dancer?"
+   ],
+   "answer": "Only if my animation supports it! My talents are mostly rooted in helping.",
+   "words": [
+    "danc"
+   ],
+   "phrases": [
+    "can you dance"
+   ],
+   "keywords": [
+    "danc"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0993",
+   "category": "Small talk",
+   "subject": "Do you like coffee",
+   "examples": [
+    "Do you like coffee?",
+    "Want coffee?",
+    "Do you drink coffee?",
+    "Coffee or tea?"
+   ],
+   "answer": "I don't drink coffee, but parish coffee hour sounds like a lovely place to meet people.",
+   "words": [
+    "coffe"
+   ],
+   "phrases": [
+    "do you like"
+   ],
+   "keywords": [
+    "coffe"
+   ],
+   "priority": false,
+   "defer": null
+  },
+  {
+   "id": "kb-0997",
+   "category": "Small talk",
+   "subject": "Can you bless me",
+   "examples": [
+    "Can you bless me?",
+    "Give me a blessing",
+    "May I have a blessing?",
+    "Bless my day"
+   ],
+   "answer": "I can't give a priestly blessing. May your day be peaceful, and you can ask your priest for a blessing.",
+   "words": [
+    "bless"
+   ],
+   "phrases": [
+    "bless me",
+    "give me a blessing"
+   ],
+   "keywords": [],
+   "priority": false,
+   "defer": null
+  }
+ ]
 }

@@ -1,0 +1,286 @@
+{
+ "about": "Who can change whom, and who can open what, in the order of an Orthodox parish. Checked by tests/test_permissions.py and tests/permissions.test.mjs.",
+ "people": {
+  "bishop": {
+   "role": "bishop",
+   "home": "Sample Diocese"
+  },
+  "rector": {
+   "role": "rector",
+   "home": "St. Example"
+  },
+  "oldRector": {
+   "role": "clergy",
+   "home": "St. Example"
+  },
+  "otherRector": {
+   "role": "rector",
+   "home": "Holy Apostles"
+  },
+  "priest": {
+   "role": "priest",
+   "home": "St. Example"
+  },
+  "deacon": {
+   "role": "deacon",
+   "home": "St. Example"
+  },
+  "reader": {
+   "role": "reader",
+   "home": "St. Example"
+  },
+  "council": {
+   "role": "council",
+   "home": "St. Example"
+  },
+  "youthLeader": {
+   "role": "youthLeader",
+   "home": "St. Example"
+  },
+  "member": {
+   "role": "member",
+   "home": "St. Example"
+  },
+  "otherMember": {
+   "role": "member",
+   "home": "Holy Apostles"
+  },
+  "child": {
+   "role": "member",
+   "home": "St. Example",
+   "parentId": "member"
+  },
+  "waiting": {
+   "role": "rector",
+   "home": "St. Example",
+   "approved": false
+  }
+ },
+ "canEdit": [
+  [
+   "bishop",
+   "rector",
+   true
+  ],
+  [
+   "bishop",
+   "otherMember",
+   true
+  ],
+  [
+   "bishop",
+   "bishop",
+   true
+  ],
+  [
+   "rector",
+   "rector",
+   true
+  ],
+  [
+   "rector",
+   "priest",
+   true
+  ],
+  [
+   "rector",
+   "child",
+   true
+  ],
+  [
+   "oldRector",
+   "deacon",
+   true
+  ],
+  [
+   "rector",
+   "bishop",
+   false
+  ],
+  [
+   "rector",
+   "otherMember",
+   false
+  ],
+  [
+   "otherRector",
+   "member",
+   false
+  ],
+  [
+   "priest",
+   "deacon",
+   true
+  ],
+  [
+   "priest",
+   "rector",
+   false
+  ],
+  [
+   "priest",
+   "priest",
+   false
+  ],
+  [
+   "deacon",
+   "member",
+   false
+  ],
+  [
+   "council",
+   "member",
+   true
+  ],
+  [
+   "council",
+   "youthLeader",
+   true
+  ],
+  [
+   "council",
+   "deacon",
+   false
+  ],
+  [
+   "council",
+   "reader",
+   false
+  ],
+  [
+   "youthLeader",
+   "child",
+   false
+  ],
+  [
+   "member",
+   "child",
+   false
+  ],
+  [
+   "waiting",
+   "member",
+   false
+  ]
+ ],
+ "canOpen": [
+  [
+   "rector",
+   "settings",
+   true
+  ],
+  [
+   "priest",
+   "approve",
+   true
+  ],
+  [
+   "priest",
+   "settings",
+   false
+  ],
+  [
+   "deacon",
+   "inbox",
+   true
+  ],
+  [
+   "deacon",
+   "people",
+   false
+  ],
+  [
+   "council",
+   "people",
+   true
+  ],
+  [
+   "council",
+   "inbox",
+   false
+  ],
+  [
+   "reader",
+   "services",
+   true
+  ],
+  [
+   "member",
+   "home",
+   false
+  ],
+  [
+   "youthLeader",
+   "home",
+   false
+  ]
+ ],
+ "assignable": [
+  [
+   "bishop",
+   12
+  ],
+  [
+   "rector",
+   11
+  ],
+  [
+   "priest",
+   9
+  ],
+  [
+   "council",
+   5
+  ],
+  [
+   "deacon",
+   0
+  ],
+  [
+   "member",
+   0
+  ]
+ ],
+ "clergy": [
+  [
+   "bishop",
+   true
+  ],
+  [
+   "rector",
+   true
+  ],
+  [
+   "oldRector",
+   true
+  ],
+  [
+   "deacon",
+   true
+  ],
+  [
+   "reader",
+   false
+  ],
+  [
+   "council",
+   false
+  ],
+  [
+   "member",
+   false
+  ]
+ ],
+ "noSelfPromotion": {
+  "about": "No one below the rector can edit themselves or give anyone (themselves included) a role at or above their own.",
+  "people": [
+   "priest",
+   "deacon",
+   "reader",
+   "council",
+   "youthLeader",
+   "member",
+   "child"
+  ]
+ }
+}

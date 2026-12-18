@@ -8,9 +8,11 @@ export function ageOn(birthdate, today = new Date()) {
   return before ? age - 1 : age;
 }
 
-// Returns 'post', 'monitor' (read and remove only) or 'none'.
-export function access(room, person, today = new Date(), chat = parish.chat) {
+// Returns 'post', 'monitor' (read and remove only) or 'none'. A member of another parish, visiting this
+// parish's website with their account, gets none of this parish's rooms (src/lib/transfer.ts).
+export function access(room, person, today = new Date(), chat = parish.chat, site = parish.shortName) {
   if (!person.approved || person.paused || person.deactivated) return 'none'; // paused or closed by a guardian or moderator
+  if (person.home && site && person.home !== site) return 'none';
   const age = ageOn(person.birthdate, today);
   if (room === 'network') return age >= chat.adultMinAge ? 'post' : 'none';
   if (room === 'youth') {

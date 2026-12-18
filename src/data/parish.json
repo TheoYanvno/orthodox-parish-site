@@ -1,4 +1,6 @@
 {
+ "demo": true,
+ "timeZone": "America/New_York",
  "name": "St. Example Orthodox Church",
  "shortName": "St. Example",
  "tagline": "Worship · Prayer · Community · Tradition",
@@ -107,6 +109,9 @@
    "maxAge": 17
   },
   "youthMonitors": true,
+  "keepDays": 30,
+  "reportKeepDays": 365,
+  "archiveDays": 365,
   "titles": [
    "Bishop",
    "Priest",
@@ -148,11 +153,26 @@
    "sample": true
   }
  ],
+ "leaf": {
+  "on": true,
+  "onlyApproved": false,
+  "prayers": { "approved": [], "removed": [], "edited": {}, "added": [] },
+  "support": { "approved": [], "edited": {} }
+ },
  "safeguarding": {
   "name": "Sample Safeguarding Team",
+  "person": "Helen",
+  "memberId": "helen",
   "email": "safeguarding@example.org",
   "phone": "(407) 555-0123",
-  "about": "Independent of the parish clergy and of parents: the people the diocese or network names to receive safeguarding concerns."
+  "about": "Independent of the parish clergy and of parents: the person the diocese or parish names to receive safeguarding concerns.",
+  "outside": { "name": "Sample Diocese Safeguarding Office", "email": "safeguarding@sample-diocese.example" },
+  "outsideHelp": [
+   { "name": "Emergency", "how": "call 911 if anyone is in danger right now" },
+   { "name": "Florida Abuse Hotline", "how": "1-800-962-2873, any time, or report online at https://reportabuse.myflfamilies.com" },
+   { "name": "Childhelp National Child Abuse Hotline", "how": "call or text 1-800-422-4453, any time" }
+  ],
+  "reportingDuty": "In Florida, anyone who suspects a child is being abused must report it to the Florida Abuse Hotline. Telling the parish does not replace that."
  },
  "terms": {
   "version": "1.0",

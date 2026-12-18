@@ -74,9 +74,12 @@ def ticket_intent(text: str) -> str | None:
     return None
 
 
+CLERGY = {"clergy", "bishop", "rector", "priest", "deacon"}  # the roles in src/data/roles.json marked clergy
+
+
 def ticket_route(kind: str, role: str = "") -> str:
     """Who receives it: "site" (the site maker) or "clergy" (to approve an update first)."""
-    return "clergy" if kind == "update" and role != "clergy" else "site"
+    return "clergy" if kind == "update" and role not in CLERGY else "site"
 
 
 def ticket_kind(kind: str, details: str) -> str:

@@ -1,4 +1,4 @@
-// Network accounts: how long someone has been a member and the badges they have earned
+// Parish accounts: how long someone has been a member and the badges they have earned
 // (the same rules as tools/membership.py, from src/data/badges.json).
 import data from '../data/badges.json';
 
@@ -39,8 +39,13 @@ export function tenureBadge(since: Date, today = new Date(), badgeYear?: number 
   return badge(badgeYear && badgeYear > 0 ? Math.floor(badgeYear) : Math.max(membershipYear(since, today), 1));
 }
 
-// Changes the parish office makes to a member: { [member id]: { title?: string, badgeYear?: number } }.
-export type MemberChange = { title?: string; badgeYear?: number | null };
+// Changes the parish office makes to a person: { [id]: { title?, badgeYear?, role?, name?, … } }. Who may make
+// them follows the parish's order (src/lib/permissions.ts).
+export type MemberChange = {
+  title?: string; badgeYear?: number | null; role?: string; name?: string; avatar?: string; home?: string;
+  approved?: boolean; paused?: boolean; deactivated?: boolean; changedBy?: string; changedOn?: string; movedFrom?: string; movedOn?: string;
+};
+const FIELDS = ['role', 'name', 'avatar', 'home', 'approved', 'paused', 'deactivated', 'movedFrom', 'movedOn'] as const;
 const CHANGES = 'parish-demo-member-changes';
 
 export function loadMemberChanges(): Record<string, MemberChange> {
@@ -66,6 +71,9 @@ export function withChanges<T extends { id: string; title?: string }>(person: T,
   const out: any = { ...person };
   if (c.title !== undefined) out.title = c.title || undefined;
   if (c.badgeYear !== undefined) out.badgeYear = c.badgeYear;
+  for (const k of FIELDS) if (c[k] !== undefined) out[k] = c[k];
+  if (c.role === 'youthLeader') out.youthLeader = true; // the Seedlings room reads this
+  else if (c.role !== undefined) out.youthLeader = false;
   return out;
 }
 

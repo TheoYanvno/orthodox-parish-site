@@ -1,0 +1,214 @@
+[
+ [
+  "Are you a real person?",
+  "kb:kb-0005"
+ ],
+ [
+  "Are you a priest?",
+  "kb:kb-0017"
+ ],
+ [
+  "What should I wear?",
+  "kb:kb-0045"
+ ],
+ [
+  "Do I have to stand the whole time?",
+  "kb:kb-0061"
+ ],
+ [
+  "When is the next service?",
+  "topic:services"
+ ],
+ [
+  "What is Vespers?",
+  "kb:kb-0089"
+ ],
+ [
+  "How long is the Liturgy?",
+  "kb:kb-0101"
+ ],
+ [
+  "I want to get my baby baptized",
+  "topic:sacraments"
+ ],
+ [
+  "Who is the Theotokos?",
+  "kb:kb-0281"
+ ],
+ [
+  "Do you worship icons?",
+  "kb:kb-0293"
+ ],
+ [
+  "Is the building wheelchair accessible?",
+  "kb:kb-0381"
+ ],
+ [
+  "Who is the priest?",
+  "kb:kb-0385"
+ ],
+ [
+  "There's no sound on the stream",
+  "kb:kb-0425"
+ ],
+ [
+  "How do I make an account?",
+  "kb:kb-0521"
+ ],
+ [
+  "I forgot my password",
+  "kb:kb-0533"
+ ],
+ [
+  "How do I change my profile picture?",
+  "kb:kb-0537"
+ ],
+ [
+  "Can I use my account on another parish site?",
+  "kb:kb-0545"
+ ],
+ [
+  "Is there private messaging?",
+  "kb:kb-0565"
+ ],
+ [
+  "How long are messages kept?",
+  "kb:kb-0573"
+ ],
+ [
+  "How do I make an account for my daughter?",
+  "kb:kb-0601"
+ ],
+ [
+  "Someone asked me to keep a secret",
+  "kb:kb-0617"
+ ],
+ [
+  "Someone wants to meet me alone",
+  "kb:kb-0621"
+ ],
+ [
+  "He wants me to message him on snapchat",
+  "kb:kb-0629"
+ ],
+ [
+  "How do I report a priest?",
+  "kb:kb-0645"
+ ],
+ [
+  "The bishop is covering up abuse",
+  "kb:kb-0645"
+ ],
+ [
+  "I think a child is being abused",
+  "kb:kb-0657"
+ ],
+ [
+  "Can I report anonymously?",
+  "kb:kb-0649"
+ ],
+ [
+  "I feel so lonely",
+  "kb:kb-0681"
+ ],
+ [
+  "I'm really anxious",
+  "kb:kb-0685"
+ ],
+ [
+  "I want to hurt myself",
+  "kb:kb-0725"
+ ],
+ [
+  "I took too much medication",
+  "kb:kb-0733"
+ ],
+ [
+  "My friend is suicidal",
+  "kb:kb-0737"
+ ],
+ [
+  "I'm not safe at home",
+  "kb:kb-0741"
+ ],
+ [
+  "My mom passed away",
+  "kb:kb-0761"
+ ],
+ [
+  "I have a job interview tomorrow",
+  "kb:kb-0809"
+ ],
+ [
+  "Does God hate me?",
+  "kb:kb-0873"
+ ],
+ [
+  "How do I become Orthodox?",
+  "kb:kb-0853"
+ ],
+ [
+  "How do I post an urgent notice?",
+  "kb:kb-0885"
+ ],
+ [
+  "How do I turn off Leaf?",
+  "kb:kb-0909"
+ ],
+ [
+  "How do I make the text bigger?",
+  "kb:kb-0921"
+ ],
+ [
+  "Tell me a joke",
+  "kb:kb-0981"
+ ],
+ [
+  "Thank you!",
+  "kb:kb-0973"
+ ],
+ [
+  "Bye",
+  "kb:kb-0977"
+ ],
+ [
+  "Can you bless me?",
+  "kb:kb-0997"
+ ],
+ [
+  "What can you do?",
+  "topic:abilities"
+ ],
+ [
+  "Where are you located?",
+  "topic:location"
+ ],
+ [
+  "Is it a fast day today?",
+  "topic:fasting"
+ ],
+ [
+  "When is confession?",
+  "topic:confession"
+ ],
+ [
+  "What's the weather like on Mars?",
+  null
+ ],
+ [
+  "Is there parking?",
+  "kb:kb-0365"
+ ],
+ [
+  "When is Pascha this year?",
+  "kb:kb-0321"
+ ],
+ [
+  "Can you help me with Pentecost?",
+  "kb:kb-0333"
+ ],
+ [
+  "When is Vespers?",
+  "topic:services"
+ ]
+]

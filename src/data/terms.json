@@ -6,8 +6,8 @@
    "id": "joining",
    "heading": "1. Who can join",
    "points": [
-    "Accounts are for members and friends of the parishes in the network. The clergy of your home parish approve every adult account before you can take part, and may ask to confirm who you are. A youth leader approves each {youth} account.",
-    "{network}, the network chat, is for adults {adultAge} and older. {youth}, the youth chat, is for ages {youthMin} to {youthMax}.",
+    "Accounts are for members and friends of this parish. Your account also signs you in on other parish websites built from the same template, but you belong to one parish at a time, and only its chat is open to you. To move to another parish, ask to join it on its website: once its clergy approve, its chat opens to you and this parish's closes. Anything this parish keeps, such as reports and the chat archive, stays with it. The clergy approve every adult account before you can take part, and may ask to confirm who you are. A youth leader approves each {youth} account, including one that moves here with its parent.",
+    "{network}, the parish's chat, is for adults {adultAge} and older. Only this parish's members can read or post in either room; other parishes have their own sites. {youth}, the youth chat, is for ages {youthMin} to {youthMax}.",
     "You may have one account, in your own real name. Do not share your password or let anyone else use your account.",
     "Approval as a member does not give anyone permission to supervise children. Only youth leaders appointed by the priest and screened under the diocese's safe-environment policy can read {youth}."
    ]
@@ -36,7 +36,9 @@
    "points": [
     "Leaf, the parish helper, checks every message before it is posted and blocks messages that break these terms. Leaf assists the moderators; people the parish chooses review every report and make the decisions.",
     "Moderators may remove messages and pause or close accounts that break these terms. No one, including clergy, is exempt from these terms or from moderation.",
-    "Use /report to flag a message for a moderator, or /concern to tell the safeguarding team about anything that worried you, in confidence."
+    "Use /report to flag a message for a moderator, or /concern to tell the parish's safeguarding person about anything that worried you, in confidence. Only the safeguarding person reads concerns: not the clergy, not the council and not the bishop.",
+    "Concerns can't be deleted or hidden by anyone at the parish. While a concern is open, no one can change the accounts of the people it names, those people can't read the chat archive, and the safeguarding person can't be replaced. Concerns from the youth room, and any about a member of the clergy, are also sent to {outsideContact}, outside the parish.",
+    "You never have to go through the parish. If you think a child is being abused, or anyone is in danger, you can contact: {outsideHelp}"
    ]
   },
   {
@@ -54,16 +56,17 @@
     "Only a parent or legal guardian can set up a {youth} account, from their own approved {network} account. The parish may ask to confirm that you are the child's parent or guardian.",
     "As the guardian you agree to: keep the child's password safe; read the guardian dashboard and the safety notices Leaf sends you; tell the parish about anything that worries you; and pause or close the child's account if you are concerned.",
     "Your child can talk to the safeguarding team in confidence, without you being told, and you agree to allow this. This protects every child, including from adults they know.",
-    "No adult can post in {youth} or read it except the screened youth leaders. {youth} conversations are never visible outside the network."
+    "No adult can post in {youth} or read it except the screened youth leaders. {youth} conversations are never visible outside the parish."
    ]
   },
   {
    "id": "privacy",
    "heading": "7. Your information",
    "points": [
-    "The network keeps your name, home parish, date of birth (to apply the age rules), profile picture and messages. Passwords are stored only in a scrambled (hashed) form.",
-    "Your information is never sold or shared outside the network, except with the authorities when the law requires it or to protect someone from harm.",
-    "You can ask your home parish to close your account and delete your information at any time. Reports about safety may be kept as the law and the diocese's policy require."
+    "The parish's website keeps your name, date of birth (to apply the age rules) and profile picture. Passwords are stored only in a scrambled (hashed) form.",
+    "Chat messages leave the chat {keepDays} days after they are posted. The parish keeps a private copy of them for {archiveDays} days in case it is needed for a safety or legal matter, and then deletes it. Only the rector, the bishop and the parish's safeguarding person can open that copy, and every time they do is recorded. Reports to moderators and safety alerts are kept separately, as below.",
+    "Your information is never sold or shared outside the parish (not even with other parishes using the same template), except with the authorities when the law requires it or to protect someone from harm.",
+    "You can ask the parish to close your account and delete your information at any time. Reports about safety may be kept as the law and the diocese's policy require."
    ]
   },
   {

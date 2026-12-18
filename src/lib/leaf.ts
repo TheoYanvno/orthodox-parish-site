@@ -6,12 +6,19 @@ import { checkMessage } from './moderation';
 import { detectLanguage, findLanguage, languageRequest, type Language } from './language';
 import { categoryOf, pickPrayer } from './prayers';
 import { supportResponse } from './support';
+import { reviewedKnowledge, route, type KnowledgeEntry } from './leafKnowledge';
+import { noticeShowing } from './notice';
 import {
   currentFast, dayName, fastingOn, readingsLink, formatDate, formatTime, fullAddress, liveNow, mapsLink, nextService, nextStream, saintOfTheWeek,
   upcomingFeasts,
 } from './church';
 
-export function bestTopic(question) {
+export function bestTopic(question: string): string | null {
+  return bestTopicScored(question)[0];
+}
+
+/** The best of Leaf's own topics and its score, the same as best_topic_scored in tools/build_leaf.py. */
+export function bestTopicScored(question: string): [string | null, number] {
   const clean = ` ${question.toLowerCase().replace(/'/g, '').replace(/[^a-z]+/g, ' ').trim()} `;
   const words = clean.trim().split(' ');
   let best = null;
@@ -26,7 +33,7 @@ export function bestTopic(question) {
     for (const k of t.weak || []) if (words.includes(k)) score += 0.5;
     if (score > bestScore) { best = t.id; bestScore = score; }
   }
-  return best;
+  return [best, bestScore];
 }
 
 function values(now = new Date()) {
@@ -62,7 +69,41 @@ function values(now = new Date()) {
     today: fastingOn(now).text,
     readingsLink: readingsLink(),
     commands: leaf.commands.map((c) => `- **${c.command}**: ${c.about}`).join('\n'),
+    parishName: parish.name,
+    notice: noticeShowing((parish as any).notice, now)
+      ? `**Important notice:** ${(parish as any).notice.text}`
+      : "There's no urgent notice right now. If a service is cancelled, the parish posts a notice at the top of every page.",
+    safeguarding: safeguardingLine(),
+    outsideHelp: ((parish as any).safeguarding?.outsideHelp || []).map((h) => `- **${h.name}:** ${h.how}`).join('\n') || '- **Emergency:** call 911',
+    reportingDuty: (parish as any).safeguarding?.reportingDuty || '',
   };
+}
+
+function safeguardingLine(): string {
+  const g = (parish as any).safeguarding || {};
+  return [g.person || g.name, g.email, g.phone].filter(Boolean).join(', ');
+}
+
+/** Leaf's knowledge base after the clergy's review in the parish office (safety answers always stay). */
+export function parishKnowledge(l: any = (parish as any).leaf || {}): KnowledgeEntry[] {
+  return reviewedKnowledge((leaf as any).knowledge || [], l.responses, Boolean(l.onlyApproved), l.humor !== false);
+}
+
+/** Every knowledge-base entry as it comes from the source, before review. */
+export const allKnowledge = (): KnowledgeEntry[] => (leaf as any).knowledge || [];
+
+/** An answer with its {placeholders} filled in from the parish settings. */
+export const fillAnswer = (text: string, now = new Date()) => { const v = values(now); return text.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? ''); };
+
+/** What Leaf would answer with these (perhaps unsaved) Leaf settings: for "Test Leaf" in the parish office. */
+export function previewAnswer(question: string, settings: any, now = new Date()): { text: string; source: string } {
+  const verdict = checkMessage(question);
+  if (!verdict.allowed) return { text: verdict.action === 'support' ? supportResponse(question) : verdict.message, source: verdict.action === 'support' ? 'Crisis support (always on)' : 'Blocked by the safety checks' };
+  const kb = parishKnowledge(settings);
+  const picked = route(question, kb, bestTopicScored(question));
+  if (picked?.[0] === 'kb') { const e = kb.find((x) => x.id === picked[1]); return { text: fillAnswer(e.answer, now), source: `${e.category}: ${e.subject}` }; }
+  const topic = leaf.topics.find((t) => t.id === picked?.[1]);
+  return { text: fillAnswer(topic ? topic.answer : leaf.fallback, now), source: topic ? `Leaf's own answer: ${topic.id}` : "Leaf's fallback answer" };
 }
 
 function switchText(l: Language): string {
@@ -120,12 +161,32 @@ function answer(question: string, now: Date): LeafReply {
     if (c) return { text: c.answer.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? ''), kind: 'command', command: c.command, rest: cmd[2] };
     return { text: `I don't know ${cmd[1]}. Type /help to see what I can do.`, kind: 'fallback' };
   }
-  const id = bestTopic(question);
+  const fill = (t: string) => { const v = values(now); return t.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? ''); };
+  const picked = route(question, parishKnowledge(), bestTopicScored(question));
+  if (picked?.[0] === 'kb') {
+    const e = parishKnowledge().find((x) => x.id === picked[1]);
+    return { text: fill(e.answer), kind: 'answer', topic: e.id };
+  }
+  const id = picked?.[1] ?? null;
   const topic = leaf.topics.find((t) => t.id === id);
-  const v = values(now);
-  const text = (topic ? topic.answer : leaf.fallback).replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
-  return { text, kind: topic ? 'answer' : 'fallback', topic: id };
+  return { text: fill(topic ? topic.answer : leaf.fallback), kind: topic ? 'answer' : 'fallback', topic: id };
 }
 
 export const suggestions = leaf.suggestions;
 export const commands = leaf.commands;
+
+/** Leaf's face for an answer, from his character sheet: concerned for safety, peaceful for prayer, and so on. */
+export type LeafMood = 'happy' | 'thinking' | 'joyful' | 'concerned' | 'peaceful' | 'excited' | 'curious' | 'supportive' | 'gentle' | 'resting';
+const MOOD_BY_CATEGORY: Record<string, LeafMood> = {
+  'Crisis support': 'concerned', Safeguarding: 'concerned', 'Emotional support': 'supportive', 'Grief and illness': 'gentle',
+  Prayer: 'peaceful', 'Small talk': 'joyful', 'Feasts and fasting': 'excited', 'Faith questions': 'gentle', Seedlings: 'concerned',
+};
+export function moodOf(r: { kind?: string; topic?: string | null }): LeafMood {
+  if (r.kind === 'support' || r.kind === 'blocked') return 'concerned';
+  if (r.kind === 'fallback') return 'curious';
+  if (r.topic === 'prayer') return 'peaceful';
+  if (r.topic === 'greeting') return 'joyful';
+  if (r.topic === 'feasts') return 'excited';
+  const e = r.topic?.startsWith('kb-') ? allKnowledge().find((x) => x.id === r.topic) : null;
+  return (e && MOOD_BY_CATEGORY[e.category]) || 'happy';
+}

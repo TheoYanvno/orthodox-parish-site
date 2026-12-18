@@ -12,7 +12,7 @@ sys.path.insert(0, str(HERE.parent / "tools"))
 import build_leaf as leaf  # noqa: E402
 
 CASES = json.loads((HERE / "leaf_cases.json").read_text(encoding="utf-8"))
-PLACEHOLDERS = {"nextService", "schedule", "address", "mapsLink", "phone", "email", "officeHours", "currentFast",
+PLACEHOLDERS = {"outsideHelp", "safeguarding", "parishName", "notice", "reportingDuty", "nextService", "schedule", "address", "mapsLink", "phone", "email", "officeHours", "currentFast",
                 "nextFeast", "pascha", "saint", "streamInfo", "priest", "announcements", "commands", "today", "readingsLink"}
 
 

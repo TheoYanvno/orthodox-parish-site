@@ -23,7 +23,10 @@
   ["update", "member", "clergy"],
   ["update", "youthLeader", "clergy"],
   ["update", "", "clergy"],
-  ["update", "clergy", "site"]
+  ["update", "clergy", "site"],
+  ["update", "rector", "site"],
+  ["update", "deacon", "site"],
+  ["update", "council", "clergy"]
  ],
  "kind": [
   ["problem", "The donate button does nothing", "broken"],

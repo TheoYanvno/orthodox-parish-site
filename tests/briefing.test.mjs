@@ -47,3 +47,12 @@ test("Leaf's update walks through what's new since the last one", async () => {
   const quiet = briefingStops('Fr. Sample Priest', [], [], now, '2026-12-17T00:00:00Z');
   assert.match(quiet[0][2], /Nothing new has come in since your last update/);
 });
+
+test("only the rector sees why someone is away", async () => {
+  const { awayLine } = await import(`data:text/javascript,${encodeURIComponent(built.outputFiles[0].text)}`);
+  const a = { who: 'Dn. Sample Deacon', from: '2026-12-18', to: '2026-12-18', kind: 'Sick day', note: 'flu' };
+  assert.match(awayLine(a, true), /Sick day: Dn\. Sample Deacon.*\(flu\)/);
+  assert.equal(awayLine(a, false).includes('Sick'), false);
+  assert.equal(awayLine(a, false).includes('flu'), false);
+  assert.match(awayLine(a, false), /^Away: Dn\. Sample Deacon/);
+});

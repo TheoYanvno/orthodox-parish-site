@@ -26,14 +26,9 @@ export default function Shell({ title, lead, symbol, items, active, onPick, date
         <div className="shell-ornament" aria-hidden="true"><Cross size={70} /></div>
       </nav>
       <div className="shell-main">
-        <header className="shell-head">
-          <span className="shell-symbol"><Icon name={symbol} size={30} /></span>
-          <div>
-            <h1>{title}</h1>
-            <p className="lead">{lead}</p>
-          </div>
-          {date && <DateCard />}
-        </header>
+        {/* The menu says which section is open, so the title is for screen readers; the dashboard keeps its date card. */}
+        <h1 className="sr-only">{title}</h1>
+        {date && <div className="shell-head"><p className="shell-lead">{lead}</p><DateCard /></div>}
         {children}
       </div>
     </div>

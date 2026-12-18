@@ -3,6 +3,7 @@
 // browser; the live site sends them on from the server.
 import parish from '../data/parish.json';
 import { addToInbox, updateInbox } from './inbox';
+import { logActivity } from './activity';
 import { priorities, priority, siteMaker, ticketKind, ticketNumber, ticketRoute } from './tickets';
 
 const STORE = 'parish-demo-tickets';
@@ -41,4 +42,5 @@ export function decideUpdate(number: string, approved: boolean, by: string, inbo
     : t));
   saveTickets(next);
   if (inboxId) updateInbox(inboxId, { done: true, decision: approved ? 'approved' : 'declined', decidedBy: by });
+  logActivity(by, `${approved ? 'Approved' : 'Declined'} website update request ${number}`, 'update');
 }

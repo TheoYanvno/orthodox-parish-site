@@ -1,4 +1,4 @@
-// Who is signed in. One account works on every parish site in the network. The real site keeps the
+// Who is signed in. An account belongs to this parish's website alone. The real site keeps the
 // session on the server; the sample site keeps it in the viewer's browser.
 const KEY = 'parish-demo-session';
 const EVENT = 'session-change';
@@ -26,8 +26,9 @@ export const onSessionChange = (fn: () => void) => {
   return () => window.removeEventListener(EVENT, fn);
 };
 
-// The four sample accounts anyone can try. They all use the password "demo".
-export const SAMPLE_PASSWORD = 'demo';
+// The demo site's sample accounts all use the password "demo".
+// Only the demo site has sample accounts; a real parish's build has no shared password at all.
+export const SAMPLE_PASSWORD = __DEMO__ ? 'demo' : '';
 
 /**
  * A one-way scrambled form of a password (SHA-256 with the username as salt), so the sample site never keeps

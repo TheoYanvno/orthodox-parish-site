@@ -2,7 +2,10 @@
 // styles and pictures. `npm start` rebuilds on every change and serves it at http://localhost:8000.
 // Uses only Node's own modules and esbuild, so it runs the same on Windows, macOS and Linux.
 import * as esbuild from 'esbuild';
-import { cp, mkdir, rm } from 'node:fs/promises';
+import { cp, mkdir, readFile, rm } from 'node:fs/promises';
+
+// The sample accounts are only for the demo site: a real parish's parish.json has no "demo": true, so they are left out.
+const demo = JSON.parse(await readFile('src/data/parish.json', 'utf8')).demo === true;
 
 const serve = process.argv.includes('--serve');
 await rm('docs', { recursive: true, force: true });
@@ -18,7 +21,7 @@ const options = {
   sourcemap: serve,
   target: ['es2020'],
   loader: { '.json': 'json' },
-  define: { 'process.env.NODE_ENV': serve ? '"development"' : '"production"' },
+  define: { 'process.env.NODE_ENV': serve ? '"development"' : '"production"', __DEMO__: String(demo) },
   logLevel: 'info',
 };
 

@@ -3,9 +3,19 @@ import parish, { original, saveSettings, resetSettings } from '../lib/settings';
 import PageHead from './PageHead';
 import languages from '../data/languages.json';
 import { dayName } from '../lib/church';
-import { OTHERS, SAMPLE, loadAccounts, useSignedIn } from './Members';
+import { SAMPLE, loadAccounts, useSignedIn } from './Members';
+import OfficePeople from './OfficePeople';
+import { canOpen, hasOffice, isClergy, isTop, officeHome, roleOf } from '../lib/permissions';
+import { loadActivity, logActivity, onActivity } from '../lib/activity';
+import { noticeShowing, parishToday } from '../lib/notice';
 import Shell from './Shell';
+import Icon from '../Icons';
 import OfficeDashboard from './OfficeDashboard';
+import ClergyCalendar from './ClergyCalendar';
+import OfficeLeaf from './OfficeLeaf';
+import OfficeArchive from './OfficeArchive';
+import OfficeSafeguarding from './OfficeSafeguarding';
+import { mayOpenArchive, mayReplaceSafeguarding, openConcerns } from '../lib/safeguarding';
 import { loadInbox, onInboxChange } from '../lib/inbox';
 import Inbox from './OfficeInbox';
 import { TermsDialog } from './Terms';
@@ -13,62 +23,125 @@ import { playlistFrom } from '../MusicPlayer';
 import { badge, loadMemberChanges, memberFor, saveMemberChanges, tenureBadge, withChanges, type MemberChange } from '../lib/membership';
 
 // Titles and membership badges, set by the parish office. Saved as soon as they change.
-function MemberTitles() {
-  const [changes, setChanges] = useState<Record<string, MemberChange>>(loadMemberChanges);
-  const [note, setNote] = useState('');
-  const members = [...Object.values(OTHERS), ...SAMPLE, ...loadAccounts()].map((m: any) => withChanges(m, changes));
-  const change = (id: string, name: string, what: MemberChange) => {
-    const next = { ...changes, [id]: { ...changes[id], ...what } };
-    setChanges(next);
-    saveMemberChanges(next);
-    setNote(`Saved ${name}. The change shows in the chat right away.`);
+
+const clone = (x) => JSON.parse(JSON.stringify(x));
+
+// An urgent notice (a cancelled service, closed for weather) shows at the top of every page until its date.
+// It goes up the moment it's posted, without waiting for Save changes, and comes down the same way.
+function UrgentNotice({ s, set, me }) {
+  const [text, setText] = useState(s.notice?.text || '');
+  const [until, setUntil] = useState(s.notice?.until || parishToday());
+  const live = parish as any;
+  const post = (notice) => {
+    saveSettings({ ...clone(live), notice }); // only the notice changes; other edits still wait for Save changes
+    set(['notice'], notice);
+    logActivity(me.name, notice.text ? `Posted an urgent notice: "${notice.text}"` : 'Took down the urgent notice', 'notice');
   };
-  const years = Array.from({ length: 15 }, (_, i) => i + 1);
+  const up = noticeShowing(live.notice);
   return (
-    <section className="card">
-      <h2>Members' titles and badges</h2>
-      <p className="small">The title shows beside a member's name in the chat. The badge shows how long they have been a member and is worked out from the date they joined; set it by hand for someone who belonged to the parish long before they made an account.</p>
-      <div className="table-wrap">
-        <table className="table member-admin">
-          <thead><tr><th>Member</th><th>Title</th><th>Badge</th></tr></thead>
-          <tbody>
-            {members.map((m: any) => {
-              const auto = tenureBadge(m.since);
-              const now = tenureBadge(m.since, new Date(), m.badgeYear);
-              return (
-                <tr key={m.id}>
-                  <td><strong>{m.name}</strong><br /><span className="small">{m.home} · {memberFor(m.since)}</span></td>
-                  <td>
-                    <select value={m.title || ''} onChange={(e) => change(m.id, m.name, { title: e.target.value })} aria-label={`Title for ${m.name}`}>
-                      <option value="">No title</option>
-                      {parish.chat.titles.map((t) => <option key={t} value={t}>{t}</option>)}
-                    </select>
-                  </td>
-                  <td>
-                    <span className="tenure" aria-hidden="true">{now.icon}</span>{' '}
-                    <select value={m.badgeYear || ''} onChange={(e) => change(m.id, m.name, { badgeYear: e.target.value ? Number(e.target.value) : null })} aria-label={`Badge for ${m.name}`}>
-                      <option value="">Automatic: {auto.icon} {auto.name}</option>
-                      {years.map((y) => { const b = badge(y); return <option key={y} value={y}>Year {y}: {b.icon} {b.name}</option>; })}
-                    </select>
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+    <section className={`card urgent-card ${up ? 'on' : ''}`}>
+      <h2><Icon name="bell" size={22} /> Urgent notice</h2>
+      <p className="small">For a cancelled service, a change of time, or the church closed for weather. It shows in a red bar at the top of every page until the end of the day you choose, and Leaf mentions it when asked.</p>
+      {up && <p className="notice warn" role="status">Showing now: "{live.notice.text}"{live.notice.until ? ` until ${live.notice.until}` : ''}.</p>}
+      <div className="stack-form">
+        <label>Notice<input value={text} onChange={(e) => setText(e.target.value)} placeholder="Vespers is cancelled tonight because of the storm. Liturgy tomorrow as usual." maxLength={200} /></label>
+        <label>Show until the end of<input type="date" value={until} onChange={(e) => setUntil(e.target.value)} /></label>
       </div>
-      {note && <p className="notice" role="status">{note}</p>}
+      <div className="admin-actions">
+        <button type="button" className="btn wine" disabled={!text.trim()} onClick={() => post({ text: text.trim(), until })}>{up ? 'Update the notice' : 'Post it now'}</button>
+        {up && <button type="button" className="btn outline-dark" onClick={() => { post({ text: '', until: '' }); setText(''); }}>Take it down</button>}
+      </div>
     </section>
   );
 }
 
-const clone = (x) => JSON.parse(JSON.stringify(x));
+// The activity log: who changed what in the parish office, newest first (for the rector and the bishop).
+function ActivityLog() {
+  const [list, setList] = useState(loadActivity);
+  useEffect(() => onActivity(() => setList(loadActivity())), []);
+  const [kind, setKind] = useState('');
+  const shown = list.filter((a) => !kind || a.kind === kind);
+  const label = { people: 'People and roles', approval: 'Approvals', settings: 'Settings saved', notice: 'Urgent notices', update: 'Update requests', archive: 'Chat archive openings' };
+  return (
+    <section className="card">
+      <h2><Icon name="activity" size={22} /> Activity log</h2>
+      <p className="small">Every change to someone's role, approval or account, every approval, every settings save and every urgent notice, with who made it and when. On the live site this record is kept on the server, where no one can change or delete it.</p>
+      <label className="filter-line">Show <select value={kind} onChange={(e) => setKind(e.target.value)}><option value="">Everything</option>{Object.entries(label).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
+      {shown.length === 0 ? <p className="small">Nothing yet.</p> : (
+        <ul className="activity log">
+          {shown.map((a, i) => <li key={i}><Icon name={{ people: 'people', approval: 'check', settings: 'gear', notice: 'bell', update: 'edit', archive: 'shield' }[a.kind] || 'activity'} size={18} /><span><strong>{a.who}</strong> · {a.what}</span><time>{new Date(a.at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</time></li>)}
+        </ul>
+      )}
+    </section>
+  );
+}
+
+// The safeguarding person: someone independent of the clergy (and of the children's parents) who receives
+// confidential concerns (/concern in the chat). The diocese may name them; otherwise the clergy appoint one here,
+// either a member of the parish or someone from outside it.
+function Safeguarding({ s, set, me }) {
+  const g = s.safeguarding;
+  const candidates = [...SAMPLE, ...loadAccounts()].filter((p) => p.approved && !p.deactivated && !p.parentId && !isClergy(p) && p.home === me.home);
+  const [pickId, setPickId] = useState('');
+  const [outside, setOutside] = useState({ name: '', email: '', phone: '' });
+  const chosen = candidates.find((p) => p.id === pickId);
+  const appoint = (person) => {
+    set(['safeguarding'], { ...g, ...person, appointedBy: me.name, appointedOn: new Date().toISOString().slice(0, 10), previous: [...(g.previous || []), { person: g.person || g.name, until: new Date().toISOString().slice(0, 10), replacedBy: me.name }] });
+    logActivity(me.name, `Appointed ${person.person} as safeguarding person, in place of ${g.person || g.name}`, 'settings');
+  };
+  // While a concern is open the safeguarding person stays, so no one can move a concern away from them.
+  const locked = !mayReplaceSafeguarding(loadInbox() as any);
+  const isParent = chosen && [...SAMPLE, ...loadAccounts()].some((c) => c.parentId === chosen.id);
+  return (
+    <section className="card safeguarding-card">
+      <h2><Icon name="shield" size={22} /> Safeguarding person</h2>
+      <p className="small">The person who receives confidential concerns (/concern in the chat) and is told about anything that puts a young person at risk. They should be independent of the clergy, trained under the diocese's safe-environment policy, and not a parent of a {s.chat.youth.name} member. {s.chat.youth.name} can only be open while someone is named.</p>
+      <div className="appointed">
+        <strong>{g.person || g.name}</strong>{g.person && g.name !== g.person && <span className="small"> · {g.name}</span>}
+        <span className="small">{[g.email, g.phone].filter(Boolean).join(' · ')}</span>
+        <span className="small">{g.appointedBy ? `Appointed by ${g.appointedBy} on ${g.appointedOn}` : 'Named in the parish settings'}</span>
+      </div>
+      {locked ? <p className="notice">🔒 A safeguarding concern is open, so the safeguarding person can't be changed until they close it. If they can't continue, {g.outside?.name || 'the diocese'} can step in.</p> : (
+      <details className="drop">
+        <summary><Icon name="user" size={18} /> Appoint someone else</summary>
+        <div className="appoint-form">
+          <label>A member of the parish
+            <select value={pickId} onChange={(e) => setPickId(e.target.value)}>
+              <option value="">Choose a member…</option>
+              {candidates.map((p) => <option key={p.id} value={p.id}>{p.name}{p.role === 'youthLeader' ? ' (youth leader)' : ''}</option>)}
+            </select>
+          </label>
+          {chosen && (
+            <>
+              {isParent && <p className="notice warn">{chosen.name} is the parent of a {s.chat.youth.name} member. Someone without a child in the room is better, so concerns about that room stay independent.</p>}
+              {chosen.role === 'youthLeader' && <p className="notice warn">{chosen.name} is a youth leader. A concern may be about a youth leader, so someone outside that role is better.</p>}
+              <button type="button" className="btn gold" onClick={() => { appoint({ person: chosen.name, name: 'Safeguarding lead', email: chosen.email || g.email, phone: g.phone, memberId: chosen.id }); setPickId(''); }}>Appoint {chosen.name}</button>
+            </>
+          )}
+          <p className="small">Or someone from outside the parish, such as the diocese's safeguarding officer:</p>
+          <div className="row">
+            <input value={outside.name} onChange={(e) => setOutside({ ...outside, name: e.target.value })} placeholder="Name" aria-label="Name" />
+            <input type="email" value={outside.email} onChange={(e) => setOutside({ ...outside, email: e.target.value })} placeholder="Email" aria-label="Email" />
+            <input value={outside.phone} onChange={(e) => setOutside({ ...outside, phone: e.target.value })} placeholder="Phone" aria-label="Phone" />
+          </div>
+          <button type="button" className="btn outline-dark" disabled={!outside.name.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(outside.email)}
+            onClick={() => { appoint({ person: outside.name.trim(), name: outside.name.trim(), email: outside.email.trim(), phone: outside.phone.trim(), memberId: '' }); setOutside({ name: '', email: '', phone: '' }); }}>Appoint {outside.name.trim() || 'them'}</button>
+        </div>
+      </details>)}
+      {g.outside?.name && <p className="small">Outside safeguarding contact: <strong>{g.outside.name}</strong>{g.outside.email ? ` (${g.outside.email})` : ''}. Concerns from {s.chat.youth.name}, and any that name a member of the clergy, are copied to them.</p>}
+      <p className="small">Then press Save changes below. Members see who it is under "How the chat is kept safe".</p>
+    </section>
+  );
+}
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
 
 // The parish office's page: change announcements, service times, clergy and contact details
 // without touching any code. On a real site only parish office accounts can open it.
 export default function Admin() {
-  const me = useSignedIn(); // the parish office is open to the clergy only
+  // The parish office follows the parish's order: each person sees only their parts of it (src/data/roles.json).
+  // The bishop works on the parish whose website this is.
+  const signedIn = useSignedIn();
+  const me = signedIn && { ...signedIn, home: officeHome(signedIn, (original as any).shortName) };
   const [s, setS] = useState(() => clone(parish));
   const [saved, setSaved] = useState(false);
   const [problems, setProblems] = useState([]);
@@ -83,7 +156,7 @@ export default function Admin() {
   }, []);
   const [inbox, setInbox] = useState(() => (typeof window === 'undefined' ? [] : loadInbox()));
   useEffect(() => onInboxChange(() => setInbox(loadInbox())), []);
-  const inboxCount = inbox.filter((i) => !i.done && i.kind !== 'concern').length
+  const inboxCount = !canOpen(me, 'inbox') ? 0 : inbox.filter((i) => !i.done && i.kind !== 'concern').length
     + (typeof window === 'undefined' ? 0 : loadAccounts().filter((a) => !a.approved && !a.parentId && !a.deactivated && a.home === me?.home).length);
   const set = (path, value) => {
     const next = clone(s);
@@ -110,7 +183,13 @@ export default function Admin() {
     const p = check();
     setProblems(p);
     if (p.length) return;
+    // Record what was saved, by section, for the activity log.
+    const names = { announcements: 'announcements', events: 'events', schedule: 'services', clergyCalendar: 'the clergy calendar', languages: 'languages', clergy: 'the clergy list',
+      leaf: 'Leaf and prayers', safeguarding: 'the safeguarding person', terms: 'the terms', features: 'features', music: 'music', phone: 'contact details', email: 'contact details',
+      officeHours: 'contact details', youtubeChannelId: 'the livestream' };
+    const changed = [...new Set(Object.keys(s).filter((k) => JSON.stringify(s[k]) !== JSON.stringify((parish as any)[k])).map((k) => names[k] || k))];
     saveSettings(s);
+    if (changed.length) logActivity(me.name, `Saved changes to ${changed.join(', ')}`, 'settings');
     setSaved(true);
   };
 
@@ -123,21 +202,28 @@ export default function Admin() {
   const notes = list('announcements', '');
   const clergy = list('clergy', { name: '', role: '' });
   const events = list('events', { date: '', time: '', title: '', where: '' });
-  const away = list('clergyCalendar', { who: '', from: '', to: '', kind: 'Time off', note: '' });
 
-  if (!me || me.role !== 'clergy') {
+  // The safeguarding person opens the chat archive even without another part of the parish office.
+  const safeguarding = Boolean(me) && Boolean((s.safeguarding as any)?.memberId) && (s.safeguarding as any).memberId === me.id;
+  // The safeguarding page is the safeguarding person's alone. Anyone named in an open concern can't open the archive.
+  const allowed = (id: string) => id === 'safeguarding' ? safeguarding
+    : id === 'archive' ? mayOpenArchive(me, canOpen(me, id) || safeguarding, loadInbox() as any)
+    : canOpen(me, id);
+  if (!me || !(hasOffice(me) || safeguarding)) {
     return (
       <>
-        <PageHead title="Parish office" lead="Where the clergy keep the parish website up to date." symbol="door" />
+        <PageHead title="Parish office" lead="Where the clergy and parish leaders keep the parish website up to date." symbol="door" />
         <section className="card">
-          <h2>For the clergy</h2>
-          <p>The parish office is open to the clergy. Sign in with a clergy account to update announcements, events and service times, approve new members, and see prayer requests and safety alerts.</p>
+          <h2>For the clergy and parish leaders</h2>
+          <p>The parish office follows the parish's order. The rector has all of it; an assistant priest, the deacon, readers, the parish council and ministry leaders each have the parts that are theirs. {me ? `As ${roleOf(me).name.toLowerCase()}, you don't have a part of it.` : ''}</p>
           <a className="btn gold" href="#/account">Sign in</a>
-          <p className="small">To try it, sign in as <strong>Fr. Sample Priest</strong> (username <strong>frsample</strong>, password <strong>demo</strong>).</p>
+          {__DEMO__ && <p className="small">To try it, sign in as <strong>Fr. Sample Priest</strong> (username <strong>frsample</strong>, password <strong>demo</strong>), or any of the sample accounts on the sign-in page.</p>}
         </section>
       </>
     );
   }
+  // A section this person can't open (an old link, say) shows the dashboard instead.
+  const shownTab = allowed(tab) ? tab : canOpen(me, 'home') ? 'home' : safeguarding ? 'safeguarding' : 'archive';
 
   return (
     <>
@@ -147,16 +233,26 @@ export default function Admin() {
           { id: 'inbox', label: 'Inbox', icon: 'inbox', count: inboxCount },
           { id: 'news', label: 'Announcements & events', icon: 'megaphone' },
           { id: 'services', label: 'Services & calendar', icon: 'calendar' },
-          { id: 'people', label: 'People', icon: 'people' },
+          { id: 'people', label: 'People & roles', icon: 'people' },
+          { id: 'leaf', label: 'Leaf and prayers', icon: 'sprout' },
           { id: 'settings', label: 'Settings', icon: 'gear' },
+          { id: 'activity', label: 'Activity log', icon: 'activity' },
+          { id: 'safeguarding', label: 'Safeguarding', icon: 'shield' },
+          { id: 'archive', label: 'Chat archive', icon: 'book' },
+        ].filter((it) => allowed(it.id)).concat([
           { id: 'account', label: 'My account', icon: 'user', href: '#/account/profile' },
-        ]}
-        active={tab} onPick={pick} date>
+        ] as any)}
+        active={shownTab} onPick={pick} date>
         <>
-          {tab === 'home' && <OfficeDashboard me={me} go={pick} />}
-          {tab === 'inbox' && <Inbox me={me} />}
-          {tab === 'news' && (
+          {shownTab === 'home' && <OfficeDashboard me={me} go={pick} />}
+          {shownTab === 'inbox' && <Inbox me={me} />}
+          {shownTab === 'activity' && <ActivityLog />}
+          {shownTab === 'archive' && <OfficeArchive me={me} />}
+          {shownTab === 'safeguarding' && <OfficeSafeguarding s={s} me={me} />}
+          {shownTab === 'leaf' && <OfficeLeaf s={s} set={set} me={me} />}
+          {shownTab === 'news' && (
             <>
+      <UrgentNotice s={s} set={set} me={me} />
       <section className="card">
         <h2>Announcements</h2>
         {s.announcements.map((a, i) => (
@@ -183,7 +279,7 @@ export default function Admin() {
       </section>
             </>
           )}
-          {tab === 'services' && (
+          {shownTab === 'services' && (
             <>
       <section className="card">
         <h2>Weekly services</h2>
@@ -219,27 +315,16 @@ export default function Admin() {
       <section className="card">
         <h2>Clergy calendar</h2>
         <p className="small">Time off, sick days, travel and holidays. Leaf reminds the clergy when they sign in, so the parish can plan who serves.</p>
-        {(s.clergyCalendar || []).map((a, i) => (
-          <div key={i} className="row event-row">
-            <input value={a.who} onChange={(e) => set(['clergyCalendar', i, 'who'], e.target.value)} placeholder="Who" aria-label="Who" />
-            <select value={a.kind} onChange={(e) => set(['clergyCalendar', i, 'kind'], e.target.value)} aria-label="Kind">
-              {['Time off', 'Sick day', 'Holiday', 'Travel', 'Retreat'].map((k) => <option key={k}>{k}</option>)}
-            </select>
-            <input type="date" value={a.from} onChange={(e) => set(['clergyCalendar', i, 'from'], e.target.value)} aria-label="From" />
-            <input type="date" value={a.to} onChange={(e) => set(['clergyCalendar', i, 'to'], e.target.value)} aria-label="To" />
-            <input value={a.note || ''} onChange={(e) => set(['clergyCalendar', i, 'note'], e.target.value)} placeholder="Note (who covers?)" aria-label="Note" />
-            <button type="button" className="btn outline-dark" onClick={() => away.remove(i)}>Remove</button>
-          </div>
-        ))}
-        <button type="button" className="btn gold" onClick={away.add}>Add time away</button>
+        <ClergyCalendar entries={s.clergyCalendar || []} clergy={s.clergy} events={s.events || []} full={isTop(me)} onChange={(next) => set(['clergyCalendar'], next)} />
       </section>
             </>
           )}
-          {tab === 'people' && (
+          {shownTab === 'people' && (
             <>
-      <div className="grid-2">
+      {s.features.members && <OfficePeople me={me} home={me.home} />}
+      {isTop(me) && <div className="grid-2">
         <section className="card">
-          <h2>Clergy</h2>
+          <h2>Clergy listed on the About page</h2>
           {s.clergy.map((c, i) => (
             <div key={i} className="row">
               <input value={c.name} onChange={(e) => set(['clergy', i, 'name'], e.target.value)} placeholder="Fr. Name" aria-label="Name" />
@@ -249,11 +334,11 @@ export default function Admin() {
           ))}
           <button type="button" className="btn gold" onClick={clergy.add}>Add clergy</button>
         </section>
-      </div>
-      {s.features.members && <MemberTitles />}
+      </div>}
+      {isTop(me) && <Safeguarding s={s} set={set} me={me} />}
             </>
           )}
-          {tab === 'settings' && (
+          {shownTab === 'settings' && (
             <>
       <div className="grid-2">
         <section className="card">
@@ -289,15 +374,6 @@ export default function Admin() {
           <input value={s.music.youtubeList} onChange={(e) => set(['music', 'youtubeList'], e.target.value)} aria-label="YouTube playlist or channel link" placeholder="YouTube playlist or channel link" />
         </div>
         {s.music.youtubeList && !playlistFrom(s.music.youtubeList) && <p className="notice warn">That doesn't look like a YouTube playlist or channel link.</p>}
-      </section>
-      <section className="card">
-        <h2>Safeguarding contact</h2>
-        <p className="small">The independent team that receives safeguarding concerns (/concern in the chat), named by the diocese or network. Needed before {s.chat.youth.name} can open.</p>
-        <div className="row">
-          <input value={s.safeguarding.name} onChange={(e) => set(['safeguarding', 'name'], e.target.value)} aria-label="Safeguarding team name" placeholder="Team name" />
-          <input value={s.safeguarding.email} onChange={(e) => set(['safeguarding', 'email'], e.target.value)} aria-label="Safeguarding email" placeholder="Email" />
-          <input value={s.safeguarding.phone} onChange={(e) => set(['safeguarding', 'phone'], e.target.value)} aria-label="Safeguarding phone" placeholder="Phone" />
-        </div>
       </section>
       <section className="card">
         <h2>Features</h2>

@@ -1,4 +1,8 @@
 [
+ ["What can you do?", "abilities"],
+ ["help", "abilities"],
+ ["Who are you?", "abilities"],
+ ["I need help with directions", "location"],
  ["When is the next service?", "services"],
  ["What time is Liturgy on Sunday?", "services"],
  ["Where are you located?", "location"],

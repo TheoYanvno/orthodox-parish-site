@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import parish from '../data/parish.json';
 import Shell from './Shell';
 import Icon from '../Icons';
@@ -9,42 +9,62 @@ import { savedLanguage } from '../lib/language';
 import { dailyPost, intercessionFor, reminders } from '../lib/daily';
 import { badgesEarned, memberFor, membershipYear, badge, tenureBadge, loadMemberChanges, withChanges } from '../lib/membership';
 import { formatDate } from '../lib/church';
+import { hasOffice, isClergy, isSafeguardingPerson, roleOf } from '../lib/permissions';
 import { checkChild } from '../lib/accounts';
 import { supportResponse } from '../lib/support';
 import Captcha from '../Captcha';
 import { TermsDialog, termsApproved } from './Terms';
 import { classify, scriptureAnswer } from '../lib/scripture';
 import { addToInbox, loadInbox, onInboxChange, updateInbox } from '../lib/inbox';
+import { archiveDays, keepDays } from '../lib/retention';
+import { archiveOld } from '../lib/archive';
+import { logActivity } from '../lib/activity';
 import { SAMPLE_PASSWORD, hashPassword, onSessionChange, sessionId, setSession } from '../lib/session';
 import { LeafAvatar, LeafText } from '../Leaf';
+import { asSeenHere, joinCheck } from '../lib/transfer';
 
 const d = (iso) => { const [y, m, dd] = iso.split('-').map(Number); return new Date(y, m - 1, dd); };
 const thisYear = new Date().getFullYear();
 const born = (age) => new Date(thisYear - age, 0, 1); // January 1, so the age is the same all year
 
-// Every parish site in the network. One account signs in on any of them.
-export const SITES = [parish.shortName, ...parish.nearby.map((p) => p.name.replace(/ (Orthodox )?(Church|Mission)$/, ''))];
+// Every parish has its own, independent website: its own accounts and its own chat. Parishes share only the
+// template and the server; members of one parish never see or talk to another parish's members here.
+export const SITES = [parish.shortName];
+const OTHER_PARISH = 'St. Sample Mission'; // another parish using the same template (demo only)
 
-// The four sample accounts anyone can sign in with (password "demo"), one for each kind of account:
-// clergy, youth leader, member (a parent) and youth member. Each sees what that person sees on a real site.
-export const SAMPLE = [
-  { id: 'priest', username: 'frsample', role: 'clergy', name: 'Fr. Sample Priest', title: 'Priest', avatar: 'tree-5', home: SITES[0], birthdate: born(52), approved: true, since: d('2018-01-15'),
+// Sample accounts for every level of the parish's order, so the demo shows what each person sees and can change.
+// Password for all of them: "demo". Only the demo site has them: a real parish's build leaves them out (__DEMO__).
+export const SAMPLE = !__DEMO__ ? [] : [
+  { id: 'bishop', username: 'bishop', role: 'bishop', name: 'Bishop Sample', title: 'Bishop', avatar: 'tree-2', home: 'Sample Diocese', birthdate: born(63), approved: true, since: d('2018-01-15'), posts: [] },
+  { id: 'priest', username: 'frsample', role: 'rector', name: 'Fr. Sample Priest', title: 'Priest', avatar: 'tree-5', home: SITES[0], birthdate: born(52), approved: true, since: d('2018-01-15'),
     posts: ['2018-03-01', '2019-03-01', '2020-03-01', '2021-03-01', '2022-03-01', '2023-03-01', '2024-03-01', '2025-03-01'].map(d) },
+  { id: 'frassist', username: 'frassist', role: 'priest', name: 'Fr. Sample Assistant', title: 'Priest', avatar: 'tree-4', home: SITES[0], birthdate: born(38), approved: true, since: d('2023-09-01'),
+    posts: ['2023-10-01', '2024-10-01', '2025-10-01'].map(d) },
+  { id: 'deacon', username: 'deacon', role: 'deacon', name: 'Dn. Sample Deacon', title: 'Deacon', avatar: 'tree-3', home: SITES[0], birthdate: born(45), approved: true, since: d('2020-04-19'),
+    posts: ['2020-05-01', '2021-05-01', '2022-05-01', '2023-05-01', '2024-05-01', '2025-05-01'].map(d) },
+  { id: 'reader', username: 'reader', role: 'reader', name: 'Reader Stephen', title: 'Reader', avatar: 'tree-1', home: SITES[0], birthdate: born(29), approved: true, since: d('2021-12-27'),
+    posts: ['2022-01-09', '2023-01-08', '2024-01-07', '2025-01-12'].map(d) },
+  { id: 'helen', username: 'helen', role: 'council', name: 'Helen', title: 'Parish council', avatar: 'tree-5', home: SITES[0], birthdate: born(57), approved: true, since: d('2018-06-03'),
+    posts: ['2018-07-01', '2019-07-01', '2020-07-01', '2021-07-01', '2022-07-01', '2023-07-01', '2024-07-01', '2025-07-01'].map(d) },
   { id: 'peter', username: 'peter', role: 'youthLeader', name: 'Peter', avatar: 'tree-2', title: 'Youth leader', home: SITES[0], birthdate: born(41), approved: true, youthLeader: true, since: d('2019-06-20'),
     posts: ['2019-08-01', '2020-09-12', '2021-07-04', '2022-08-21', '2023-05-14', '2024-10-27', '2025-11-30'].map(d) },
   { id: 'maria', username: 'maria', role: 'member', name: 'Maria', avatar: 'tree-3', home: SITES[0], birthdate: born(34), approved: true, since: d('2022-09-14'),
     posts: ['2022-10-02', '2023-11-19', '2024-12-01', '2025-10-05'].map(d) },
   { id: 'theodora', username: 'theodora', role: 'youth', name: 'Theodora', avatar: 'tree-1', home: SITES[0], birthdate: born(15), approved: true, parentId: 'maria', parentConsent: true, since: d('2025-09-07'),
     posts: ['2025-10-12'].map(d) },
+  // A member of another parish, to show signing in on this parish's website and asking to join it (with her son).
+  { id: 'nina', username: 'nina', role: 'member', name: 'Nina', avatar: 'tree-4', home: OTHER_PARISH, birthdate: born(39), approved: true, since: d('2019-03-10'),
+    posts: ['2019-04-01', '2021-04-01', '2023-04-01', '2025-04-01'].map(d) },
+  { id: 'luke', username: 'luke', role: 'youth', name: 'Luke', avatar: 'tree-2', home: OTHER_PARISH, birthdate: born(14), approved: true, parentId: 'nina', parentConsent: true, since: d('2025-06-01'), posts: [] },
 ];
-export const ROLE_NAMES = { clergy: 'Clergy', youthLeader: 'Youth leader', member: 'Member', youth: 'Youth member' };
+/** The name of a person's role in the parish ("Rector", "Deacon", "Member"). */
+export const roleName = (p) => roleOf(p).name;
 
-// Other people who appear in the chat (they can't be signed in as).
-export const OTHERS = {
-  bishop: { id: 'bishop', name: 'Bishop Sample', title: 'Bishop', avatar: 'tree-2', home: 'Sample Diocese', since: d('2018-01-15'), posts: [] },
-  john: { id: 'john', name: 'John', avatar: 'tree-5', home: SITES[1], since: d('2021-01-10'), posts: ['2021-02-01', '2022-03-01', '2023-03-01', '2024-03-01', '2025-03-01'].map(d) },
-  anna: { id: 'anna', name: 'Anna', avatar: 'tree-1', home: SITES[1], since: d('2024-05-05'), posts: ['2024-06-01', '2025-06-01'].map(d) },
-  nicholas: { id: 'nicholas', name: 'Nicholas', avatar: 'tree-4', home: SITES[1], since: d('2025-02-01'), posts: ['2025-03-09'].map(d) },
+// Other members of this parish who appear in the chat (they can't be signed in as).
+export const OTHERS = !__DEMO__ ? {} : {
+  john: { id: 'john', name: 'John', avatar: 'tree-5', home: SITES[0], since: d('2021-01-10'), posts: ['2021-02-01', '2022-03-01', '2023-03-01', '2024-03-01', '2025-03-01'].map(d) },
+  anna: { id: 'anna', name: 'Anna', avatar: 'tree-1', home: SITES[0], since: d('2024-05-05'), posts: ['2024-06-01', '2025-06-01'].map(d) },
+  nicholas: { id: 'nicholas', name: 'Nicholas', avatar: 'tree-4', home: SITES[0], since: d('2025-02-01'), posts: ['2025-03-09'].map(d) },
 };
 
 // Profile pictures members can choose from.
@@ -64,7 +84,7 @@ export const loadAccounts = () => {
 };
 // Changes to the sample accounts made while trying the site (posts, a paused youth account).
 const SAMPLE_STATE = 'parish-demo-sample-state';
-const loadSampleState = () => {
+export const loadSampleState = () => {
   try {
     const raw = JSON.parse(localStorage.getItem(SAMPLE_STATE) || '{}');
     for (const v of Object.values(raw) as any[]) if (v.posts) v.posts = v.posts.map((p) => new Date(p));
@@ -74,13 +94,18 @@ const loadSampleState = () => {
 const saveSampleState = (state) => { try { localStorage.setItem(SAMPLE_STATE, JSON.stringify(state)); } catch { /* private window */ } };
 export const saveAccounts = (list) => { try { localStorage.setItem(STORE, JSON.stringify(list)); } catch { /* private window: the demo still works */ } };
 
+/** A person as they are now: with a new picture they chose, and any change the parish office made (a new role, say). */
+export function findPerson(id: string | null) {
+  const p = findAccount(id);
+  return p && !p.deactivated ? asSeenHere(p, parish.shortName) : null;
+}
+/** The account itself, whichever parish it belongs to (for moving it between parishes). */
+export const allAccounts = () => [...SAMPLE, ...loadAccounts()].map((x) => withChanges({ ...x, ...(loadSampleState()[x.id] || {}) }, loadMemberChanges()));
+export const findAccount = (id: string | null) => (id ? allAccounts().find((x) => x.id === id) || null : null);
+
 /** The signed-in person (a sample account or one made on this site), kept up to date as people sign in and out. */
 export function useSignedIn() {
-  const find = () => {
-    const id = sessionId();
-    const p = id ? [...SAMPLE, ...loadAccounts()].find((x) => x.id === id && !x.deactivated) : null;
-    return p ? { ...p, ...(loadSampleState()[p.id] || {}) } : null; // with a new picture they chose, say
-  };
+  const find = () => findPerson(sessionId());
   const [me, setMe] = useState(find);
   useEffect(() => {
     const again = () => setMe(find());
@@ -92,35 +117,61 @@ export function useSignedIn() {
 }
 
 const ALL_ROOMS = [
-  { id: 'network', name: `${parish.chat.networkName} (${parish.chat.adultMinAge}+)`, who: `Adults ${parish.chat.adultMinAge} and older from every parish in the network.` },
-  { id: 'youth', name: `${parish.chat.youth.name} (${parish.chat.youth.minAge}–${parish.chat.youth.maxAge})`, who: `Members ${parish.chat.youth.minAge} to ${parish.chat.youth.maxAge} only; a parent sets up each account. No one ${parish.chat.adultMinAge} or older can join.` },
+  { id: 'network', name: `${parish.chat.networkName} (${parish.chat.adultMinAge}+)`, who: `Members of ${parish.shortName}, ${parish.chat.adultMinAge} and older. Only this parish's members can read or post here.` },
+  { id: 'youth', name: `${parish.chat.youth.name} (${parish.chat.youth.minAge}–${parish.chat.youth.maxAge})`, who: `This parish's young people, ${parish.chat.youth.minAge} to ${parish.chat.youth.maxAge}; a parent sets up each account. No one ${parish.chat.adultMinAge} or older can join.` },
 ];
 
 // Seedlings stays closed until the parish has a safeguarding policy, verified parent consent and screened moderators.
 const youthOpen = () => Boolean(parish.features?.youth);
 const roomsOpen = () => ALL_ROOMS.filter((r) => r.id !== 'youth' || youthOpen());
 
-const START = {
+const ago = (hours: number) => new Date(Date.now() - hours * 3600e3).toISOString();
+const START = () => (!__DEMO__ ? { network: [], youth: [] } : {
   network: [
-    { by: 'maria', text: 'Is anyone driving to the Vespers at Holy Apostles on Saturday?' },
-    { by: 'john', text: "I can bring you. Let's meet in the parish parking lot after Liturgy on Sunday and plan it there." },
-    { by: 'priest', text: 'Thank you, John. Everyone is welcome at the Vespers on Saturday, and there will be confession afterward.' },
-    { by: 'bishop', text: 'The blessing of the Lord be upon all of you. I look forward to visiting your parishes this spring.' },
+    { by: 'anna', text: 'Thank you all for the prayers for my father. The surgery went well.', at: ago(24 * 9) },
+    { by: 'john', text: 'Glory to God! We will keep praying for his recovery.', at: ago(24 * 9 - 1) },
+    { by: 'nicholas', text: 'Does anyone have a recommendation for a good book on the Jesus Prayer?', at: ago(24 * 6) },
+    { by: 'priest', text: 'Nicholas, "The Way of a Pilgrim" is a gentle place to start. It is on the Recommended reading page.', at: ago(24 * 6 - 2) },
+    { by: 'john', text: 'The parish is collecting coats for the shelter through Sunday, if anyone has spares.', at: ago(24 * 4) },
+    { by: 'maria', text: 'I have two. I will bring them to Vespers on Saturday.', at: ago(24 * 4 - 3) },
+    { by: 'anna', text: 'The choir is learning the Nativity troparion. Everyone is welcome to practice with us on Wednesday.', at: ago(24 * 2) },
+    { by: 'maria', text: 'Is anyone driving from Ocoee to Vespers on Saturday?', at: ago(5) },
+    { by: 'john', text: "I can bring you. Let's meet in the parish parking lot after Liturgy on Sunday and plan it there.", at: ago(4.8) },
+    { by: 'priest', text: 'Thank you, John. Everyone is welcome at the Vespers on Saturday, and there will be confession afterward.', at: ago(4.5) },
+    { by: 'bishop', text: 'The blessing of the Lord be upon all of you. I look forward to serving the Liturgy with you this spring.', at: ago(3) },
   ],
   youth: [
-    { by: 'nicholas', text: 'Who is going to the youth retreat in February?' },
-    { by: 'anna', text: 'Me! Our parish is renting a van.' },
-    { by: 'theodora', text: "I'm going too! Can we sing in the choir at the retreat Liturgy?" },
+    { by: 'anna', text: 'Did everyone finish the reading for the youth group?', at: ago(24 * 5) },
+    { by: 'nicholas', text: 'Almost! The part about St. Nicholas and the three daughters was my favorite.', at: ago(24 * 5 - 1) },
+    { by: 'nicholas', text: 'Who is going to the youth retreat in February?', at: ago(6) },
+    { by: 'anna', text: 'Me! The parish is renting a van.', at: ago(5.5) },
+    { by: 'theodora', text: "I'm going too! Can we sing in the choir at the retreat Liturgy?", at: ago(5) },
   ],
-};
+});
 
 // The chat as this browser last saw it (the real site keeps it on the server for everyone).
 const CHAT = 'parish-demo-chat';
+// Messages over a month old are deleted (src/lib/retention.ts); one saved before messages had times gets today's.
+const tidy = (chat) => {
+  const now = new Date().toISOString();
+  const stamp = (list) => list.map((m) => (m.at ? m : { ...m, at: now }));
+  // Past 30 days a message leaves the chat for the private archive, kept a year (src/lib/archive.ts).
+  return archiveOld({ network: stamp(chat.network), youth: stamp(chat.youth) });
+};
 const loadChat = () => {
   try {
     const saved = JSON.parse(localStorage.getItem(CHAT) || 'null');
-    return saved && saved.network && saved.youth ? saved : START;
-  } catch { return START; }
+    return tidy(saved && saved.network && saved.youth ? saved : START());
+  } catch { return tidy(START()); }
+};
+// When a message was posted: the time today, the weekday this week, the date before that.
+const posted = (iso?: string) => {
+  if (!iso) return '';
+  const d = new Date(iso);
+  const days = (Date.now() - d.getTime()) / 86400000;
+  if (d.toDateString() === new Date().toDateString()) return d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  if (days < 6) return d.toLocaleDateString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit' });
+  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 };
 
 function Badges({ person, small = false }: { person: any; small?: boolean }) {
@@ -152,7 +203,7 @@ function GuardianCard({ child, reports, sent, onChange }: { child: any; reports:
         <li><strong>Membership:</strong> {memberFor(child.since)} at {child.home}</li>
         <li><strong>Activity:</strong> {sent} {sent === 1 ? 'message' : 'messages'} in {parish.chat.youth.name} today{child.posts.length ? `; last shared ${formatDate(child.posts[child.posts.length - 1], { month: 'long', day: 'numeric' })}` : ''}</li>
         <li><strong>Reported interactions:</strong> {reports.length ? reports.map((r) => r.category === 'selfHarm' ? 'a message that may need support' : r.category === 'contact' ? 'a blocked attempt to share contact details' : r.category).join('; ') : 'none'}</li>
-        <li><strong>Privacy:</strong> {child.name}'s messages are seen only by {parish.chat.youth.name} members and the screened youth leaders, never outside the network. {child.name} can talk to the safeguarding team in confidence with /concern.</li>
+        <li><strong>Privacy:</strong> {child.name}'s messages are seen only by {parish.chat.youth.name} members and the screened youth leaders, never outside the parish. {child.name} can talk to the safeguarding team in confidence with /concern.</li>
       </ul>
       <div className="admin-actions">
         <button type="button" className="btn outline-dark small-btn" onClick={() => onChange({ paused: !child.paused })}>{child.paused ? 'Let them chat again' : 'Pause chat'}</button>
@@ -165,7 +216,7 @@ function GuardianCard({ child, reports, sent, onChange }: { child: any; reports:
   );
 }
 
-// Signing in with a username and password. The four sample accounts use the password "demo".
+// Signing in with a username and password. On the demo site the sample accounts use the password "demo".
 function SignIn({ people, onSignIn }: { people: any[]; onSignIn: (id: string) => void }) {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -174,7 +225,7 @@ function SignIn({ people, onSignIn }: { people: any[]; onSignIn: (id: string) =>
     e.preventDefault();
     const name = username.trim().toLowerCase().replace(/^@/, '');
     const p = people.find((x) => x.username === name && !x.deactivated);
-    const ok = p && (SAMPLE.some((s) => s.id === p.id) ? password === SAMPLE_PASSWORD : p.passwordHash === await hashPassword(name, password));
+    const ok = p && (SAMPLE.some((s) => s.id === p.id) ? Boolean(SAMPLE_PASSWORD) && password === SAMPLE_PASSWORD : p.passwordHash === await hashPassword(name, password));
     if (!ok) { setError("That username and password don't match. Try again."); return; }
     setError('');
     onSignIn(p.id);
@@ -187,20 +238,25 @@ function SignIn({ people, onSignIn }: { people: any[]; onSignIn: (id: string) =>
         {error && <p className="notice warn">{error}</p>}
         <button className="btn gold" type="submit">Sign in</button>
       </form>
-      <aside className="sample-accounts">
+      {SAMPLE.length > 0 && <aside className="sample-accounts">
         <h3>Try a sample account</h3>
-        <p className="small">Each shows what that person sees. The password for all four is <strong>{SAMPLE_PASSWORD}</strong>.</p>
-        <ul>
-          {SAMPLE.map((s) => (
-            <li key={s.id}>
-              <button type="button" onClick={() => { setUsername(s.username); setPassword(SAMPLE_PASSWORD); setError(''); }}>
-                <Avatar id={s.avatar} size={36} />
-                <span><strong>{ROLE_NAMES[s.role]}</strong><br /><span className="small">{s.name} · @{s.username}</span></span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      </aside>
+        <p className="small">One for each level of the parish, from the bishop down. Each sees and can change only what that person could. The password for all of them is <strong>{SAMPLE_PASSWORD}</strong>.</p>
+        {[['Clergy', (s) => isClergy(s)], ['Parish', (s) => !isClergy(s) && roleOf(s).rank >= 40 && s.home === SITES[0]], ['Members', (s) => roleOf(s).rank < 40 && s.home === SITES[0]], [`Visiting from ${OTHER_PARISH}`, (s) => s.home === OTHER_PARISH]].map(([group, fits]: any) => (
+          <div key={group} className="sample-group">
+            <h4>{group}</h4>
+            <ul>
+              {SAMPLE.filter(fits).map((s) => (
+                <li key={s.id}>
+                  <button type="button" onClick={() => { setUsername(s.username); setPassword(SAMPLE_PASSWORD); setError(''); }}>
+                    <Avatar id={s.avatar} size={36} />
+                    <span><strong>{roleName(s)}</strong><br /><span className="small">{s.name} · @{s.username}</span></span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </aside>}
     </div>
   );
 }
@@ -271,9 +327,6 @@ function CreateAccount({ onCreate, taken }: { onCreate: (a: any) => void; taken:
       <label>Password<input type="password" value={form.password} onChange={set('password')} autoComplete="new-password" required /></label>
       <label>Type the password again<input type="password" value={form.confirm} onChange={set('confirm')} autoComplete="new-password" required /></label>
       <label>Date of birth<input type="date" value={form.birthdate} onChange={set('birthdate')} required /></label>
-      <label>Home parish
-        <select value={form.home} onChange={set('home')}>{SITES.map((s) => <option key={s}>{s}</option>)}</select>
-      </label>
       <fieldset className="avatars">
         <legend>Profile picture</legend>
         {AVATARS.map(([id, label]) => (
@@ -289,9 +342,9 @@ function CreateAccount({ onCreate, taken }: { onCreate: (a: any) => void; taken:
       <Captcha onToken={setCaptcha} />
       {error && <p className="notice warn">{error}</p>}
       <button className="btn gold" type="submit">Create account</button>
-      <p className="small">Next, the terms and agreements open for you to read and accept. Then your account goes to the clergy of your home parish for approval.</p>
+      <p className="small">Next, the terms and agreements open for you to read and accept. Then your account goes to the clergy of {parish.shortName} for approval.</p>
       {showTerms && <TermsDialog home={form.home} onAccept={accept} onCancel={() => setShowTerms(false)} />}
-      <p className="small">Demo: the account stays in this browser only. On a real site, your home parish approves it and confirms your age, and nothing is shared outside the network.</p>
+      <p className="small">Demo: the account stays in this browser only. On a real site, the parish approves it and confirms your age. Your account belongs to this parish's website alone; nothing is shared with other parishes.</p>
     </form>
   );
 }
@@ -323,7 +376,6 @@ function AddChild({ parent, taken, onAdd }) {
   };
   return (
     <form className="stack-form add-child" onSubmit={submit}>
-      <h3>Add a youth account ({parish.chat.youth.minAge}–{parish.chat.youth.maxAge})</h3>
       <label>Child's first name<input value={f.name} onChange={set('name')} maxLength={30} /></label>
       <label>Date of birth<input type="date" value={f.birthdate} onChange={set('birthdate')} /></label>
       <label>Username for your child<input value={f.username} onChange={set('username')} autoComplete="off" placeholder="e.g. theo_d" /></label>
@@ -349,32 +401,82 @@ function AddChild({ parent, taken, onAdd }) {
 }
 
 
-/** Leaf shares a prayer request in the network chat without the person's name (used from the Parish office). */
+/** Leaf shares a prayer request in the parish's adult chat without the person's name (used from the Parish office). */
 export function shareInChat(request: string) {
   const chat = loadChat();
   const next = { ...chat, network: [...chat.network, { by: 'leaf', text: `🙏 **A member asks for your prayers:** ${request}\n\n${intercessionFor(request)}` }] };
   try { localStorage.setItem(CHAT, JSON.stringify(next)); } catch { /* private window */ }
 }
 
+// Someone signed in with their account from another parish: they can ask to join this one. Once the clergy here
+// approve, this becomes their parish (src/lib/transfer.ts): its chat opens and their old parish's closes.
+function JoinParish({ person, kids }: { person: any; kids: any[] }) {
+  const [items, setItems] = useState(loadInbox);
+  useEffect(() => onInboxChange(() => setItems(loadInbox())), []);
+  const [note, setNote] = useState('');
+  const [sure, setSure] = useState(false);
+  const site = parish.shortName;
+  const check = joinCheck(person, site, items as any);
+  const mine = items.find((i) => i.kind === 'join' && i.who === person.id && i.home === site && !i.done);
+  const last = items.find((i) => i.kind === 'join' && i.who === person.id && i.home === site && i.done && i.decision === 'declined');
+  const send = () => {
+    addToInbox({ kind: 'join', who: person.id, from: person.name, home: site, fromParish: person.home, homeRole: person.homeRole, text: note.trim(), children: kids.map((k) => k.name) });
+    setSure(false);
+    setNote('');
+  };
+  return (
+    <section className="card join-card">
+      <h2><Icon name="people" size={24} /> Join {parish.name}</h2>
+      <p>You're signed in with your account from <strong>{person.home}</strong>. You can look around, and {parish.chat.networkName}, {site}'s chat, is for its own members.</p>
+      {check === 'ok' && !sure && (
+        <>
+          <label className="stack-form">A note for the clergy (optional)<textarea rows={3} value={note} onChange={(e) => setNote(e.target.value)} placeholder="We moved to Orlando in the fall and have been coming on Sundays." /></label>
+          {last && <p className="small">The clergy didn't approve your last request. You can ask again, or talk with the priest after a service.</p>}
+          <button type="button" className="btn gold" onClick={() => setSure(true)}>Request to join {site}</button>
+        </>
+      )}
+      {check === 'ok' && sure && (
+        <div className="notice">
+          <p><strong>Once the clergy of {site} approve you:</strong></p>
+          <ul className="list">
+            <li>{site} becomes your parish on this account, and you get its chat, {parish.chat.networkName}.</li>
+            <li>You leave {person.home}'s chat. Your account, profile and badges stay the same.</li>
+            {kids.length > 0 && <li>{kids.map((k) => k.name).join(' and ')} {kids.length === 1 ? 'moves' : 'move'} with you, and a youth leader here approves {kids.length === 1 ? 'their account' : 'their accounts'} again.</li>}
+            {person.homeRole && person.homeRole !== 'member' && <li>Your role at {person.home} stays there. {site} can give you a role later.</li>}
+          </ul>
+          <span className="admin-actions"><button type="button" className="btn gold small-btn" onClick={send}>Yes, send my request</button><button type="button" className="btn outline-dark small-btn" onClick={() => setSure(false)}>Cancel</button></span>
+        </div>
+      )}
+      {check === 'pending' && mine && (
+        <p className="notice" role="status">Your request to join {site} is waiting for its clergy. You'll keep {person.home}'s chat until they approve it. <button type="button" className="linklike" onClick={() => updateInbox(mine.id, { done: true, decision: 'withdrawn' })}>Withdraw my request</button></p>
+      )}
+      {check === 'child' && <p className="notice">Your account moves with your parent's. Ask them to request to join {site}.</p>}
+      {check === 'waiting-approval' && <p className="notice">Your account is still waiting for {person.home} to approve it.</p>}
+      {check === 'frozen' && <p className="notice">Your account can't move to another parish right now. Please contact the parish office: {parish.phone}.</p>}
+    </section>
+  );
+}
+
 // The tabs each kind of account sees on the Account page.
-type TabId = 'signin' | 'create' | 'chat' | 'seedlings' | 'family' | 'profile' | 'office';
+type TabId = 'signin' | 'create' | 'join' | 'chat' | 'seedlings' | 'family' | 'profile' | 'office';
 const TAB_NAMES: Record<TabId, string> = {
-  signin: 'Sign in', create: 'Create an account', chat: `${parish.chat.networkName} chat`, seedlings: `${parish.chat.youth.name} chat`,
+  signin: 'Sign in', create: 'Create an account', join: `Join ${parish.shortName}`, chat: `${parish.chat.networkName} chat`, seedlings: `${parish.chat.youth.name} chat`,
   family: `My ${parish.chat.youth.name}`, profile: 'Profile settings', office: 'Parish office',
 };
 export function accountTabs(person: any, people: any[]): TabId[] {
   if (!person) return ['signin', 'create'];
-  const role = person.role || (person.parentId ? 'youth' : 'member');
+  if (person.visiting) return ['join', 'profile']; // a member of another parish, visiting this parish's website
+  const role = roleOf(person).id;
   const hasChildren = people.some((c) => c.parentId === person.id);
   if (role === 'youth') return [...(youthOpen() ? ['seedlings' as TabId] : []), 'profile'];
   const tabs: TabId[] = ['chat'];
-  if ((role === 'youthLeader' || role === 'clergy') && youthOpen()) tabs.push('seedlings');
+  if ((role === 'youthLeader' || isClergy(person)) && youthOpen()) tabs.push('seedlings');
   if (hasChildren) tabs.push('family');
   tabs.push('profile');
-  if (role === 'clergy') tabs.push('office');
+  if (hasOffice(person) || isSafeguardingPerson(person, (parish as any).safeguarding)) tabs.push('office');
   return tabs;
 }
-const TAB_ICONS: Record<TabId, string> = { signin: 'user', create: 'edit', chat: 'chat', seedlings: 'sprout', family: 'family', profile: 'gear', office: 'door' };
+const TAB_ICONS: Record<TabId, string> = { signin: 'user', create: 'edit', join: 'people', chat: 'chat', seedlings: 'sprout', family: 'family', profile: 'gear', office: 'door' };
 const tabFromHash = () => (typeof window === 'undefined' ? '' : window.location.hash.replace(/^#\/?/, '').split('?')[0].split('/')[1] || '') as TabId;
 
 function HowItWorks() {
@@ -382,8 +484,8 @@ function HowItWorks() {
     <>
       <h2>How membership works</h2>
       <ul className="list">
-        <li><strong>One account for the whole network:</strong> create it once, choose your home parish, and sign in on any parish's site.</li>
-        <li><strong>Approved by your parish:</strong> the clergy of your home parish approve each adult account and confirm the member's age. {parish.chat.youth.name} accounts ({parish.chat.youth.minAge} to {parish.chat.youth.maxAge}) are made by a parent or guardian from their own Profile settings and approved by a youth leader. Teens can't sign themselves up, and there are no accounts under {parish.chat.youth.minAge}.</li>
+        <li><strong>Just for this parish:</strong> accounts and the chat belong to {parish.shortName}'s website alone. Other parishes have their own sites and their own members; no one from another parish can read or post here.</li>
+        <li><strong>Approved by your parish:</strong> the clergy approve each adult account and confirm the member's age. {parish.chat.youth.name} accounts ({parish.chat.youth.minAge} to {parish.chat.youth.maxAge}) are made by a parent or guardian from their own Profile settings and approved by a youth leader. Teens can't sign themselves up, and there are no accounts under {parish.chat.youth.minAge}.</li>
         <li><strong>What you see after signing in:</strong> members get the {TAB_NAMES.chat}, Profile settings (badges, profile picture, adding a {parish.chat.youth.name} account) and, once they add one, {TAB_NAMES.family} to look after it. Youth leaders also read the {TAB_NAMES.seedlings}. The clergy see everything, plus the Parish office.</li>
         <li><strong>Titles:</strong> clergy and parish roles show beside the name in the chat ({parish.chat.titles.join(', ')}). Only the parish office can give a title, so no one can pose as a priest or bishop.</li>
         <li><strong>Membership and badges:</strong> your profile and your name in the chat show how long you have been a member. Each year you share in the chat earns that year's badge, from 🌱 Mustard Seed in year one to 🏕️ Oak of Mamre in year ten.</li>
@@ -401,7 +503,9 @@ function SafetyList() {
         <li><strong>Leaf, the automatic moderator:</strong> every message is checked before it is posted. Curse words are blocked. Hurtful messages (insults, bullying, mocking someone's faith) and threats are blocked and reported to a moderator. Disguised spellings like "sh1t" or "f u c k" are caught too.</li>
         <li><strong>No private messages, no contact details:</strong> every conversation is in a room its members and moderators can see. Phone numbers, email addresses and invitations to other apps are blocked and reported; in {parish.chat.youth.name} the safeguarding team is told.</li>
         <li><strong>Someone who seems at risk:</strong> a message about self-harm is never posted and never punished. Leaf sends the writer crisis resources and a prayer, and the clergy are told so someone can reach out (for a {parish.chat.youth.name} member, the parent and the youth leaders too).</li>
-        <li><strong>Adults {parish.chat.adultMinAge}+ only</strong> in {parish.chat.networkName}, the network chat; <strong>{parish.chat.youth.minAge} to {parish.chat.youth.maxAge} only</strong> in {parish.chat.youth.name}, where no adult can post.</li>
+        <li><strong>Safeguarding:</strong> concerns go to {(parish.safeguarding as any).person || parish.safeguarding.name}{parish.safeguarding.email ? ` (${parish.safeguarding.email})` : ''}, who is independent of the clergy. Type /concern in the chat, in confidence. Only they read it: not the clergy, the council or the bishop. Concerns can't be deleted, and those from {parish.chat.youth.name} or about the clergy also go to {(parish.safeguarding as any).outside?.name || 'the diocese'}.</li>
+        <li><strong>Help outside the parish, any time:</strong> {((parish.safeguarding as any).outsideHelp || []).map((h) => `${h.name}, ${h.how}`).join('; ')}.</li>
+        <li><strong>Adults {parish.chat.adultMinAge}+ only</strong> in {parish.chat.networkName}, the parish's chat; <strong>{parish.chat.youth.minAge} to {parish.chat.youth.maxAge} only</strong> in {parish.chat.youth.name}, where no adult can post.</li>
         <li><strong>Youth leaders and clergy</strong>, screened under the diocese's safe-environment policy, can read {parish.chat.youth.name} and remove messages.</li>
         <li><strong>Ask Leaf:</strong> start a message with "@Leaf" to ask about service times, directions, fasting or Scripture. Leaf also introduces new members, posts a prayer and the saint of the day each morning, and reminds the room of services, feasts and events coming up.</li>
         <li><strong>Commands:</strong> /help, /resources, /study, /rules, /new, /report (flag the last message for a moderator), /prayer (share a prayer request with the room), /anonymous (Leaf shares your prayer request without your name, with a prayer), /private (send a prayer request to the clergy only), /concern (tell the safeguarding team about something that worried you, in confidence) and /language (show the site in another language).</li>
@@ -418,24 +522,31 @@ export default function Members() {
   const [who, setWhoState] = useState<string | null>(sessionId);
   useEffect(() => onSessionChange(() => setWhoState(sessionId())), []);
   const setWho = (id: string | null) => setSession(id);
-  const [site, setSite] = useState(SITES[0]);
   const [wanted, setWanted] = useState<TabId>(tabFromHash);
   const [msgs, setMsgs] = useState(loadChat);
-  useEffect(() => { try { localStorage.setItem(CHAT, JSON.stringify(msgs)); } catch { /* private window */ } }, [msgs]);
+  useEffect(() => {
+    if ([...msgs.network, ...msgs.youth].some((m) => !m.at)) { setMsgs(tidy(msgs)); return; } // stamp new messages with the time
+    try { localStorage.setItem(CHAT, JSON.stringify(msgs)); } catch { /* private window */ }
+  }, [msgs]);
+  useEffect(() => { const t = setInterval(() => setMsgs((m) => tidy(m)), 3600e3); return () => clearInterval(t); }, []);
+  // The chat window keeps about ten messages in view and scrolls; it starts at (and follows) the newest.
+  const chatEnd = useRef<HTMLUListElement>(null);
   const [draft, setDraft] = useState('');
   const [verdict, setVerdict] = useState(null);
   const [greeted, setGreeted] = useState({});
   const [dailyDone, setDailyDone] = useState({});
   const [justCreated, setJustCreated] = useState<string | null>(null); // the home parish of an account just sent for approval
   const [childAdded, setChildAdded] = useState<string | null>(null);
+  const [addOpen, setAddOpen] = useState(false); // the youth account form stays folded until a parent opens it
   // Reports, alerts, private prayer requests and concerns go to the shared inbox, for whoever should see them.
   const [inbox, setInbox] = useState(loadInbox);
   useEffect(() => onInboxChange(() => setInbox(loadInbox())), []);
   const alerts = inbox.filter((i) => i.kind === 'alert' || i.kind === 'contact');
 
-  const person = people.find((p) => p.id === who) || null; // null: no one is signed in
+  const person = asSeenHere(people.find((p) => p.id === who) || null, parish.shortName); // null: no one is signed in
   const age = person ? ageOn(person.birthdate) : 0;
-  const role = person?.role || (person?.parentId ? 'youth' : 'member');
+  const role = person ? roleOf(person).id : 'member';
+  const clergy = isClergy(person);
   const tabs = accountTabs(person, people);
   const tab: TabId = tabs.includes(wanted) ? wanted : tabs[0];
   const pick = (id: TabId) => {
@@ -444,13 +555,13 @@ export default function Members() {
     try { history.replaceState(null, '', `#/account/${id}`); } catch { /* the tab still changes */ }
   };
   useEffect(() => { // a link to #/account/profile, or the back button, picks the tab
-    const onHash = () => { const t = tabFromHash(); if (t) setWanted(t); };
+    const onHash = () => setWanted(tabFromHash()); // #/account alone opens the first tab again
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
   const room = tab === 'seedlings' ? 'youth' : tab === 'chat' ? 'network' : null;
   // The clergy can read the youth room as moderators, like the youth leaders.
-  const can = person && room ? access(room, { ...person, youthLeader: person.youthLeader || role === 'clergy' }) : 'none';
+  const can = person && room ? access(room, { ...person, youthLeader: person.youthLeader || clergy }) : 'none';
   // A youth leader moderates the youth room only; the clergy see every report.
   const reports = inbox.filter((i) => i.kind === 'report' && (role !== 'youthLeader' || i.room === 'youth'));
   const everyone = { ...Object.fromEntries(Object.values(OTHERS).map((o) => [o.id, withChanges(o, changes)])), ...Object.fromEntries(people.map((p) => [p.id, p])) };
@@ -470,12 +581,15 @@ export default function Members() {
     window.dispatchEvent(new Event('profile-change'));
   };
 
+  // Keep the newest message in view: when the room opens and whenever a message arrives.
+  useEffect(() => { const el = chatEnd.current; if (el) el.scrollTop = el.scrollHeight; }, [room, can, room && msgs[room].length]);
+
   // Once a day in each room, Leaf posts the day's prayer and saint, and reminders of services and feasts coming up.
   useEffect(() => {
     if (!room) return;
     const now = new Date();
     const key = `${room}-${now.toDateString()}`;
-    if (can === 'none' || dailyDone[key]) return;
+    if (can === 'none' || dailyDone[key] || (parish as any).leaf?.on === false) return;
     setDailyDone((d) => ({ ...d, [key]: true }));
     const posts = [dailyPost(now), ...reminders(now)].map((text) => ({ by: 'leaf', text }));
     setMsgs((m) => ({ ...m, [room]: [...m[room], ...posts] }));
@@ -484,11 +598,11 @@ export default function Members() {
   // Leaf introduces each new member to the room the first time they open it, and welcomes others back.
   useEffect(() => {
     const key = `${who}-${room}`;
-    if (!room || !person || can !== 'post' || greeted[key]) return;
+    if (!room || !person || can !== 'post' || greeted[key] || (parish as any).leaf?.on === false) return;
     setGreeted((g) => ({ ...g, [key]: true }));
     const title = person.title ? `, ${person.title},` : '';
     const text = person.posts.length === 0
-      ? `🌿 Please welcome our new member, **${person.name}**${title} from ${person.home}! ${person.name}, I'm Leaf. I help keep this room kind and Christ-centered. Say hello and share your first message to earn your Mustard Seed badge 🌱. Type /help to see what I can do.`
+      ? `🌿 Please welcome our new member, **${person.name}**${title} from ${person.home}! ${person.name}, I'm Leaf, the parish's automated helper. I help keep this room kind and Christ-centered. Say hello and share your first message to earn your Mustard Seed badge 🌱. Type /help to see what I can do.`
       : `Welcome back, ${person.name}${title} from ${person.home}! Type /help to see what I can do.`;
     setMsgs((m) => ({ ...m, [room]: [...m[room], { by: 'leaf', text }] }));
   }, [who, room, can]);
@@ -514,7 +628,7 @@ export default function Members() {
           added = [{ by: 'leaf', text: reply.text }];
         } else if (reply.command === '/concern') {
           // Confidential: only the safeguarding team sees it. Not the room, other members or the person's parents.
-          if (reply.rest) addToInbox({ kind: 'concern', who: person.name, from: person.name, home: person.home, room, text: reply.rest });
+          if (reply.rest) addToInbox({ kind: 'concern', who: person.name, from: person.name, home: person.home, room, text: reply.rest, named: [], notes: [], ...(room === 'youth' && parish.safeguarding?.outside?.name ? { copiedTo: parish.safeguarding.outside.name } : {}) });
           added = [{ by: 'leaf', only: who, text: reply.rest ? reply.text : 'Type what worried you after the command, for example: /concern someone asked me to talk on another app. Only the safeguarding team will see it.' }];
         } else if (reply.command === '/private') {
           // Private requests never appear in the room: only the clergy see them, and only the sender sees Leaf's reply.
@@ -537,7 +651,7 @@ export default function Members() {
         shared = true;
         added = [{ by: who, text }];
         // "@Leaf, when is confession?" or "Leaf, ..." asks Leaf, who answers in the room.
-        const q = text.match(/^@?leaf\b[,:]?\s*(.*)$/i);
+        const q = (parish as any).leaf?.on === false ? null : text.match(/^@?leaf\b[,:]?\s*(.*)$/i);
         if (q && classify(q[1] || '')) {
           // "@Leaf what does John 3:16 say?": Leaf answers in the room once the passage is loaded.
           const inRoom = room;
@@ -576,6 +690,12 @@ export default function Members() {
   };
 
   const remove = (i) => setMsgs({ ...msgs, [room]: msgs[room].filter((_, j) => j !== i) });
+  // Any member can report a message to the moderators with one tap; it goes to the parish office inbox.
+  const [flagged, setFlagged] = useState<Record<string, boolean>>({});
+  const flag = (i, m) => {
+    addToInbox({ kind: 'report', who: person.name, from: person.name, home: person.home, room, category: 'reported by a member', about: `${everyone[m.by]?.name}: "${m.text}"`, text: m.text });
+    setFlagged({ ...flagged, [`${room}-${i}`]: true });
+  };
 
   const create = (account) => {
     const next = [...accounts, account];
@@ -591,7 +711,7 @@ export default function Members() {
   // One chat room: the Branches chat (network) or the Seedlings chat (youth).
   const chatRoom = () => {
     const info = ALL_ROOMS.find((r) => r.id === room);
-    const readers = new Set([...people.filter((p) => access(room, { ...p, youthLeader: p.youthLeader || p.role === 'clergy' }) !== 'none').map((p) => p.id),
+    const readers = new Set([...people.filter((p) => access(room, { ...p, youthLeader: p.youthLeader || isClergy(p) }) !== 'none').map((p) => p.id),
       ...msgs[room].map((m) => m.by).filter((b) => b !== 'leaf')]);
     const roomMembers = readers.size;
     const moderatorReports = reports.filter((r) => r.room === room);
@@ -611,8 +731,8 @@ export default function Members() {
           </p>
         ) : (
           <>
-            {can === 'monitor' && <p className="notice">You are {role === 'clergy' ? 'clergy' : 'a youth leader'}: you can read this room and remove messages, but you cannot post here.</p>}
-            <ul className="chat">
+            {can === 'monitor' && <p className="notice">You are {clergy ? 'clergy' : 'a youth leader'}: you can read this room and remove messages, but you cannot post here.</p>}
+            <ul className="chat chat-scroll" ref={chatEnd} tabIndex={0} aria-label={`Messages in ${info.name}`}>
               {msgs[room].map((m, i) => {
                 if (m.only && m.only !== who) return null;
                 const p = everyone[m.by];
@@ -621,11 +741,16 @@ export default function Members() {
                     {m.by === 'leaf' ? <LeafAvatar size={42} /> : <Avatar id={p?.avatar} size={42} />}
                     <div className="msg-body">
                       {m.by === 'leaf'
-                        ? <strong className="who">Leaf <span className="from">· parish helper</span></strong>
-                        : <strong className="who">{p?.name}{p?.title && <span className={`title-tag t-${p.title.toLowerCase().replace(/ /g, '-')}`}>{p.title}</span>} <span className="from">· {p?.home} · {p && memberFor(p.since).replace('Member for ', '')}</span> {p && <Tenure person={p} />}</strong>}
+                        ? <strong className="who">Leaf <span className="from">· automated helper</span><time className="msg-time">{posted(m.at)}</time></strong>
+                        : <strong className="who">{p?.name}{p?.title && <span className={`title-tag t-${p.title.toLowerCase().replace(/ /g, '-')}`}>{p.title}</span>} <span className="from">· {p?.home} · {p && memberFor(p.since).replace('Member for ', '')}</span> {p && <Tenure person={p} />}<time className="msg-time">{posted(m.at)}</time></strong>}
                       {m.by === 'leaf' ? <div><LeafText text={m.text} /></div> : <p>{m.text}</p>}
                     </div>
                     {can === 'monitor' && m.by !== 'leaf' && <button className="remove" type="button" onClick={() => remove(i)}>Remove</button>}
+                    {can === 'post' && m.by !== 'leaf' && m.by !== who && (
+                      flagged[`${room}-${i}`]
+                        ? <span className="flagged small" role="status">Reported. Thank you.</span>
+                        : <button className="flag" type="button" onClick={() => flag(i, m)} aria-label={`Report this message from ${p?.name || 'a member'}`} title="Report this message to a moderator"><Icon name="flag" size={16} /></button>
+                    )}
                   </li>
                 );
               })}
@@ -637,6 +762,7 @@ export default function Members() {
                 <button className="send" type="submit" aria-label="Send"><Icon name="send" size={20} /></button>
               </form>
             )}
+            <p className="small chat-keep">Messages leave the chat after {keepDays()} days. The parish keeps a private copy for {Math.round(archiveDays() / 30.4) >= 12 ? 'a year' : `${archiveDays()} days`} in case it's needed for a safety or legal matter; only the rector and the safeguarding person can open it.</p>
             {can === 'post' && room === 'youth' && <p className="small">Something worrying you, or someone made you uncomfortable? Type <strong>/concern</strong> and what happened. Only the safeguarding team sees it: not the room, and not your parents.</p>}
             {verdict && <p className={`notice ${verdict.action === 'support' ? 'support' : 'warn'}`}><strong>Leaf:</strong> {verdict.message}</p>}
           </>
@@ -647,7 +773,7 @@ export default function Members() {
             <ul className="list">{moderatorReports.map((r, i) => <li key={i}>{r.who}: {r.category}{r.about ? `, about ${r.about}` : ''}{r.text && r.category !== 'reported by a member' ? ` ("${r.text}")` : ''}</li>)}</ul>
           </div>
         )}
-        {role === 'clergy' && <p className="small">Reports, safety alerts and private prayer requests from this room go to the <a href="#/admin">Parish office</a> inbox.</p>}
+        {clergy && <p className="small">Reports, safety alerts and private prayer requests from this room go to the <a href="#/admin">Parish office</a> inbox.</p>}
         <details className="chat-help"><summary>How the chat is kept safe, and Leaf's commands</summary><SafetyList /></details>
       </section>
     );
@@ -659,7 +785,7 @@ export default function Members() {
   return (
     <>
       <Shell title={person ? 'My account' : 'Account'} symbol="user"
-        lead={person ? `Signed in as ${person.name} (${ROLE_NAMES[role] || 'Member'}). One account works on every parish site in the network.` : 'Sign in, or create one account for every parish in the network: members-only, moderated chat with Orthodox Christians at neighboring parishes.'}
+        lead={person ? (person.visiting ? `Signed in as ${person.name}, visiting from ${person.home}.` : `Signed in as ${person.name} (${roleName(person)}) at ${parish.shortName}.`) : `Sign in, or create an account for ${parish.shortName}: a members-only, moderated chat for this parish.`}
         items={[
           ...tabs.map((id) => ({ id, label: TAB_NAMES[id], icon: TAB_ICONS[id], ...(id === 'office' ? { href: '#/admin' } : {}) })),
           ...(person ? [{ id: 'signout', label: 'Sign out', icon: 'door' }] : []),
@@ -680,11 +806,14 @@ export default function Members() {
       )}
       {!person && <section className="card"><HowItWorks /></section>}
 
+      {tab === 'join' && person && <JoinParish person={person} kids={people.filter((c) => c.parentId === person.id && !c.deactivated)} />}
+
       {(tab === 'chat' || tab === 'seedlings') && person && (
         <>
           {tab === 'seedlings' && role === 'youthLeader' && (
             <section className="card">
-              <YouthApprovals people={people} leader={person} onApprove={(id) => update(id, { approved: true, approvedBy: person.name })} onDecline={(id) => update(id, { deactivated: true })} />
+              <YouthApprovals people={people} leader={person} onApprove={(id) => { update(id, { approved: true, approvedBy: person.name }); logActivity(person.name, `Approved the ${parish.chat.youth.name} account of ${people.find((p) => p.id === id)?.name}`, 'approval'); }}
+                onDecline={(id) => { update(id, { deactivated: true }); logActivity(person.name, `Declined the ${parish.chat.youth.name} account of ${people.find((p) => p.id === id)?.name}`, 'approval'); }} />
             </section>
           )}
           {chatRoom()}
@@ -715,7 +844,7 @@ export default function Members() {
           <div className="profile-head">
             <span className="profile-pic"><Avatar id={person.avatar} size={96} />{person.approved && <i className="online" title="Approved" />}</span>
             <div>
-              <h2>{person.name} <span className={`role-tag r-${role}`}>{person.title || ROLE_NAMES[role] || 'Member'}</span></h2>
+              <h2>{person.name} <span className={`role-tag r-${clergy ? 'clergy' : role}`}>{roleName(person)}</span></h2>
               <p><Icon name="pin" size={16} /> {person.home}{person.username && <span className="small"> · @{person.username}</span>}</p>
               <p><Icon name="calendar" size={16} /> Member since {formatDate(person.since, { month: 'short', year: 'numeric' })} <span className="small">· {memberFor(person.since).replace('Member for ', '')}</span></p>
             </div>
@@ -723,9 +852,9 @@ export default function Members() {
           <h3><Icon name="user" size={20} /> Account overview</h3>
           <div className="overview">
             <button type="button" onClick={() => tabs.includes('chat') && pick('chat')}><Icon name="chat" size={26} /><strong>{parish.chat.networkName}</strong>
-              <span className={access('network', person) !== 'none' ? 'ok' : ''}>{access('network', person) !== 'none' ? 'Active' : !person.approved ? 'Waiting' : 'Not for your age'}</span></button>
+              <span className={access('network', person) !== 'none' ? 'ok' : ''}>{access('network', person) !== 'none' ? 'Active' : person.visiting ? `For ${parish.shortName} members` : !person.approved ? 'Waiting' : 'Not for your age'}</span></button>
             <button type="button" onClick={() => (tabs.includes('seedlings') ? pick('seedlings') : tabs.includes('family') && pick('family'))}><Icon name="sprout" size={26} /><strong>{parish.chat.youth.name}</strong>
-              <span className={youthOpen() && (role !== 'member' || children.length) ? 'ok' : ''}>{!youthOpen() ? 'Closed for now' : role === 'youth' ? (person.approved ? 'Active' : 'Waiting') : role === 'youthLeader' ? 'Moderator' : role === 'clergy' ? 'Moderator' : children.length ? 'Guardian' : 'Not joined'}</span></button>
+              <span className={youthOpen() && (role !== 'member' || children.length) ? 'ok' : ''}>{!youthOpen() ? 'Closed for now' : role === 'youth' ? (person.approved ? 'Active' : 'Waiting') : role === 'youthLeader' ? 'Moderator' : clergy ? 'Moderator' : children.length ? 'Guardian' : 'Not joined'}</span></button>
             <div><Icon name="star" size={26} /><strong>Badges</strong><span>{badgesEarned(person.since, person.posts).length}</span></div>
             <div><Icon name="send" size={26} /><strong>Messages shared</strong><span>{person.posts.length}</span></div>
           </div>
@@ -747,7 +876,7 @@ export default function Members() {
               {' '}<span className="small">To try it, sign out and sign in as {person.parentId ? 'Peter, the youth leader' : 'Fr. Sample Priest'}.</span>
             </p>
           )}
-          {role === 'clergy' && <p className="notice">You're signed in as clergy. The <a href="#/admin"><strong>Parish office</strong></a> is where you approve accounts, see prayer requests and safety alerts, and update the site.</p>}
+          {hasOffice(person) && <p className="notice">You're signed in as {roleName(person).toLowerCase()}. The <a href="#/admin"><strong>Parish office</strong></a> has the parts of the parish's work that are yours: {roleOf(person).office.includes('*') ? 'all of it' : roleOf(person).office.filter((x) => x !== 'home').map((x) => ({ inbox: 'the inbox', approve: 'approving members', news: 'announcements and events', services: 'services', people: 'people and roles', leaf: 'Leaf and prayers' }[x])).filter(Boolean).join(', ')}.</p>}
 
           <h3>Your badges</h3>
           <Badges person={person} />
@@ -765,17 +894,18 @@ export default function Members() {
           </fieldset>
           <p className="small">Your new picture shows in the chat right away.</p>
 
-          <div className="site-bar">
-            <span>You are on the website of</span>
-            <select value={site} onChange={(e) => setSite(e.target.value)} aria-label="Parish site">{SITES.map((s) => <option key={s}>{s}</option>)}</select>
-            <span className="small">Switch parishes: you stay signed in, because one account works on every parish site.</span>
-          </div>
 
           {adult && person.approved && (
             youthOpen()
               ? <>
                   {childAdded && <p className="notice" role="status">{childAdded}'s account was created and sent to a youth leader at {person.home} for approval. You can look after it under <button type="button" className="linklike" onClick={() => pick('family')}>{TAB_NAMES.family}</button>.</p>}
-                  <AddChild parent={person} taken={taken} onAdd={(child) => { const next = [...accounts, child]; setAccounts(next); saveAccounts(next); setChildAdded(child.name); }} />
+                  <details className="drop add-child-drop" open={addOpen} onToggle={(e) => setAddOpen((e.target as HTMLDetailsElement).open)}>
+                    <summary aria-label={`Add a ${parish.chat.youth.name} account for your child`}>
+                      <span className="seed-plus" aria-hidden="true"><Icon name="sprout" size={22} /><b>+</b></span>
+                      <span>Add a {parish.chat.youth.name} account <span className="small">for your child, {parish.chat.youth.minAge}–{parish.chat.youth.maxAge}</span></span>
+                    </summary>
+                    <AddChild parent={person} taken={taken} onAdd={(child) => { const next = [...accounts, child]; setAccounts(next); saveAccounts(next); setChildAdded(child.name); setAddOpen(false); }} />
+                  </details>
                 </>
               : <p className="small">{parish.chat.youth.name}, the youth chat, is closed for now by the clergy, so new youth accounts can't be added.</p>
           )}

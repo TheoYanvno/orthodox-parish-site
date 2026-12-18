@@ -14,6 +14,7 @@ export function saveSettings(next) {
   Object.keys(parish).forEach((k) => { if (!(k in next)) delete parish[k]; });
   Object.assign(parish, JSON.parse(JSON.stringify(next)));
   try { localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* still applied for this visit */ }
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event('settings-change')); // e.g. Leaf turned off
 }
 
 export function resetSettings() {

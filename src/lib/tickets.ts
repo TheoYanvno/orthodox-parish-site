@@ -35,9 +35,11 @@ export function ticketIntent(text: string): 'update' | 'problem' | null {
   return null;
 }
 
+const CLERGY = ['clergy', 'bishop', 'rector', 'priest', 'deacon']; // the roles in src/data/roles.json marked clergy
+
 /** Who receives it: 'site' (the site maker) or 'clergy' (to approve an update first). */
 export function ticketRoute(type: string, role = ''): 'site' | 'clergy' {
-  return type === 'update' && role !== 'clergy' ? 'clergy' : 'site';
+  return type === 'update' && !CLERGY.includes(role) ? 'clergy' : 'site';
 }
 
 /** The ticket kind (and so its priority) for what Leaf was told. */

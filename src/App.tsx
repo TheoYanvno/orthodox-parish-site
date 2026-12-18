@@ -14,6 +14,8 @@ import Credits from './pages/Credits';
 import Admin from './pages/Admin';
 import { liveNow } from './lib/church';
 import { loadInbox, onInboxChange } from './lib/inbox';
+import { canOpen, hasOffice, isSafeguardingPerson } from './lib/permissions';
+import { noticeShowing } from './lib/notice';
 import Leaf from './Leaf';
 import Icon from './Icons';
 import Resources from './pages/Resources';
@@ -60,6 +62,24 @@ export default function App({ initialRoute }: { initialRoute?: string }) {
   const [route, setRoute] = useState(() => initialRoute || routeFromHash());
   const me = useSignedIn(); // the Parish office tab appears when a member of the clergy is signed in
   const [menuOpen, setMenuOpen] = useState(false);
+  // Text size for easier reading: normal, larger, largest. Kept on this device.
+  const SIZES = ['90%', '100%', '120%'];
+  const [size, setSize] = useState(() => { try { const v = localStorage.getItem('parish-demo-text-size'); return v === null ? 1 : Number(v); } catch { return 1; } });
+  useEffect(() => {
+    document.documentElement.style.fontSize = SIZES[size] || '100%';
+    try { localStorage.setItem('parish-demo-text-size', String(size)); } catch { /* this visit only */ }
+  }, [size]);
+  // An urgent notice from the parish office (a cancelled service, the weather) shows on every page until its date.
+  const [, redraw] = useState(0);
+  useEffect(() => { const again = () => redraw((n) => n + 1); window.addEventListener('settings-change', again); return () => window.removeEventListener('settings-change', again); }, []);
+  const notice = (parish as any).notice;
+  const showNotice = noticeShowing(notice);
+  const [leafHidden, setLeafHidden] = useState(false); // a visitor hid Leaf; the footer offers him back
+  useEffect(() => {
+    const seen = (e: Event) => setLeafHidden(Boolean((e as CustomEvent).detail));
+    window.addEventListener('leaf-visibility', seen);
+    return () => window.removeEventListener('leaf-visibility', seen);
+  }, []);
   // For the clergy: a bell with how many new things are in the parish office inbox.
   const [inboxNew, setInboxNew] = useState(0);
   useEffect(() => {
@@ -111,9 +131,9 @@ export default function App({ initialRoute }: { initialRoute?: string }) {
 
   return (
     <>
-      <div className="demo-bar">
+      {__DEMO__ && <div className="demo-bar">
         Demo site: a sample parish to show what each parish would get. Names, address and schedule are placeholders.
-      </div>
+      </div>}
       <header className="masthead">
         <a className="brand" href="#/">
           <Cross size={46} />
@@ -123,6 +143,12 @@ export default function App({ initialRoute }: { initialRoute?: string }) {
           </span>
         </a>
         <div className="top-actions">
+          <div className="text-size" role="group" aria-label="Text size">
+            {['A−', 'A', 'A+'].map((label, i) => (
+              <button key={label} type="button" className={size === i ? 'on' : ''} aria-pressed={size === i} onClick={() => setSize(i)}
+                aria-label={['Smaller text', 'Normal text', 'Larger text'][i]}>{label}</button>
+            ))}
+          </div>
           <label className="lang">
             <Icon name="globe" size={16} />
             <select aria-label="Language" value={lang} onChange={(e) => chooseLanguage(e.target.value)}>
@@ -131,7 +157,7 @@ export default function App({ initialRoute }: { initialRoute?: string }) {
           </label>
           <a className="btn gold" href="#/give" lang={lang}><Icon name="heart" size={16} /> {t('give', 'Give')}</a>
           <a className="btn outline" href="#/nearby" lang={lang}><Icon name="pin" size={16} /> {t('nearby', 'Nearby Parishes')}</a>
-          {me?.role === 'clergy' && (
+          {canOpen(me, 'inbox') && (
             <a className="bell" href="#/admin/inbox" aria-label={`Parish office inbox: ${inboxNew} new`}>
               <Icon name="bell" size={22} />{inboxNew > 0 && <b>{inboxNew}</b>}
             </a>
@@ -155,7 +181,7 @@ export default function App({ initialRoute }: { initialRoute?: string }) {
       )}
       <nav className={`nav ${menuOpen ? 'open' : ''}`} aria-label="Main" lang={lang} dir={language.dir || 'ltr'}>
         <ul className="tabs">
-          {[...TABS, ...(me?.role === 'clergy' ? [['admin', 'Parish office'] as [string, string]] : [])].map(([id, label]) => (
+          {[...TABS, ...(hasOffice(me) || isSafeguardingPerson(me, (parish as any).safeguarding) ? [['admin', 'Parish office'] as [string, string]] : [])].map(([id, label]) => (
             <li key={id}>
               <a href={`#/${id === 'home' ? '' : id}`} className={route === id ? 'active' : ''} aria-current={route === id ? 'page' : undefined}>
                 {t(id, label)}
@@ -173,6 +199,14 @@ export default function App({ initialRoute }: { initialRoute?: string }) {
           <Icon name="search" size={20} /> <span>{t('search', 'Search')}</span>
         </button>
       </nav>
+      {showNotice && (
+        <div className="urgent-notice" role="alert">
+          <span className="urgent-mark" aria-hidden="true">!</span>
+          <strong>Important notice</strong>
+          <span className="urgent-text">{notice.text}</span>
+          <a href="#/contact">Questions? Contact us →</a>
+        </div>
+      )}
       <main id="main">
         <Page />
       </main>
@@ -189,7 +223,7 @@ export default function App({ initialRoute }: { initialRoute?: string }) {
           </div>
           <div>
             <strong>Connect</strong>
-            <p><a href="#/nearby">Nearby Parishes</a><br /><a href="#/contact">Contact</a><br />{me?.role === 'clergy' && <><a href="#/admin">Parish office</a><br /></>}<a href="#/credits">Image credits</a></p>
+            <p><a href="#/nearby">Nearby Parishes</a><br /><a href="#/contact">Contact</a><br />{hasOffice(me) && <><a href="#/admin">Parish office</a><br /></>}<a href="#/credits">Image credits</a><br /><button type="button" className="linklike footer-link" onClick={() => window.print()}>Print this page</button>{leafHidden && (parish as any).leaf?.on !== false && <><br /><button type="button" className="linklike footer-link" onClick={() => window.dispatchEvent(new Event('show-leaf'))}>Show Leaf</button></>}</p>
           </div>
         </div>
         <p className="made-by">Site made by Theo Yanvno</p>

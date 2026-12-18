@@ -1,0 +1,84 @@
+{
+ "about": "Which prayers Leaf may use after the clergy review them in the parish office. Checked by tests/test_prayers.py and tests/prayers.test.mjs. Numbers are prayers in src/data/prayers.json and src/data/support_prayers.json.",
+ "review": {
+  "approved": [
+   1,
+   3,
+   5
+  ],
+  "removed": [
+   3,
+   1001
+  ],
+  "edited": {
+   "5": {
+    "title": "Our morning prayer",
+    "prayer": "O Lord, bless this day for all of us."
+   }
+  },
+  "added": [
+   {
+    "number": 1000,
+    "title": "For our parish festival",
+    "category": 1,
+    "prayer": "Lord, bless our festival and all who come.",
+    "keywords": [
+     "festival",
+     "glendi"
+    ]
+   },
+   {
+    "number": 1001,
+    "title": "Removed again",
+    "category": 1,
+    "prayer": "x",
+    "keywords": [
+     "never"
+    ]
+   }
+  ]
+ },
+ "allNumbersInclude": [
+  1,
+  5,
+  7,
+  1000
+ ],
+ "allNumbersExclude": [
+  3,
+  1001
+ ],
+ "onlyApprovedNumbers": [
+  1,
+  5,
+  1000
+ ],
+ "edited": {
+  "number": 5,
+  "title": "Our morning prayer",
+  "intercession": "O Lord, bless this day for all of us."
+ },
+ "pick": [
+  [
+   "please pray for our festival this weekend",
+   1000
+  ]
+ ],
+ "support": {
+  "review": {
+   "approved": [
+    10
+   ],
+   "edited": {
+    "10": {
+     "text": "Lord, give me courage to live today."
+    }
+   }
+  },
+  "onlyApprovedNumbers": [
+   10
+  ],
+  "noneApprovedCount": 10,
+  "editedText": "Lord, give me courage to live today."
+ }
+}

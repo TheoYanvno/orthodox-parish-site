@@ -25,14 +25,27 @@ def _matches(text: str, phrase: str) -> bool:
     return re.search(r"(?<![a-z])" + re.escape(phrase) + r"(?![a-z])", text) is not None
 
 
-def pick(message: str, data: dict | None = None) -> dict:
+def reviewed_support(prayers: list[dict], review: dict | None = None, only_approved: bool = False) -> list[dict]:
+    """The support prayers after the clergy's review, the same as src/lib/support.ts: edits apply, and with
+    only_approved only approved ones are used. They can't be removed, and if none is approved all are used,
+    because no one who may be at risk is ever left without a prayer."""
+    review = review or {}
+    edited = review.get("edited", {})
+    every = [{**p, "text": edited[str(p["number"])]["text"]} if edited.get(str(p["number"]), {}).get("text") else p for p in prayers]
+    approved = [p for p in every if p["number"] in review.get("approved", [])]
+    return approved if only_approved and approved else every
+
+
+def pick(message: str, data: dict | None = None, review: dict | None = None, only_approved: bool = False) -> dict:
     data = data or load()
     text = message.lower().replace("’", "'")
-    by_number = {p["number"]: p for p in data["prayers"]}
-    if any(_matches(text, k) for k in by_number[KEEP_LIVING]["keywords"]):
-        return by_number[KEEP_LIVING]
-    best, best_score = by_number[data["default"]], 0
-    for p in data["prayers"]:
+    prayers = reviewed_support(data["prayers"], review, only_approved)
+    by_number = {p["number"]: p for p in prayers}
+    keep_living = by_number.get(KEEP_LIVING) or next(p for p in data["prayers"] if p["number"] == KEEP_LIVING)
+    if any(_matches(text, k) for k in keep_living["keywords"]):
+        return keep_living
+    best, best_score = by_number.get(data["default"], prayers[0]), 0
+    for p in prayers:
         score = sum(2 if " " in k else 1 for k in p["keywords"] if _matches(text, k))
         if score > best_score:
             best, best_score = p, score

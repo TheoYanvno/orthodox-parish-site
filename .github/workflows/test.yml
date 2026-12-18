@@ -1,0 +1,25 @@
+# Runs every test on Windows (the computer the site is built on) for each push and pull request,
+# so a broken change is caught before parishes see it. Results show on the repository's Actions tab.
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: npm install --no-audit --no-fund
+      - name: Type-check and run the Python and site tests
+        run: npm test
+      - name: Build the site (settings check and pre-built pages)
+        run: npm run build

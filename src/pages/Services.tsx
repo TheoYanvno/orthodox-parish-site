@@ -2,7 +2,9 @@ import { useState } from 'react';
 import parish from '../data/parish.json';
 import PageHead from './PageHead';
 import Tabs from './Tabs';
-import { dayName, fastingSeasons, formatDate, formatTime, upcomingFeasts } from '../lib/church';
+import { dayName, fastingSeasons, formatDate, formatTime, fullAddress, upcomingFeasts } from '../lib/church';
+import { AddToCalendar } from '../AddToCalendar';
+import { nextWeekly } from '../lib/ics';
 
 const SACRAMENTS = [
   ['Confession', 'After Saturday Vespers, or by appointment with the priest.'],
@@ -27,17 +29,20 @@ export default function Services() {
         <h2>Weekly schedule</h2>
         {parish.languages?.length > 0 && <p className="small">Services are sung in {parish.languages.length > 1 ? `${parish.languages.slice(0, -1).join(', ')} and ${parish.languages.at(-1)}` : parish.languages[0]}.</p>}
         <table className="table">
-          <thead><tr><th>Day</th><th>Time</th><th>Service</th></tr></thead>
+          <thead><tr><th>Day</th><th>Time</th><th>Service</th><th className="no-print"><span className="sr-only">Add to calendar</span></th></tr></thead>
           <tbody>
             {byDay.map((s) => (
               <tr key={s.day + s.time}>
                 <td>{dayName(s.day)}</td>
                 <td>{formatTime(s.time)}</td>
                 <td>{s.name}{s.streamed && <span className="tag live-tag">● Live</span>}{s.note && <span className="small block">{s.note}</span>}</td>
+                <td className="no-print"><AddToCalendar name={s.name} items={[{ title: `${s.name} at ${parish.shortName}`, start: nextWeekly(s.day, s.time), minutes: s.minutes, weekly: true, where: fullAddress() }]} /></td>
               </tr>
             ))}
           </tbody>
         </table>
+        <p className="no-print"><AddToCalendar name={`${parish.shortName} services`} label="Add every weekly service to my calendar" small={false}
+          items={parish.schedule.map((s) => ({ title: `${s.name} at ${parish.shortName}`, start: nextWeekly(s.day, s.time), minutes: s.minutes, weekly: true, where: fullAddress() }))} /></p>
         <p className="small">Feast days have their own services, listed in the bulletin.</p>
       </section>
       )}
