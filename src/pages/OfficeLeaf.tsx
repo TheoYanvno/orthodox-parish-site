@@ -4,6 +4,8 @@ import { OCCASIONS, reviewed } from '../lib/prayers';
 import { SUPPORT_PRAYERS } from '../lib/support';
 import { allKnowledge, fillAnswer, previewAnswer } from '../lib/leaf';
 import { ownEntry, responseStatus, type ResponseReview } from '../lib/leafKnowledge';
+import { dismissMissed, loadMissed } from '../lib/missed';
+import { useEffect } from 'react';
 import { LeafAvatar, LeafText } from '../Leaf';
 import parish from '../lib/settings';
 import Icon from '../Icons';
@@ -81,7 +83,13 @@ export default function OfficeLeaf({ s, set, me }: { s: any; set: (path: (string
   const responses: ResponseReview & { approved: string[]; disabled: string[]; edited: Record<string, any>; added: any[]; approvals: Record<string, any> } =
     { approved: [], disabled: [], edited: {}, added: [], approvals: {}, ...(leaf.responses || {}) };
   const putResponses = (change: object) => put('responses', { ...responses, ...change });
-  const [tab, setTab] = useState<'responses' | 'prayers' | 'safety' | 'add'>('responses');
+  const [tab, setTab] = useState<'responses' | 'prayers' | 'safety' | 'add' | 'missed'>('responses');
+  const [missed, setMissed] = useState(loadMissed);
+  useEffect(() => {
+    const on = () => setMissed(loadMissed());
+    window.addEventListener('leaf-missed', on);
+    return () => window.removeEventListener('leaf-missed', on);
+  }, []);
   const [rCategory, setRCategory] = useState('');
   const [rStatus, setRStatus] = useState('all');
   const [rSearch, setRSearch] = useState('');
@@ -176,7 +184,7 @@ export default function OfficeLeaf({ s, set, me }: { s: any; set: (path: (string
       </section>
 
       <nav className="leafy-tabs" aria-label="Leaf sections">
-        {[['responses', 'chat', 'Answers'], ['prayers', 'hand', 'Prayers'], ['safety', 'shield', 'Safety answers'], ['add', 'edit', 'Add your own']].map(([id, icon, label]) => (
+        {[['responses', 'chat', 'Answers'], ['missed', 'flag', `Unanswered${missed.length ? ` (${missed.length})` : ''}`], ['prayers', 'hand', 'Prayers'], ['safety', 'shield', 'Safety answers'], ['add', 'edit', 'Add your own']].map(([id, icon, label]) => (
           <button key={id} type="button" className={tab === id ? 'active' : ''} aria-pressed={tab === id} onClick={() => setTab(id as any)}><Icon name={icon} size={18} /> {label}</button>
         ))}
       </nav>
@@ -356,6 +364,27 @@ export default function OfficeLeaf({ s, set, me }: { s: any; set: (path: (string
       </section>
 
             </>
+          )}
+
+          {tab === 'missed' && (
+            <section className="card">
+              <h2><Icon name="flag" size={22} /> Questions Leaf couldn't answer</h2>
+              <p className="small">Leaf keeps the words of each question he couldn't answer for 60 days, with no name or account, so you can teach him. Answer one and he'll know it next time; dismiss the ones that don't need an answer.</p>
+              {missed.length === 0 ? <p>Nothing waiting. Leaf has answered everything he was asked.</p> : (
+                <ul className="missed-list">
+                  {missed.map((m) => (
+                    <li key={m.q}>
+                      <span className="q">"{m.q}"</span>
+                      <span className="small">{m.count > 1 ? `asked ${m.count} times · ` : ''}{new Date(m.at).toLocaleDateString()}</span>
+                      <span className="admin-actions">
+                        <button type="button" className="btn gold small-btn" onClick={() => { setOwnDraft({ question: m.q.replace(/^./, (c) => c.toUpperCase()), answer: '', words: '' }); setOwnAdded(''); setTab('add'); }}>Answer it</button>
+                        <button type="button" className="btn outline-dark small-btn" onClick={() => { dismissMissed(m.q); setMissed(loadMissed()); }}>Dismiss</button>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
           )}
 
           {tab === 'add' && (

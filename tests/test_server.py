@@ -219,6 +219,17 @@ class ServerTest(unittest.TestCase):
         saved = json.loads(self.db.one("SELECT settings FROM parishes WHERE slug = 'st-example'")["settings"])
         self.assertEqual(saved["leaf"]["responses"]["disabled"], ["kb-0045"])
 
+    def test_unanswered_questions_are_kept_without_names_for_the_leaf_page(self):
+        for _ in range(2):
+            self.assertEqual(self.c.call("POST", "/api/leaf/missed", {"q": "Is there a  Greek festival?"})[0], 201)
+        self.assertEqual(self.c.call("GET", "/api/leaf/missed")[0], 401)
+        rector = Client(self.app)
+        rector.login("frtest")
+        missed = rector.call("GET", "/api/leaf/missed")[1]["missed"]
+        self.assertEqual([(m["q"], m["count"]) for m in missed], [("is there a greek festival?", 2)])
+        rector.call("DELETE", "/api/leaf/missed?q=Is%20there%20a%20greek%20festival%3F")
+        self.assertEqual(rector.call("GET", "/api/leaf/missed")[1]["missed"], [])
+
     # the nightly clean-up
     def test_nightly_archives_old_messages_and_keeps_open_concerns(self):
         old = iso(datetime.now(timezone.utc) - timedelta(days=45))

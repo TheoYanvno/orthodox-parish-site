@@ -41,6 +41,8 @@ SCHEMA = [
     """CREATE TABLE IF NOT EXISTS outbox (
         id TEXT PRIMARY KEY, parish TEXT NOT NULL, at TEXT NOT NULL, to_addr TEXT NOT NULL, subject TEXT NOT NULL,
         body TEXT NOT NULL, sent TEXT, error TEXT)""",
+    """CREATE TABLE IF NOT EXISTS leaf_missed (
+        parish TEXT NOT NULL, q TEXT NOT NULL, at TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 1, PRIMARY KEY (parish, q))""",
     "CREATE INDEX IF NOT EXISTS messages_room ON messages (parish, room, at)",
     "CREATE INDEX IF NOT EXISTS inbox_parish ON inbox (parish, kind, at)",
     "CREATE INDEX IF NOT EXISTS accounts_home ON accounts (home)",

@@ -61,5 +61,23 @@ class KnowledgeTest(unittest.TestCase):
         self.assertNotIn("kb-0045", {e["id"] for e in only})
 
 
+class TyposAndFollowUpsTest(unittest.TestCase):
+    """The same typo fixes, follow-ups and near misses as the site (tests/leaf_typo_cases.json)."""
+    C = json.loads((HERE / "leaf_typo_cases.json").read_text(encoding="utf-8"))
+    V = kb.vocabulary(ENTRIES, [k for t in build_leaf.TOPICS for k in t["keywords"]])
+
+    def test_typos(self):
+        for q, want in self.C["typos"]:
+            self.assertEqual(kb.correct(q, self.V), want, q)
+
+    def test_follow_ups(self):
+        for q, want in self.C["followUps"]:
+            self.assertEqual(kb.is_follow_up(q), want, q)
+
+    def test_near_misses(self):
+        for q, want in self.C["near"]:
+            self.assertEqual([e["id"] for e in kb.near_misses(q, ENTRIES)], want, q)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useId, useRef, useState } from 'react';
 import { askLeaf, moodOf, suggestions } from './lib/leaf';
+import { recordMissed } from './lib/missed';
 import parish from './data/parish.json';
 import TourGuide, { type Stop } from './TourGuide';
 import { classify, scriptureAnswer } from './lib/scripture';
@@ -222,6 +223,7 @@ export default function Leaf() {
       ? 'That\'s your update. Say "give me an update" any time and I\'ll tell you what\'s new.'
       : 'Thanks for taking the tour! Say "give me a tour" any time to see it again.' }]);
   };
+  const lastQuestion = useRef<string | undefined>(undefined);
   const act = (a: string) => {
     if (a === 'tour') startTour();
     else if (a === 'no') setMsgs((m) => [...m, { from: 'leaf', kind: 'answer', text: 'No problem! Ask me anything, or say "give me a tour" any time.' }]);
@@ -332,7 +334,9 @@ export default function Leaf() {
       setMsgs((m) => [...m, { from: 'leaf', kind: 'answer', text: answer }]);
       return;
     }
-    const r = askLeaf(en, new Date(), speak.current ? lang : current);
+    const r = askLeaf(en, new Date(), speak.current ? lang : current, lastQuestion.current);
+    if (r.kind === 'answer') lastQuestion.current = en; // for a follow-up like "what about Saturday?"
+    if (r.kind === 'fallback') recordMissed(en); // without a name, so the clergy can teach Leaf the answer
     if (r.language) window.dispatchEvent(new CustomEvent('set-language', { detail: r.language }));
     const { text: answer, ...rest } = r;
     // An urgent notice from the parish office comes first in any answer about services, the livestream or getting here.
@@ -367,6 +371,11 @@ export default function Leaf() {
                     </div>
                   );
                 })()}
+                {m.suggest?.length > 0 && i === msgs.length - 1 && (
+                  <div className="leaf-actions leaf-suggest">
+                    {m.suggest.map((x) => <button key={x.ask} type="button" className="btn outline-dark small-btn" onClick={() => ask(x.ask)}>{x.label}</button>)}
+                  </div>
+                )}
                 {m.actions?.length > 0 && i === msgs.length - 1 && (
                   <div className="leaf-actions">
                     {m.actions.map((a) => <button key={a} type="button" className={a === 'tour' || a === 'next' ? 'btn gold small-btn' : 'btn outline-dark small-btn'} onClick={() => act(a)}>{{ tour: 'Take the tour', no: 'No thanks' }[a]}</button>)}
@@ -384,7 +393,7 @@ export default function Leaf() {
             <input id="leaf-q" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Ask me…" autoComplete="off" />
             <button className="btn gold" type="submit">Ask</button>
           </form>
-          <p className="leaf-note">Leaf is an automated helper, not a person. It answers from the parish's own information, and about Scripture from Abraham's Tree and the World English Bible. For spiritual questions, please talk with the priest.</p>
+          <p className="leaf-note">Leaf is an automated helper, not a person. It answers from the parish's own information, and about Scripture from Abraham's Tree and the World English Bible. For spiritual questions, please talk with the priest. Questions it can't answer are passed to the parish without your name, so it can learn.</p>
         </section>
       )}
       {report && <ReportGuide type={report.type} lang={report.lang} details={report.details} me={signedIn()} onClose={endReport} />}

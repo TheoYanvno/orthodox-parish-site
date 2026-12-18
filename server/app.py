@@ -127,6 +127,9 @@ class ParishServer:
             ("PATCH", r"/api/concerns/(?P<id>[\w-]+)", self.patch_concern),
             ("POST", r"/api/archive", self.open_archive),
             ("GET", r"/api/activity", self.read_activity),
+            ("POST", r"/api/leaf/missed", self.add_missed),
+            ("GET", r"/api/leaf/missed", self.read_missed),
+            ("DELETE", r"/api/leaf/missed", self.dismiss_missed),
         ]
         self.compiled = [(m, re.compile(p + "$"), h) for m, p, h in self.routes]
 
@@ -707,10 +710,38 @@ class ParishServer:
         rows = self.db.query("SELECT ar.*, a.name FROM archive ar LEFT JOIN accounts a ON a.id = ar.author WHERE ar.parish = ? ORDER BY ar.at DESC LIMIT 2000", slug)
         return 200, {"messages": [{"id": r["id"], "room": r["room"], "by": r["author"], "name": r["name"] or "Leaf", "text": r["text"], "at": r["at"]} for r in rows]}
 
+    # Questions Leaf couldn't answer: the words only, no name or account, for the clergy to teach him.
+    def add_missed(self, ctx):
+        need(ctx["parish"] is not None, 400, "Which parish?")
+        need(not self.limited(f"missed|{ctx['ip']}", most=30, seconds=3600), 429, "Too many.")
+        q = _missed_key(str(ctx["body"].get("q", "")))
+        need(len(q) >= 3, 400, "Nothing to note.")
+        slug = ctx["parish"]["slug"]
+        if self.db.one("SELECT q FROM leaf_missed WHERE parish = ? AND q = ?", slug, q):
+            self.db.run("UPDATE leaf_missed SET count = count + 1, at = ? WHERE parish = ? AND q = ?", iso(), slug, q)
+        else:
+            self.db.run("INSERT INTO leaf_missed (parish, q, at) VALUES (?, ?, ?)", slug, q, iso())
+        return 201, {"ok": True}
+
+    def read_missed(self, ctx):
+        self.require(ctx, "leaf")
+        since = iso(now() - timedelta(days=60))
+        rows = self.db.query("SELECT q, at, count FROM leaf_missed WHERE parish = ? AND at > ? ORDER BY count DESC, at DESC LIMIT 200", ctx["parish"]["slug"], since)
+        return 200, {"missed": rows}
+
+    def dismiss_missed(self, ctx):
+        self.require(ctx, "leaf")
+        self.db.run("DELETE FROM leaf_missed WHERE parish = ? AND q = ?", ctx["parish"]["slug"], _missed_key(ctx["query"].get("q", "")))
+        return 200, {"ok": True}
+
     def read_activity(self, ctx):
         self.require(ctx, "activity")
         rows = self.db.query("SELECT at, who, what, kind FROM activity WHERE parish = ? ORDER BY at DESC LIMIT 500", ctx["parish"]["slug"])
         return 200, {"activity": rows}
+
+
+def _missed_key(q: str) -> str:
+    return " ".join(q.lower().split())[:300]
 
 
 def _safety_ids() -> list[str]:
@@ -752,4 +783,5 @@ def nightly(db: Database, at: datetime | None = None) -> dict:
                 db.run("DELETE FROM inbox WHERE id = ?", i["id"])
                 counts["evidence"] += 1
     db.run("DELETE FROM sessions WHERE expires < ?", iso(at))
+    db.run("DELETE FROM leaf_missed WHERE at < ?", iso(at - timedelta(days=60)))
     return counts

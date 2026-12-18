@@ -435,6 +435,7 @@ def parse(text: str) -> list[dict]:
                         "answer": OVERRIDES.get(eid, answer), "words": content_stems(subject),
                         "phrases": [normalize(k).strip() for k in EXTRA.get(eid, []) if " " in normalize(k).strip()],
                         "keywords": [stem(normalize(k).strip()) for k in EXTRA.get(eid, []) if " " not in normalize(k).strip()],
+                        "terms": [normalize(k).strip() for k in EXTRA.get(eid, [])],
                         "priority": category in PRIORITY or eid in PRIORITY_IDS, "defer": DEFER.get(eid)})
     return entries
 
@@ -459,9 +460,11 @@ def score(question: str, entry: dict) -> float:
     words = set(content_stems(question))
     phrase = sum(2 for p in entry["phrases"] if f" {p} " in clean)
     title = sum(1 for w in entry["words"] if w in words)
-    extra = sum(1 for k in entry["keywords"] if k in words and k not in entry["words"])
+    hits = [k for k in entry["keywords"] if k in words]
+    extra = sum(1 for k in hits if k not in entry["words"])
     need = math.ceil(0.6 * len(entry["words"])) if entry["words"] else 99
-    if not phrase and title < need and not (extra and (title >= need - 1 or entry["priority"] or entry.get("loose"))):
+    # A word people use for this answer (its own list) is enough with one fewer word of the title.
+    if not phrase and title < need and not (hits and (title + extra >= need - 1 or entry["priority"] or entry.get("loose"))):
         return 0
     return phrase + title + extra
 
@@ -528,3 +531,88 @@ if __name__ == "__main__":
     print(r)
     if r and r[0] == "kb":
         print(next(e for e in entries if e["id"] == r[1])["answer"])
+
+
+# ---------- understanding typos, near misses and follow-ups (the same as src/lib/leafKnowledge.ts) ----------
+
+def edit_distance(a: str, b: str) -> int:
+    d = [[i] + [0] * len(b) for i in range(len(a) + 1)]
+    for j in range(len(b) + 1):
+        d[0][j] = j
+    for i in range(1, len(a) + 1):
+        for j in range(1, len(b) + 1):
+            cost = 0 if a[i - 1] == b[j - 1] else 1
+            d[i][j] = min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost)
+            if i > 1 and j > 1 and a[i - 1] == b[j - 2] and a[i - 2] == b[j - 1]:
+                d[i][j] = min(d[i][j], d[i - 2][j - 2] + 1)
+    return d[len(a)][len(b)]
+
+
+def vocabulary(entries: list[dict], extra_words: list[str] | None = None) -> dict[str, str]:
+    words: dict[str, str] = {}
+
+    def add(text: str) -> None:
+        for w in normalize(text).split():
+            if w not in STOP and len(w) > 2 and stem(w) not in words:
+                words[stem(w)] = w
+    for e in entries:  # the words as people write them, not their stems
+        add(e["subject"])
+        for t in e.get("terms", []):
+            add(t)
+    for w in extra_words or []:
+        add(w)
+    return words
+
+
+def correct(question: str, vocab: dict[str, str]) -> str:
+    out = []
+    for w in normalize(question).split():
+        if w in STOP or len(w) < 4 or stem(w) in vocab:
+            out.append(w)
+            continue
+        most = 2 if len(w) >= 7 else 1
+        if any(abs(len(x) - len(w)) <= 1 and edit_distance(w, x) <= 1 for x in STOP):
+            out.append(w)  # "ther", "wher": a small word mistyped, which matching ignores anyway
+            continue
+        best, best_d = None, most + 1
+        for key, word in vocab.items():
+            if abs(len(word) - len(w)) > most + 1:
+                continue
+            dist = min(edit_distance(w, word), edit_distance(stem(w), key))
+            if best is None or dist < best_d or (dist == best_d and _better(w, word, best)):
+                best, best_d = word, dist
+        out.append(best if best and best_d <= most else w)
+    return " ".join(out)
+
+
+def _better(w: str, word: str, best: str) -> bool:
+    """Between two equally close words: the one starting with the same letter, then the shorter, then A to Z."""
+    a, b = word[0] == w[0], best[0] == w[0]
+    if a != b:
+        return a
+    return len(word) < len(best) or (len(word) == len(best) and word < best)
+
+
+GENERIC = {"parish", "church", "orthodox", "leaf"}
+
+
+def near_misses(question: str, entries: list[dict], most: int = 3) -> list[dict]:
+    words = set(content_stems(question)) - GENERIC  # "parish" alone says little
+    clean = normalize(question)
+    scored = []
+    for e in entries:
+        if e["priority"]:
+            continue
+        s = (sum(1 for w in e["words"] if w in words) + sum(1 for k in e["keywords"] if k in words)
+             + 2 * sum(1 for p in e["phrases"] if f" {p} " in clean))
+        if s > 0:
+            scored.append((s, e))
+    scored.sort(key=lambda x: -x[0])  # stable, like the site's sort
+    return [e for _, e in scored[:most]]
+
+
+FOLLOW_UP = re.compile(r"^\s*(and|what about|how about|what if|also|and on|then)\b", re.I)
+
+
+def is_follow_up(question: str) -> bool:
+    return bool(FOLLOW_UP.search(question)) or len(normalize(question).split()) <= 2

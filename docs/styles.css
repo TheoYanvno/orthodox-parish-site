@@ -1049,3 +1049,8 @@ body { background:
 .rail-commands code { font-weight: 700; color: var(--wine); margin-right: .3rem; }
 .rail-card.rules ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .25rem; }
 .grid-2 { align-items: start; }
+.missed-list { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; gap: .5rem; }
+.missed-list li { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; padding: .7rem .9rem; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.missed-list .q { font-weight: 600; flex: 1 1 260px; }
+.missed-list .admin-actions { margin-left: auto; }
+.leaf-suggest { flex-wrap: wrap; }

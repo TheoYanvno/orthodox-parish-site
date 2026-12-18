@@ -89,6 +89,10 @@ async function doPull() {
     const mine = loadInbox().filter((i: any) => i.failed);
     saveInbox([...(box?.items || []), ...(concerns?.concerns || []), ...mine]);
   }
+  if (office.includes('leaf')) { // questions Leaf couldn't answer, for the Leaf page
+    const m = await call('GET', '/api/leaf/missed').catch(() => null);
+    if (m && put('parish-leaf-missed', m.missed)) window.dispatchEvent(new Event('leaf-missed'));
+  }
   if (me.office?.includes('activity')) {
     const a = await call('GET', '/api/activity').catch(() => null);
     if (a) put(ACTIVITY, a.activity);

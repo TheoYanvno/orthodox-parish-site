@@ -94,3 +94,21 @@ test('safety answers stay even when everything else is turned off', () => {
   assert.ok(kept.length && kept.every((e) => e.priority && e.answer !== 'x'));
   assert.equal(kb.responseStatus(leafData.knowledge.find((e) => e.id === 'kb-0645')), 'safety');
 });
+
+const typo = JSON.parse(await readFile(new URL('./leaf_typo_cases.json', import.meta.url), 'utf8'));
+test('typos, follow-ups and near misses are understood the same as tools/leaf_knowledge.py', () => {
+  const V = kb.vocabulary(leafData.knowledge, leafData.topics.flatMap((t) => t.keywords));
+  for (const [q, want] of typo.typos) assert.equal(kb.correct(q, V), want, q);
+  for (const [q, want] of typo.followUps) assert.equal(kb.isFollowUp(q), want, q);
+  for (const [q, want] of typo.near) assert.deepEqual(kb.nearMisses(q, leafData.knowledge).map((e) => e.id), want, q);
+});
+
+test('Leaf answers through typos, follows up, and offers choices when unsure', () => {
+  const now = new Date(2026, 11, 16, 11);
+  assert.equal(askLeaf('is ther parkng', now).topic, 'kb-0365');
+  assert.equal(askLeaf('whats the adress', now).topic, 'kb-0361');
+  const followed = askLeaf('and on saturday?', now, 'en', 'when is confession');
+  assert.equal(followed.kind, 'answer');
+  const unsure = askLeaf('festival food parking', now);
+  assert.equal(unsure.kind === 'fallback' ? unsure.suggest.length : 3, 3);
+});

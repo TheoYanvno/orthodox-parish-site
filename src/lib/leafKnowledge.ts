@@ -3,11 +3,11 @@
 
 export type KnowledgeEntry = {
   id: string; category: string; subject: string; examples: string[]; answer: string;
-  words: string[]; phrases: string[]; keywords: string[]; priority: boolean; defer?: string | null; loose?: boolean;
+  words: string[]; phrases: string[]; keywords: string[]; priority: boolean; defer?: string | null; loose?: boolean; terms?: string[];
 };
 export type ResponseReview = { added?: KnowledgeEntry[]; approved?: string[]; disabled?: string[]; edited?: Record<string, { answer?: string; by?: string; on?: string }>; approvals?: Record<string, { by: string; on: string }> };
 
-const STOP = new Set(`a an the and or but of to in on at for with about from by as into is are am be was were been being do does did
+export const STOP = new Set(`a an the and or but of to in on at for with about from by as into is are am be was were been being do does did
 doing have has had can could would should will shall may might must i me my mine you your yours we us our it its this that
 these those there here what whats when where why who whom whose which how whether if not no yes please help question know
 explain need worried tell just really some any get go want wanting like so very also than then too much many more most
@@ -44,9 +44,11 @@ export function score(question: string, e: KnowledgeEntry): number {
   const words = new Set(contentStems(question));
   const phrase = e.phrases.filter((p) => clean.includes(` ${p} `)).length * 2;
   const title = e.words.filter((w) => words.has(w)).length;
-  const extra = e.keywords.filter((k) => words.has(k) && !e.words.includes(k)).length;
+  const hits = e.keywords.filter((k) => words.has(k));
+  const extra = hits.filter((k) => !e.words.includes(k)).length;
   const need = e.words.length ? Math.ceil(0.6 * e.words.length) : 99;
-  if (!phrase && title < need && !(extra && (title >= need - 1 || e.priority || e.loose))) return 0;
+  // A word people use for this answer (its own list) is enough with one fewer word of the title.
+  if (!phrase && title < need && !(hits.length && (title + extra >= need - 1 || e.priority || e.loose))) return 0;
   return phrase + title + extra;
 }
 
@@ -105,6 +107,83 @@ export function ownEntry(id: string, question: string, answer: string, words: st
   const list = words.map((w) => normalize(w).trim()).filter(Boolean);
   return {
     id, category: 'Our own', subject: question.trim(), examples: [question.trim()], answer: answer.trim(),
-    words: contentStems(question), phrases: list.filter((w) => w.includes(' ')), keywords: list.filter((w) => !w.includes(' ')).map(stem), priority: false, loose: true,
+    words: contentStems(question), phrases: list.filter((w) => w.includes(' ')), keywords: list.filter((w) => !w.includes(' ')).map(stem), terms: list, priority: false, loose: true,
   };
 }
+
+// ---------- Understanding typos ----------
+
+/** How many single-letter changes (add, remove, swap, change) turn one word into the other. */
+export function editDistance(a: string, b: string): number {
+  const d: number[][] = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 0; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+  }
+  return d[a.length][b.length];
+}
+
+/** The words Leaf knows, from his answers and topics: each word's stem and the word itself. */
+export function vocabulary(entries: KnowledgeEntry[], extraWords: string[] = []): Map<string, string> {
+  const words = new Map<string, string>();
+  const add = (text: string) => {
+    for (const w of normalize(text).split(' ').filter(Boolean)) if (!STOP.has(w) && w.length > 2 && !words.has(stem(w))) words.set(stem(w), w);
+  };
+  for (const e of entries) { add(e.subject); (e.terms || []).forEach(add); } // the words as people write them, not their stems
+  extraWords.forEach(add);
+  return words;
+}
+
+/**
+ * The question with misspelled words swapped for the nearest word Leaf knows ("vesprs" → "vespers"). Only words
+ * Leaf doesn't know are changed, by one letter for short words and two for long ones; the closest wins, then the
+ * shortest, then the first alphabetically, so Python (tools/leaf_knowledge.py) does exactly the same.
+ */
+export function correct(question: string, vocab: Map<string, string>): string {
+  const known = new Set(vocab.keys());
+  const out: string[] = [];
+  for (const w of normalize(question).split(' ').filter(Boolean)) {
+    if (STOP.has(w) || w.length < 4 || known.has(stem(w))) { out.push(w); continue; }
+    const most = w.length >= 7 ? 2 : 1;
+    if ([...STOP].some((x) => Math.abs(x.length - w.length) <= 1 && editDistance(w, x) <= 1)) { out.push(w); continue; } // "ther", "wher"
+    let best: string | null = null;
+    let bestD = most + 1;
+    for (const [key, word] of vocab) {
+      if (Math.abs(word.length - w.length) > most + 1) continue;
+      const dist = Math.min(editDistance(w, word), editDistance(stem(w), key));
+      if (best === null || dist < bestD || (dist === bestD && better(w, word, best))) { best = word; bestD = dist; }
+    }
+    out.push(best && bestD <= most ? best : w);
+  }
+  return out.join(' ');
+}
+
+/** Between two equally close words: the one starting with the same letter, then the shorter, then A to Z. */
+function better(w: string, word: string, best: string): boolean {
+  const a = word[0] === w[0];
+  const b = best[0] === w[0];
+  if (a !== b) return a;
+  return word.length < best.length || (word.length === best.length && word < best);
+}
+
+const GENERIC = new Set(['parish', 'church', 'orthodox', 'leaf']);
+
+/** Up to three answers a question nearly matched, for "Did you mean…?" buttons when Leaf isn't sure. */
+export function nearMisses(question: string, entries: KnowledgeEntry[], most = 3): KnowledgeEntry[] {
+  const words = new Set(contentStems(question).filter((w) => !GENERIC.has(w))); // "parish" alone says little
+  const clean = normalize(question);
+  return entries
+    .filter((e) => !e.priority)
+    .map((e) => ({ e, s: e.words.filter((w) => words.has(w)).length + e.keywords.filter((k) => words.has(k)).length + e.phrases.filter((p) => clean.includes(` ${p} `)).length * 2 }))
+    .filter((x) => x.s > 0)
+    .sort((a, b) => b.s - a.s)
+    .slice(0, most)
+    .map((x) => x.e);
+}
+
+/** "What about Saturday?", "and on Sunday?": a short follow-up that leans on the question before it. */
+export const isFollowUp = (question: string) => /^\s*(and|what about|how about|what if|also|and on|then)\b/i.test(question) || normalize(question).split(' ').filter(Boolean).length <= 2;

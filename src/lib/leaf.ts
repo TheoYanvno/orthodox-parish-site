@@ -6,7 +6,7 @@ import { checkMessage } from './moderation';
 import { detectLanguage, findLanguage, languageRequest, type Language } from './language';
 import { categoryOf, pickPrayer } from './prayers';
 import { supportResponse } from './support';
-import { reviewedKnowledge, route, type KnowledgeEntry } from './leafKnowledge';
+import { correct, isFollowUp, nearMisses, normalize, reviewedKnowledge, route, vocabulary, type KnowledgeEntry } from './leafKnowledge';
 import { noticeShowing } from './notice';
 import {
   currentFast, dayName, fastingOn, readingsLink, formatDate, formatTime, fullAddress, liveNow, mapsLink, nextService, nextStream, saintOfTheWeek,
@@ -117,6 +117,7 @@ function switchText(l: Language): string {
 export type LeafReply = {
   text: string;
   kind: 'answer' | 'fallback' | 'blocked' | 'support' | 'command' | 'language';
+  suggest?: { label: string; ask: string }[];
   command?: string;
   rest?: string;
   topic?: string | null;
@@ -124,7 +125,7 @@ export type LeafReply = {
 };
 
 // `current` is the website's language now, so Leaf doesn't announce a switch to the language already showing.
-export function askLeaf(question: string, now = new Date(), current = 'en'): LeafReply {
+export function askLeaf(question: string, now = new Date(), current = 'en', last?: string): LeafReply {
   const verdict = checkMessage(question);
   if (!verdict.allowed) return verdict.action === 'support' ? { text: supportResponse(question), kind: 'support' } : { text: verdict.message, kind: 'blocked' };
   const wanted = languageRequest(question);
@@ -132,11 +133,11 @@ export function askLeaf(question: string, now = new Date(), current = 'en'): Lea
   // Written in another language? Answer, and switch the page to that language too.
   const detected = question.trim().startsWith('/') ? null : detectLanguage(question);
   if (detected && detected !== 'en' && detected !== current) {
-    const reply = prayerAnswer(question) || answer(question, now);
+    const reply = prayerAnswer(question) || answer(question, now, last);
     const l = findLanguage(detected);
     return { ...reply, language: detected, text: `I see you wrote in **${l.native}**, so I switched the website to ${l.name}. ${l.ui ? 'The menu is in ' + l.name + ', and the' : 'The'} **Google Translate** link at the top shows the whole page in ${l.name}. I answer in English for now:\n\n${reply.text}` };
   }
-  return prayerAnswer(question) || answer(question, now);
+  return prayerAnswer(question) || answer(question, now, last);
 }
 
 // "Can you give me a prayer for my exam?", "Pray for my mother's surgery": a personal prayer from the collection.
@@ -153,7 +154,16 @@ function prayerAnswer(question: string): LeafReply | null {
 }
 
 // Leaf's answer to an allowed question or command, in English.
-function answer(question: string, now: Date): LeafReply {
+// The words Leaf knows, for fixing typos: from his answers (as the clergy left them) and his own topics.
+let vocabCache: { key: string; words: Map<string, string> } | null = null;
+function vocab() {
+  const kb = parishKnowledge();
+  const key = String(kb.length);
+  if (!vocabCache || vocabCache.key !== key) vocabCache = { key, words: vocabulary(kb, leaf.topics.flatMap((t) => t.keywords)) };
+  return vocabCache.words;
+}
+
+function answer(question: string, now: Date, last?: string): LeafReply {
   const cmd = question.trim().match(/^(\/[a-z]+)\b\s*(.*)$/i);
   if (cmd) {
     const c = leaf.commands.find((x) => x.command === cmd[1].toLowerCase());
@@ -162,14 +172,23 @@ function answer(question: string, now: Date): LeafReply {
     return { text: `I don't know ${cmd[1]}. Type /help to see what I can do.`, kind: 'fallback' };
   }
   const fill = (t: string) => { const v = values(now); return t.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? ''); };
-  const picked = route(question, parishKnowledge(), bestTopicScored(question));
+  const kb = parishKnowledge();
+  const find = (q: string) => route(q, kb, bestTopicScored(q));
+  // As asked; then with typos fixed ("vesprs" → "vespers"); then, for a short follow-up like "what about
+  // Saturday?", together with the question before it.
+  const fixed = correct(question, vocab());
+  let picked = (fixed !== normalize(question).trim() ? find(fixed) : null) || find(question); // only unknown words are changed
+  if (!picked && last && isFollowUp(question)) picked = find(`${last} ${question}`) || find(correct(`${last} ${question}`, vocab()));
   if (picked?.[0] === 'kb') {
-    const e = parishKnowledge().find((x) => x.id === picked[1]);
+    const e = kb.find((x) => x.id === picked[1]);
     return { text: fill(e.answer), kind: 'answer', topic: e.id };
   }
   const id = picked?.[1] ?? null;
   const topic = leaf.topics.find((t) => t.id === id);
-  return { text: fill(topic ? topic.answer : leaf.fallback), kind: topic ? 'answer' : 'fallback', topic: id };
+  if (topic) return { text: fill(topic.answer), kind: 'answer', topic: id };
+  // Not sure: offer the answers the question came closest to, as buttons.
+  const near = nearMisses(fixed, kb).map((e) => ({ label: e.subject.replace(/^./, (c) => c.toUpperCase()), ask: e.subject }));
+  return { text: near.length ? "I'm not sure I understood. Did you mean one of these?" : fill(leaf.fallback), kind: 'fallback', topic: null, suggest: near };
 }
 
 export const suggestions = leaf.suggestions;

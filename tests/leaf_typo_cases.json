@@ -1,0 +1,76 @@
+{
+ "typos": [
+  [
+   "when is vesprs",
+   "when is vespers"
+  ],
+  [
+   "is ther parkng",
+   "is ther parking"
+  ],
+  [
+   "how do i donat",
+   "how do i donat"
+  ],
+  [
+   "I forgot my pasword",
+   "i forgot my passwords"
+  ],
+  [
+   "whats the adress",
+   "whats the address"
+  ],
+  [
+   "how do i bcome orthodox",
+   "how do i become orthodox"
+  ],
+  [
+   "is ther a sunday scool",
+   "is ther a sunday school"
+  ],
+  [
+   "wheelchar accesible",
+   "wheelchair accessible"
+  ],
+  [
+   "is the livestrem working",
+   "is the livestream working"
+  ],
+  [
+   "can i bring my kidz",
+   "can i bring my kids"
+  ],
+  [
+   "when is liturgy",
+   "when is liturgy"
+  ]
+ ],
+ "followUps": [
+  [
+   "what about saturday",
+   true
+  ],
+  [
+   "and on Sunday?",
+   true
+  ],
+  [
+   "Is there parking near the church?",
+   false
+  ],
+  [
+   "thanks",
+   true
+  ]
+ ],
+ "near": [
+  [
+   "festival food parking",
+   [
+    "kb-0365",
+    "kb-0457",
+    "kb-0477"
+   ]
+  ]
+ ]
+}
