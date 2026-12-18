@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" role="img" aria-label="Drawing of Holy Cross Sample Church">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe3d6"/><stop offset="1" stop-color="#f1ecdc"/></linearGradient></defs>
+<rect width="400" height="240" fill="url(#s)"/>
+<circle cx="330" cy="52" r="22" fill="#fff3c4" opacity=".8"/>
+<path d="M0 200 Q100 180 200 196 T400 190 V240 H0Z" fill="#7aa35a"/>
+<path d="M0 214 Q120 200 240 212 T400 206 V240 H0Z" fill="#5f8a45"/>
+<rect x="176" y="116" width="48" height="34" fill="#efe6d6" stroke="#c9a34e" stroke-width="2"/>
+<path d="M172 116 Q172 66 200 56 Q228 66 228 116 Z" fill="#2f7a4f"/>
+<g fill="#e9c96b"><rect x="198.4" y="34" width="3.2" height="22"/><rect x="194" y="39" width="12" height="2.6"/><rect x="192" y="45" width="16" height="2.8"/></g><rect x="119" y="146" width="26" height="4" fill="#efe6d6" stroke="#c9a34e" stroke-width="2"/>
+<path d="M115 146 Q115 119 132 114 Q149 119 149 146 Z" fill="#2f7a4f"/>
+<g fill="#e9c96b"><rect x="130.4" y="92" width="3.2" height="22"/><rect x="126" y="96" width="12" height="2.6"/><rect x="124" y="102" width="16" height="2.8"/></g><rect x="255" y="146" width="26" height="4" fill="#efe6d6" stroke="#c9a34e" stroke-width="2"/>
+<path d="M251 146 Q251 119 268 114 Q285 119 285 146 Z" fill="#2f7a4f"/>
+<g fill="#e9c96b"><rect x="266.4" y="92" width="3.2" height="22"/><rect x="262" y="96" width="12" height="2.6"/><rect x="260" y="102" width="16" height="2.8"/></g>
+<rect x="110" y="150" width="180" height="62" fill="#efe6d6" stroke="#c9a34e" stroke-width="2"/>
+<path d="M100 152 L200 118 L300 152 Z" fill="#2f7a4f"/>
+<path d="M186 212 V182 Q200 166 214 182 V212 Z" fill="#6b3a1f" stroke="#c9a34e" stroke-width="2"/>
+<g fill="#4a6b8a" opacity=".85"><path d="M134 196 V176 Q142 166 150 176 V196Z"/><path d="M250 196 V176 Q258 166 266 176 V196Z"/></g>
+<g fill="#5f8a45"><circle cx="70" cy="196" r="18"/><circle cx="342" cy="194" r="20"/><rect x="68" y="196" width="4" height="16" fill="#6b4a2a"/><rect x="340" y="194" width="4" height="18" fill="#6b4a2a"/></g>
+</svg>

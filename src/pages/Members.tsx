@@ -8,7 +8,7 @@ import { askLeaf } from '../lib/leaf';
 import { savedLanguage } from '../lib/language';
 import { dailyPost, intercessionFor, reminders } from '../lib/daily';
 import { badgesEarned, memberFor, membershipYear, badge, tenureBadge, loadMemberChanges, withChanges } from '../lib/membership';
-import { formatDate } from '../lib/church';
+import { formatDate, formatTime, nextService, saintOfTheWeek } from '../lib/church';
 import { hasOffice, isClergy, isSafeguardingPerson, roleOf } from '../lib/permissions';
 import { checkChild } from '../lib/accounts';
 import { supportResponse } from '../lib/support';
@@ -503,6 +503,59 @@ function JoinParish({ person, kids }: { person: any; kids: any[] }) {
   );
 }
 
+// Beside the chat on a wide screen: what's coming up, who's in the room, quick commands and the room's rules.
+function ChatRail({ room, people, onCommand }: { room: string; people: any[]; onCommand: (text: string) => void }) {
+  const next = nextService();
+  const saint = saintOfTheWeek();
+  const youth = room === 'youth';
+  const commands: [string, string][] = [
+    ['/prayer ', 'Share a prayer request'], ['/private ', 'Ask the clergy privately'], ['@Leaf ', 'Ask Leaf a question'], ['/concern ', 'Tell the safeguarding person'],
+  ];
+  return (
+    <aside className="chat-rail" aria-label="About this room">
+      {next && (
+        <section className="rail-card">
+          <h3><Icon name="calendar" size={18} /> Next service</h3>
+          <p className="rail-big">{next.name}</p>
+          <p className="small">{formatDate(next.start, { weekday: 'long', month: 'long', day: 'numeric' })} at {formatTime(next.time)}</p>
+          <a className="small" href="#/services">All services →</a>
+        </section>
+      )}
+      {saint && (
+        <section className="rail-card">
+          <h3><Icon name="star" size={18} /> Saint of the week</h3>
+          <p className="rail-big">{saint.name}</p>
+          <p className="small">{formatDate(saint.next, { month: 'long', day: 'numeric' })}</p>
+        </section>
+      )}
+      <section className="rail-card">
+        <h3><Icon name="people" size={18} /> In this room <span className="rail-count">{people.length}</span></h3>
+        <ul className="rail-people">
+          {people.slice(0, 12).map((p) => (
+            <li key={p.id}><Avatar id={p.avatar} size={28} /> <span>{p.name}</span>{(p.title || isClergy(p)) && <em className="small">{p.title || roleName(p)}</em>}</li>
+          ))}
+          {people.length > 12 && <li className="small">and {people.length - 12} more</li>}
+        </ul>
+      </section>
+      <section className="rail-card">
+        <h3><Icon name="chat" size={18} /> Quick start</h3>
+        <div className="rail-commands">
+          {commands.map(([cmd, label]) => <button key={cmd} type="button" onClick={() => onCommand(cmd)}><code>{cmd.trim()}</code> {label}</button>)}
+        </div>
+      </section>
+      <section className="rail-card rules">
+        <h3><Icon name="shield" size={18} /> Room rules</h3>
+        <ul className="small">
+          <li>Be kind; Leaf checks every message.</li>
+          <li>No phone numbers, emails or other apps.</li>
+          <li>{youth ? `Ages ${parish.chat.youth.minAge} to ${parish.chat.youth.maxAge}; youth leaders can read along.` : `Members ${parish.chat.adultMinAge} and older of ${parish.shortName}.`}</li>
+          <li>Something wrong? Use the flag on a message.</li>
+        </ul>
+      </section>
+    </aside>
+  );
+}
+
 // The tabs each kind of account sees on the Account page.
 type TabId = 'signin' | 'create' | 'join' | 'chat' | 'seedlings' | 'family' | 'profile' | 'office';
 const TAB_NAMES: Record<TabId, string> = {
@@ -560,7 +613,7 @@ function SafetyList() {
   );
 }
 
-export default function Members() {
+export default function Members({ view = 'account' }: { view?: 'account' | 'chat' }) {
   const [accounts, setAccounts] = useState(loadAccounts);
   const changes = loadMemberChanges(); // titles and badges set by the parish office
   const [sampleState, setSampleState] = useState(loadSampleState); // e.g. a sample youth account a parent paused
@@ -603,12 +656,15 @@ export default function Members() {
   const age = person ? ageOn(person.birthdate) : 0;
   const role = person ? roleOf(person).id : 'member';
   const clergy = isClergy(person);
-  const tabs = accountTabs(person, people);
+  // The chat rooms are their own page (Chat in the menu); the Account page has everything else.
+  const CHAT_TABS: TabId[] = ['chat', 'seedlings'];
+  const tabs = accountTabs(person, people).filter((id) => (view === 'chat') === CHAT_TABS.includes(id));
   const tab: TabId = tabs.includes(wanted) ? wanted : tabs[0];
   const pick = (id: TabId) => {
+    if (view === 'account' && CHAT_TABS.includes(id)) { window.location.hash = `#/chat/${id}`; return; }
     setWanted(id);
     setVerdict(null);
-    try { history.replaceState(null, '', `#/account/${id}`); } catch { /* the tab still changes */ }
+    try { history.replaceState(null, '', `#/${view}/${id}`); } catch { /* the tab still changes */ }
   };
   useEffect(() => { // a link to #/account/profile, or the back button, picks the tab
     const onHash = () => setWanted(tabFromHash()); // #/account alone opens the first tab again
@@ -860,13 +916,25 @@ export default function Members() {
   const children = person ? people.filter((c) => c.parentId === person.id) : [];
   const adult = person && age >= parish.chat.adultMinAge && !person.parentId;
 
+  if (view === 'chat' && (!person || !tabs.length)) {
+    return (
+      <Shell title="Chat" symbol="chat" lead={`The parish's members-only chat for ${parish.shortName}.`} items={[]} active="" onPick={() => {}}>
+        <section className="card chat-closed">
+          <h2>{person ? `The chat is for ${parish.shortName}'s members` : 'Sign in to join the chat'}</h2>
+          <p>{person ? 'Your account is from another parish. You can ask to join this one from your Account page.' : `${parish.chat.networkName} is the moderated chat for members of ${parish.shortName}. Sign in, or create an account for the clergy to approve.`}</p>
+          <a className="btn gold" href="#/account">{person ? 'Go to my account' : 'Sign in'}</a>
+        </section>
+      </Shell>
+    );
+  }
+
   return (
     <>
-      <Shell title={person ? 'My account' : 'Account'} symbol="user"
+      <Shell title={view === 'chat' ? 'Chat' : person ? 'My account' : 'Account'} symbol={view === 'chat' ? 'chat' : 'user'}
         lead={person ? (person.visiting ? `Signed in as ${person.name}, visiting from ${person.home}.` : `Signed in as ${person.name} (${roleName(person)}) at ${parish.shortName}.`) : `Sign in, or create an account for ${parish.shortName}: a members-only, moderated chat for this parish.`}
         items={[
           ...tabs.map((id) => ({ id, label: TAB_NAMES[id], icon: TAB_ICONS[id], ...(id === 'office' ? { href: '#/admin' } : {}) })),
-          ...(person ? [{ id: 'signout', label: 'Sign out', icon: 'door' }] : []),
+          ...(view === 'chat' ? [{ id: 'account', label: 'My account', icon: 'user', href: '#/account' }] : person ? [{ id: 'signout', label: 'Sign out', icon: 'door' }] : []),
         ]}
         active={tab} onPick={(id) => (id === 'signout' ? signOut() : pick(id as TabId))}>
       {justCreated && <p className="notice" role="status">Thank you! Your account was created and sent to the clergy of {justCreated} for approval. You can set up your profile now, and you can chat once they approve it.</p>}
@@ -894,7 +962,11 @@ export default function Members() {
                 onDecline={(id) => { update(id, { deactivated: true }); logActivity(person.name, `Declined the ${parish.chat.youth.name} account of ${people.find((p) => p.id === id)?.name}`, 'approval'); }} />
             </section>
           )}
-          {chatRoom()}
+          <div className="chat-layout">
+            {chatRoom()}
+            {room && can !== 'none' && <ChatRail room={room} people={people.filter((p) => p.home === parish.shortName && access(room, { ...p, youthLeader: p.youthLeader || isClergy(p) }) !== 'none')}
+              onCommand={(text) => setDraft(text)} />}
+          </div>
         </>
       )}
 

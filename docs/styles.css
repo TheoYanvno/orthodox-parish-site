@@ -170,8 +170,17 @@ input, textarea { font: inherit; padding: .6rem .7rem; border: 1px solid #c9b48a
 .reading p { margin: .2rem 0 0; }
 
 .nearby { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
-.near { text-decoration: none; color: var(--ink); display: grid; gap: .2rem; border-top: 4px solid var(--gold); }
-.near strong { font: 700 1.3rem var(--serif); color: var(--wine); }
+.near { color: var(--ink); display: flex; flex-direction: column; padding: 0; overflow: hidden; border-top: 4px solid var(--gold); }
+.near-photo { width: 100%; aspect-ratio: 5 / 3; object-fit: cover; display: block; background: #efe6d6; }
+.near-body { padding: 1.1rem 1.2rem 1.2rem; display: flex; flex-direction: column; gap: .35rem; flex: 1; }
+.near h2 { font: 700 1.3rem var(--serif); color: var(--wine); margin: 0; display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.near h3 { display: flex; align-items: center; gap: .4rem; margin: .5rem 0 .1rem; font: 700 1rem var(--serif); color: var(--wine-dark); }
+.near-city { margin: 0; color: var(--muted); font-weight: 600; }
+.near-line { display: flex; gap: .45rem; align-items: flex-start; margin: .2rem 0 0; }
+.near-line .icon { flex: none; margin-top: .25rem; color: var(--wine); }
+.near-services { list-style: none; margin: 0; padding: 0; display: grid; gap: .15rem; }
+.near-services span { font-weight: 700; margin-right: .35rem; }
+.near-contact { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: auto; padding-top: .7rem; }
 
 .chat { list-style: none; padding: 0; margin: 0 0 .6rem; }
 .chat li { background: #f6ecd9; border-radius: 10px; padding: .55rem .8rem; margin-bottom: .5rem; display: grid; }
@@ -1005,3 +1014,38 @@ details.add-child-drop:not([open]) { width: fit-content; align-self: flex-start;
 .concern-notes li { padding: .35rem .6rem; border-radius: 8px; background: #fff; border: 1px solid var(--line); }
 .concern-notes li.auto { background: #f7f2e8; font-size: .92rem; }
 .server-error { position: sticky; top: 0; z-index: 70; margin: 0; border-radius: 0; text-align: center; }
+
+/* Wide screens: the page grows with the window, and the margins get a soft gold and wine glow instead of bare cream */
+body { background:
+  radial-gradient(900px 700px at -8% 18%, rgba(201, 163, 78, .16), transparent 62%),
+  radial-gradient(900px 700px at 108% 72%, rgba(122, 26, 40, .09), transparent 62%),
+  var(--cream); background-attachment: fixed; }
+@media (min-width: 1500px) {
+  main, main:has(.shell) { max-width: 1600px; }
+  .footer-cols, .urgent-notice { max-width: 1600px; }
+}
+.shell.solo { grid-template-columns: minmax(0, 1fr); max-width: 760px; margin: 0 auto; }
+.chat-closed { text-align: center; padding: 2.4rem 1.6rem; }
+.chat-closed p { max-width: 520px; margin: .4rem auto 1.2rem; }
+
+/* The chat with its side panel */
+.chat-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem; align-items: start; }
+.chat-rail { display: none; }
+@media (min-width: 1300px) {
+  .chat-layout { grid-template-columns: minmax(0, 1fr) 300px; }
+  .chat-rail { display: grid; gap: 1rem; position: sticky; top: 1rem; }
+}
+.rail-card { background: var(--paper, #fffdf7); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.1rem; box-shadow: 0 2px 10px rgba(74, 13, 24, .05); }
+.rail-card h3 { display: flex; align-items: center; gap: .45rem; margin: 0 0 .5rem; font: 700 1.05rem var(--serif); color: var(--wine-dark); }
+.rail-card p { margin: 0 0 .2rem; }
+.rail-big { font: 700 1.1rem var(--serif); color: var(--ink); }
+.rail-count { margin-left: auto; font: 600 .8rem var(--sans); background: #f3ead8; color: var(--wine-dark); border-radius: 999px; padding: .1rem .55rem; }
+.rail-people { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; max-height: 320px; overflow: auto; }
+.rail-people li { display: flex; align-items: center; gap: .55rem; font-size: .98rem; }
+.rail-people em { margin-left: auto; font-style: normal; color: var(--muted); }
+.rail-commands { display: grid; gap: .4rem; }
+.rail-commands button { text-align: left; background: #fbf6ec; border: 1px solid var(--line); border-radius: 10px; padding: .45rem .6rem; font: inherit; font-size: .92rem; cursor: pointer; color: var(--ink); }
+.rail-commands button:hover { border-color: var(--gold); }
+.rail-commands code { font-weight: 700; color: var(--wine); margin-right: .3rem; }
+.rail-card.rules ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .25rem; }
+.grid-2 { align-items: start; }

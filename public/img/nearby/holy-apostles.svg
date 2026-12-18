@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" role="img" aria-label="Drawing of Holy Apostles Orthodox Church">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0f5"/><stop offset="1" stop-color="#f4ead0"/></linearGradient></defs>
+<rect width="400" height="240" fill="url(#s)"/>
+<circle cx="330" cy="52" r="22" fill="#fff3c4" opacity=".8"/>
+<path d="M0 200 Q100 180 200 196 T400 190 V240 H0Z" fill="#7aa35a"/>
+<path d="M0 214 Q120 200 240 212 T400 206 V240 H0Z" fill="#5f8a45"/>
+<rect x="178" y="110" width="44" height="40" fill="#f7f1e3" stroke="#c9a34e" stroke-width="2"/>
+<path d="M174 110 Q174 64 200 55 Q226 64 226 110 Z" fill="#3a6fb0"/>
+<g fill="#e9c96b"><rect x="198.4" y="33" width="3.2" height="22"/><rect x="194" y="38" width="12" height="2.6"/><rect x="192" y="44" width="16" height="2.8"/></g>
+<rect x="110" y="150" width="180" height="62" fill="#f7f1e3" stroke="#c9a34e" stroke-width="2"/>
+<path d="M100 152 L200 118 L300 152 Z" fill="#3a6fb0"/>
+<path d="M186 212 V182 Q200 166 214 182 V212 Z" fill="#6b3a1f" stroke="#c9a34e" stroke-width="2"/>
+<g fill="#4a6b8a" opacity=".85"><path d="M134 196 V176 Q142 166 150 176 V196Z"/><path d="M250 196 V176 Q258 166 266 176 V196Z"/></g>
+<g fill="#5f8a45"><circle cx="70" cy="196" r="18"/><circle cx="342" cy="194" r="20"/><rect x="68" y="196" width="4" height="16" fill="#6b4a2a"/><rect x="340" y="194" width="4" height="18" fill="#6b4a2a"/></g>
+</svg>

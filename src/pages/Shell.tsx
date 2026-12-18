@@ -10,8 +10,8 @@ export default function Shell({ title, lead, symbol, items, active, onPick, date
   title: string; lead: string; symbol: string; items: ShellItem[]; active: string; onPick: (id: string) => void; date?: boolean; children: any;
 }) {
   return (
-    <div className="shell">
-      <nav className="shell-side" aria-label={title}>
+    <div className={`shell ${items.length ? '' : 'solo'}`}>
+      {items.length > 0 && <nav className="shell-side" aria-label={title}>
         <ul>
           {items.map((it) => (
             <li key={it.id}>
@@ -24,7 +24,7 @@ export default function Shell({ title, lead, symbol, items, active, onPick, date
           ))}
         </ul>
         <div className="shell-ornament" aria-hidden="true"><Cross size={70} /></div>
-      </nav>
+      </nav>}
       <div className="shell-main">
         {/* The menu says which section is open, so the title is for screen readers; the dashboard keeps its date card. */}
         <h1 className="sr-only">{title}</h1>

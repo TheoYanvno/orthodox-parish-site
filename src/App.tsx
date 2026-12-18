@@ -9,7 +9,7 @@ import ParishLife from './pages/ParishLife';
 import Contact from './pages/Contact';
 import Give from './pages/Give';
 import Nearby from './pages/Nearby';
-import Members, { useSignedIn } from './pages/Members';
+import Members, { accountTabs, useSignedIn } from './pages/Members';
 import Credits from './pages/Credits';
 import Admin from './pages/Admin';
 import { liveNow } from './lib/church';
@@ -32,15 +32,21 @@ export const TABS: [id: string, label: string, page: (props?: any) => any][] = [
   ['contact', 'Contact', Contact],
 ];
 
-const EXTRA = { give: Give, nearby: Nearby, account: Members, credits: Credits, admin: Admin, resources: Resources };
+const ChatPage = () => <Members view="chat" />;
+const EXTRA = { give: Give, nearby: Nearby, account: Members, chat: ChatPage, credits: Credits, admin: Admin, resources: Resources };
 
-export const ROUTES = ['home', 'visit', 'services', 'live', 'about', 'life', 'contact', 'give', 'nearby', 'account', 'credits', 'admin', 'resources'];
+export const ROUTES = ['home', 'visit', 'services', 'live', 'about', 'life', 'contact', 'give', 'nearby', 'account', 'chat', 'credits', 'admin', 'resources'];
 
 // The page to show: from the link's #/name, or from a pre-built page's folder (/visit/) when opened directly.
 const routeFromHash = () => {
   const hash = window.location.hash.replace(/^#\/?/, '').split('?')[0];
   // #/account/profile opens the Account page on a tab; old #/members links open the Account page.
-  if (hash) { const page = hash.split('/')[0]; return page === 'members' ? 'account' : page; }
+  // The chat is its own page: old #/account/chat and #/account/seedlings links open it.
+  if (hash) {
+    const [page, sub] = hash.split('/');
+    if (page === 'account' && (sub === 'chat' || sub === 'seedlings')) return 'chat';
+    return page === 'members' ? 'account' : page;
+  }
   const folder = window.location.pathname.replace(/\/(index\.html)?$/, '').split('/').pop();
   return ROUTES.includes(folder) ? folder : 'home';
 };
@@ -132,7 +138,7 @@ export default function App({ initialRoute }: { initialRoute?: string }) {
   const live = liveNow();
 
   useEffect(() => {
-    const label = tab ? tab[1] : { give: 'Give', nearby: 'Nearby Parishes', account: 'Account', credits: 'Image credits', admin: 'Parish office', resources: 'Resources' }[route];
+    const label = tab ? tab[1] : { give: 'Give', nearby: 'Nearby Parishes', account: 'Account', chat: 'Chat', credits: 'Image credits', admin: 'Parish office', resources: 'Resources' }[route];
     document.title = label && route !== 'home' ? `${label} · ${parish.name}` : parish.name;
   }, [route]);
 
@@ -188,7 +194,10 @@ export default function App({ initialRoute }: { initialRoute?: string }) {
       )}
       <nav className={`nav ${menuOpen ? 'open' : ''}`} aria-label="Main" lang={lang} dir={language.dir || 'ltr'}>
         <ul className="tabs">
-          {[...TABS, ...(hasOffice(me) || isSafeguardingPerson(me, (parish as any).safeguarding) ? [['admin', 'Parish office'] as [string, string]] : [])].map(([id, label]) => (
+          {[...TABS,
+            // Chat: only once someone is signed in and has a room (a visitor from another parish doesn't).
+            ...(me && accountTabs(me, []).some((x) => x === 'chat' || x === 'seedlings') ? [['chat', 'Chat'] as [string, string]] : []),
+            ...(hasOffice(me) || isSafeguardingPerson(me, (parish as any).safeguarding) ? [['admin', 'Parish office'] as [string, string]] : [])].map(([id, label]) => (
             <li key={id}>
               <a href={`#/${id === 'home' ? '' : id}`} className={route === id ? 'active' : ''} aria-current={route === id ? 'page' : undefined}>
                 {t(id, label)}
