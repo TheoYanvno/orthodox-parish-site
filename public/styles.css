@@ -1004,3 +1004,4 @@ details.add-child-drop:not([open]) { width: fit-content; align-self: flex-start;
 .concern-notes { list-style: none; padding: 0; margin: .5rem 0; display: grid; gap: .3rem; }
 .concern-notes li { padding: .35rem .6rem; border-radius: 8px; background: #fff; border: 1px solid var(--line); }
 .concern-notes li.auto { background: #f7f2e8; font-size: .92rem; }
+.server-error { position: sticky; top: 0; z-index: 70; margin: 0; border-radius: 0; text-align: center; }

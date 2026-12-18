@@ -2,6 +2,7 @@ import { useState } from 'react';
 import parish from '../data/parish.json';
 import Icon from '../Icons';
 import { loadArchive } from '../lib/archive';
+import { call, live } from '../lib/api';
 import { loadActivity, logActivity } from '../lib/activity';
 import { archiveDays } from '../lib/retention';
 import { OTHERS, SAMPLE, loadAccounts } from './Members';
@@ -17,11 +18,19 @@ export default function OfficeArchive({ me }: { me: any }) {
   const [search, setSearch] = useState('');
   const names = Object.fromEntries([...SAMPLE, ...loadAccounts(), ...Object.values(OTHERS)].map((p: any) => [p.id, p.name]));
   const openings = loadActivity().filter((a) => a.kind === 'archive');
-  const items = open ? loadArchive().filter((m) => (!room || m.room === room) && (!search || `${names[m.by] || m.by} ${m.text}`.toLowerCase().includes(search.toLowerCase())))
+  const [fromServer, setFromServer] = useState<any[] | null>(null); // the real site: the server sends the archive
+  const [error, setError] = useState('');
+  const items = open ? (fromServer || loadArchive()).filter((m) => (!room || m.room === room) && (!search || `${names[m.by] || m.by} ${m.text}`.toLowerCase().includes(search.toLowerCase())))
     .sort((a, b) => (a.at < b.at ? 1 : -1)) : [];
-  const start = () => {
+  const start = async () => {
     if (reason.trim().length < 10) return;
-    logActivity(me.name, `Opened the chat archive. Reason: "${reason.trim()}"`, 'archive');
+    if (live) { // the server records the opening and its reason itself
+      try {
+        const r = await call('POST', '/api/archive', { reason: reason.trim() });
+        setFromServer(r.messages.map((m) => ({ ...m, by: m.by })));
+        r.messages.forEach((m) => { names[m.by] = names[m.by] || m.name; });
+      } catch (e: any) { setError(e.message); return; }
+    } else logActivity(me.name, `Opened the chat archive. Reason: "${reason.trim()}"`, 'archive');
     setOpen(true);
   };
   return (
@@ -37,6 +46,7 @@ export default function OfficeArchive({ me }: { me: any }) {
         <div className="stack-form archive-gate">
           <label>Why are you opening the archive?<input value={reason} onChange={(e) => setReason(e.target.value)} placeholder="For example: a parent's complaint about a message in Seedlings in November" /></label>
           <button type="button" className="btn wine" disabled={reason.trim().length < 10} onClick={start}>Open the archive</button>
+          {error && <p className="notice warn">{error}</p>}
           <span className="small">Your name, the time and this reason are recorded where the others can see them.</span>
         </div>
       ) : (

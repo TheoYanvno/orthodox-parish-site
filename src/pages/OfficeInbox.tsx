@@ -4,6 +4,7 @@ import { formatDate } from '../lib/church';
 import { loadInbox, onInboxChange, removeFromInbox, updateInbox, type InboxItem } from '../lib/inbox';
 import { allAccounts, findAccount, loadAccounts, saveAccounts, shareInChat } from './Members';
 import { transferChanges } from '../lib/transfer';
+import { live } from '../lib/api';
 import { loadMemberChanges, saveMemberChanges } from '../lib/membership';
 import { decideUpdate, loadTickets, onTicketsChange } from '../lib/ticketStore';
 import { siteMaker } from '../lib/tickets';
@@ -81,7 +82,7 @@ export default function Inbox({ me }: { me: any }) {
   const joins = !canOpen(me, 'approve') ? [] : items.filter((i) => i.kind === 'join' && i.home === me.home && !i.done);
   const decideJoin = (item: any, approved: boolean) => {
     const person = findAccount(item.who);
-    if (approved && person) {
+    if (approved && person && !live) { // the real site: the server moves the account (updateInbox sends the decision)
       const moves = transferChanges(person as any, me.home, allAccounts() as any, new Date().toISOString().slice(0, 10));
       const changes = loadMemberChanges();
       for (const [id, c] of Object.entries(moves)) changes[id] = { ...(changes[id] || {}), ...c, changedBy: me.name, changedOn: new Date().toISOString().slice(0, 10) };

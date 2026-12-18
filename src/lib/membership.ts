@@ -1,6 +1,7 @@
 // Parish accounts: how long someone has been a member and the badges they have earned
 // (the same rules as tools/membership.py, from src/data/badges.json).
 import data from '../data/badges.json';
+import { call, live } from './api';
 
 function monthsBetween(start, end) {
   const months = (end.getFullYear() - start.getFullYear()) * 12 + (end.getMonth() - start.getMonth());
@@ -57,6 +58,17 @@ export function loadMemberChanges(): Record<string, MemberChange> {
 }
 
 export function saveMemberChanges(changes: Record<string, MemberChange>): void {
+  if (live) {
+    // The real site: each changed person is sent to the server, which checks the change is the sender's to make.
+    const before = loadMemberChanges();
+    for (const [id, c] of Object.entries(changes)) {
+      const diff = Object.fromEntries(['role', 'name', 'title', 'avatar', 'approved', 'paused', 'deactivated']
+        .filter((k) => k in c && (c as any)[k] !== (before[id] as any)?.[k]).map((k) => [k, (c as any)[k]]));
+      if (Object.keys(diff).length && !('home' in c && c.home !== (before[id] as any)?.home)) {
+        call('PATCH', `/api/people/${id}`, diff).catch((e) => window.dispatchEvent(new CustomEvent('parish-error', { detail: e.message })));
+      }
+    }
+  }
   try {
     localStorage.setItem(CHANGES, JSON.stringify(changes));
   } catch {

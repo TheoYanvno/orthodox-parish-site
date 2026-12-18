@@ -82,7 +82,20 @@ A website for Orthodox parishes, in deep red and gold: the next service and the 
 
 ## Hosting plan
 
-The public pages run on GitHub Pages for free. Accounts, the members' chat, tickets and the parish office need a server: the plan is one small FastAPI (Python) server on Amazon Lightsail ($5 a month, shared by every parish) with Neon's free Postgres database. Until then those features are a demo that keeps its data in each visitor's browser. The server keeps each parish's data apart.
+The public pages run on GitHub Pages for free. Accounts, the members' chat, the inbox and the parish office run on the parish server in `server/`: one small Python program on Amazon Lightsail ($5 a month, shared by every parish), keeping its data in one SQLite file (backed up by Lightsail's daily snapshots) or in a PostgreSQL database such as Neon's free tier. Each parish's rows are kept apart, and every rule the site shows (roles, chat access, moderation, safeguarding, moving between parishes, the one-year archive) is checked again on the server with the same Python files the tests use. The sample site has no server: it keeps everything in each visitor's browser.
+
+## The parish server
+
+`server/` uses only Python's standard library. It's ready to launch but isn't running anywhere yet, so it costs nothing until the first parish signs up.
+
+- **Try it on your computer:** `python -m server` serves it at http://127.0.0.1:8000 with a local SQLite file. `python -m server add-parish st-example "St. Example Orthodox Church" "St. Example" http://localhost:8000` registers a parish, and `python -m server add-account st-example frjohn "Fr. John" rector 1970-01-01` adds its first account (it asks for the password).
+- **Launch it on AWS (Windows):** install the [AWS CLI](https://aws.amazon.com/cli/), run `aws configure` with your own AWS keys, then `.\deploy\launch.ps1 -ApiDomain api.yourdomain.org` (macOS or Linux: `deploy/launch.sh api.yourdomain.org`). It creates a $5 Lightsail server with a fixed IP address and daily snapshots, and sets it up with HTTPS (Caddy). Point the `api.` address at the IP it prints, then add the parish with `sudo parish-admin add-parish ...` in Lightsail's browser terminal. Update it later with `sudo parish-update`.
+- **Connect a parish's site:** in its `src/data/parish.json`, set `"demo": false`, `"api": "https://api.yourdomain.org"` and `"slug": "st-example"`, then build. Sign-in, the chat, the inbox, approvals, joining another parish, the safeguarding page, the archive and the settings then go through the server.
+- **Email** (new members to approve, safety alerts, concerns, copies to the outside safeguarding contact) uses any SMTP service; Amazon SES is the cheapest. Pass `-SmtpHost`, `-SmtpUser`, `-SmtpPassword` and `-MailFrom` to the launch script. Without them, email waits in the server's outbox.
+- **Sign-up bot check:** pass the Cloudflare Turnstile secret key with `-TurnstileSecret` and put the site key in `parish.json`.
+- **Every night** at 3 AM it moves chat messages past 30 days into the private archive, deletes the archive past a year and reports past a year, and never deletes an open concern.
+- **What you do yourself:** create the AWS account, the domain and the SES and Turnstile keys. The scripts never create accounts or store passwords.
+- `tests/test_server.py` checks the server the way a parish site calls it.
 
 ## Set up a parish
 

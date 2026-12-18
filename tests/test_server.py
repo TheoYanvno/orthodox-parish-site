@@ -1,0 +1,241 @@
+"""The parish server (server/app.py), called the way a parish website calls it, with an in-memory database."""
+import io
+import json
+import sys
+import unittest
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from server.app import ParishServer, hash_password, iso, new_id, nightly  # noqa: E402
+from server.db import Database  # noqa: E402
+
+TERMS = {"terms": {"version": "1.0", "approvedOn": "2026-12-01", "approvedBy": "Fr. Test"}}
+
+
+class Client:
+    def __init__(self, app, parish="st-example", origin="https://stexample.org"):
+        self.app, self.parish, self.origin, self.token = app, parish, origin, None
+
+    def call(self, method, path, body=None, parish=None):
+        raw = json.dumps(body).encode() if body is not None else b""
+        env = {"REQUEST_METHOD": method, "PATH_INFO": path.split("?")[0], "QUERY_STRING": path.partition("?")[2],
+               "CONTENT_LENGTH": str(len(raw)), "wsgi.input": io.BytesIO(raw), "REMOTE_ADDR": "203.0.113.9",
+               "HTTP_X_PARISH": parish or self.parish, "HTTP_ORIGIN": self.origin}
+        if self.token:
+            env["HTTP_AUTHORIZATION"] = f"Bearer {self.token}"
+        out = {}
+
+        def start(status, headers):
+            out["status"], out["headers"] = int(status.split()[0]), dict(headers)
+        body = b"".join(self.app(env, start))
+        return out["status"], json.loads(body or b"{}"), out["headers"]
+
+    def login(self, username, password="good-password-1", parish=None):
+        status, data, _ = self.call("POST", "/api/login", {"username": username, "password": password}, parish)
+        assert status == 200, data
+        self.token = data["token"]
+        return data["me"]
+
+
+class ServerTest(unittest.TestCase):
+    def setUp(self):
+        self.db = Database("sqlite:///:memory:")
+        self.app = ParishServer(self.db, turnstile_secret="")
+        for slug, name, short, origin in [("st-example", "St. Example Orthodox Church", "St. Example", "https://stexample.org"),
+                                          ("holy-trinity", "Holy Trinity Mission", "Holy Trinity", "https://holytrinity.org")]:
+            settings = {**TERMS, "email": f"office@{slug}.org", "safeguarding": {"memberId": "sg", "person": "Helen", "email": "sg@example.org",
+                                                                                 "outside": {"name": "Diocese Safeguarding Office", "email": "diocese@example.org"}}}
+            self.db.run("INSERT INTO parishes (slug, name, short_name, origins, settings, created) VALUES (?, ?, ?, ?, ?, ?)",
+                        slug, name, short, json.dumps([origin]), json.dumps(settings), iso())
+        people = [("rector", "frtest", "Fr. Test", "rector", "St. Example", None, 1980),
+                  ("deacon", "deacon", "Dn. Test", "deacon", "St. Example", None, 1985),
+                  ("leader", "peter", "Peter", "youthLeader", "St. Example", None, 1990),
+                  ("maria", "maria", "Maria", "member", "St. Example", None, 1988),
+                  ("theo", "theodora", "Theodora", "youth", "St. Example", "maria", date.today().year - 15),
+                  ("sg", "helen", "Helen", "council", "St. Example", None, 1970),
+                  ("nina", "nina", "Nina", "member", "Holy Trinity", None, 1987),
+                  ("luke", "luke", "Luke", "youth", "Holy Trinity", "nina", date.today().year - 14),
+                  ("otherrector", "frother", "Fr. Other", "rector", "Holy Trinity", None, 1975)]
+        for pid, user, name, role, home, parent, year in people:
+            self.db.run("""INSERT INTO accounts (id, username, password, name, birthdate, home, role, parent_id, parent_consent, approved, since)
+                           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)""", pid, user, PASSWORD_HASH, name, f"{year}-01-01", home, role, parent,
+                        int(bool(parent)), iso())
+        self.c = Client(self.app)
+
+    def tearDown(self):
+        self.db.close()
+
+    # accounts
+    def test_signup_needs_an_adult_a_good_password_and_the_terms(self):
+        base = {"name": "New Person", "username": "newperson", "password": "a-good-pass-9", "birthdate": "1990-05-05", "termsVersion": "1.0"}
+        self.assertEqual(self.c.call("POST", "/api/signup", {**base, "birthdate": f"{date.today().year - 15}-01-01"})[0], 400)
+        self.assertEqual(self.c.call("POST", "/api/signup", {**base, "password": "password"})[0], 400)
+        self.assertEqual(self.c.call("POST", "/api/signup", {**base, "termsVersion": "0.9"})[0], 400)
+        self.assertEqual(self.c.call("POST", "/api/signup", {**base, "website": "spam"})[0], 400)
+        status, data, _ = self.c.call("POST", "/api/signup", base)
+        self.assertEqual(status, 201)
+        self.assertEqual(self.c.call("POST", "/api/signup", base)[0], 409)  # the username is taken
+        self.assertEqual(self.db.one("SELECT home, approved FROM accounts WHERE id = ?", data["id"]), {"home": "St. Example", "approved": 0})
+        self.assertTrue(self.db.one("SELECT * FROM outbox WHERE to_addr = 'office@st-example.org'"))
+
+    def test_passwords_are_hashed_and_tries_are_limited(self):
+        stored = self.db.one("SELECT password FROM accounts WHERE id = 'maria'")["password"]
+        self.assertTrue(stored.startswith("scrypt$") and "good-password-1" not in stored)
+        for _ in range(10):
+            self.assertEqual(self.c.call("POST", "/api/login", {"username": "maria", "password": "wrong"})[0], 401)
+        self.assertEqual(self.c.call("POST", "/api/login", {"username": "maria", "password": "good-password-1"})[0], 429)
+
+    def test_cors_only_for_registered_parish_sites(self):
+        _, _, headers = self.c.call("GET", "/api/health")
+        self.assertEqual(headers.get("Access-Control-Allow-Origin"), "https://stexample.org")
+        _, _, headers = Client(self.app, origin="https://evil.example").call("GET", "/api/health")
+        self.assertNotIn("Access-Control-Allow-Origin", headers)
+
+    def test_the_clergy_calendar_stays_private(self):
+        self.db.run("UPDATE parishes SET settings = ? WHERE slug = 'st-example'", json.dumps({**TERMS, "clergyCalendar": [{"who": "x", "reason": "Sick"}]}))
+        self.assertNotIn("clergyCalendar", self.c.call("GET", "/api/parish")[1])
+
+    # one account, one parish at a time
+    def test_a_visitor_gets_no_role_no_office_and_no_chat(self):
+        me = self.c.login("frother")
+        self.assertTrue(me["visiting"])
+        self.assertEqual((me["role"], me["homeRole"], me["office"]), ("member", "rector", []))
+        self.assertEqual(self.c.call("GET", "/api/chat/network")[0], 403)
+        self.assertEqual(self.c.call("GET", "/api/people")[0], 403)
+        self.assertEqual(self.c.call("GET", "/api/chat/network", parish="holy-trinity")[0], 200)  # at home it works
+
+    def test_joining_another_parish_moves_the_account_and_its_children(self):
+        self.c.login("nina")
+        self.assertEqual(self.c.call("POST", "/api/join", {"text": "We moved here."})[0], 201)
+        self.assertEqual(self.c.call("POST", "/api/join", {})[0], 409)  # already waiting
+        rector = Client(self.app)
+        rector.login("frtest")
+        item = next(i for i in rector.call("GET", "/api/inbox")[1]["items"] if i["kind"] == "join")
+        self.assertEqual(item["children"], ["Luke"])
+        self.assertEqual(rector.call("POST", f"/api/join/{item['id']}", {"approve": True})[0], 200)
+        self.assertEqual(self.db.one("SELECT home, role, moved_from FROM accounts WHERE id = 'nina'"),
+                         {"home": "St. Example", "role": "member", "moved_from": "Holy Trinity"})
+        self.assertEqual(self.db.one("SELECT home, approved FROM accounts WHERE id = 'luke'"), {"home": "St. Example", "approved": 0})
+        self.assertEqual(self.c.call("GET", "/api/chat/network")[0], 200)
+        self.assertEqual(self.c.call("GET", "/api/chat/network", parish="holy-trinity")[0], 403)  # the old parish's chat is closed
+        deacon = Client(self.app)
+        deacon.login("deacon")
+        self.assertEqual(deacon.call("POST", f"/api/join/{item['id']}", {"approve": True})[0], 403)
+
+    def test_a_rector_who_moves_leaves_his_role_behind(self):
+        self.c.login("frother")
+        self.c.call("POST", "/api/join", {})
+        rector = Client(self.app)
+        rector.login("frtest")
+        item = next(i for i in rector.call("GET", "/api/inbox")[1]["items"] if i["kind"] == "join")
+        rector.call("POST", f"/api/join/{item['id']}", {"approve": True})
+        self.assertEqual(self.db.one("SELECT role FROM accounts WHERE id = 'otherrector'")["role"], "member")
+
+    # permissions
+    def test_people_can_change_only_those_below_them(self):
+        self.c.login("deacon")
+        self.assertEqual(self.c.call("PATCH", "/api/people/rector", {"paused": True})[0], 403)
+        rector = Client(self.app)
+        rector.login("frtest")
+        self.assertEqual(rector.call("PATCH", "/api/people/deacon", {"title": "Protodeacon"})[0], 200)
+        self.assertEqual(rector.call("PATCH", "/api/people/maria", {"role": "bishop"})[0], 403)
+        self.assertEqual(rector.call("PATCH", "/api/people/nina", {"paused": True})[0], 403)  # another parish's member
+
+    # chat
+    def test_chat_moderation_blocks_and_supports(self):
+        self.c.login("maria")
+        self.assertEqual(self.c.call("POST", "/api/chat/network", {"text": "Christ is born!"})[0], 201)
+        status, data, _ = self.c.call("POST", "/api/chat/network", {"text": "call me at 407-555-0123"})
+        self.assertFalse(data["posted"])
+        status, data, _ = self.c.call("POST", "/api/chat/network", {"text": "I want to kill myself"})
+        self.assertTrue(data["support"])
+        texts = [m["text"] for m in self.c.call("GET", "/api/chat/network")[1]["messages"]]
+        self.assertIn("Christ is born!", texts)
+        self.assertNotIn("I want to kill myself", texts)
+        other = Client(self.app)
+        other.login("deacon")
+        self.assertFalse(any(m["only"] for m in other.call("GET", "/api/chat/network")[1]["messages"]))  # Leaf's reply is private
+
+    def test_teens_only_in_seedlings_and_reports_cannot_be_deleted(self):
+        teen = Client(self.app)
+        teen.login("theodora")
+        self.assertEqual(teen.call("GET", "/api/chat/network")[0], 403)
+        self.assertEqual(teen.call("POST", "/api/chat/youth", {"text": "add me on snapchat"})[1]["posted"], False)
+        rector = Client(self.app)
+        rector.login("frtest")
+        report = next(i for i in rector.call("GET", "/api/inbox")[1]["items"] if i["kind"] in ("contact", "report"))
+        rector.call("PATCH", f"/api/inbox/{report['id']}", {"done": True})
+        self.assertEqual(rector.call("DELETE", f"/api/inbox/{report['id']}")[0], 403)
+        self.assertTrue(self.db.one("SELECT * FROM outbox WHERE to_addr = 'diocese@example.org'"))  # copied outside
+
+    # safeguarding
+    def test_only_the_safeguarding_person_reads_concerns(self):
+        teen = Client(self.app)
+        teen.login("theodora")
+        self.assertEqual(teen.call("POST", "/api/forms/concern", {"text": "Someone asked me to keep a secret.", "room": "youth"})[0], 201)
+        for who in ("frtest", "deacon"):
+            other = Client(self.app)
+            other.login(who)
+            self.assertEqual(other.call("GET", "/api/concerns")[0], 403)
+            self.assertFalse(any(i["kind"] == "concern" for i in other.call("GET", "/api/inbox")[1].get("items", [])))
+        sg = Client(self.app)
+        sg.login("helen")
+        concern = sg.call("GET", "/api/concerns")[1]["concerns"][0]
+        self.assertEqual(concern["copiedTo"], "Diocese Safeguarding Office")
+
+    def test_naming_someone_freezes_them_until_the_concern_closes(self):
+        Client(self.app).login("maria")
+        m = Client(self.app)
+        m.login("maria")
+        m.call("POST", "/api/forms/concern", {"text": "The deacon said something that worried me."})
+        sg = Client(self.app)
+        sg.login("helen")
+        cid = sg.call("GET", "/api/concerns")[1]["concerns"][0]["id"]
+        sg.call("PATCH", f"/api/concerns/{cid}", {"named": ["deacon"]})
+        rector = Client(self.app)
+        rector.login("frtest")
+        self.assertEqual(rector.call("PATCH", "/api/people/deacon", {"paused": True})[0], 409)
+        self.assertEqual(rector.call("PUT", "/api/parish/settings", {"settings": {"safeguarding": {"memberId": "maria", "person": "Maria"}}})[0], 409)
+        self.assertTrue(self.db.one("SELECT * FROM outbox WHERE to_addr = 'diocese@example.org'"))  # names clergy: copied outside
+        self.assertEqual(sg.call("PATCH", f"/api/concerns/{cid}", {"close": True, "outcome": "short"})[0], 400)
+        self.assertEqual(sg.call("PATCH", f"/api/concerns/{cid}", {"close": True, "outcome": "Spoke with both; the diocese reviewed it."})[0], 200)
+        self.assertEqual(rector.call("PATCH", "/api/people/deacon", {"paused": True})[0], 200)
+
+    def test_the_archive_needs_a_reason_and_is_logged(self):
+        rector = Client(self.app)
+        rector.login("frtest")
+        self.assertEqual(rector.call("POST", "/api/archive", {"reason": "why"})[0], 400)
+        self.assertEqual(rector.call("POST", "/api/archive", {"reason": "A parent asked about a message."})[0], 200)
+        sg = Client(self.app)
+        sg.login("helen")
+        self.assertEqual(len(sg.call("GET", "/api/concerns")[1]["archiveOpenings"]), 1)
+
+    def test_safety_answers_stay_locked_when_settings_are_saved(self):
+        rector = Client(self.app)
+        rector.login("frtest")
+        rector.call("PUT", "/api/parish/settings", {"settings": {"leaf": {"responses": {"disabled": ["kb-0645", "kb-0045"]}}}})
+        saved = json.loads(self.db.one("SELECT settings FROM parishes WHERE slug = 'st-example'")["settings"])
+        self.assertEqual(saved["leaf"]["responses"]["disabled"], ["kb-0045"])
+
+    # the nightly clean-up
+    def test_nightly_archives_old_messages_and_keeps_open_concerns(self):
+        old = iso(datetime.now(timezone.utc) - timedelta(days=45))
+        ancient = iso(datetime.now(timezone.utc) - timedelta(days=400))
+        self.db.run("INSERT INTO messages (id, parish, room, author, text, at) VALUES ('m1', 'st-example', 'network', 'maria', 'old', ?)", old)
+        self.db.run("INSERT INTO messages (id, parish, room, author, text, at) VALUES ('m2', 'st-example', 'network', 'maria', 'new', ?)", iso())
+        self.db.run("INSERT INTO archive (id, parish, room, author, text, at, archived) VALUES ('a1', 'st-example', 'network', 'maria', 'x', ?, ?)", ancient, ancient)
+        self.db.run("INSERT INTO inbox (id, parish, kind, at, data) VALUES ('c1', 'st-example', 'concern', ?, '{}')", ancient)
+        self.db.run("INSERT INTO inbox (id, parish, kind, at, data) VALUES ('r1', 'st-example', 'report', ?, '{}')", ancient)
+        counts = nightly(self.db)
+        self.assertEqual(counts, {"archived": 1, "deleted": 1, "evidence": 1})
+        self.assertEqual([r["id"] for r in self.db.query("SELECT id FROM messages")], ["m2"])
+        self.assertTrue(self.db.one("SELECT * FROM archive WHERE id = 'm1'"))
+        self.assertTrue(self.db.one("SELECT * FROM inbox WHERE id = 'c1'"))  # an open concern is never deleted
+
+
+PASSWORD_HASH = hash_password("good-password-1")
+
+if __name__ == "__main__":
+    unittest.main()

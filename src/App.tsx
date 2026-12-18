@@ -61,6 +61,13 @@ export default function App({ initialRoute }: { initialRoute?: string }) {
   // initialRoute is given when pages are pre-built as plain HTML (tools/prerender.mjs).
   const [route, setRoute] = useState(() => initialRoute || routeFromHash());
   const me = useSignedIn(); // the Parish office tab appears when a member of the clergy is signed in
+  // The real site: when the parish server says no (for example a change that isn't the person's to make), say so.
+  const [serverError, setServerError] = useState('');
+  useEffect(() => {
+    const show = (e: Event) => { setServerError((e as CustomEvent).detail); setTimeout(() => setServerError(''), 8000); };
+    window.addEventListener('parish-error', show);
+    return () => window.removeEventListener('parish-error', show);
+  }, []);
   const [menuOpen, setMenuOpen] = useState(false);
   // Text size for easier reading: normal, larger, largest. Kept on this device.
   const SIZES = ['90%', '100%', '120%'];
@@ -207,6 +214,7 @@ export default function App({ initialRoute }: { initialRoute?: string }) {
           <a href="#/contact">Questions? Contact us →</a>
         </div>
       )}
+      {serverError && <p className="notice warn server-error" role="alert">{serverError}</p>}
       <main id="main">
         <Page />
       </main>
