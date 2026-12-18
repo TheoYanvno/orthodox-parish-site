@@ -1054,3 +1054,58 @@ body { background:
 .missed-list .q { font-weight: 600; flex: 1 1 260px; }
 .missed-list .admin-actions { margin-left: auto; }
 .leaf-suggest { flex-wrap: wrap; }
+
+/* Leaf stands in the corner: his whole figure, with a small Ask Leaf button under him */
+.leaf-dock { position: fixed; right: 1rem; bottom: 1rem; z-index: 20; display: flex; flex-direction: column; align-items: center; gap: .15rem; }
+.leaf-dock .leaf-btn { position: static; padding: .35rem .8rem; font-size: .9rem; box-shadow: 0 4px 12px rgba(74, 13, 24, .2); }
+.leaf-dock .leaf-btn-face { display: none; }
+.leaf-standing { background: none; border: 0; padding: 0; cursor: pointer; line-height: 0; filter: drop-shadow(0 4px 6px rgba(74, 13, 24, .18)); }
+.leaf-standing:hover .leaf-figure, .leaf-standing:focus-visible .leaf-figure { transform: translateY(-3px); }
+.leaf-standing:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 12px; }
+.leaf-figure { transition: transform .2s ease; overflow: visible; }
+.leaf-figure .leaf-head { transform-origin: 50px 66px; animation: leaf-sway 7s ease-in-out infinite; }
+.leaf-figure .leaf-eyes { transform-box: fill-box; transform-origin: center; animation: leaf-blink 5.5s infinite; }
+.leaf-figure .leaf-arm { transform-origin: 66px 70px; }
+.leaf-figure.waving .leaf-arm { animation: leaf-wave 1.2s ease-in-out 3; }
+@keyframes leaf-sway { 0%, 100% { transform: rotate(0deg); } 30% { transform: rotate(-3deg); } 60% { transform: rotate(2.5deg); } }
+@keyframes leaf-blink { 0%, 94%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+@keyframes leaf-wave { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-35deg); } }
+/* On Watch Live he stays small, out of the way of worship */
+.leaf-dock.quiet .leaf-btn-face { display: inline-flex; }
+/* His first-visit hello sits above him */
+.leaf-dock .leaf-hello { position: absolute; right: 0; bottom: calc(100% + 10px); width: 250px; max-width: calc(100vw - 2rem); flex-direction: column; gap: .5rem; padding: .8rem .9rem .9rem; }
+.leaf-dock .leaf-hello p { margin: 0 1.2rem 0 0; font: 600 1rem/1.35 var(--serif); color: var(--wine-dark); }
+.leaf-dock .leaf-hello::after { right: 3.2rem; }
+.leaf-dock .leaf-hello-x { position: absolute; top: .4rem; right: .4rem; }
+.leaf-hello-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
+
+/* The chat window: more room, suggestions that wrap, cards under answers */
+.leaf-panel { width: min(400px, calc(100vw - 2rem)); }
+.leaf-msgs { padding: 1rem; gap: .8rem; }
+.leaf-msg { padding: .65rem .9rem; line-height: 1.5; }
+.leaf-chips { flex-wrap: wrap; overflow-x: visible; padding: .2rem 1rem .6rem; gap: .4rem; }
+.leaf-chips button { white-space: normal; }
+.leaf-panel form { padding: .6rem 1rem; }
+.leaf-note { padding: 0 1rem .7rem; }
+.leaf-note summary { cursor: pointer; list-style: none; }
+.leaf-note summary::-webkit-details-marker { display: none; }
+.leaf-note[open] summary { margin-bottom: .3rem; }
+.leaf-card { display: grid; gap: .3rem; margin-top: .6rem; padding: .7rem .8rem; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 10px; }
+.leaf-card strong { font: 700 1.05rem var(--serif); color: var(--wine-dark); }
+.leaf-card-time { font-weight: 700; }
+.leaf-card ul { margin: 0; padding-left: 1rem; }
+.leaf-card .btn { justify-self: start; }
+.leaf-card-links { display: flex; flex-wrap: wrap; gap: .3rem .8rem; font-size: .9rem; }
+.leaf-card-links a { color: var(--wine); font-weight: 600; }
+
+/* Phones: a small face button, and the chat opens as its own full screen */
+@media (max-width: 700px) {
+  .leaf-standing { display: none; }
+  .leaf-dock .leaf-btn-face { display: inline-flex; }
+  .leaf-dock .leaf-btn { padding: .45rem .9rem; }
+  .leaf-panel { inset: 0; width: 100%; max-height: none; height: 100dvh; border-radius: 0; border: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .leaf-figure .leaf-head, .leaf-figure .leaf-eyes, .leaf-figure.waving .leaf-arm { animation: none; }
+  .leaf-figure { transition: none; }
+}

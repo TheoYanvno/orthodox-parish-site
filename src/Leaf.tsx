@@ -16,7 +16,7 @@ import ReportGuide from './ReportGuide';
 import { canOpen, isTop, officeHome } from './lib/permissions';
 import { noticeShowing } from './lib/notice';
 import { AddToCalendar } from './AddToCalendar';
-import { fullAddress, nextService } from './lib/church';
+import { fullAddress, mapsLink, nextService, upcomingEvents } from './lib/church';
 
 export function LeafIcon({ size = 22 }) {
   return (
@@ -41,6 +41,109 @@ const EYES: Record<string, any> = {
   resting: <><path d="M38.5 44.5 Q42 46.5 45.5 44.5" strokeWidth="2.2" /><path d="M54.5 44.5 Q58 46.5 61.5 44.5" strokeWidth="2.2" /></>,
 };
 const MOOD_NAMES = { happy: 'welcoming', joyful: 'joyful', thinking: 'thinking', concerned: 'concerned', peaceful: 'peaceful', excited: 'excited', curious: 'curious', supportive: 'encouraging', gentle: 'gentle', resting: 'resting' };
+
+// Which card goes with an answer: the next service, directions, or what's coming up.
+const cardFor = (topic?: string | null) => (['services', 'kb-0081', 'kb-0085', 'kb-0109', 'confession'].includes(topic) ? 'service'
+  : ['location', 'kb-0361', 'kb-0365', 'visit', 'kb-0041'].includes(topic) ? 'directions'
+  : ['announcements', 'kb-0457', 'kb-0441', 'feasts'].includes(topic) ? 'events' : null);
+
+// A tidy card under Leaf's answer, with the buttons people need next.
+function LeafCard({ kind }: { kind: string }) {
+  if (kind === 'service') {
+    const next = nextService();
+    if (!next) return null;
+    return (
+      <div className="leaf-card">
+        <strong>{next.name}</strong>
+        <span>{next.start.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</span>
+        <span className="leaf-card-time">{next.start.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}</span>
+        <AddToCalendar name={next.name} items={[{ title: next.name, start: next.start, minutes: next.minutes || 60, where: fullAddress() }]} />
+        <div className="leaf-card-links"><a href="#/visit">Plan a visit</a><a href="#/services">Service times</a><a href="#/contact">Contact clergy</a></div>
+      </div>
+    );
+  }
+  if (kind === 'directions') {
+    return (
+      <div className="leaf-card">
+        <strong>{parish.name}</strong>
+        <span>{fullAddress()}</span>
+        <a className="btn gold small-btn" href={mapsLink()} target="_blank" rel="noopener">Get directions</a>
+        <div className="leaf-card-links"><a href="#/visit">Plan a visit</a><a href="#/services">Service times</a></div>
+      </div>
+    );
+  }
+  const events = upcomingEvents(new Date(), 3);
+  if (!events.length) return null;
+  return (
+    <div className="leaf-card">
+      <strong>Coming up</strong>
+      <ul>{events.map((e) => <li key={e.date + e.title}><b>{e.day.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}</b> {e.title}</li>)}</ul>
+      <div className="leaf-card-links"><a href="#/life">Parish Life</a><a href="#/services">Service times</a></div>
+    </div>
+  );
+}
+
+// Leaf standing: the whole character (hood, white face with green eyes, oxblood robe with gold trim, gold cord
+// and pectoral cross), as on his character sheet. He blinks now and then and moves his head a little; a wave says
+// hello. All movement stops for visitors who ask their device for reduced motion (see styles.css).
+export function LeafFigure({ height = 92, mood = 'happy', wave = false }: { height?: number; mood?: string; wave?: boolean }) {
+  const id = useId().replace(/:/g, '');
+  const eyes = EYES[mood] || EYES.happy;
+  return (
+    <svg className={`leaf-figure ${wave ? 'waving' : ''}`} width={height * 0.72} height={height} viewBox="0 0 100 140" role="img" aria-label={`Leaf, ${MOOD_NAMES[mood] || 'welcoming'}`}>
+      <defs>
+        <linearGradient id={`fr${id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8e1b2c" /><stop offset="1" stopColor="#58151c" /></linearGradient>
+        <linearGradient id={`fg${id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f6dc8e" /><stop offset="1" stopColor="#c9a34e" /></linearGradient>
+        <linearGradient id={`ff${id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffffff" /><stop offset="1" stopColor="#dcd6ca" /></linearGradient>
+      </defs>
+      <ellipse cx="50" cy="136" rx="30" ry="3.5" fill="#000" opacity=".12" />
+      {/* feet */}
+      <ellipse cx="38" cy="131" rx="9" ry="5" fill={`url(#ff${id})`} stroke="#b9b2a4" strokeWidth=".8" />
+      <ellipse cx="62" cy="131" rx="9" ry="5" fill={`url(#ff${id})`} stroke="#b9b2a4" strokeWidth=".8" />
+      {/* robe */}
+      <path d="M30 66 C24 90 20 112 18 128 L82 128 C80 112 76 90 70 66 Z" fill={`url(#fr${id})`} />
+      <path d="M20 122 L80 122" stroke={`url(#fg${id})`} strokeWidth="2.4" />
+      <path d="M21 126 L79 126" stroke={`url(#fg${id})`} strokeWidth="1" opacity=".8" />
+      <path d="M50 70 L50 128" stroke="#4a1018" strokeWidth=".8" opacity=".5" />
+      {/* cord belt with tassels */}
+      <path d="M31 88 Q50 93 69 88" fill="none" stroke={`url(#fg${id})`} strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M44 91 L42 106 M46 91 L46 108" stroke={`url(#fg${id})`} strokeWidth="1.8" strokeLinecap="round" />
+      <rect x="40.4" y="104" width="3.4" height="6" rx="1.4" fill="#c9a34e" /><rect x="44.4" y="106" width="3.4" height="6" rx="1.4" fill="#c9a34e" />
+      {/* left arm (still) */}
+      <path d="M31 68 C22 76 20 88 23 98 L31 96 C30 88 32 80 36 74 Z" fill={`url(#fr${id})`} />
+      <path d="M22 97 L32 95" stroke={`url(#fg${id})`} strokeWidth="1.6" />
+      <circle cx="27" cy="100" r="5" fill={`url(#ff${id})`} stroke="#b9b2a4" strokeWidth=".8" />
+      {/* right arm (waves) */}
+      <g className="leaf-arm">
+        <path d="M69 68 C78 76 80 88 77 98 L69 96 C70 88 68 80 64 74 Z" fill={`url(#fr${id})`} />
+        <path d="M78 97 L68 95" stroke={`url(#fg${id})`} strokeWidth="1.6" />
+        <circle cx="73" cy="100" r="5" fill={`url(#ff${id})`} stroke="#b9b2a4" strokeWidth=".8" />
+      </g>
+      {/* chain and pectoral cross */}
+      <path d="M38 66 Q50 82 62 66" fill="none" stroke={`url(#fg${id})`} strokeWidth="1.2" />
+      <g fill={`url(#fg${id})`}>
+        <rect x="48.7" y="76" width="2.6" height="15" rx=".5" />
+        <rect x="45.8" y="78.6" width="8.4" height="2" rx=".5" />
+        <rect x="43.6" y="82.2" width="12.8" height="2.4" rx=".5" />
+        <rect x="45.6" y="87.4" width="8.8" height="2" rx=".5" transform="rotate(22 50 88.4)" />
+      </g>
+      {/* head, in its hood */}
+      <g className="leaf-head">
+        <path d="M50 6 C29 6 19 22 19 40 C19 54 25 64 32 68 L68 68 C75 64 81 54 81 40 C81 22 71 6 50 6 Z" fill={`url(#fr${id})`} />
+        <path d="M50 10 C32 10 24 24 24 40 C24 51 28 59 34 64 L66 64 C72 59 76 51 76 40 C76 24 68 10 50 10 Z" fill="none" stroke={`url(#fg${id})`} strokeWidth="1.6" />
+        <path d="M50 17 C35 17 29 27 29 39 C29 50 37 58 50 58 C63 58 71 50 71 39 C71 27 65 17 50 17 Z" fill={`url(#ff${id})`} />
+        <circle cx="29.5" cy="39" r="3" fill="#c9cfc6" /><circle cx="29.5" cy="39" r="1.6" fill="#00e676" opacity=".85" />
+        <circle cx="70.5" cy="39" r="3" fill="#c9cfc6" /><circle cx="70.5" cy="39" r="1.6" fill="#00e676" opacity=".85" />
+        <path d="M34 36 C34 31 40 28 50 28 C60 28 66 31 66 36 C66 44 60 49 50 49 C40 49 34 44 34 36 Z" fill="#0b0b0b" />
+        <g className="leaf-eyes" transform="translate(0 -6)" color="#00e676" stroke="#00e676" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" fill="none">
+          <g opacity=".35" strokeWidth="5">{eyes}</g>
+          {eyes}
+        </g>
+        <path d="M50 19.5 C46 21.3 46 25.3 50 26.6 C54 25.3 54 21.3 50 19.5 Z" fill="#4caf50" />
+      </g>
+    </svg>
+  );
+}
 
 // Leaf's picture: a friendly green-eyed robot in a red and gold monk's hood and robe, with a gold Orthodox cross
 // and a leaf on his forehead. His eyes change with the conversation (`mood`), as on his character sheet.
@@ -128,6 +231,7 @@ const tourSteps = () => TOUR.filter(([r]) => r !== 'account' || parish.features?
 const VISITED = 'parish-demo-visited';
 const BRIEFED = 'parish-demo-briefed'; // when Leaf last gave each priest an update
 const HIDDEN = 'parish-demo-leaf-hidden'; // a visitor who chose to hide Leaf
+const GREETED = 'parish-leaf-greeted'; // a visitor who answered Leaf's first hello
 const visitorHid = () => { try { return localStorage.getItem(HIDDEN) === '1'; } catch { return false; } };
 /** Leaf is on for this site (the clergy can turn him off in the parish office). */
 export const leafOn = () => (parish as any).leaf?.on !== false;
@@ -144,16 +248,19 @@ const firstVisit = () => {
 export default function Leaf() {
   const [open, setOpen] = useState(false);
   // A friendly hello by the Ask Leaf button, once a visit, a few seconds after the page opens.
+  // On a first visit Leaf only says a small hello beside himself; the chat never opens by itself. Whatever the
+  // visitor answers (tour, a question, or no thanks) is remembered, so he doesn't ask again.
   const [hello, setHello] = useState(false);
-  useEffect(() => {
-    let seen = false;
-    try { seen = Boolean(sessionStorage.getItem('parish-leaf-hello')); sessionStorage.setItem('parish-leaf-hello', '1'); } catch { /* no storage */ }
-    if (seen) return;
-    const on = setTimeout(() => setHello(true), 2500);
-    const off = setTimeout(() => setHello(false), 14000);
-    return () => { clearTimeout(on); clearTimeout(off); };
-  }, []);
+  const greeted = () => { setHello(false); try { localStorage.setItem(GREETED, '1'); } catch { /* private window */ } };
   useEffect(() => { if (open) setHello(false); }, [open]);
+  // Where Leaf stands: nowhere in the parish office, and kept small on Watch Live so he never sits over worship.
+  const [route, setRoute] = useState(() => (typeof window === 'undefined' ? '' : window.location.hash.replace(/^#\/?/, '').split('/')[0]));
+  useEffect(() => {
+    const on = () => setRoute(window.location.hash.replace(/^#\/?/, '').split('/')[0]);
+    window.addEventListener('hashchange', on);
+    return () => window.removeEventListener('hashchange', on);
+  }, []);
+  const quiet = route === 'live';
   // Off for the whole site (parish office), or hidden by this visitor: Leaf stays out of the way.
   const [hidden, setHidden] = useState(visitorHid);
   const [, redraw] = useState(0);
@@ -199,13 +306,12 @@ export default function Leaf() {
     go(0);
   };
 
-  // A first visit: Leaf says hello and offers the tour.
+  // A first visit: a small greeting beside Leaf (not the chat window, which would cover the page).
   useEffect(() => {
-    if (!leafOn() || visitorHid() || !firstVisit()) return;
-    const t = setTimeout(() => {
-      setMsgs((m) => [...m, { from: 'leaf', kind: 'answer', text: "Welcome! It looks like this is your first visit. Would you like a quick tour of the site? It takes about a minute.", actions: ['tour', 'no'] }]);
-      setOpen(true);
-    }, 1200);
+    let done = false;
+    try { done = Boolean(localStorage.getItem(GREETED)); } catch { /* private window */ }
+    if (!leafOn() || visitorHid() || done || !firstVisit()) return;
+    const t = setTimeout(() => setHello(true), 1500);
     return () => clearTimeout(t);
   }, []);
 
@@ -227,6 +333,7 @@ export default function Leaf() {
   const act = (a: string) => {
     if (a === 'tour') startTour();
     else if (a === 'no') setMsgs((m) => [...m, { from: 'leaf', kind: 'answer', text: 'No problem! Ask me anything, or say "give me a tour" any time.' }]);
+    greeted();
   };
   const touring = useRef(false);
   touring.current = step !== null;
@@ -342,7 +449,7 @@ export default function Leaf() {
     // An urgent notice from the parish office comes first in any answer about services, the livestream or getting here.
     const n = (parish as any).notice;
     const noticeUp = noticeShowing(n);
-    reply(noticeUp && ['services', 'livestream', 'location', 'feasts', 'confession'].includes((r as any).topic) ? `⚠️ **Notice from the parish:** ${n.text}\n\n${answer}` : answer, { ...rest, mood: moodOf(r), calendar: ['services', 'kb-0081', 'kb-0085', 'kb-0109'].includes((r as any).topic) });
+    reply(noticeUp && ['services', 'livestream', 'location', 'feasts', 'confession'].includes((r as any).topic) ? `⚠️ **Notice from the parish:** ${n.text}\n\n${answer}` : answer, { ...rest, mood: moodOf(r), card: cardFor((r as any).topic) });
   };
 
   if (!leafOn()) return null;
@@ -353,7 +460,7 @@ export default function Leaf() {
         <section className="leaf-panel" aria-label="Ask Leaf">
           <header>
             <LeafAvatar size={40} mood={msgs[msgs.length - 1]?.from === 'you' ? 'thinking' : [...msgs].reverse().find((m) => m.from === 'leaf')?.mood || 'happy'} />
-            <div><strong>Chat with Leaf</strong><span><span className="online-dot" aria-hidden="true" /> Online · Automated parish helper</span></div>
+            <div><strong>Leaf</strong><span><span className="online-dot" aria-hidden="true" /> Automated parish assistant</span></div>
             <button type="button" className="leaf-hide" onClick={hide} title="Hide Leaf on this device. Bring him back from the link at the bottom of any page.">Hide Leaf</button>
             <button type="button" onClick={() => setOpen(false)} aria-label="Close">✕</button>
           </header>
@@ -362,15 +469,7 @@ export default function Leaf() {
               <div key={i} className={`leaf-msg ${m.from} ${m.kind || ''}`} lang={m.lang}>
                 {m.from === 'leaf' && i === 0 && <LeafAvatar size={56} />}
                 {m.from === 'leaf' ? <LeafText text={m.text} /> : <p>{m.text}</p>}
-                {m.calendar && (() => {
-                  const next = nextService();
-                  return next && (
-                    <div className="leaf-actions">
-                      <AddToCalendar name={next.name} items={[{ title: next.name, start: next.start, minutes: next.minutes || 60, where: fullAddress() }]} />
-                      <a className="btn outline-dark small-btn" href="#/services">View full schedule</a>
-                    </div>
-                  );
-                })()}
+                {m.card && <LeafCard kind={m.card} />}
                 {m.suggest?.length > 0 && i === msgs.length - 1 && (
                   <div className="leaf-actions leaf-suggest">
                     {m.suggest.map((x) => <button key={x.ask} type="button" className="btn outline-dark small-btn" onClick={() => ask(x.ask)}>{x.label}</button>)}
@@ -393,23 +492,33 @@ export default function Leaf() {
             <input id="leaf-q" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Ask me…" autoComplete="off" />
             <button className="btn gold" type="submit">Ask</button>
           </form>
-          <p className="leaf-note">Leaf is an automated helper, not a person. It answers from the parish's own information, and about Scripture from Abraham's Tree and the World English Bible. For spiritual questions, please talk with the priest. Questions it can't answer are passed to the parish without your name, so it can learn.</p>
+          <details className="leaf-note"><summary>Leaf is automated, not a person. For personal spiritual guidance, please speak with your priest.</summary>
+            He answers from the parish's own information and, about Scripture, from Abraham's Tree and the World English Bible. Questions he can't answer go to the parish without your name, so he can learn.</details>
         </section>
       )}
       {report && <ReportGuide type={report.type} lang={report.lang} details={report.details} me={signedIn()} onClose={endReport} />}
       {step !== null && <TourGuide stops={stops} at={step} endText={walk.current === 'update' ? 'Close' : 'End tour'} onNext={() => setStep(step + 1)} onBack={() => setStep(step - 1)} onEnd={endTour} />}
-      {!open && !report && (
-        <>
-          {hello && (
-            <div className="leaf-hello" role="status">
-              <button type="button" className="leaf-hello-text" onClick={() => { setHello(false); setOpen(true); }}>Hi! I'm Leaf. Need help with something?</button>
-              <button type="button" className="leaf-hello-x" aria-label="Dismiss" onClick={() => setHello(false)}>✕</button>
+      {!open && !report && step === null && route !== 'admin' && (
+        <div className={`leaf-dock ${quiet ? 'quiet' : ''}`}>
+          {hello && !quiet && (
+            <div className="leaf-hello" role="dialog" aria-label="Leaf says hello">
+              <button type="button" className="leaf-hello-x" aria-label="No thanks" onClick={greeted}>✕</button>
+              <p>Hello! I'm Leaf, the parish's automated helper. Is this your first visit?</p>
+              <div className="leaf-hello-actions">
+                <button type="button" className="btn gold small-btn" onClick={() => { greeted(); startTour(); }}>Take the tour</button>
+                <button type="button" className="btn outline-dark small-btn" onClick={() => { greeted(); setOpen(true); }}>Ask a question</button>
+              </div>
             </div>
           )}
-          <button type="button" className="leaf-btn" onClick={() => { setHello(false); setOpen(true); }}>
-            <LeafAvatar size={30} mood={hello ? 'joyful' : 'happy'} /> Ask Leaf
+          {!quiet && (
+            <button type="button" className="leaf-standing" onClick={() => { greeted(); setOpen(true); }} aria-label="Ask Leaf, the parish helper">
+              <LeafFigure height={92} mood={hello ? 'joyful' : 'happy'} wave={hello} />
+            </button>
+          )}
+          <button type="button" className="leaf-btn" onClick={() => { greeted(); setOpen(true); }}>
+            <span className="leaf-btn-face"><LeafAvatar size={26} /></span> Ask Leaf
           </button>
-        </>
+        </div>
       )}
     </>
   );

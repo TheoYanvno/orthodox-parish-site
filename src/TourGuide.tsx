@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { LeafText } from './Leaf';
+import { LeafFigure } from './Leaf';
 
 // The first-visit tour: Leaf walks across the screen to each part of the site, lights it up, and explains it
 // in a thought bubble above his head. One stop = [page route, what to point at (first match wins), what Leaf says].
@@ -123,7 +124,7 @@ export function Walker({ box, walking, label, children, bubbleRef, measure, dim 
         ? <div className={`tour-spot ${spotClass}`} style={{ top: box.top, left: box.left, width: box.width, height: box.height }} />
         : dim && <div className="tour-dim" />}
       <div className={`tour-leaf ${walking ? 'walking' : ''}`} style={{ left: x, top: y, width: ROBOT, height: ROBOT }}>
-        <img src="img/leaf-avatar.svg" alt="" width={ROBOT} height={ROBOT} />
+        <LeafFigure height={ROBOT} mood={walking ? 'excited' : 'happy'} />
       </div>
       <div ref={bubble} className={`tour-bubble ${under ? 'under' : ''}`} aria-live="polite"
         style={{ left: bubbleLeft, ...bubbleSpot, width: bubbleW, ['--tail' as string]: `${x + ROBOT / 2 - bubbleLeft}px` }}>
