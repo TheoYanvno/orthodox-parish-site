@@ -8,6 +8,7 @@ import { categoryOf, pickPrayer } from './prayers';
 import { supportResponse } from './support';
 import { correct, isFollowUp, nearMisses, normalize, reviewedKnowledge, route, vocabulary, type KnowledgeEntry } from './leafKnowledge';
 import { noticeShowing } from './notice';
+import { SAINTS, dateIn, feastDate, findSaints, saintsOn, type Saint } from './saints';
 import {
   currentFast, dayName, fastingOn, readingsLink, formatDate, formatTime, fullAddress, liveNow, mapsLink, nextService, nextStream, saintOfTheWeek,
   upcomingFeasts,
@@ -137,7 +138,39 @@ export function askLeaf(question: string, now = new Date(), current = 'en', last
     const l = findLanguage(detected);
     return { ...reply, language: detected, text: `I see you wrote in **${l.native}**, so I switched the website to ${l.name}. ${l.ui ? 'The menu is in ' + l.name + ', and the' : 'The'} **Google Translate** link at the top shows the whole page in ${l.name}. I answer in English for now:\n\n${reply.text}` };
   }
-  return prayerAnswer(question) || answer(question, now, last);
+  return saintAnswer(question, now) || prayerAnswer(question) || answer(question, now, last);
+}
+
+// Saints (content/synaxarion.txt): "Who was St. Spyridon?", "When is my name day? I'm Katie", "Today's saints",
+// "Which saints are on December 6?". Only when the question is about saints, so a name alone doesn't trigger it.
+function saintAnswer(question: string, now: Date): LeafReply | null {
+  const q = question.trim();
+  if (q.startsWith('/')) return null;
+  const cal = (parish as any).calendar === 'old' ? 'old' : 'new';
+  const card = (s: Saint) => `**${s.name}**${s.kind ? ` · ${s.kind}` : ''}${s.lived ? ` · ${s.lived}` : ''}\n${s.about}\nFeast: ${feastDate(s, cal)}.`;
+  const list = (title: string, items: Saint[]) => `${title}\n${items.map((s) => `- **${s.name}**: ${s.about}`).join('\n')}`;
+  const today = /\b(today|todays|tonight)\b/i.test(q) && /\b(saints?|commemorat\w*|feast)\b/i.test(q) || /\bsaint of the day\b/i.test(q);
+  const tomorrow = /\btomorrow\b/i.test(q) && /\b(saints?|feast)\b/i.test(q);
+  if (today || tomorrow) {
+    const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() + (tomorrow ? 1 : 0));
+    const found = saintsOn(day, cal);
+    const when = tomorrow ? 'Tomorrow' : 'Today';
+    return { kind: 'answer', topic: 'saints', text: found.length ? list(`${when} the Church remembers:`, found) : `I don't have a saint listed for ${when.toLowerCase()} yet. Every day the Church remembers many saints; the priest or a church calendar has the full list.` };
+  }
+  const on = /\b(saints?|feast|commemorat\w*)\b/i.test(q) ? dateIn(q, now.getFullYear()) : null;
+  if (on) {
+    const found = SAINTS.filter((s) => s.month === on.getMonth() + 1 && s.day === on.getDate());
+    return { kind: 'answer', topic: 'saints', text: found.length ? list(`On ${feastDate(found[0], 'new')} (on the new calendar) the Church remembers:`, found) : "I don't have a saint listed for that day yet." };
+  }
+  const nameDay = /\bname ?day\b/i.test(q);
+  if (!nameDay && !/\b(st|saint|feast day|who (is|was)|tell me about)\b/i.test(q)) return null;
+  const found = findSaints(q);
+  if (!found.length) return nameDay ? { kind: 'answer', topic: 'saints', text: "Tell me your name, like \"When is my name day? My name is Helen,\" and I'll look for your saint. The priest can help if your name isn't in my list." } : null;
+  if (found.length === 1 || nameDay) {
+    const s = found[0];
+    return { kind: 'answer', topic: 'saints', text: nameDay ? `Your name day is **${feastDate(s, cal)}**, the feast of ${s.name}.\n${s.about}${found.length > 1 ? `\n\nOthers with your name: ${found.slice(1, 4).map((x) => `${x.name} (${feastDate(x, cal)})`).join(', ')}.` : ''}` : card(s) };
+  }
+  return { kind: 'answer', topic: 'saints', text: `Several saints share that name. Which one did you mean?`, suggest: found.slice(0, 4).map((s) => ({ label: s.name, ask: `Who was ${s.name.split(';')[0]}?` })) };
 }
 
 // "Can you give me a prayer for my exam?", "Pray for my mother's surgery": a personal prayer from the collection.

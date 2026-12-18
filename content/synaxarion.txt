@@ -1,0 +1,205 @@
+# Saints of the Church year, for Leaf. One saint (or feast) a line:
+#   MM-DD | Name | Kind | Lived | One sentence about them | Other names (for name days), separated by commas
+# Dates are on the Revised Julian ("new") calendar, as most parishes in America keep it. On the Julian ("old")
+# calendar each date is 13 days later; Leaf works that out from the parish's calendar setting.
+# Pascha-dependent feasts (Palm Sunday, Pentecost and so on) are not here; Leaf's calendar has them.
+# This list was drafted for the project and should be reviewed by the clergy. Corrections are welcome.
+
+01-01 | St. Basil the Great | Holy Hierarch | 329–379 | Archbishop of Caesarea, one of the Three Holy Hierarchs, whose Liturgy is served ten times a year. | Basil, Vasily, Vasilios, Vasile, Vasyl
+01-02 | St. Seraphim of Sarov | Venerable | 1754–1833 | Russian monk and elder who taught that the aim of the Christian life is acquiring the Holy Spirit. | Seraphim, Serafim
+01-03 | Prophet Malachi | Prophet | 5th century BC | The last of the twelve minor prophets, who foretold the coming of the Forerunner. | Malachi
+01-04 | Synaxis of the Seventy Apostles | Feast | 1st century | All seventy disciples the Lord sent out two by two, remembered together. |
+01-05 | Eve of Theophany | Feast | | A strict fast day before Theophany, with the Royal Hours and the first great blessing of water. |
+01-06 | Theophany of Our Lord | Great Feast | | The Baptism of Christ in the Jordan, when the Holy Trinity was revealed; waters are blessed. | Theophany, Epiphany, Theofanis, Fani
+01-07 | Synaxis of St. John the Baptist | Feast | 1st century | The Forerunner who baptized Christ, honored the day after Theophany. | John, Ioannis, Ivan, Ioan, Juan
+01-09 | Martyr Polyeuctus | Martyr | died 259 | A Roman officer in Armenia who tore down idols and died confessing Christ. | Polyeuctus
+01-10 | St. Gregory of Nyssa | Holy Hierarch | about 335–395 | Brother of St. Basil and a great theologian of the Holy Trinity. | Gregory, Grigorios
+01-11 | St. Theodosius the Great | Venerable | 423–529 | Founder of a great monastery near Bethlehem, called the leader of cenobitic monks. | Theodosius, Theodosios
+01-12 | Martyr Tatiana of Rome | Martyr | 3rd century | A deaconess of Rome who would not offer to idols; patron of students. | Tatiana, Tanya
+01-14 | Leavetaking of Theophany; Holy Fathers slain at Sinai and Raithu | Martyrs | 4th–5th century | Monks of Sinai and Raithu killed by raiders, remembered with the close of Theophany. |
+01-15 | St. Paul of Thebes | Venerable | about 227–341 | The first known hermit of Egypt, found by St. Anthony at the end of his long life. | Paul
+01-16 | Veneration of the Chains of St. Peter | Feast | 1st century | The chains that fell from the Apostle Peter when the angel led him out of prison. | Peter, Petros, Pyotr
+01-17 | St. Anthony the Great | Venerable | 251–356 | The father of monks, who went into the Egyptian desert and taught by his life. | Anthony, Antonios, Anton, Antonio, Tony
+01-18 | Sts. Athanasius and Cyril of Alexandria | Holy Hierarchs | 4th–5th century | Patriarchs of Alexandria who defended the faith in Christ's divinity and in the Theotokos. | Athanasius, Athanasios, Cyril, Kyrillos, Kirill
+01-19 | St. Macarius the Great | Venerable | about 300–391 | Desert father of Scetis in Egypt, known for his humility and spiritual homilies. | Macarius, Makarios
+01-20 | St. Euthymius the Great | Venerable | 377–473 | Monk of Palestine who founded lavras and guided many to Orthodoxy. | Euthymius, Efthimios
+01-21 | St. Maximus the Confessor | Venerable | about 580–662 | Monk and theologian who suffered for teaching that Christ has a human will. | Maximus, Maximos, Maxim
+01-22 | Apostle Timothy | Apostle | 1st century | St. Paul's beloved disciple and bishop of Ephesus, to whom two epistles were written. | Timothy, Timotheos
+01-24 | St. Xenia of St. Petersburg | Fool-for-Christ | 18th century | A widow who gave everything away and lived as a fool for Christ, helping all who asked. | Xenia, Ksenia
+01-25 | St. Gregory the Theologian | Holy Hierarch | 329–390 | Archbishop of Constantinople, one of the Three Holy Hierarchs, called "the Theologian." | Gregory, Grigorios, Grigori
+01-27 | Translation of the relics of St. John Chrysostom | Feast | 438 | His relics were brought back to Constantinople, and the emperor asked forgiveness for his exile. | John, Ioannis, Chrysostom
+01-28 | St. Ephraim the Syrian | Venerable | about 306–373 | Deacon and hymnographer of Syria, whose Lenten prayer we pray: "O Lord and Master of my life." | Ephraim, Ephrem, Efrem
+01-29 | Translation of the relics of St. Ignatius of Antioch | Feast | 2nd century | The relics of the God-bearing bishop martyred in Rome were returned to Antioch. | Ignatius
+01-30 | The Three Holy Hierarchs | Holy Hierarchs | 4th century | Sts. Basil the Great, Gregory the Theologian and John Chrysostom, honored together; patrons of learning. |
+01-31 | Sts. Cyrus and John | Unmercenaries | died about 311 | Physician and soldier who healed without payment and were martyred in Egypt. | Cyrus, Kyros
+02-01 | Martyr Tryphon | Martyr | died 250 | A young goose-herder of Phrygia who healed the sick and was martyred under Decius. | Tryphon, Trifon
+02-02 | Meeting of the Lord in the Temple | Great Feast | | The infant Christ brought to the Temple and received by Simeon and Anna. | Simeon, Symeon
+02-03 | Righteous Simeon the God-Receiver and Anna the Prophetess | Righteous | 1st century | The elder who held the Christ Child and sang "Lord, now lettest Thou," and the prophetess Anna. | Simeon, Symeon, Anna, Anne, Ann
+02-05 | Martyr Agatha of Sicily | Martyr | died 251 | A young woman of Sicily who kept her faith and purity through torture. | Agatha
+02-06 | St. Photius the Great | Holy Hierarch | about 810–893 | Patriarch of Constantinople and great scholar who sent missionaries to the Slavs. | Photius, Fotios
+02-08 | Great Martyr Theodore Stratelates | Great Martyr | died 319 | A general who gave the silver idols to the poor and died for Christ. | Theodore, Theodoros, Fyodor
+02-09 | Martyr Nicephorus of Antioch | Martyr | 3rd century | A layman who forgave his enemy and received the martyr's crown the other gave up. | Nicephorus, Nikiforos
+02-10 | Hieromartyr Haralambos | Hieromartyr | died 202 | A priest of Magnesia martyred at the age of 113; much loved in Greece. | Haralambos, Charalambos, Harry, Bobby
+02-11 | Hieromartyr Blaise of Sebaste | Hieromartyr | died 316 | Bishop and healer; protector of animals and of those with throat ailments. | Blaise, Vlasios, Vlas
+02-12 | St. Meletius of Antioch | Holy Hierarch | died 381 | Archbishop of Antioch who presided over the Second Ecumenical Council. | Meletius, Meletios
+02-14 | St. Cyril, Equal-to-the-Apostles | Equal-to-the-Apostles | 827–869 | With his brother Methodius, enlightener of the Slavs and creator of their alphabet. | Cyril, Kirill, Constantine
+02-15 | Apostle Onesimus | Apostle | 1st century | The runaway slave St. Paul converted, later a bishop and martyr. | Onesimus
+02-17 | Great Martyr Theodore the Recruit | Great Martyr | died 306 | A young soldier who burned a pagan temple; honored on the first Saturday of Lent. | Theodore, Theodoros
+02-18 | St. Leo the Great, Pope of Rome | Holy Hierarch | died 461 | Bishop of Rome whose letter on the two natures of Christ guided the Council of Chalcedon. | Leo, Leon
+02-23 | Hieromartyr Polycarp of Smyrna | Hieromartyr | about 69–155 | Disciple of St. John the Theologian, burned at the age of 86 saying, "How can I blaspheme my King?" | Polycarp
+02-24 | First and Second Finding of the Head of St. John the Baptist | Feast | | The finding of the Forerunner's honorable head, hidden after his beheading. | John
+02-25 | St. Tarasius of Constantinople | Holy Hierarch | died 806 | Patriarch who led the Seventh Ecumenical Council, which restored the holy icons. | Tarasius
+03-01 | Martyr Eudokia of Heliopolis | Venerable Martyr | died about 160 | A Samaritan woman who repented, became a nun and was martyred. | Eudokia, Evdokia, Avdotya
+03-04 | St. Gerasimus of the Jordan | Venerable | died 475 | A monk by the Jordan whom a lion served after he healed its paw. | Gerasimus, Gerasimos
+03-06 | The 42 Martyrs of Amorion | Martyrs | 9th century | Byzantine officers held for seven years and killed for refusing to renounce Christ. |
+03-09 | The Forty Martyrs of Sebaste | Martyrs | died 320 | Forty soldiers left on a frozen lake for Christ; one fell away and a guard took his place. |
+03-11 | St. Sophronius of Jerusalem | Holy Hierarch | died 638 | Patriarch of Jerusalem and hymnographer who wrote the Great Blessing of the Waters. | Sophronius
+03-12 | St. Gregory the Dialogist, Pope of Rome | Holy Hierarch | about 540–604 | Pope of Rome to whom the Liturgy of the Presanctified Gifts is attributed. | Gregory
+03-17 | St. Alexis the Man of God | Venerable | 5th century | A Roman nobleman who lived as an unknown beggar at his parents' gate. | Alexis, Alexios, Alexei, Alex
+03-18 | St. Cyril of Jerusalem | Holy Hierarch | about 313–386 | Bishop of Jerusalem whose catechetical lectures still teach new Christians. | Cyril, Kyrillos
+03-20 | Venerable Fathers slain at the Monastery of St. Sabbas | Martyrs | 796 | Monks of the Lavra of St. Sabbas killed by raiders. |
+03-25 | Annunciation of the Theotokos | Great Feast | | The Archangel Gabriel's announcement to the Virgin Mary that she would bear the Son of God. | Evangelos, Evangelia, Angela, Angelo, Mary, Maria
+03-26 | Synaxis of the Archangel Gabriel | Feast | | The archangel who brought the good news, honored the day after the Annunciation. | Gabriel, Gavriil, Gabriela
+03-30 | St. John Climacus | Venerable | about 579–649 | Abbot of Sinai who wrote "The Ladder of Divine Ascent," read in Lent. | John
+04-01 | St. Mary of Egypt | Venerable | 5th century | A sinner who repented and spent 47 years in the desert; honored in Lent. | Mary, Maria, Marie
+04-06 | St. Methodius, Equal-to-the-Apostles | Equal-to-the-Apostles | about 815–885 | With his brother Cyril, enlightener of the Slavs; archbishop of Moravia. | Methodius
+04-07 | St. Tikhon of Moscow | Holy Hierarch | 1865–1925 | Archbishop of North America, then Patriarch of Moscow, who led the Church through persecution. | Tikhon
+04-11 | Hieromartyr Antipas of Pergamum | Hieromartyr | 1st century | Bishop named in the Book of Revelation as "my faithful martyr"; prayed to for toothache. | Antipas
+04-23 | Great Martyr George the Trophy-Bearer | Great Martyr | died 303 | A Roman officer who confessed Christ before the emperor; patron of soldiers. | George, Georgios, Giorgos, Yuri, Jorge, Georgia, Georgina
+04-25 | Apostle and Evangelist Mark | Apostle | 1st century | Writer of the second Gospel and founder of the Church of Alexandria. | Mark, Markos, Marcus
+04-30 | Apostle James, son of Zebedee | Apostle | died 44 | Brother of St. John, the first of the Twelve to be martyred. | James, Iakovos, Jacob, Jakov
+05-02 | St. Athanasius the Great | Holy Hierarch | about 296–373 | Patriarch of Alexandria who defended the faith of Nicaea through five exiles. | Athanasius, Athanasios, Thanasis
+05-05 | Great Martyr Irene | Great Martyr | 1st–2nd century | A noblewoman of Magedon converted by the Apostle Timothy; many were brought to Christ through her. | Irene, Eirini, Irina
+05-07 | Appearance of the Cross over Jerusalem | Feast | 351 | A shining cross seen in the sky over Jerusalem, from Golgotha to the Mount of Olives. |
+05-08 | Apostle and Evangelist John the Theologian | Apostle | 1st century | The beloved disciple, writer of the Gospel, three epistles and Revelation. | John, Ioannis, Ivan, Ioan
+05-09 | Translation of the relics of St. Nicholas | Feast | 1087 | The relics of St. Nicholas carried from Myra to Bari in Italy. | Nicholas, Nikolaos, Nikolai
+05-11 | Sts. Cyril and Methodius, Equal-to-the-Apostles | Equal-to-the-Apostles | 9th century | The brothers who brought the Gospel and the services to the Slavs in their own language. | Cyril, Methodius
+05-15 | St. Pachomius the Great | Venerable | 292–348 | Founder of the first communal monasteries in Egypt. | Pachomius
+05-21 | Sts. Constantine and Helen, Equal-to-the-Apostles | Equal-to-the-Apostles | 4th century | The first Christian emperor and his mother, who found the True Cross in Jerusalem. | Constantine, Konstantinos, Gus, Dean, Helen, Eleni, Elena, Helena
+05-25 | Third Finding of the Head of St. John the Baptist | Feast | 9th century | The Forerunner's head found a third time and brought to Constantinople. | John
+06-01 | Martyr Justin the Philosopher | Martyr | about 100–165 | A philosopher who found the truth in Christ and defended the faith in Rome. | Justin, Justinian
+06-11 | Apostles Bartholomew and Barnabas | Apostles | 1st century | Bartholomew of the Twelve, and Barnabas, St. Paul's companion and founder of the Church of Cyprus. | Bartholomew, Barnabas, Varnavas
+06-12 | St. Onuphrius the Great | Venerable | 4th century | A hermit of the Egyptian desert who lived alone for sixty years. | Onuphrius
+06-15 | Prophet Amos | Prophet | 8th century BC | A shepherd of Tekoa who called Israel to justice. | Amos
+06-19 | Apostle Jude, brother of the Lord | Apostle | 1st century | Writer of the Epistle of Jude, also called Thaddeus. | Jude, Judas, Thaddeus
+06-24 | Nativity of St. John the Baptist | Feast | | The birth of the Forerunner to Zachariah and Elizabeth. | John, Ioannis
+06-25 | Venerable Martyr Febronia | Venerable Martyr | died 304 | A young nun of Nisibis martyred for Christ. | Febronia
+06-29 | Holy Glorious Apostles Peter and Paul | Apostles | 1st century | The chief apostles, martyred in Rome; the Apostles' Fast ends on their feast. | Peter, Petros, Pyotr, Paul, Pavlos, Pavel, Paula, Pauline
+06-30 | Synaxis of the Twelve Apostles | Feast | 1st century | All twelve apostles honored together the day after Sts. Peter and Paul. |
+07-01 | Sts. Cosmas and Damian of Rome | Unmercenaries | 3rd century | Brothers and physicians who healed without payment. | Cosmas, Kosmas, Damian
+07-02 | Placing of the Robe of the Theotokos at Blachernae | Feast | 5th century | The Virgin's robe brought to Constantinople and placed in the Blachernae church. |
+07-05 | St. Athanasius of Athos | Venerable | about 920–1003 | Founder of the Great Lavra, the first great monastery of Mount Athos. | Athanasius, Athanasios
+07-08 | Great Martyr Procopius | Great Martyr | died 303 | A governor in Alexandria who converted and was martyred in Caesarea. | Procopius, Prokopios
+07-11 | Great Martyr Euphemia; the Council of Chalcedon | Great Martyr | died 304 | A martyr whose relics confirmed the faith of the Fourth Ecumenical Council. | Euphemia, Effie
+07-15 | St. Vladimir, Equal-to-the-Apostles | Equal-to-the-Apostles | about 958–1015 | Prince of Kiev who was baptized and brought his people to Christ in 988. | Vladimir, Volodymyr, Vlad
+07-17 | Great Martyr Marina | Great Martyr | 3rd century | A young girl of Antioch in Pisidia who overcame torture and the devil. | Marina, Margaret
+07-20 | Holy Prophet Elijah | Prophet | 9th century BC | The prophet who called down fire on Mount Carmel and was taken up in a chariot of fire. | Elijah, Elias, Ilias, Ilya, Lou
+07-22 | St. Mary Magdalene, Equal-to-the-Apostles | Equal-to-the-Apostles | 1st century | The myrrh-bearer who first saw the risen Christ and told the apostles. | Mary, Maria, Magdalene, Madeleine
+07-25 | Dormition of St. Anna | Feast | 1st century BC | The falling asleep of the mother of the Theotokos. | Anna, Anne, Ann
+07-26 | Hieromartyr Hermolaus and Venerable Martyr Paraskeva | Martyrs | 2nd–4th century | The priest who taught St. Panteleimon, and Paraskevi of Rome, martyred for Christ. | Paraskeva, Paraskevi, Voula, Hermolaus
+07-27 | Great Martyr and Healer Panteleimon | Great Martyr | died 305 | A physician of Nicomedia who healed without payment; patron of the sick. | Panteleimon, Pantelis
+07-28 | Apostles Prochorus, Nicanor, Timon and Parmenas | Apostles | 1st century | Four of the first seven deacons of Jerusalem. | Prochorus, Nicanor
+08-01 | Procession of the Cross; the Seven Maccabee Martyrs | Feast | | The Cross carried in procession at the start of the Dormition Fast, and the Maccabees who died for God's law. |
+08-06 | Holy Transfiguration of Our Lord | Great Feast | | Christ shone with light on Mount Tabor before Peter, James and John; grapes and fruit are blessed. | Sotirios, Sotiria
+08-09 | Apostle Matthias | Apostle | 1st century | Chosen by lot to take the place of Judas among the Twelve. | Matthias
+08-13 | St. Tikhon of Zadonsk | Holy Hierarch | 1724–1783 | Bishop of Voronezh who retired to a monastery and wrote on true Christianity. | Tikhon
+08-15 | Dormition of the Theotokos | Great Feast | | The falling asleep of the Mother of God and her translation to heaven. | Mary, Maria, Marie, Panagiota, Panayiota, Despina, Mario
+08-16 | The Image of Christ Not-Made-by-Hands | Feast | | The cloth bearing the Lord's face, sent to King Abgar of Edessa. |
+08-18 | Martyrs Florus and Laurus | Martyrs | 2nd century | Twin brothers, stonemasons of Illyria; patrons of horses and farm animals. | Florus, Laurus
+08-20 | Prophet Samuel | Prophet | 11th century BC | The prophet who anointed Saul and David. | Samuel, Sam
+08-21 | Apostle Thaddeus | Apostle | 1st century | One of the Seventy, who healed King Abgar and preached in Edessa. | Thaddeus
+08-24 | Hieromartyr Eutyches; St. Cosmas of Aetolia | Hieromartyr | 1714–1779 | Cosmas, a monk of Athos who preached across Greece and opened schools, martyred by the Turks. | Cosmas, Kosmas
+08-25 | Return of the relics of the Apostle Bartholomew | Feast | | The relics of the Apostle Bartholomew carried to Lipari. | Bartholomew
+08-28 | St. Moses the Black | Venerable | 330–405 | A robber of Egypt who repented and became a humble monk and martyr. | Moses, Moise
+08-29 | Beheading of St. John the Baptist | Feast | | The martyrdom of the Forerunner by Herod; a strict fast day. | John
+08-30 | Sts. Alexander, John and Paul of Constantinople; St. Alexander Nevsky | Holy Hierarchs | | Three patriarchs of Constantinople, and the translation of the relics of the Russian prince Alexander Nevsky. | Alexander, Alexandros, Alex, Sasha
+08-31 | Placing of the Sash of the Theotokos | Feast | | The Virgin's sash placed in the Church of Chalkoprateia in Constantinople. |
+09-01 | Beginning of the Church New Year; St. Symeon the Stylite | Venerable | about 390–459 | The church year begins; and the monk who prayed on a pillar near Antioch for decades. | Symeon, Simeon
+09-03 | Hieromartyr Anthimus of Nicomedia | Hieromartyr | died 302 | Bishop of Nicomedia martyred under Diocletian. | Anthimus, Anthimos
+09-05 | Prophet Zachariah and Righteous Elizabeth | Righteous | 1st century BC | The parents of St. John the Baptist. | Zachariah, Zacharias, Zachary, Elizabeth, Elisabeth, Elisaveta
+09-06 | Miracle of the Archangel Michael at Colossae | Feast | | St. Michael turned a river aside to save his church at Chonae. | Michael
+09-07 | Forefeast of the Nativity of the Theotokos; Martyr Sozon | Martyr | died about 304 | A shepherd of Lycaonia martyred for Christ. | Sozon
+09-08 | Nativity of the Theotokos | Great Feast | | The birth of the Virgin Mary to Joachim and Anna; the first great feast of the church year. | Mary, Maria, Marie
+09-09 | Righteous Joachim and Anna | Righteous | 1st century BC | The grandparents of Christ, parents of the Theotokos. | Joachim, Anna, Anne, Ann
+09-13 | Dedication of the Church of the Resurrection | Feast | 335 | The consecration of the church St. Helen built over the Lord's tomb in Jerusalem. |
+09-14 | Elevation of the Precious and Life-Giving Cross | Great Feast | | The True Cross raised before the people in Jerusalem; a fast day. | Stavros, Stavroula
+09-16 | Great Martyr Euphemia | Great Martyr | died 304 | A young woman of Chalcedon martyred under Diocletian. | Euphemia
+09-17 | Martyrs Sophia, Faith, Hope and Love | Martyrs | 2nd century | A widow of Rome and her three young daughters who died for Christ. | Sophia, Sofia, Faith, Pisti, Hope, Elpida, Nadia, Nadezhda, Love, Agape, Lyubov, Vera
+09-20 | Great Martyr Eustathius and family | Great Martyr | died 118 | A Roman general who saw a cross between a stag's antlers and died for Christ with his family. | Eustathius, Eustace, Stathis
+09-23 | Conception of St. John the Baptist | Feast | | The angel's announcement to Zachariah of the Forerunner's birth. | John
+09-24 | Protomartyr Thecla, Equal-to-the-Apostles | Equal-to-the-Apostles | 1st century | A disciple of St. Paul, the first woman martyr. | Thecla, Thekla
+09-25 | St. Sergius of Radonezh; St. Euphrosyne of Alexandria | Venerable | 1314–1392 | The great abbot of the Holy Trinity Lavra near Moscow. | Sergius, Sergei, Sergio, Euphrosyne
+09-26 | Repose of the Apostle John the Theologian | Feast | 1st century | The falling asleep of the beloved disciple in Ephesus. | John
+10-01 | Protection of the Theotokos | Feast | 10th century | The Virgin spreading her veil over the faithful at Blachernae, seen by St. Andrew the Fool. |
+10-03 | Hieromartyr Dionysius the Areopagite | Hieromartyr | 1st century | The Athenian judge converted by St. Paul, later bishop of Athens. | Dionysius, Dionysios, Dennis
+10-06 | Apostle Thomas | Apostle | 1st century | Who doubted, then touched the Lord's wounds and said, "My Lord and my God"; he preached in India. | Thomas, Tom
+10-09 | Apostle James, son of Alphaeus | Apostle | 1st century | One of the Twelve, who preached in Egypt. | James, Iakovos
+10-12 | St. Symeon the New Theologian | Venerable | 949–1022 | Abbot of Constantinople who wrote of the vision of divine light. | Symeon, Simeon
+10-18 | Apostle and Evangelist Luke | Apostle | 1st century | Physician, writer of the third Gospel and Acts, and by tradition the first iconographer. | Luke, Loukas, Luka, Lucas
+10-23 | Apostle James, brother of the Lord | Apostle | died 62 | First bishop of Jerusalem and writer of the Epistle of James. | James, Iakovos, Jacob
+10-26 | Great Martyr Demetrius of Thessalonica | Great Martyr | died 306 | A young officer martyred in Thessalonica; myrrh flowed from his tomb. | Demetrius, Dimitrios, Dimitri, Dmitri, Jim, Jimmy, Demetra
+10-28 | Great Martyr Paraskevi of Iconium | Great Martyr | 3rd century | A young woman of Iconium who kept Friday holy, martyred for Christ. | Paraskevi, Paraskeva, Petka
+11-01 | Sts. Cosmas and Damian of Asia | Unmercenaries | 3rd century | Brothers and physicians who healed without payment. | Cosmas, Kosmas, Damian
+11-08 | Synaxis of the Archangel Michael and the Bodiless Powers | Feast | | The archangels Michael, Gabriel and all the angels honored together. | Michael, Mikhail, Michalis, Mike, Gabriel, Raphael, Angela, Angelo
+11-09 | St. Nectarios of Aegina | Holy Hierarch | 1846–1920 | Bishop and wonderworker who founded a convent on Aegina; much loved healer. | Nectarios, Nektarios
+11-11 | Great Martyr Menas | Great Martyr | died 304 | An Egyptian soldier martyred in Phrygia; helper in finding what is lost. | Menas, Minas
+11-12 | St. John the Merciful | Holy Hierarch | 6th–7th century | Patriarch of Alexandria famous for his generosity to the poor. | John
+11-13 | St. John Chrysostom | Holy Hierarch | 347–407 | Archbishop of Constantinople, the "golden-mouthed" preacher, whose Divine Liturgy we serve most Sundays. | John, Ioannis, Chrysostom
+11-14 | Apostle Philip | Apostle | 1st century | One of the Twelve, who brought Nathanael to Christ; the Nativity Fast begins the next day. | Philip, Philippos, Phil
+11-16 | Apostle and Evangelist Matthew | Apostle | 1st century | The tax collector who followed Christ and wrote the first Gospel. | Matthew, Matthaios, Matvei
+11-17 | St. Gregory the Wonderworker | Holy Hierarch | about 213–270 | Bishop of Neocaesarea; when he came there were 17 Christians, when he died, 17 pagans. | Gregory
+11-21 | Entry of the Theotokos into the Temple | Great Feast | | The young Mary brought to the Temple by Joachim and Anna to live there. | Mary, Maria, Despina, Panagiota
+11-24 | Great Martyr Catherine of Alexandria | Great Martyr | died about 305 | A learned young woman who outargued the emperor's philosophers. | Catherine, Katherine, Kathryn, Ekaterini, Katina, Kate, Katie, Ekaterina
+11-25 | Hieromartyr Clement of Rome; Hieromartyr Peter of Alexandria | Hieromartyrs | 1st and 4th century | A bishop of Rome who knew the apostles, and the last martyr bishop of Alexandria. | Clement, Klimis
+11-30 | Apostle Andrew the First-Called | Apostle | 1st century | The first disciple called, who brought his brother Peter to Christ; patron of Constantinople. | Andrew, Andreas, Andrei, Andy, Andrea
+12-04 | Great Martyr Barbara; St. John of Damascus | Great Martyr | 3rd and 8th century | Barbara, martyred by her own father; and the great hymnographer and defender of the icons. | Barbara, Varvara, John
+12-05 | St. Sabbas the Sanctified | Venerable | 439–532 | Founder of the great Lavra near Jerusalem, whose rule shaped our services. | Sabbas, Savvas, Sava
+12-06 | St. Nicholas of Myra | Holy Hierarch | 4th century | Bishop of Myra, secret giver of gifts and protector of the poor. | Nicholas, Nikolaos, Nicholas, Nikolai, Nikola, Nick, Nicole, Nicoleta
+12-07 | St. Ambrose of Milan | Holy Hierarch | 340–397 | Bishop of Milan, teacher of St. Augustine and defender of the faith. | Ambrose
+12-09 | Conception of the Theotokos by St. Anna | Feast | | The conception of the Virgin Mary by Joachim and Anna in their old age. | Anna, Anne
+12-12 | St. Spyridon of Trimythous | Holy Hierarch | about 270–348 | A shepherd made bishop, whose relics still guard the island of Corfu. | Spyridon, Spiro, Spyros
+12-13 | Martyrs Eustratius and companions; Martyr Lucy | Martyrs | 4th century | Five martyrs of Armenia, and Lucy of Syracuse. | Eustratius, Lucy, Lucia
+12-15 | Hieromartyr Eleutherius | Hieromartyr | 2nd century | A young bishop of Illyria martyred with his mother Anthia. | Eleutherius, Lefteris, Eleftheria
+12-17 | Prophet Daniel and the Three Holy Youths | Prophet | 6th century BC | Daniel in the lions' den, and Ananias, Azarias and Misael in the fiery furnace. | Daniel, Dan
+12-20 | Hieromartyr Ignatius of Antioch; St. John of Kronstadt | Hieromartyr | 2nd century | The God-bearer, thrown to the lions in Rome; and the beloved parish priest of Kronstadt. | Ignatius, John
+12-24 | Eve of the Nativity; Venerable Martyr Eugenia | Feast | | A strict fast day with the Royal Hours before Christmas. | Eugenia, Evgenia
+12-25 | Nativity of Our Lord Jesus Christ | Great Feast | | Christmas: the birth of the Son of God in Bethlehem. | Christos, Christina, Christine, Chris, Natalia, Natalie, Noel
+12-26 | Synaxis of the Theotokos | Feast | | The Mother of God honored the day after Christmas, with St. Joseph the Betrothed. | Joseph, Iosif
+12-27 | Protomartyr and Archdeacon Stephen | Martyr | died about 34 | The first martyr, stoned in Jerusalem while praying for those who killed him. | Stephen, Stefanos, Stephanie, Stefan, Steve
+12-29 | The 14,000 Holy Innocents | Martyrs | 1st century | The children of Bethlehem killed by Herod. |
+12-31 | St. Melania the Younger | Venerable | 383–439 | A wealthy Roman who gave her fortune to the poor and founded monasteries. | Melania
+
+# Saints of America and other much-loved saints
+12-13 | St. Herman of Alaska | Venerable | 1756–1837 | A monk of Valaam who served the native people of Alaska with love; the first saint of America. | Herman
+03-31 | St. Innocent of Alaska | Holy Hierarch | 1797–1879 | Missionary bishop of Alaska and Siberia, later Metropolitan of Moscow. | Innocent
+02-27 | St. Raphael of Brooklyn | Holy Hierarch | 1860–1915 | The first Orthodox bishop consecrated in America, who gathered the Arab Orthodox faithful. | Raphael
+07-02 | St. John of Shanghai and San Francisco | Holy Hierarch | 1896–1966 | Bishop and wonderworker who cared for orphans and prayed through the night. | John
+05-07 | St. Alexis Toth | Righteous | 1854–1909 | A priest of Pennsylvania who brought thousands back to Orthodoxy. | Alexis
+08-09 | St. Herman of Alaska (glorification) | Venerable | glorified 1970 | Remembered also on the day of his glorification. | Herman
+09-24 | St. Peter the Aleut | Martyr | died 1815 | A young Alaskan who died for his Orthodox faith in California. | Peter
+03-18 | St. Nikolai Velimirovich | Holy Hierarch | 1880–1956 | Serbian bishop, preacher and writer who died in exile in Pennsylvania. | Nikolai, Nikola
+05-05 | St. Ephraim of Nea Makri | Venerable Martyr | died 1426 | A monk martyred by the Turks, revealed in 1950 and known for many healings. | Ephraim
+07-11 | St. Olga of Kiev | Equal-to-the-Apostles | about 890–969 | Grandmother of St. Vladimir and the first Christian ruler of Rus'. | Olga
+09-28 | St. Wenceslas of Bohemia | Martyr | died 935 | A Czech prince known for his charity, killed by his brother. | Wenceslas, Vaclav
+03-17 | St. Patrick of Ireland | Holy Hierarch | 5th century | The bishop who brought the faith to Ireland. | Patrick
+01-14 | St. Nino of Georgia | Equal-to-the-Apostles | 4th century | The young woman who brought the Gospel to Georgia with a cross bound in her hair. | Nino, Nina
+08-02 | St. Basil the Blessed of Moscow | Fool-for-Christ | 1468–1552 | The holy fool of Moscow who rebuked the tsar. | Basil
+06-14 | St. Elisha the Prophet | Prophet | 9th century BC | The disciple of Elijah, who received a double portion of his spirit. | Elisha
+10-11 | St. Philip the Deacon | Apostle | 1st century | One of the seven deacons, who baptized the Ethiopian eunuch. | Philip
+05-20 | St. Thalelaeus the Unmercenary | Martyr | 3rd century | A physician of Lebanon who healed without payment and died for Christ. | Thalelaeus
+11-23 | St. Alexander Nevsky | Righteous | 1221–1263 | A Russian prince who defended his land and became a monk before his death. | Alexander
+02-10 | St. Anna of Novgorod | Righteous | 11th century | A Swedish princess who became a nun in Novgorod. | Anna
+09-11 | St. Theodora of Alexandria | Venerable | 5th century | A married woman who repented and lived as a monk in disguise. | Theodora, Dora
+02-11 | Empress Theodora | Righteous | 9th century | The empress who restored the holy icons in 843, the Triumph of Orthodoxy. | Theodora
+10-15 | St. Euthymius the New | Venerable | 9th century | A monk of Athos and founder of monasteries near Thessalonica. | Euthymius
+06-26 | St. David of Thessalonica | Venerable | 6th century | A monk who lived in an almond tree for three years in prayer. | David, Dave
+12-26 | St. Joseph the Betrothed | Righteous | 1st century | The guardian of the Lord and husband of the Virgin. | Joseph, Joe
+04-24 | St. Elizabeth the Wonderworker | Venerable | 5th century | Abbess of a convent in Constantinople, healer of the sick. | Elizabeth
+07-24 | Great Martyr Christina | Great Martyr | 3rd century | A young girl of Tyre who would not worship idols. | Christina, Christine, Kristina
+01-26 | St. Xenophon and his family | Venerable | 6th century | A senator of Constantinople whose family became monks after they were separated and found again. | Xenophon
+06-21 | Martyr Julian of Tarsus | Martyr | 3rd century | A young man of Tarsus martyred with his mother's prayers. | Julian, Juliana
+12-21 | Martyr Juliana of Nicomedia | Martyr | died 304 | A young woman who refused a pagan marriage and died for Christ. | Juliana, Julia
+11-15 | Martyrs Gurias, Samonas and Abibus | Martyrs | 4th century | Martyrs of Edessa, protectors of marriage. |
+10-31 | Apostle Stachys and companions | Apostles | 1st century | Among the Seventy, greeted by St. Paul in Romans. | Stachys
+06-09 | St. Columba of Iona | Venerable | 521–597 | An Irish monk who founded Iona and brought the Gospel to Scotland. | Columba
+01-03 | St. Genevieve of Paris | Venerable | about 419–502 | A nun whose prayers protected Paris. | Genevieve

@@ -112,3 +112,13 @@ test('Leaf answers through typos, follows up, and offers choices when unsure', (
   const unsure = askLeaf('festival food parking', now);
   assert.equal(unsure.kind === 'fallback' ? unsure.suggest.length : 3, 3);
 });
+
+test('Leaf knows the saints: who, when, name days and the saints of a day', () => {
+  const now = new Date(2026, 11, 6, 9);
+  assert.match(askLeaf('Who was St. Spyridon?', now).text, /Corfu/);
+  assert.match(askLeaf('When is my name day? My name is Katie', now).text, /November 24/);
+  assert.match(askLeaf("Which saints are remembered today?", now).text, /Nicholas/);
+  assert.match(askLeaf('Which saints are on March 25?', now).text, /Annunciation/);
+  assert.ok(askLeaf('Tell me about St. John', now).suggest.length > 1);
+  assert.notEqual(askLeaf('My friend John needs a ride to church', now).topic, 'saints'); // a name alone isn't a saint question
+});

@@ -1,0 +1,15 @@
+{
+ "find": [
+  ["Who was St. John Chrysostom?", ["St. John Chrysostom"]],
+  ["Tell me about Saint George", ["Great Martyr George the Trophy-Bearer"]],
+  ["When is my name day? My name is Katie", ["Great Martyr Catherine of Alexandria"]],
+  ["Who is St. Nectarios?", ["St. Nectarios of Aegina"]],
+  ["Who was St. Herman of Alaska?", ["St. Herman of Alaska", "St. Herman of Alaska (glorification)"]],
+  ["What's the weather?", []]
+ ],
+ "day": [
+  ["2026-12-06", "new", ["St. Nicholas of Myra"]],
+  ["2026-12-19", "old", ["St. Nicholas of Myra"]],
+  ["2026-01-07", "old", ["Nativity of Our Lord Jesus Christ"]]
+ ]
+}

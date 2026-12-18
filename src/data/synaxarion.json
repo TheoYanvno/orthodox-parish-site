@@ -1,0 +1,2397 @@
+[
+ {
+  "month": 1,
+  "day": 1,
+  "name": "St. Basil the Great",
+  "kind": "Holy Hierarch",
+  "lived": "329–379",
+  "about": "Archbishop of Caesarea, one of the Three Holy Hierarchs, whose Liturgy is served ten times a year.",
+  "names": [
+   "Basil",
+   "Vasily",
+   "Vasilios",
+   "Vasile",
+   "Vasyl"
+  ]
+ },
+ {
+  "month": 1,
+  "day": 2,
+  "name": "St. Seraphim of Sarov",
+  "kind": "Venerable",
+  "lived": "1754–1833",
+  "about": "Russian monk and elder who taught that the aim of the Christian life is acquiring the Holy Spirit.",
+  "names": [
+   "Seraphim",
+   "Serafim"
+  ]
+ },
+ {
+  "month": 1,
+  "day": 3,
+  "name": "Prophet Malachi",
+  "kind": "Prophet",
+  "lived": "5th century BC",
+  "about": "The last of the twelve minor prophets, who foretold the coming of the Forerunner.",
+  "names": [
+   "Malachi"
+  ]
+ },
+ {
+  "month": 1,
+  "day": 4,
+  "name": "Synaxis of the Seventy Apostles",
+  "kind": "Feast",
+  "lived": "1st century",
+  "about": "All seventy disciples the Lord sent out two by two, remembered together.",
+  "names": []
+ },
+ {
+  "month": 1,
+  "day": 5,
+  "name": "Eve of Theophany",
+  "kind": "Feast",
+  "lived": "",
+  "about": "A strict fast day before Theophany, with the Royal Hours and the first great blessing of water.",
+  "names": []
+ },
+ {
+  "month": 1,
+  "day": 6,
+  "name": "Theophany of Our Lord",
+  "kind": "Great Feast",
+  "lived": "",
+  "about": "The Baptism of Christ in the Jordan, when the Holy Trinity was revealed; waters are blessed.",
+  "names": [
+   "Theophany",
+   "Epiphany",
+   "Theofanis",
+   "Fani"
+  ]
+ },
+ {
+  "month": 1,
+  "day": 7,
+  "name": "Synaxis of St. John the Baptist",
+  "kind": "Feast",
+  "lived": "1st century",
+  "about": "The Forerunner who baptized Christ, honored the day after Theophany.",
+  "names": [
+   "John",
+   "Ioannis",
+   "Ivan",
+   "Ioan",
+   "Juan"
+  ]
+ },
+ {
+  "month": 1,
+  "day": 9,
+  "name": "Martyr Polyeuctus",
+  "kind": "Martyr",
+  "lived": "died 259",
+  "about": "A Roman officer in Armenia who tore down idols and died confessing Christ.",
+  "names": [
+   "Polyeuctus"
+  ]
+ },
+ {
+  "month": 1,
+  "day": 10,
+  "name": "St. Gregory of Nyssa",
+  "kind": "Holy Hierarch",
+  "lived": "about 335–395",
+  "about": "Brother of St. Basil and a great theologian of the Holy Trinity.",
+  "names": [
+   "Gregory",
+   "Grigorios"
+  ]
+ },
+ {
+  "month": 1,
+  "day": 11,
+  "name": "St. Theodosius the Great",
+  "kind": "Venerable",
+  "lived": "423–529",
+  "about": "Founder of a great monastery near Bethlehem, called the leader of cenobitic monks.",
+  "names": [
+   "Theodosius",
+   "Theodosios"
+  ]
+ },
+ {
+  "month": 1,
+  "day": 12,
+  "name": "Martyr Tatiana of Rome",
+  "kind": "Martyr",
+  "lived": "3rd century",
+  "about": "A deaconess of Rome who would not offer to idols; patron of students.",
+  "names": [
+   "Tatiana",
+   "Tanya"
+  ]
+ },
+ {
+  "month": 1,
+  "day": 14,
+  "name": "Leavetaking of Theophany; Holy Fathers slain at Sinai and Raithu",
+  "kind": "Martyrs",
+  "lived": "4th–5th century",
+  "about": "Monks of Sinai and Raithu killed by raiders, remembered with the close of Theophany.",
+  "names": []
+ },
+ {
+  "month": 1,
+  "day": 15,
+  "name": "St. Paul of Thebes",
+  "kind": "Venerable",
+  "lived": "about 227–341",
+  "about": "The first known hermit of Egypt, found by St. Anthony at the end of his long life.",
+  "names": [
+   "Paul"
+  ]
+ },
+ {
+  "month": 1,
+  "day": 16,
+  "name": "Veneration of the Chains of St. Peter",
+  "kind": "Feast",
+  "lived": "1st century",
+  "about": "The chains that fell from the Apostle Peter when the angel led him out of prison.",
+  "names": [
+   "Peter",
+   "Petros",
+   "Pyotr"
+  ]
+ },
+ {
+  "month": 1,
+  "day": 17,
+  "name": "St. Anthony the Great",
+  "kind": "Venerable",
+  "lived": "251–356",
+  "about": "The father of monks, who went into the Egyptian desert and taught by his life.",
+  "names": [
+   "Anthony",
+   "Antonios",
+   "Anton",
+   "Antonio",
+   "Tony"
+  ]
+ },
+ {
+  "month": 1,
+  "day": 18,
+  "name": "Sts. Athanasius and Cyril of Alexandria",
+  "kind": "Holy Hierarchs",
+  "lived": "4th–5th century",
+  "about": "Patriarchs of Alexandria who defended the faith in Christ's divinity and in the Theotokos.",
+  "names": [
+   "Athanasius",
+   "Athanasios",
+   "Cyril",
+   "Kyrillos",
+   "Kirill"
+  ]
+ },
+ {
+  "month": 1,
+  "day": 19,
+  "name": "St. Macarius the Great",
+  "kind": "Venerable",
+  "lived": "about 300–391",
+  "about": "Desert father of Scetis in Egypt, known for his humility and spiritual homilies.",
+  "names": [
+   "Macarius",
+   "Makarios"
+  ]
+ },
+ {
+  "month": 1,
+  "day": 20,
+  "name": "St. Euthymius the Great",
+  "kind": "Venerable",
+  "lived": "377–473",
+  "about": "Monk of Palestine who founded lavras and guided many to Orthodoxy.",
+  "names": [
+   "Euthymius",
+   "Efthimios"
+  ]
+ },
+ {
+  "month": 1,
+  "day": 21,
+  "name": "St. Maximus the Confessor",
+  "kind": "Venerable",
+  "lived": "about 580–662",
+  "about": "Monk and theologian who suffered for teaching that Christ has a human will.",
+  "names": [
+   "Maximus",
+   "Maximos",
+   "Maxim"
+  ]
+ },
+ {
+  "month": 1,
+  "day": 22,
+  "name": "Apostle Timothy",
+  "kind": "Apostle",
+  "lived": "1st century",
+  "about": "St. Paul's beloved disciple and bishop of Ephesus, to whom two epistles were written.",
+  "names": [
+   "Timothy",
+   "Timotheos"
+  ]
+ },
+ {
+  "month": 1,
+  "day": 24,
+  "name": "St. Xenia of St. Petersburg",
+  "kind": "Fool-for-Christ",
+  "lived": "18th century",
+  "about": "A widow who gave everything away and lived as a fool for Christ, helping all who asked.",
+  "names": [
+   "Xenia",
+   "Ksenia"
+  ]
+ },
+ {
+  "month": 1,
+  "day": 25,
+  "name": "St. Gregory the Theologian",
+  "kind": "Holy Hierarch",
+  "lived": "329–390",
+  "about": "Archbishop of Constantinople, one of the Three Holy Hierarchs, called \"the Theologian.\"",
+  "names": [
+   "Gregory",
+   "Grigorios",
+   "Grigori"
+  ]
+ },
+ {
+  "month": 1,
+  "day": 27,
+  "name": "Translation of the relics of St. John Chrysostom",
+  "kind": "Feast",
+  "lived": "438",
+  "about": "His relics were brought back to Constantinople, and the emperor asked forgiveness for his exile.",
+  "names": [
+   "John",
+   "Ioannis",
+   "Chrysostom"
+  ]
+ },
+ {
+  "month": 1,
+  "day": 28,
+  "name": "St. Ephraim the Syrian",
+  "kind": "Venerable",
+  "lived": "about 306–373",
+  "about": "Deacon and hymnographer of Syria, whose Lenten prayer we pray: \"O Lord and Master of my life.\"",
+  "names": [
+   "Ephraim",
+   "Ephrem",
+   "Efrem"
+  ]
+ },
+ {
+  "month": 1,
+  "day": 29,
+  "name": "Translation of the relics of St. Ignatius of Antioch",
+  "kind": "Feast",
+  "lived": "2nd century",
+  "about": "The relics of the God-bearing bishop martyred in Rome were returned to Antioch.",
+  "names": [
+   "Ignatius"
+  ]
+ },
+ {
+  "month": 1,
+  "day": 30,
+  "name": "The Three Holy Hierarchs",
+  "kind": "Holy Hierarchs",
+  "lived": "4th century",
+  "about": "Sts. Basil the Great, Gregory the Theologian and John Chrysostom, honored together; patrons of learning.",
+  "names": []
+ },
+ {
+  "month": 1,
+  "day": 31,
+  "name": "Sts. Cyrus and John",
+  "kind": "Unmercenaries",
+  "lived": "died about 311",
+  "about": "Physician and soldier who healed without payment and were martyred in Egypt.",
+  "names": [
+   "Cyrus",
+   "Kyros"
+  ]
+ },
+ {
+  "month": 2,
+  "day": 1,
+  "name": "Martyr Tryphon",
+  "kind": "Martyr",
+  "lived": "died 250",
+  "about": "A young goose-herder of Phrygia who healed the sick and was martyred under Decius.",
+  "names": [
+   "Tryphon",
+   "Trifon"
+  ]
+ },
+ {
+  "month": 2,
+  "day": 2,
+  "name": "Meeting of the Lord in the Temple",
+  "kind": "Great Feast",
+  "lived": "",
+  "about": "The infant Christ brought to the Temple and received by Simeon and Anna.",
+  "names": [
+   "Simeon",
+   "Symeon"
+  ]
+ },
+ {
+  "month": 2,
+  "day": 3,
+  "name": "Righteous Simeon the God-Receiver and Anna the Prophetess",
+  "kind": "Righteous",
+  "lived": "1st century",
+  "about": "The elder who held the Christ Child and sang \"Lord, now lettest Thou,\" and the prophetess Anna.",
+  "names": [
+   "Simeon",
+   "Symeon",
+   "Anna",
+   "Anne",
+   "Ann"
+  ]
+ },
+ {
+  "month": 2,
+  "day": 5,
+  "name": "Martyr Agatha of Sicily",
+  "kind": "Martyr",
+  "lived": "died 251",
+  "about": "A young woman of Sicily who kept her faith and purity through torture.",
+  "names": [
+   "Agatha"
+  ]
+ },
+ {
+  "month": 2,
+  "day": 6,
+  "name": "St. Photius the Great",
+  "kind": "Holy Hierarch",
+  "lived": "about 810–893",
+  "about": "Patriarch of Constantinople and great scholar who sent missionaries to the Slavs.",
+  "names": [
+   "Photius",
+   "Fotios"
+  ]
+ },
+ {
+  "month": 2,
+  "day": 8,
+  "name": "Great Martyr Theodore Stratelates",
+  "kind": "Great Martyr",
+  "lived": "died 319",
+  "about": "A general who gave the silver idols to the poor and died for Christ.",
+  "names": [
+   "Theodore",
+   "Theodoros",
+   "Fyodor"
+  ]
+ },
+ {
+  "month": 2,
+  "day": 9,
+  "name": "Martyr Nicephorus of Antioch",
+  "kind": "Martyr",
+  "lived": "3rd century",
+  "about": "A layman who forgave his enemy and received the martyr's crown the other gave up.",
+  "names": [
+   "Nicephorus",
+   "Nikiforos"
+  ]
+ },
+ {
+  "month": 2,
+  "day": 10,
+  "name": "Hieromartyr Haralambos",
+  "kind": "Hieromartyr",
+  "lived": "died 202",
+  "about": "A priest of Magnesia martyred at the age of 113; much loved in Greece.",
+  "names": [
+   "Haralambos",
+   "Charalambos",
+   "Harry",
+   "Bobby"
+  ]
+ },
+ {
+  "month": 2,
+  "day": 11,
+  "name": "Hieromartyr Blaise of Sebaste",
+  "kind": "Hieromartyr",
+  "lived": "died 316",
+  "about": "Bishop and healer; protector of animals and of those with throat ailments.",
+  "names": [
+   "Blaise",
+   "Vlasios",
+   "Vlas"
+  ]
+ },
+ {
+  "month": 2,
+  "day": 12,
+  "name": "St. Meletius of Antioch",
+  "kind": "Holy Hierarch",
+  "lived": "died 381",
+  "about": "Archbishop of Antioch who presided over the Second Ecumenical Council.",
+  "names": [
+   "Meletius",
+   "Meletios"
+  ]
+ },
+ {
+  "month": 2,
+  "day": 14,
+  "name": "St. Cyril, Equal-to-the-Apostles",
+  "kind": "Equal-to-the-Apostles",
+  "lived": "827–869",
+  "about": "With his brother Methodius, enlightener of the Slavs and creator of their alphabet.",
+  "names": [
+   "Cyril",
+   "Kirill",
+   "Constantine"
+  ]
+ },
+ {
+  "month": 2,
+  "day": 15,
+  "name": "Apostle Onesimus",
+  "kind": "Apostle",
+  "lived": "1st century",
+  "about": "The runaway slave St. Paul converted, later a bishop and martyr.",
+  "names": [
+   "Onesimus"
+  ]
+ },
+ {
+  "month": 2,
+  "day": 17,
+  "name": "Great Martyr Theodore the Recruit",
+  "kind": "Great Martyr",
+  "lived": "died 306",
+  "about": "A young soldier who burned a pagan temple; honored on the first Saturday of Lent.",
+  "names": [
+   "Theodore",
+   "Theodoros"
+  ]
+ },
+ {
+  "month": 2,
+  "day": 18,
+  "name": "St. Leo the Great, Pope of Rome",
+  "kind": "Holy Hierarch",
+  "lived": "died 461",
+  "about": "Bishop of Rome whose letter on the two natures of Christ guided the Council of Chalcedon.",
+  "names": [
+   "Leo",
+   "Leon"
+  ]
+ },
+ {
+  "month": 2,
+  "day": 23,
+  "name": "Hieromartyr Polycarp of Smyrna",
+  "kind": "Hieromartyr",
+  "lived": "about 69–155",
+  "about": "Disciple of St. John the Theologian, burned at the age of 86 saying, \"How can I blaspheme my King?\"",
+  "names": [
+   "Polycarp"
+  ]
+ },
+ {
+  "month": 2,
+  "day": 24,
+  "name": "First and Second Finding of the Head of St. John the Baptist",
+  "kind": "Feast",
+  "lived": "",
+  "about": "The finding of the Forerunner's honorable head, hidden after his beheading.",
+  "names": [
+   "John"
+  ]
+ },
+ {
+  "month": 2,
+  "day": 25,
+  "name": "St. Tarasius of Constantinople",
+  "kind": "Holy Hierarch",
+  "lived": "died 806",
+  "about": "Patriarch who led the Seventh Ecumenical Council, which restored the holy icons.",
+  "names": [
+   "Tarasius"
+  ]
+ },
+ {
+  "month": 3,
+  "day": 1,
+  "name": "Martyr Eudokia of Heliopolis",
+  "kind": "Venerable Martyr",
+  "lived": "died about 160",
+  "about": "A Samaritan woman who repented, became a nun and was martyred.",
+  "names": [
+   "Eudokia",
+   "Evdokia",
+   "Avdotya"
+  ]
+ },
+ {
+  "month": 3,
+  "day": 4,
+  "name": "St. Gerasimus of the Jordan",
+  "kind": "Venerable",
+  "lived": "died 475",
+  "about": "A monk by the Jordan whom a lion served after he healed its paw.",
+  "names": [
+   "Gerasimus",
+   "Gerasimos"
+  ]
+ },
+ {
+  "month": 3,
+  "day": 6,
+  "name": "The 42 Martyrs of Amorion",
+  "kind": "Martyrs",
+  "lived": "9th century",
+  "about": "Byzantine officers held for seven years and killed for refusing to renounce Christ.",
+  "names": []
+ },
+ {
+  "month": 3,
+  "day": 9,
+  "name": "The Forty Martyrs of Sebaste",
+  "kind": "Martyrs",
+  "lived": "died 320",
+  "about": "Forty soldiers left on a frozen lake for Christ; one fell away and a guard took his place.",
+  "names": []
+ },
+ {
+  "month": 3,
+  "day": 11,
+  "name": "St. Sophronius of Jerusalem",
+  "kind": "Holy Hierarch",
+  "lived": "died 638",
+  "about": "Patriarch of Jerusalem and hymnographer who wrote the Great Blessing of the Waters.",
+  "names": [
+   "Sophronius"
+  ]
+ },
+ {
+  "month": 3,
+  "day": 12,
+  "name": "St. Gregory the Dialogist, Pope of Rome",
+  "kind": "Holy Hierarch",
+  "lived": "about 540–604",
+  "about": "Pope of Rome to whom the Liturgy of the Presanctified Gifts is attributed.",
+  "names": [
+   "Gregory"
+  ]
+ },
+ {
+  "month": 3,
+  "day": 17,
+  "name": "St. Alexis the Man of God",
+  "kind": "Venerable",
+  "lived": "5th century",
+  "about": "A Roman nobleman who lived as an unknown beggar at his parents' gate.",
+  "names": [
+   "Alexis",
+   "Alexios",
+   "Alexei",
+   "Alex"
+  ]
+ },
+ {
+  "month": 3,
+  "day": 18,
+  "name": "St. Cyril of Jerusalem",
+  "kind": "Holy Hierarch",
+  "lived": "about 313–386",
+  "about": "Bishop of Jerusalem whose catechetical lectures still teach new Christians.",
+  "names": [
+   "Cyril",
+   "Kyrillos"
+  ]
+ },
+ {
+  "month": 3,
+  "day": 20,
+  "name": "Venerable Fathers slain at the Monastery of St. Sabbas",
+  "kind": "Martyrs",
+  "lived": "796",
+  "about": "Monks of the Lavra of St. Sabbas killed by raiders.",
+  "names": []
+ },
+ {
+  "month": 3,
+  "day": 25,
+  "name": "Annunciation of the Theotokos",
+  "kind": "Great Feast",
+  "lived": "",
+  "about": "The Archangel Gabriel's announcement to the Virgin Mary that she would bear the Son of God.",
+  "names": [
+   "Evangelos",
+   "Evangelia",
+   "Angela",
+   "Angelo",
+   "Mary",
+   "Maria"
+  ]
+ },
+ {
+  "month": 3,
+  "day": 26,
+  "name": "Synaxis of the Archangel Gabriel",
+  "kind": "Feast",
+  "lived": "",
+  "about": "The archangel who brought the good news, honored the day after the Annunciation.",
+  "names": [
+   "Gabriel",
+   "Gavriil",
+   "Gabriela"
+  ]
+ },
+ {
+  "month": 3,
+  "day": 30,
+  "name": "St. John Climacus",
+  "kind": "Venerable",
+  "lived": "about 579–649",
+  "about": "Abbot of Sinai who wrote \"The Ladder of Divine Ascent,\" read in Lent.",
+  "names": [
+   "John"
+  ]
+ },
+ {
+  "month": 4,
+  "day": 1,
+  "name": "St. Mary of Egypt",
+  "kind": "Venerable",
+  "lived": "5th century",
+  "about": "A sinner who repented and spent 47 years in the desert; honored in Lent.",
+  "names": [
+   "Mary",
+   "Maria",
+   "Marie"
+  ]
+ },
+ {
+  "month": 4,
+  "day": 6,
+  "name": "St. Methodius, Equal-to-the-Apostles",
+  "kind": "Equal-to-the-Apostles",
+  "lived": "about 815–885",
+  "about": "With his brother Cyril, enlightener of the Slavs; archbishop of Moravia.",
+  "names": [
+   "Methodius"
+  ]
+ },
+ {
+  "month": 4,
+  "day": 7,
+  "name": "St. Tikhon of Moscow",
+  "kind": "Holy Hierarch",
+  "lived": "1865–1925",
+  "about": "Archbishop of North America, then Patriarch of Moscow, who led the Church through persecution.",
+  "names": [
+   "Tikhon"
+  ]
+ },
+ {
+  "month": 4,
+  "day": 11,
+  "name": "Hieromartyr Antipas of Pergamum",
+  "kind": "Hieromartyr",
+  "lived": "1st century",
+  "about": "Bishop named in the Book of Revelation as \"my faithful martyr\"; prayed to for toothache.",
+  "names": [
+   "Antipas"
+  ]
+ },
+ {
+  "month": 4,
+  "day": 23,
+  "name": "Great Martyr George the Trophy-Bearer",
+  "kind": "Great Martyr",
+  "lived": "died 303",
+  "about": "A Roman officer who confessed Christ before the emperor; patron of soldiers.",
+  "names": [
+   "George",
+   "Georgios",
+   "Giorgos",
+   "Yuri",
+   "Jorge",
+   "Georgia",
+   "Georgina"
+  ]
+ },
+ {
+  "month": 4,
+  "day": 25,
+  "name": "Apostle and Evangelist Mark",
+  "kind": "Apostle",
+  "lived": "1st century",
+  "about": "Writer of the second Gospel and founder of the Church of Alexandria.",
+  "names": [
+   "Mark",
+   "Markos",
+   "Marcus"
+  ]
+ },
+ {
+  "month": 4,
+  "day": 30,
+  "name": "Apostle James, son of Zebedee",
+  "kind": "Apostle",
+  "lived": "died 44",
+  "about": "Brother of St. John, the first of the Twelve to be martyred.",
+  "names": [
+   "James",
+   "Iakovos",
+   "Jacob",
+   "Jakov"
+  ]
+ },
+ {
+  "month": 5,
+  "day": 2,
+  "name": "St. Athanasius the Great",
+  "kind": "Holy Hierarch",
+  "lived": "about 296–373",
+  "about": "Patriarch of Alexandria who defended the faith of Nicaea through five exiles.",
+  "names": [
+   "Athanasius",
+   "Athanasios",
+   "Thanasis"
+  ]
+ },
+ {
+  "month": 5,
+  "day": 5,
+  "name": "Great Martyr Irene",
+  "kind": "Great Martyr",
+  "lived": "1st–2nd century",
+  "about": "A noblewoman of Magedon converted by the Apostle Timothy; many were brought to Christ through her.",
+  "names": [
+   "Irene",
+   "Eirini",
+   "Irina"
+  ]
+ },
+ {
+  "month": 5,
+  "day": 7,
+  "name": "Appearance of the Cross over Jerusalem",
+  "kind": "Feast",
+  "lived": "351",
+  "about": "A shining cross seen in the sky over Jerusalem, from Golgotha to the Mount of Olives.",
+  "names": []
+ },
+ {
+  "month": 5,
+  "day": 8,
+  "name": "Apostle and Evangelist John the Theologian",
+  "kind": "Apostle",
+  "lived": "1st century",
+  "about": "The beloved disciple, writer of the Gospel, three epistles and Revelation.",
+  "names": [
+   "John",
+   "Ioannis",
+   "Ivan",
+   "Ioan"
+  ]
+ },
+ {
+  "month": 5,
+  "day": 9,
+  "name": "Translation of the relics of St. Nicholas",
+  "kind": "Feast",
+  "lived": "1087",
+  "about": "The relics of St. Nicholas carried from Myra to Bari in Italy.",
+  "names": [
+   "Nicholas",
+   "Nikolaos",
+   "Nikolai"
+  ]
+ },
+ {
+  "month": 5,
+  "day": 11,
+  "name": "Sts. Cyril and Methodius, Equal-to-the-Apostles",
+  "kind": "Equal-to-the-Apostles",
+  "lived": "9th century",
+  "about": "The brothers who brought the Gospel and the services to the Slavs in their own language.",
+  "names": [
+   "Cyril",
+   "Methodius"
+  ]
+ },
+ {
+  "month": 5,
+  "day": 15,
+  "name": "St. Pachomius the Great",
+  "kind": "Venerable",
+  "lived": "292–348",
+  "about": "Founder of the first communal monasteries in Egypt.",
+  "names": [
+   "Pachomius"
+  ]
+ },
+ {
+  "month": 5,
+  "day": 21,
+  "name": "Sts. Constantine and Helen, Equal-to-the-Apostles",
+  "kind": "Equal-to-the-Apostles",
+  "lived": "4th century",
+  "about": "The first Christian emperor and his mother, who found the True Cross in Jerusalem.",
+  "names": [
+   "Constantine",
+   "Konstantinos",
+   "Gus",
+   "Dean",
+   "Helen",
+   "Eleni",
+   "Elena",
+   "Helena"
+  ]
+ },
+ {
+  "month": 5,
+  "day": 25,
+  "name": "Third Finding of the Head of St. John the Baptist",
+  "kind": "Feast",
+  "lived": "9th century",
+  "about": "The Forerunner's head found a third time and brought to Constantinople.",
+  "names": [
+   "John"
+  ]
+ },
+ {
+  "month": 6,
+  "day": 1,
+  "name": "Martyr Justin the Philosopher",
+  "kind": "Martyr",
+  "lived": "about 100–165",
+  "about": "A philosopher who found the truth in Christ and defended the faith in Rome.",
+  "names": [
+   "Justin",
+   "Justinian"
+  ]
+ },
+ {
+  "month": 6,
+  "day": 11,
+  "name": "Apostles Bartholomew and Barnabas",
+  "kind": "Apostles",
+  "lived": "1st century",
+  "about": "Bartholomew of the Twelve, and Barnabas, St. Paul's companion and founder of the Church of Cyprus.",
+  "names": [
+   "Bartholomew",
+   "Barnabas",
+   "Varnavas"
+  ]
+ },
+ {
+  "month": 6,
+  "day": 12,
+  "name": "St. Onuphrius the Great",
+  "kind": "Venerable",
+  "lived": "4th century",
+  "about": "A hermit of the Egyptian desert who lived alone for sixty years.",
+  "names": [
+   "Onuphrius"
+  ]
+ },
+ {
+  "month": 6,
+  "day": 15,
+  "name": "Prophet Amos",
+  "kind": "Prophet",
+  "lived": "8th century BC",
+  "about": "A shepherd of Tekoa who called Israel to justice.",
+  "names": [
+   "Amos"
+  ]
+ },
+ {
+  "month": 6,
+  "day": 19,
+  "name": "Apostle Jude, brother of the Lord",
+  "kind": "Apostle",
+  "lived": "1st century",
+  "about": "Writer of the Epistle of Jude, also called Thaddeus.",
+  "names": [
+   "Jude",
+   "Judas",
+   "Thaddeus"
+  ]
+ },
+ {
+  "month": 6,
+  "day": 24,
+  "name": "Nativity of St. John the Baptist",
+  "kind": "Feast",
+  "lived": "",
+  "about": "The birth of the Forerunner to Zachariah and Elizabeth.",
+  "names": [
+   "John",
+   "Ioannis"
+  ]
+ },
+ {
+  "month": 6,
+  "day": 25,
+  "name": "Venerable Martyr Febronia",
+  "kind": "Venerable Martyr",
+  "lived": "died 304",
+  "about": "A young nun of Nisibis martyred for Christ.",
+  "names": [
+   "Febronia"
+  ]
+ },
+ {
+  "month": 6,
+  "day": 29,
+  "name": "Holy Glorious Apostles Peter and Paul",
+  "kind": "Apostles",
+  "lived": "1st century",
+  "about": "The chief apostles, martyred in Rome; the Apostles' Fast ends on their feast.",
+  "names": [
+   "Peter",
+   "Petros",
+   "Pyotr",
+   "Paul",
+   "Pavlos",
+   "Pavel",
+   "Paula",
+   "Pauline"
+  ]
+ },
+ {
+  "month": 6,
+  "day": 30,
+  "name": "Synaxis of the Twelve Apostles",
+  "kind": "Feast",
+  "lived": "1st century",
+  "about": "All twelve apostles honored together the day after Sts. Peter and Paul.",
+  "names": []
+ },
+ {
+  "month": 7,
+  "day": 1,
+  "name": "Sts. Cosmas and Damian of Rome",
+  "kind": "Unmercenaries",
+  "lived": "3rd century",
+  "about": "Brothers and physicians who healed without payment.",
+  "names": [
+   "Cosmas",
+   "Kosmas",
+   "Damian"
+  ]
+ },
+ {
+  "month": 7,
+  "day": 2,
+  "name": "Placing of the Robe of the Theotokos at Blachernae",
+  "kind": "Feast",
+  "lived": "5th century",
+  "about": "The Virgin's robe brought to Constantinople and placed in the Blachernae church.",
+  "names": []
+ },
+ {
+  "month": 7,
+  "day": 5,
+  "name": "St. Athanasius of Athos",
+  "kind": "Venerable",
+  "lived": "about 920–1003",
+  "about": "Founder of the Great Lavra, the first great monastery of Mount Athos.",
+  "names": [
+   "Athanasius",
+   "Athanasios"
+  ]
+ },
+ {
+  "month": 7,
+  "day": 8,
+  "name": "Great Martyr Procopius",
+  "kind": "Great Martyr",
+  "lived": "died 303",
+  "about": "A governor in Alexandria who converted and was martyred in Caesarea.",
+  "names": [
+   "Procopius",
+   "Prokopios"
+  ]
+ },
+ {
+  "month": 7,
+  "day": 11,
+  "name": "Great Martyr Euphemia; the Council of Chalcedon",
+  "kind": "Great Martyr",
+  "lived": "died 304",
+  "about": "A martyr whose relics confirmed the faith of the Fourth Ecumenical Council.",
+  "names": [
+   "Euphemia",
+   "Effie"
+  ]
+ },
+ {
+  "month": 7,
+  "day": 15,
+  "name": "St. Vladimir, Equal-to-the-Apostles",
+  "kind": "Equal-to-the-Apostles",
+  "lived": "about 958–1015",
+  "about": "Prince of Kiev who was baptized and brought his people to Christ in 988.",
+  "names": [
+   "Vladimir",
+   "Volodymyr",
+   "Vlad"
+  ]
+ },
+ {
+  "month": 7,
+  "day": 17,
+  "name": "Great Martyr Marina",
+  "kind": "Great Martyr",
+  "lived": "3rd century",
+  "about": "A young girl of Antioch in Pisidia who overcame torture and the devil.",
+  "names": [
+   "Marina",
+   "Margaret"
+  ]
+ },
+ {
+  "month": 7,
+  "day": 20,
+  "name": "Holy Prophet Elijah",
+  "kind": "Prophet",
+  "lived": "9th century BC",
+  "about": "The prophet who called down fire on Mount Carmel and was taken up in a chariot of fire.",
+  "names": [
+   "Elijah",
+   "Elias",
+   "Ilias",
+   "Ilya",
+   "Lou"
+  ]
+ },
+ {
+  "month": 7,
+  "day": 22,
+  "name": "St. Mary Magdalene, Equal-to-the-Apostles",
+  "kind": "Equal-to-the-Apostles",
+  "lived": "1st century",
+  "about": "The myrrh-bearer who first saw the risen Christ and told the apostles.",
+  "names": [
+   "Mary",
+   "Maria",
+   "Magdalene",
+   "Madeleine"
+  ]
+ },
+ {
+  "month": 7,
+  "day": 25,
+  "name": "Dormition of St. Anna",
+  "kind": "Feast",
+  "lived": "1st century BC",
+  "about": "The falling asleep of the mother of the Theotokos.",
+  "names": [
+   "Anna",
+   "Anne",
+   "Ann"
+  ]
+ },
+ {
+  "month": 7,
+  "day": 26,
+  "name": "Hieromartyr Hermolaus and Venerable Martyr Paraskeva",
+  "kind": "Martyrs",
+  "lived": "2nd–4th century",
+  "about": "The priest who taught St. Panteleimon, and Paraskevi of Rome, martyred for Christ.",
+  "names": [
+   "Paraskeva",
+   "Paraskevi",
+   "Voula",
+   "Hermolaus"
+  ]
+ },
+ {
+  "month": 7,
+  "day": 27,
+  "name": "Great Martyr and Healer Panteleimon",
+  "kind": "Great Martyr",
+  "lived": "died 305",
+  "about": "A physician of Nicomedia who healed without payment; patron of the sick.",
+  "names": [
+   "Panteleimon",
+   "Pantelis"
+  ]
+ },
+ {
+  "month": 7,
+  "day": 28,
+  "name": "Apostles Prochorus, Nicanor, Timon and Parmenas",
+  "kind": "Apostles",
+  "lived": "1st century",
+  "about": "Four of the first seven deacons of Jerusalem.",
+  "names": [
+   "Prochorus",
+   "Nicanor"
+  ]
+ },
+ {
+  "month": 8,
+  "day": 1,
+  "name": "Procession of the Cross; the Seven Maccabee Martyrs",
+  "kind": "Feast",
+  "lived": "",
+  "about": "The Cross carried in procession at the start of the Dormition Fast, and the Maccabees who died for God's law.",
+  "names": []
+ },
+ {
+  "month": 8,
+  "day": 6,
+  "name": "Holy Transfiguration of Our Lord",
+  "kind": "Great Feast",
+  "lived": "",
+  "about": "Christ shone with light on Mount Tabor before Peter, James and John; grapes and fruit are blessed.",
+  "names": [
+   "Sotirios",
+   "Sotiria"
+  ]
+ },
+ {
+  "month": 8,
+  "day": 9,
+  "name": "Apostle Matthias",
+  "kind": "Apostle",
+  "lived": "1st century",
+  "about": "Chosen by lot to take the place of Judas among the Twelve.",
+  "names": [
+   "Matthias"
+  ]
+ },
+ {
+  "month": 8,
+  "day": 13,
+  "name": "St. Tikhon of Zadonsk",
+  "kind": "Holy Hierarch",
+  "lived": "1724–1783",
+  "about": "Bishop of Voronezh who retired to a monastery and wrote on true Christianity.",
+  "names": [
+   "Tikhon"
+  ]
+ },
+ {
+  "month": 8,
+  "day": 15,
+  "name": "Dormition of the Theotokos",
+  "kind": "Great Feast",
+  "lived": "",
+  "about": "The falling asleep of the Mother of God and her translation to heaven.",
+  "names": [
+   "Mary",
+   "Maria",
+   "Marie",
+   "Panagiota",
+   "Panayiota",
+   "Despina",
+   "Mario"
+  ]
+ },
+ {
+  "month": 8,
+  "day": 16,
+  "name": "The Image of Christ Not-Made-by-Hands",
+  "kind": "Feast",
+  "lived": "",
+  "about": "The cloth bearing the Lord's face, sent to King Abgar of Edessa.",
+  "names": []
+ },
+ {
+  "month": 8,
+  "day": 18,
+  "name": "Martyrs Florus and Laurus",
+  "kind": "Martyrs",
+  "lived": "2nd century",
+  "about": "Twin brothers, stonemasons of Illyria; patrons of horses and farm animals.",
+  "names": [
+   "Florus",
+   "Laurus"
+  ]
+ },
+ {
+  "month": 8,
+  "day": 20,
+  "name": "Prophet Samuel",
+  "kind": "Prophet",
+  "lived": "11th century BC",
+  "about": "The prophet who anointed Saul and David.",
+  "names": [
+   "Samuel",
+   "Sam"
+  ]
+ },
+ {
+  "month": 8,
+  "day": 21,
+  "name": "Apostle Thaddeus",
+  "kind": "Apostle",
+  "lived": "1st century",
+  "about": "One of the Seventy, who healed King Abgar and preached in Edessa.",
+  "names": [
+   "Thaddeus"
+  ]
+ },
+ {
+  "month": 8,
+  "day": 24,
+  "name": "Hieromartyr Eutyches; St. Cosmas of Aetolia",
+  "kind": "Hieromartyr",
+  "lived": "1714–1779",
+  "about": "Cosmas, a monk of Athos who preached across Greece and opened schools, martyred by the Turks.",
+  "names": [
+   "Cosmas",
+   "Kosmas"
+  ]
+ },
+ {
+  "month": 8,
+  "day": 25,
+  "name": "Return of the relics of the Apostle Bartholomew",
+  "kind": "Feast",
+  "lived": "",
+  "about": "The relics of the Apostle Bartholomew carried to Lipari.",
+  "names": [
+   "Bartholomew"
+  ]
+ },
+ {
+  "month": 8,
+  "day": 28,
+  "name": "St. Moses the Black",
+  "kind": "Venerable",
+  "lived": "330–405",
+  "about": "A robber of Egypt who repented and became a humble monk and martyr.",
+  "names": [
+   "Moses",
+   "Moise"
+  ]
+ },
+ {
+  "month": 8,
+  "day": 29,
+  "name": "Beheading of St. John the Baptist",
+  "kind": "Feast",
+  "lived": "",
+  "about": "The martyrdom of the Forerunner by Herod; a strict fast day.",
+  "names": [
+   "John"
+  ]
+ },
+ {
+  "month": 8,
+  "day": 30,
+  "name": "Sts. Alexander, John and Paul of Constantinople; St. Alexander Nevsky",
+  "kind": "Holy Hierarchs",
+  "lived": "",
+  "about": "Three patriarchs of Constantinople, and the translation of the relics of the Russian prince Alexander Nevsky.",
+  "names": [
+   "Alexander",
+   "Alexandros",
+   "Alex",
+   "Sasha"
+  ]
+ },
+ {
+  "month": 8,
+  "day": 31,
+  "name": "Placing of the Sash of the Theotokos",
+  "kind": "Feast",
+  "lived": "",
+  "about": "The Virgin's sash placed in the Church of Chalkoprateia in Constantinople.",
+  "names": []
+ },
+ {
+  "month": 9,
+  "day": 1,
+  "name": "Beginning of the Church New Year; St. Symeon the Stylite",
+  "kind": "Venerable",
+  "lived": "about 390–459",
+  "about": "The church year begins; and the monk who prayed on a pillar near Antioch for decades.",
+  "names": [
+   "Symeon",
+   "Simeon"
+  ]
+ },
+ {
+  "month": 9,
+  "day": 3,
+  "name": "Hieromartyr Anthimus of Nicomedia",
+  "kind": "Hieromartyr",
+  "lived": "died 302",
+  "about": "Bishop of Nicomedia martyred under Diocletian.",
+  "names": [
+   "Anthimus",
+   "Anthimos"
+  ]
+ },
+ {
+  "month": 9,
+  "day": 5,
+  "name": "Prophet Zachariah and Righteous Elizabeth",
+  "kind": "Righteous",
+  "lived": "1st century BC",
+  "about": "The parents of St. John the Baptist.",
+  "names": [
+   "Zachariah",
+   "Zacharias",
+   "Zachary",
+   "Elizabeth",
+   "Elisabeth",
+   "Elisaveta"
+  ]
+ },
+ {
+  "month": 9,
+  "day": 6,
+  "name": "Miracle of the Archangel Michael at Colossae",
+  "kind": "Feast",
+  "lived": "",
+  "about": "St. Michael turned a river aside to save his church at Chonae.",
+  "names": [
+   "Michael"
+  ]
+ },
+ {
+  "month": 9,
+  "day": 7,
+  "name": "Forefeast of the Nativity of the Theotokos; Martyr Sozon",
+  "kind": "Martyr",
+  "lived": "died about 304",
+  "about": "A shepherd of Lycaonia martyred for Christ.",
+  "names": [
+   "Sozon"
+  ]
+ },
+ {
+  "month": 9,
+  "day": 8,
+  "name": "Nativity of the Theotokos",
+  "kind": "Great Feast",
+  "lived": "",
+  "about": "The birth of the Virgin Mary to Joachim and Anna; the first great feast of the church year.",
+  "names": [
+   "Mary",
+   "Maria",
+   "Marie"
+  ]
+ },
+ {
+  "month": 9,
+  "day": 9,
+  "name": "Righteous Joachim and Anna",
+  "kind": "Righteous",
+  "lived": "1st century BC",
+  "about": "The grandparents of Christ, parents of the Theotokos.",
+  "names": [
+   "Joachim",
+   "Anna",
+   "Anne",
+   "Ann"
+  ]
+ },
+ {
+  "month": 9,
+  "day": 13,
+  "name": "Dedication of the Church of the Resurrection",
+  "kind": "Feast",
+  "lived": "335",
+  "about": "The consecration of the church St. Helen built over the Lord's tomb in Jerusalem.",
+  "names": []
+ },
+ {
+  "month": 9,
+  "day": 14,
+  "name": "Elevation of the Precious and Life-Giving Cross",
+  "kind": "Great Feast",
+  "lived": "",
+  "about": "The True Cross raised before the people in Jerusalem; a fast day.",
+  "names": [
+   "Stavros",
+   "Stavroula"
+  ]
+ },
+ {
+  "month": 9,
+  "day": 16,
+  "name": "Great Martyr Euphemia",
+  "kind": "Great Martyr",
+  "lived": "died 304",
+  "about": "A young woman of Chalcedon martyred under Diocletian.",
+  "names": [
+   "Euphemia"
+  ]
+ },
+ {
+  "month": 9,
+  "day": 17,
+  "name": "Martyrs Sophia, Faith, Hope and Love",
+  "kind": "Martyrs",
+  "lived": "2nd century",
+  "about": "A widow of Rome and her three young daughters who died for Christ.",
+  "names": [
+   "Sophia",
+   "Sofia",
+   "Faith",
+   "Pisti",
+   "Hope",
+   "Elpida",
+   "Nadia",
+   "Nadezhda",
+   "Love",
+   "Agape",
+   "Lyubov",
+   "Vera"
+  ]
+ },
+ {
+  "month": 9,
+  "day": 20,
+  "name": "Great Martyr Eustathius and family",
+  "kind": "Great Martyr",
+  "lived": "died 118",
+  "about": "A Roman general who saw a cross between a stag's antlers and died for Christ with his family.",
+  "names": [
+   "Eustathius",
+   "Eustace",
+   "Stathis"
+  ]
+ },
+ {
+  "month": 9,
+  "day": 23,
+  "name": "Conception of St. John the Baptist",
+  "kind": "Feast",
+  "lived": "",
+  "about": "The angel's announcement to Zachariah of the Forerunner's birth.",
+  "names": [
+   "John"
+  ]
+ },
+ {
+  "month": 9,
+  "day": 24,
+  "name": "Protomartyr Thecla, Equal-to-the-Apostles",
+  "kind": "Equal-to-the-Apostles",
+  "lived": "1st century",
+  "about": "A disciple of St. Paul, the first woman martyr.",
+  "names": [
+   "Thecla",
+   "Thekla"
+  ]
+ },
+ {
+  "month": 9,
+  "day": 25,
+  "name": "St. Sergius of Radonezh; St. Euphrosyne of Alexandria",
+  "kind": "Venerable",
+  "lived": "1314–1392",
+  "about": "The great abbot of the Holy Trinity Lavra near Moscow.",
+  "names": [
+   "Sergius",
+   "Sergei",
+   "Sergio",
+   "Euphrosyne"
+  ]
+ },
+ {
+  "month": 9,
+  "day": 26,
+  "name": "Repose of the Apostle John the Theologian",
+  "kind": "Feast",
+  "lived": "1st century",
+  "about": "The falling asleep of the beloved disciple in Ephesus.",
+  "names": [
+   "John"
+  ]
+ },
+ {
+  "month": 10,
+  "day": 1,
+  "name": "Protection of the Theotokos",
+  "kind": "Feast",
+  "lived": "10th century",
+  "about": "The Virgin spreading her veil over the faithful at Blachernae, seen by St. Andrew the Fool.",
+  "names": []
+ },
+ {
+  "month": 10,
+  "day": 3,
+  "name": "Hieromartyr Dionysius the Areopagite",
+  "kind": "Hieromartyr",
+  "lived": "1st century",
+  "about": "The Athenian judge converted by St. Paul, later bishop of Athens.",
+  "names": [
+   "Dionysius",
+   "Dionysios",
+   "Dennis"
+  ]
+ },
+ {
+  "month": 10,
+  "day": 6,
+  "name": "Apostle Thomas",
+  "kind": "Apostle",
+  "lived": "1st century",
+  "about": "Who doubted, then touched the Lord's wounds and said, \"My Lord and my God\"; he preached in India.",
+  "names": [
+   "Thomas",
+   "Tom"
+  ]
+ },
+ {
+  "month": 10,
+  "day": 9,
+  "name": "Apostle James, son of Alphaeus",
+  "kind": "Apostle",
+  "lived": "1st century",
+  "about": "One of the Twelve, who preached in Egypt.",
+  "names": [
+   "James",
+   "Iakovos"
+  ]
+ },
+ {
+  "month": 10,
+  "day": 12,
+  "name": "St. Symeon the New Theologian",
+  "kind": "Venerable",
+  "lived": "949–1022",
+  "about": "Abbot of Constantinople who wrote of the vision of divine light.",
+  "names": [
+   "Symeon",
+   "Simeon"
+  ]
+ },
+ {
+  "month": 10,
+  "day": 18,
+  "name": "Apostle and Evangelist Luke",
+  "kind": "Apostle",
+  "lived": "1st century",
+  "about": "Physician, writer of the third Gospel and Acts, and by tradition the first iconographer.",
+  "names": [
+   "Luke",
+   "Loukas",
+   "Luka",
+   "Lucas"
+  ]
+ },
+ {
+  "month": 10,
+  "day": 23,
+  "name": "Apostle James, brother of the Lord",
+  "kind": "Apostle",
+  "lived": "died 62",
+  "about": "First bishop of Jerusalem and writer of the Epistle of James.",
+  "names": [
+   "James",
+   "Iakovos",
+   "Jacob"
+  ]
+ },
+ {
+  "month": 10,
+  "day": 26,
+  "name": "Great Martyr Demetrius of Thessalonica",
+  "kind": "Great Martyr",
+  "lived": "died 306",
+  "about": "A young officer martyred in Thessalonica; myrrh flowed from his tomb.",
+  "names": [
+   "Demetrius",
+   "Dimitrios",
+   "Dimitri",
+   "Dmitri",
+   "Jim",
+   "Jimmy",
+   "Demetra"
+  ]
+ },
+ {
+  "month": 10,
+  "day": 28,
+  "name": "Great Martyr Paraskevi of Iconium",
+  "kind": "Great Martyr",
+  "lived": "3rd century",
+  "about": "A young woman of Iconium who kept Friday holy, martyred for Christ.",
+  "names": [
+   "Paraskevi",
+   "Paraskeva",
+   "Petka"
+  ]
+ },
+ {
+  "month": 11,
+  "day": 1,
+  "name": "Sts. Cosmas and Damian of Asia",
+  "kind": "Unmercenaries",
+  "lived": "3rd century",
+  "about": "Brothers and physicians who healed without payment.",
+  "names": [
+   "Cosmas",
+   "Kosmas",
+   "Damian"
+  ]
+ },
+ {
+  "month": 11,
+  "day": 8,
+  "name": "Synaxis of the Archangel Michael and the Bodiless Powers",
+  "kind": "Feast",
+  "lived": "",
+  "about": "The archangels Michael, Gabriel and all the angels honored together.",
+  "names": [
+   "Michael",
+   "Mikhail",
+   "Michalis",
+   "Mike",
+   "Gabriel",
+   "Raphael",
+   "Angela",
+   "Angelo"
+  ]
+ },
+ {
+  "month": 11,
+  "day": 9,
+  "name": "St. Nectarios of Aegina",
+  "kind": "Holy Hierarch",
+  "lived": "1846–1920",
+  "about": "Bishop and wonderworker who founded a convent on Aegina; much loved healer.",
+  "names": [
+   "Nectarios",
+   "Nektarios"
+  ]
+ },
+ {
+  "month": 11,
+  "day": 11,
+  "name": "Great Martyr Menas",
+  "kind": "Great Martyr",
+  "lived": "died 304",
+  "about": "An Egyptian soldier martyred in Phrygia; helper in finding what is lost.",
+  "names": [
+   "Menas",
+   "Minas"
+  ]
+ },
+ {
+  "month": 11,
+  "day": 12,
+  "name": "St. John the Merciful",
+  "kind": "Holy Hierarch",
+  "lived": "6th–7th century",
+  "about": "Patriarch of Alexandria famous for his generosity to the poor.",
+  "names": [
+   "John"
+  ]
+ },
+ {
+  "month": 11,
+  "day": 13,
+  "name": "St. John Chrysostom",
+  "kind": "Holy Hierarch",
+  "lived": "347–407",
+  "about": "Archbishop of Constantinople, the \"golden-mouthed\" preacher, whose Divine Liturgy we serve most Sundays.",
+  "names": [
+   "John",
+   "Ioannis",
+   "Chrysostom"
+  ]
+ },
+ {
+  "month": 11,
+  "day": 14,
+  "name": "Apostle Philip",
+  "kind": "Apostle",
+  "lived": "1st century",
+  "about": "One of the Twelve, who brought Nathanael to Christ; the Nativity Fast begins the next day.",
+  "names": [
+   "Philip",
+   "Philippos",
+   "Phil"
+  ]
+ },
+ {
+  "month": 11,
+  "day": 16,
+  "name": "Apostle and Evangelist Matthew",
+  "kind": "Apostle",
+  "lived": "1st century",
+  "about": "The tax collector who followed Christ and wrote the first Gospel.",
+  "names": [
+   "Matthew",
+   "Matthaios",
+   "Matvei"
+  ]
+ },
+ {
+  "month": 11,
+  "day": 17,
+  "name": "St. Gregory the Wonderworker",
+  "kind": "Holy Hierarch",
+  "lived": "about 213–270",
+  "about": "Bishop of Neocaesarea; when he came there were 17 Christians, when he died, 17 pagans.",
+  "names": [
+   "Gregory"
+  ]
+ },
+ {
+  "month": 11,
+  "day": 21,
+  "name": "Entry of the Theotokos into the Temple",
+  "kind": "Great Feast",
+  "lived": "",
+  "about": "The young Mary brought to the Temple by Joachim and Anna to live there.",
+  "names": [
+   "Mary",
+   "Maria",
+   "Despina",
+   "Panagiota"
+  ]
+ },
+ {
+  "month": 11,
+  "day": 24,
+  "name": "Great Martyr Catherine of Alexandria",
+  "kind": "Great Martyr",
+  "lived": "died about 305",
+  "about": "A learned young woman who outargued the emperor's philosophers.",
+  "names": [
+   "Catherine",
+   "Katherine",
+   "Kathryn",
+   "Ekaterini",
+   "Katina",
+   "Kate",
+   "Katie",
+   "Ekaterina"
+  ]
+ },
+ {
+  "month": 11,
+  "day": 25,
+  "name": "Hieromartyr Clement of Rome; Hieromartyr Peter of Alexandria",
+  "kind": "Hieromartyrs",
+  "lived": "1st and 4th century",
+  "about": "A bishop of Rome who knew the apostles, and the last martyr bishop of Alexandria.",
+  "names": [
+   "Clement",
+   "Klimis"
+  ]
+ },
+ {
+  "month": 11,
+  "day": 30,
+  "name": "Apostle Andrew the First-Called",
+  "kind": "Apostle",
+  "lived": "1st century",
+  "about": "The first disciple called, who brought his brother Peter to Christ; patron of Constantinople.",
+  "names": [
+   "Andrew",
+   "Andreas",
+   "Andrei",
+   "Andy",
+   "Andrea"
+  ]
+ },
+ {
+  "month": 12,
+  "day": 4,
+  "name": "Great Martyr Barbara; St. John of Damascus",
+  "kind": "Great Martyr",
+  "lived": "3rd and 8th century",
+  "about": "Barbara, martyred by her own father; and the great hymnographer and defender of the icons.",
+  "names": [
+   "Barbara",
+   "Varvara",
+   "John"
+  ]
+ },
+ {
+  "month": 12,
+  "day": 5,
+  "name": "St. Sabbas the Sanctified",
+  "kind": "Venerable",
+  "lived": "439–532",
+  "about": "Founder of the great Lavra near Jerusalem, whose rule shaped our services.",
+  "names": [
+   "Sabbas",
+   "Savvas",
+   "Sava"
+  ]
+ },
+ {
+  "month": 12,
+  "day": 6,
+  "name": "St. Nicholas of Myra",
+  "kind": "Holy Hierarch",
+  "lived": "4th century",
+  "about": "Bishop of Myra, secret giver of gifts and protector of the poor.",
+  "names": [
+   "Nicholas",
+   "Nikolaos",
+   "Nicholas",
+   "Nikolai",
+   "Nikola",
+   "Nick",
+   "Nicole",
+   "Nicoleta"
+  ]
+ },
+ {
+  "month": 12,
+  "day": 7,
+  "name": "St. Ambrose of Milan",
+  "kind": "Holy Hierarch",
+  "lived": "340–397",
+  "about": "Bishop of Milan, teacher of St. Augustine and defender of the faith.",
+  "names": [
+   "Ambrose"
+  ]
+ },
+ {
+  "month": 12,
+  "day": 9,
+  "name": "Conception of the Theotokos by St. Anna",
+  "kind": "Feast",
+  "lived": "",
+  "about": "The conception of the Virgin Mary by Joachim and Anna in their old age.",
+  "names": [
+   "Anna",
+   "Anne"
+  ]
+ },
+ {
+  "month": 12,
+  "day": 12,
+  "name": "St. Spyridon of Trimythous",
+  "kind": "Holy Hierarch",
+  "lived": "about 270–348",
+  "about": "A shepherd made bishop, whose relics still guard the island of Corfu.",
+  "names": [
+   "Spyridon",
+   "Spiro",
+   "Spyros"
+  ]
+ },
+ {
+  "month": 12,
+  "day": 13,
+  "name": "Martyrs Eustratius and companions; Martyr Lucy",
+  "kind": "Martyrs",
+  "lived": "4th century",
+  "about": "Five martyrs of Armenia, and Lucy of Syracuse.",
+  "names": [
+   "Eustratius",
+   "Lucy",
+   "Lucia"
+  ]
+ },
+ {
+  "month": 12,
+  "day": 15,
+  "name": "Hieromartyr Eleutherius",
+  "kind": "Hieromartyr",
+  "lived": "2nd century",
+  "about": "A young bishop of Illyria martyred with his mother Anthia.",
+  "names": [
+   "Eleutherius",
+   "Lefteris",
+   "Eleftheria"
+  ]
+ },
+ {
+  "month": 12,
+  "day": 17,
+  "name": "Prophet Daniel and the Three Holy Youths",
+  "kind": "Prophet",
+  "lived": "6th century BC",
+  "about": "Daniel in the lions' den, and Ananias, Azarias and Misael in the fiery furnace.",
+  "names": [
+   "Daniel",
+   "Dan"
+  ]
+ },
+ {
+  "month": 12,
+  "day": 20,
+  "name": "Hieromartyr Ignatius of Antioch; St. John of Kronstadt",
+  "kind": "Hieromartyr",
+  "lived": "2nd century",
+  "about": "The God-bearer, thrown to the lions in Rome; and the beloved parish priest of Kronstadt.",
+  "names": [
+   "Ignatius",
+   "John"
+  ]
+ },
+ {
+  "month": 12,
+  "day": 24,
+  "name": "Eve of the Nativity; Venerable Martyr Eugenia",
+  "kind": "Feast",
+  "lived": "",
+  "about": "A strict fast day with the Royal Hours before Christmas.",
+  "names": [
+   "Eugenia",
+   "Evgenia"
+  ]
+ },
+ {
+  "month": 12,
+  "day": 25,
+  "name": "Nativity of Our Lord Jesus Christ",
+  "kind": "Great Feast",
+  "lived": "",
+  "about": "Christmas: the birth of the Son of God in Bethlehem.",
+  "names": [
+   "Christos",
+   "Christina",
+   "Christine",
+   "Chris",
+   "Natalia",
+   "Natalie",
+   "Noel"
+  ]
+ },
+ {
+  "month": 12,
+  "day": 26,
+  "name": "Synaxis of the Theotokos",
+  "kind": "Feast",
+  "lived": "",
+  "about": "The Mother of God honored the day after Christmas, with St. Joseph the Betrothed.",
+  "names": [
+   "Joseph",
+   "Iosif"
+  ]
+ },
+ {
+  "month": 12,
+  "day": 27,
+  "name": "Protomartyr and Archdeacon Stephen",
+  "kind": "Martyr",
+  "lived": "died about 34",
+  "about": "The first martyr, stoned in Jerusalem while praying for those who killed him.",
+  "names": [
+   "Stephen",
+   "Stefanos",
+   "Stephanie",
+   "Stefan",
+   "Steve"
+  ]
+ },
+ {
+  "month": 12,
+  "day": 29,
+  "name": "The 14,000 Holy Innocents",
+  "kind": "Martyrs",
+  "lived": "1st century",
+  "about": "The children of Bethlehem killed by Herod.",
+  "names": []
+ },
+ {
+  "month": 12,
+  "day": 31,
+  "name": "St. Melania the Younger",
+  "kind": "Venerable",
+  "lived": "383–439",
+  "about": "A wealthy Roman who gave her fortune to the poor and founded monasteries.",
+  "names": [
+   "Melania"
+  ]
+ },
+ {
+  "month": 12,
+  "day": 13,
+  "name": "St. Herman of Alaska",
+  "kind": "Venerable",
+  "lived": "1756–1837",
+  "about": "A monk of Valaam who served the native people of Alaska with love; the first saint of America.",
+  "names": [
+   "Herman"
+  ]
+ },
+ {
+  "month": 3,
+  "day": 31,
+  "name": "St. Innocent of Alaska",
+  "kind": "Holy Hierarch",
+  "lived": "1797–1879",
+  "about": "Missionary bishop of Alaska and Siberia, later Metropolitan of Moscow.",
+  "names": [
+   "Innocent"
+  ]
+ },
+ {
+  "month": 2,
+  "day": 27,
+  "name": "St. Raphael of Brooklyn",
+  "kind": "Holy Hierarch",
+  "lived": "1860–1915",
+  "about": "The first Orthodox bishop consecrated in America, who gathered the Arab Orthodox faithful.",
+  "names": [
+   "Raphael"
+  ]
+ },
+ {
+  "month": 7,
+  "day": 2,
+  "name": "St. John of Shanghai and San Francisco",
+  "kind": "Holy Hierarch",
+  "lived": "1896–1966",
+  "about": "Bishop and wonderworker who cared for orphans and prayed through the night.",
+  "names": [
+   "John"
+  ]
+ },
+ {
+  "month": 5,
+  "day": 7,
+  "name": "St. Alexis Toth",
+  "kind": "Righteous",
+  "lived": "1854–1909",
+  "about": "A priest of Pennsylvania who brought thousands back to Orthodoxy.",
+  "names": [
+   "Alexis"
+  ]
+ },
+ {
+  "month": 8,
+  "day": 9,
+  "name": "St. Herman of Alaska (glorification)",
+  "kind": "Venerable",
+  "lived": "glorified 1970",
+  "about": "Remembered also on the day of his glorification.",
+  "names": [
+   "Herman"
+  ]
+ },
+ {
+  "month": 9,
+  "day": 24,
+  "name": "St. Peter the Aleut",
+  "kind": "Martyr",
+  "lived": "died 1815",
+  "about": "A young Alaskan who died for his Orthodox faith in California.",
+  "names": [
+   "Peter"
+  ]
+ },
+ {
+  "month": 3,
+  "day": 18,
+  "name": "St. Nikolai Velimirovich",
+  "kind": "Holy Hierarch",
+  "lived": "1880–1956",
+  "about": "Serbian bishop, preacher and writer who died in exile in Pennsylvania.",
+  "names": [
+   "Nikolai",
+   "Nikola"
+  ]
+ },
+ {
+  "month": 5,
+  "day": 5,
+  "name": "St. Ephraim of Nea Makri",
+  "kind": "Venerable Martyr",
+  "lived": "died 1426",
+  "about": "A monk martyred by the Turks, revealed in 1950 and known for many healings.",
+  "names": [
+   "Ephraim"
+  ]
+ },
+ {
+  "month": 7,
+  "day": 11,
+  "name": "St. Olga of Kiev",
+  "kind": "Equal-to-the-Apostles",
+  "lived": "about 890–969",
+  "about": "Grandmother of St. Vladimir and the first Christian ruler of Rus'.",
+  "names": [
+   "Olga"
+  ]
+ },
+ {
+  "month": 9,
+  "day": 28,
+  "name": "St. Wenceslas of Bohemia",
+  "kind": "Martyr",
+  "lived": "died 935",
+  "about": "A Czech prince known for his charity, killed by his brother.",
+  "names": [
+   "Wenceslas",
+   "Vaclav"
+  ]
+ },
+ {
+  "month": 3,
+  "day": 17,
+  "name": "St. Patrick of Ireland",
+  "kind": "Holy Hierarch",
+  "lived": "5th century",
+  "about": "The bishop who brought the faith to Ireland.",
+  "names": [
+   "Patrick"
+  ]
+ },
+ {
+  "month": 1,
+  "day": 14,
+  "name": "St. Nino of Georgia",
+  "kind": "Equal-to-the-Apostles",
+  "lived": "4th century",
+  "about": "The young woman who brought the Gospel to Georgia with a cross bound in her hair.",
+  "names": [
+   "Nino",
+   "Nina"
+  ]
+ },
+ {
+  "month": 8,
+  "day": 2,
+  "name": "St. Basil the Blessed of Moscow",
+  "kind": "Fool-for-Christ",
+  "lived": "1468–1552",
+  "about": "The holy fool of Moscow who rebuked the tsar.",
+  "names": [
+   "Basil"
+  ]
+ },
+ {
+  "month": 6,
+  "day": 14,
+  "name": "St. Elisha the Prophet",
+  "kind": "Prophet",
+  "lived": "9th century BC",
+  "about": "The disciple of Elijah, who received a double portion of his spirit.",
+  "names": [
+   "Elisha"
+  ]
+ },
+ {
+  "month": 10,
+  "day": 11,
+  "name": "St. Philip the Deacon",
+  "kind": "Apostle",
+  "lived": "1st century",
+  "about": "One of the seven deacons, who baptized the Ethiopian eunuch.",
+  "names": [
+   "Philip"
+  ]
+ },
+ {
+  "month": 5,
+  "day": 20,
+  "name": "St. Thalelaeus the Unmercenary",
+  "kind": "Martyr",
+  "lived": "3rd century",
+  "about": "A physician of Lebanon who healed without payment and died for Christ.",
+  "names": [
+   "Thalelaeus"
+  ]
+ },
+ {
+  "month": 11,
+  "day": 23,
+  "name": "St. Alexander Nevsky",
+  "kind": "Righteous",
+  "lived": "1221–1263",
+  "about": "A Russian prince who defended his land and became a monk before his death.",
+  "names": [
+   "Alexander"
+  ]
+ },
+ {
+  "month": 2,
+  "day": 10,
+  "name": "St. Anna of Novgorod",
+  "kind": "Righteous",
+  "lived": "11th century",
+  "about": "A Swedish princess who became a nun in Novgorod.",
+  "names": [
+   "Anna"
+  ]
+ },
+ {
+  "month": 9,
+  "day": 11,
+  "name": "St. Theodora of Alexandria",
+  "kind": "Venerable",
+  "lived": "5th century",
+  "about": "A married woman who repented and lived as a monk in disguise.",
+  "names": [
+   "Theodora",
+   "Dora"
+  ]
+ },
+ {
+  "month": 2,
+  "day": 11,
+  "name": "Empress Theodora",
+  "kind": "Righteous",
+  "lived": "9th century",
+  "about": "The empress who restored the holy icons in 843, the Triumph of Orthodoxy.",
+  "names": [
+   "Theodora"
+  ]
+ },
+ {
+  "month": 10,
+  "day": 15,
+  "name": "St. Euthymius the New",
+  "kind": "Venerable",
+  "lived": "9th century",
+  "about": "A monk of Athos and founder of monasteries near Thessalonica.",
+  "names": [
+   "Euthymius"
+  ]
+ },
+ {
+  "month": 6,
+  "day": 26,
+  "name": "St. David of Thessalonica",
+  "kind": "Venerable",
+  "lived": "6th century",
+  "about": "A monk who lived in an almond tree for three years in prayer.",
+  "names": [
+   "David",
+   "Dave"
+  ]
+ },
+ {
+  "month": 12,
+  "day": 26,
+  "name": "St. Joseph the Betrothed",
+  "kind": "Righteous",
+  "lived": "1st century",
+  "about": "The guardian of the Lord and husband of the Virgin.",
+  "names": [
+   "Joseph",
+   "Joe"
+  ]
+ },
+ {
+  "month": 4,
+  "day": 24,
+  "name": "St. Elizabeth the Wonderworker",
+  "kind": "Venerable",
+  "lived": "5th century",
+  "about": "Abbess of a convent in Constantinople, healer of the sick.",
+  "names": [
+   "Elizabeth"
+  ]
+ },
+ {
+  "month": 7,
+  "day": 24,
+  "name": "Great Martyr Christina",
+  "kind": "Great Martyr",
+  "lived": "3rd century",
+  "about": "A young girl of Tyre who would not worship idols.",
+  "names": [
+   "Christina",
+   "Christine",
+   "Kristina"
+  ]
+ },
+ {
+  "month": 1,
+  "day": 26,
+  "name": "St. Xenophon and his family",
+  "kind": "Venerable",
+  "lived": "6th century",
+  "about": "A senator of Constantinople whose family became monks after they were separated and found again.",
+  "names": [
+   "Xenophon"
+  ]
+ },
+ {
+  "month": 6,
+  "day": 21,
+  "name": "Martyr Julian of Tarsus",
+  "kind": "Martyr",
+  "lived": "3rd century",
+  "about": "A young man of Tarsus martyred with his mother's prayers.",
+  "names": [
+   "Julian",
+   "Juliana"
+  ]
+ },
+ {
+  "month": 12,
+  "day": 21,
+  "name": "Martyr Juliana of Nicomedia",
+  "kind": "Martyr",
+  "lived": "died 304",
+  "about": "A young woman who refused a pagan marriage and died for Christ.",
+  "names": [
+   "Juliana",
+   "Julia"
+  ]
+ },
+ {
+  "month": 11,
+  "day": 15,
+  "name": "Martyrs Gurias, Samonas and Abibus",
+  "kind": "Martyrs",
+  "lived": "4th century",
+  "about": "Martyrs of Edessa, protectors of marriage.",
+  "names": []
+ },
+ {
+  "month": 10,
+  "day": 31,
+  "name": "Apostle Stachys and companions",
+  "kind": "Apostles",
+  "lived": "1st century",
+  "about": "Among the Seventy, greeted by St. Paul in Romans.",
+  "names": [
+   "Stachys"
+  ]
+ },
+ {
+  "month": 6,
+  "day": 9,
+  "name": "St. Columba of Iona",
+  "kind": "Venerable",
+  "lived": "521–597",
+  "about": "An Irish monk who founded Iona and brought the Gospel to Scotland.",
+  "names": [
+   "Columba"
+  ]
+ },
+ {
+  "month": 1,
+  "day": 3,
+  "name": "St. Genevieve of Paris",
+  "kind": "Venerable",
+  "lived": "about 419–502",
+  "about": "A nun whose prayers protected Paris.",
+  "names": [
+   "Genevieve"
+  ]
+ }
+]
