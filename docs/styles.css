@@ -1217,3 +1217,26 @@ body { background:
 .rail-away span { color: var(--muted); }
 .msg .pin { opacity: .55; }
 .msg .pin:hover { opacity: 1; }
+
+/* Letters between parishes */
+.letters-search { width: 100%; margin: .2rem 0 1rem; }
+.parish-directory { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: .9rem; }
+.parish-directory button { position: relative; width: 100%; height: 100%; display: grid; justify-items: center; align-content: start; gap: .25rem; text-align: center; padding: 1rem .8rem; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); font: inherit; color: var(--ink); cursor: pointer; transition: border-color .15s, transform .15s; }
+.parish-directory button:hover, .parish-directory button:focus-visible { border-color: var(--gold); transform: translateY(-2px); }
+.parish-directory strong { font-family: var(--serif); font-size: 1.15rem; color: var(--wine); line-height: 1.2; margin-top: .3rem; }
+.parish-icon { border-radius: 6px; border: 3px solid var(--gold); box-shadow: 0 4px 12px rgba(0,0,0,.18); object-fit: cover; }
+.parish-icon.none { display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, var(--wine-bright), var(--wine-dark)); color: var(--gold-light); }
+.dir-count { position: absolute; top: .6rem; right: .6rem; }
+.dir-heads { color: var(--ink); }
+.dir-last { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--muted); font-style: italic; }
+.letters-back { margin-bottom: .6rem; }
+.letters-head { display: flex; gap: 1rem; align-items: center; padding-bottom: .8rem; border-bottom: 1px solid var(--line); margin-bottom: .8rem; }
+.letters-head h2 { margin: 0 0 .2rem; }
+.letters-head p { margin: 0; }
+.letters-scroll { max-height: 55vh; overflow-y: auto; display: grid; gap: .7rem; padding: .3rem .2rem 1rem; }
+.letter { max-width: 80%; padding: .7rem .9rem; border-radius: 12px; background: var(--paper); border: 1px solid var(--line); }
+.letter.mine { justify-self: end; background: color-mix(in srgb, var(--gold) 14%, var(--paper)); }
+.letter p { margin: .2rem 0 0; white-space: pre-wrap; }
+.letter-who { display: block; color: var(--muted); }
+.letters .composer textarea { flex: 1; border: 0; font: inherit; resize: vertical; background: transparent; padding: .5rem .8rem; }
+@media (max-width: 600px) { .parish-directory { grid-template-columns: 1fr 1fr; } .letter { max-width: 95%; } }

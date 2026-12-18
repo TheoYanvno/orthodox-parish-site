@@ -39,11 +39,13 @@ from accounts import COMMON, USERNAME  # noqa: E402
 from .db import Database, loads  # noqa: E402
 
 DEFAULTS = json.loads((ROOT / "src" / "data" / "parish.json").read_text(encoding="utf-8"))
+DEFAULTS.pop("headDeacon", None)  # the sample site's head deacon; each parish names its own
 EVIDENCE = {"report", "alert", "contact", "concern"}
 SESSION_DAYS = 30
 PUBLIC_FORMS = {"prayer", "message", "newcomer", "bulletin", "pastoral"}
 PASTORAL_STATUS = ("new", "scheduled", "done")
 MAX_TEXT = 2000
+LETTER_DAYS = 365  # letters between the head clergy are deleted after a year
 
 
 def now() -> datetime:
@@ -158,6 +160,10 @@ class ParishServer:
             ("GET", r"/api/activity", self.read_activity),
             ("POST", r"/api/leaf/missed", self.add_missed),
             ("GET", r"/api/leaf/missed", self.read_missed),
+            ("GET", r"/api/letters/parishes", self.letter_parishes),
+            ("GET", r"/api/letters", self.read_letters),
+            ("POST", r"/api/letters", self.send_letter),
+            ("POST", r"/api/letters/read", self.letters_read),
             ("DELETE", r"/api/leaf/missed", self.dismiss_missed),
         ]
         self.compiled = [(m, re.compile(p + "$"), h) for m, p, h in self.routes]
@@ -818,6 +824,84 @@ class ParishServer:
         rows = self.db.query("SELECT ar.*, a.name FROM archive ar LEFT JOIN accounts a ON a.id = ar.author WHERE ar.parish = ? ORDER BY ar.at DESC LIMIT 2000", slug)
         return 200, {"messages": [{"id": r["id"], "room": r["room"], "by": r["author"], "name": r["name"] or "Leaf", "text": r["text"], "at": r["at"]} for r in rows]}
 
+    # Letters between parishes: a directory of parishes (with each one's patron icon), and for each one a private
+    # conversation between the head clergy of the two parishes (the bishop, the rectors, the head deacons). Each
+    # parish is otherwise separate; no one else can read these, Leaf doesn't read them, and they go after a year.
+    def head_deacon_of(self, home: str) -> str | None:
+        row = self.db.one("SELECT * FROM parishes WHERE short_name = ?", home)
+        return self.settings(row).get("headDeacon") if row else None
+
+    def is_head_listed(self, a: dict) -> bool:
+        return bool(a["approved"]) and not a["deactivated"] and permissions.is_head_clergy(self.rules_person(a), self.head_deacon_of(a["home"]))
+
+    def is_head(self, a: dict | None) -> bool:
+        p = self.rules_person(a)
+        if not p or self.needs_two_step(a, p):  # the head clergy write only once two-step sign-in is on
+            return False
+        return permissions.is_head_clergy(p, self.head_deacon_of(a["home"]))
+
+    def heads(self) -> dict[str, list[dict]]:
+        """Every parish's (and diocese's) head clergy, by home."""
+        out: dict[str, list[dict]] = {}
+        for a in self.db.query("SELECT * FROM accounts WHERE role IN ('bishop', 'rector', 'deacon') AND approved = 1 AND deactivated = 0"):
+            if self.is_head_listed(a):
+                out.setdefault(a["home"], []).append({"id": a["id"], "name": a["name"], "role": a["role"], "avatar": a["avatar"]})
+        return out
+
+    def require_head(self, ctx) -> dict:
+        need(ctx["account"] is not None, 401, "Please sign in.")
+        need(self.is_head(ctx["account"]), 403, "Letters are for the bishop, the rectors and the head deacons.")
+        return ctx["account"]
+
+    def letter_parishes(self, ctx):
+        a = self.require_head(ctx)
+        rows = {r["short_name"]: r for r in self.db.query("SELECT * FROM parishes")}
+        out = []
+        for home, people in self.heads().items():
+            if home == a["home"]:
+                continue
+            row = rows.get(home)
+            s = loads(row["settings"], {}) if row else {}  # what the parish set itself, not the template's samples
+            out.append({"home": home, "name": row["name"] if row else home, "city": (s.get("address") or {}).get("city", ""),
+                        "icon": ((s.get("about") or {}).get("patron") or {}).get("icon", ""),
+                        "diocese": any(p["role"] == "bishop" for p in people), "heads": people})
+        return 200, {"parishes": sorted(out, key=lambda p: (not p["diocese"], p["name"]))}
+
+    def read_letters(self, ctx):
+        a = self.require_head(ctx)
+        home = a["home"]
+        rows = self.db.query("SELECT l.*, s.name AS sender_name FROM letters l LEFT JOIN accounts s ON s.id = l.sender "
+                             "WHERE (l.from_home = ? OR l.to_home = ?) AND l.at > ? ORDER BY l.at", home, home, iso(now() - timedelta(days=LETTER_DAYS)))
+        seen = {r["home"]: r["at"] for r in self.db.query("SELECT * FROM letter_seen WHERE account = ?", a["id"])}
+        return 200, {"letters": [{"id": r["id"], "by": r["sender"], "byName": r["sender_name"], "from": r["from_home"], "to": r["to_home"],
+                                  "text": r["text"], "at": r["at"]} for r in rows], "seen": seen}
+
+    def send_letter(self, ctx):
+        a = self.require_head(ctx)
+        need(not self.limited(f"letter|{a['id']}", most=60, seconds=3600), 429, "Too many letters this hour.")
+        to = str(ctx["body"].get("to", ""))
+        need(to != a["home"] and to in self.heads(), 400, "Letters go to another parish's head clergy.")
+        text = str(ctx["body"].get("text", "")).strip()[:MAX_TEXT]
+        need(bool(text), 400, "Write something first.")
+        letter_id = new_id("l-")
+        self.db.run("INSERT INTO letters (id, sender, from_home, to_home, text, at) VALUES (?, ?, ?, ?, ?, ?)", letter_id, a["id"], a["home"], to, text, iso())
+        self.mark_seen(a["id"], to)
+        their = self.db.one("SELECT slug FROM parishes WHERE short_name = ?", to)
+        for p in self.heads().get(to, []):  # a short note by email, never the letter itself
+            acc = self.db.one("SELECT email FROM accounts WHERE id = ?", p["id"])
+            if acc and acc["email"] and their:
+                self.email(their["slug"], acc["email"], f"A letter from {a['home']}", f"{a['name']} of {a['home']} wrote to your parish's clergy. Sign in to read it.")
+        return 201, {"id": letter_id}
+
+    def mark_seen(self, account: str, home: str) -> None:
+        self.db.run("DELETE FROM letter_seen WHERE account = ? AND home = ?", account, home)
+        self.db.run("INSERT INTO letter_seen (account, home, at) VALUES (?, ?, ?)", account, home, iso())
+
+    def letters_read(self, ctx):
+        a = self.require_head(ctx)
+        self.mark_seen(a["id"], str(ctx["body"].get("with", ""))[:120])
+        return 200, {"ok": True}
+
     # Questions Leaf couldn't answer: the words only, no name or account, for the clergy to teach him.
     def add_missed(self, ctx):
         need(ctx["parish"] is not None, 400, "Which parish?")
@@ -892,4 +976,5 @@ def nightly(db: Database, at: datetime | None = None) -> dict:
                 counts["evidence"] += 1
     db.run("DELETE FROM sessions WHERE expires < ?", iso(at))
     db.run("DELETE FROM leaf_missed WHERE at < ?", iso(at - timedelta(days=60)))
+    db.run("DELETE FROM letters WHERE at < ?", iso(at - timedelta(days=LETTER_DAYS)))
     return counts

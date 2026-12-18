@@ -158,6 +158,36 @@ class ServerTest(unittest.TestCase):
         other.login("deacon")
         self.assertFalse(any(m["only"] for m in other.call("GET", "/api/chat/network")[1]["messages"]))  # Leaf's reply is private
 
+    def test_letters_between_the_head_clergy_of_parishes(self):
+        rector = Client(self.app)
+        rector.login("frtest")
+        parishes = rector.call("GET", "/api/letters/parishes")[1]["parishes"]
+        self.assertEqual([(p["home"], [h["id"] for h in p["heads"]]) for p in parishes], [("Holy Trinity", ["otherrector"])])
+        self.assertEqual(rector.call("POST", "/api/letters", {"to": "Holy Trinity", "text": "Could your deacon serve with us at Theophany?"})[0], 201)
+        self.assertEqual(rector.call("POST", "/api/letters", {"to": "St. Example", "text": "to ourselves"})[0], 400)
+        self.assertEqual(rector.call("POST", "/api/letters", {"to": "Nowhere", "text": "hello"})[0], 400)
+        self.c.login("maria")
+        self.assertEqual(self.c.call("GET", "/api/letters")[0], 403)
+        self.assertEqual(self.c.call("POST", "/api/letters", {"to": "Holy Trinity", "text": "hi"})[0], 403)
+        deacon = Client(self.app)
+        deacon.login("deacon")
+        self.assertEqual(deacon.call("GET", "/api/letters")[0], 403)
+        # The parish names him head deacon: now he shares the parish's conversations.
+        row = self.db.one("SELECT settings FROM parishes WHERE slug = 'st-example'")
+        self.db.run("UPDATE parishes SET settings = ? WHERE slug = 'st-example'", json.dumps({**json.loads(row["settings"]), "headDeacon": "deacon"}))
+        self.assertEqual([l["text"] for l in deacon.call("GET", "/api/letters")[1]["letters"]], ["Could your deacon serve with us at Theophany?"])
+        other = Client(self.app, parish="holy-trinity", origin="https://holytrinity.org")
+        other.login("frother", parish="holy-trinity")
+        mine = other.call("GET", "/api/letters/parishes", parish="holy-trinity")[1]["parishes"]
+        self.assertEqual({h["id"] for h in mine[0]["heads"]}, {"rector", "deacon"})
+        data = other.call("GET", "/api/letters", parish="holy-trinity")[1]
+        self.assertEqual((data["letters"][0]["by"], data["seen"]), ("rector", {}))
+        other.call("POST", "/api/letters/read", {"with": "St. Example"}, parish="holy-trinity")
+        self.assertIn("St. Example", other.call("GET", "/api/letters", parish="holy-trinity")[1]["seen"])
+        self.assertEqual(other.call("POST", "/api/letters", {"to": "St. Example", "text": "Yes, he can come."}, parish="holy-trinity")[0], 201)
+        self.assertEqual(len(rector.call("GET", "/api/letters")[1]["letters"]), 2)
+        self.assertEqual(self.app.db.one("SELECT COUNT(*) AS n FROM letters")["n"], 2)
+
     def test_the_trunk_is_for_the_clergy(self):
         self.c.login("maria")
         self.assertEqual(self.c.call("GET", "/api/chat/trunk")[0], 403)

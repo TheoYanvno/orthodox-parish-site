@@ -20,6 +20,14 @@ export const isClergy = (p: Person | null | undefined) => Boolean(p) && roleOf(p
 export const isTop = (p: Person | null | undefined) => Boolean(p) && ['bishop', 'rector'].includes(roleOf(p).id);
 const active = (p: Person) => Boolean(p) && p.approved !== false && !p.deactivated;
 
+/** The head clergy, who can write privately to the head clergy of other parishes: the bishop, each parish's rector,
+ * and the deacon each parish names as its head deacon (headDeacon: that parish's setting). Same as tools/permissions.py. */
+export function isHeadClergy(p: (Person & { id?: string }) | null | undefined, headDeacon?: string | null): boolean {
+  if (!active(p)) return false;
+  const id = roleOf(p).id;
+  return id === 'bishop' || id === 'rector' || (id === 'deacon' && Boolean(headDeacon) && p.id === headDeacon);
+}
+
 /** Whether this person may open this part of the parish office. */
 export function canOpen(p: Person | null | undefined, section: string): boolean {
   if (!active(p)) return false;

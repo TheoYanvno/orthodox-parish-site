@@ -33,6 +33,15 @@ def is_clergy(p: dict | None) -> bool:
     return bool(p) and role_of(p)["clergy"]
 
 
+def is_head_clergy(p: dict | None, head_deacon: str | None = None) -> bool:
+    """The head clergy, who can write privately to the head clergy of other parishes: the bishop, each parish's
+    rector, and the deacon each parish names as its head deacon (head_deacon: that parish's setting)."""
+    if not _active(p):
+        return False
+    rid = role_of(p)["id"]
+    return rid in ("bishop", "rector") or (rid == "deacon" and bool(head_deacon) and p.get("id") == head_deacon)
+
+
 def can_open(p: dict | None, section: str) -> bool:
     """Whether this person may open this part of the parish office."""
     if not _active(p):

@@ -44,6 +44,13 @@ SCHEMA = [
         body TEXT NOT NULL, sent TEXT, error TEXT)""",
     """CREATE TABLE IF NOT EXISTS leaf_missed (
         parish TEXT NOT NULL, q TEXT NOT NULL, at TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 1, PRIMARY KEY (parish, q))""",
+    # Private letters between the head clergy of different parishes (the bishop, rectors, head deacons).
+    # Each conversation is between two parishes (or a parish and its diocese); both sides' head clergy share it.
+    """CREATE TABLE IF NOT EXISTS letters (
+        id TEXT PRIMARY KEY, sender TEXT NOT NULL, from_home TEXT NOT NULL, to_home TEXT NOT NULL, text TEXT NOT NULL, at TEXT NOT NULL)""",
+    "CREATE INDEX IF NOT EXISTS letters_homes ON letters (from_home, to_home, at)",
+    """CREATE TABLE IF NOT EXISTS letter_seen (
+        account TEXT NOT NULL, home TEXT NOT NULL, at TEXT NOT NULL, PRIMARY KEY (account, home))""",
     "CREATE INDEX IF NOT EXISTS messages_room ON messages (parish, room, at)",
     "CREATE INDEX IF NOT EXISTS inbox_parish ON inbox (parish, kind, at)",
     "CREATE INDEX IF NOT EXISTS accounts_home ON accounts (home)",

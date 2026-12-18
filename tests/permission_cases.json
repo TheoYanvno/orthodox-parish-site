@@ -23,7 +23,8 @@
   },
   "deacon": {
    "role": "deacon",
-   "home": "St. Example"
+   "home": "St. Example",
+   "id": "dn-other"
   },
   "reader": {
    "role": "reader",
@@ -54,6 +55,11 @@
    "role": "rector",
    "home": "St. Example",
    "approved": false
+  },
+  "headDeacon": {
+   "id": "dn-head",
+   "role": "deacon",
+   "home": "St. Example"
   }
  },
  "canEdit": [
@@ -282,5 +288,43 @@
    "member",
    "child"
   ]
- }
+ },
+ "headClergy": [
+  [
+   "bishop",
+   true
+  ],
+  [
+   "rector",
+   true
+  ],
+  [
+   "otherRector",
+   true
+  ],
+  [
+   "priest",
+   false
+  ],
+  [
+   "deacon",
+   false
+  ],
+  [
+   "headDeacon",
+   true
+  ],
+  [
+   "council",
+   false
+  ],
+  [
+   "member",
+   false
+  ],
+  [
+   "waiting",
+   false
+  ]
+ ]
 }

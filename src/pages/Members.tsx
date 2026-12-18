@@ -25,6 +25,8 @@ import { asSeenHere, joinCheck } from '../lib/transfer';
 import { call, live, setToken } from '../lib/api';
 import { meFlags, pull } from '../lib/sync';
 import AccountOverview from './AccountOverview';
+import Letters from './Letters';
+import { loadMail, mayWriteLetters, unreadTotal } from '../lib/letters';
 
 const d = (iso) => { const [y, m, dd] = iso.split('-').map(Number); return new Date(y, m - 1, dd); };
 const thisYear = new Date().getFullYear();
@@ -659,9 +661,9 @@ function ChatRail({ room, people, onCommand }: { room: string; people: any[]; on
 }
 
 // The tabs each kind of account sees on the Account page.
-type TabId = 'signin' | 'create' | 'join' | 'overview' | 'chat' | 'trunk' | 'seedlings' | 'family' | 'profile' | 'office';
+type TabId = 'signin' | 'create' | 'join' | 'overview' | 'chat' | 'trunk' | 'letters' | 'seedlings' | 'family' | 'profile' | 'office';
 const TAB_NAMES: Record<TabId, string> = {
-  signin: 'Sign in', create: 'Create an account', overview: 'Overview', join: `Join ${parish.shortName}`, chat: `${parish.chat.networkName} chat`, trunk: (parish.chat as any).trunkName || 'The Trunk', seedlings: `${parish.chat.youth.name} chat`,
+  signin: 'Sign in', create: 'Create an account', overview: 'Overview', join: `Join ${parish.shortName}`, chat: `${parish.chat.networkName} chat`, trunk: (parish.chat as any).trunkName || 'The Trunk', letters: 'Letters between parishes', seedlings: `${parish.chat.youth.name} chat`,
   family: `My ${parish.chat.youth.name}`, profile: 'Profile settings', office: 'Parish office',
 };
 export function accountTabs(person: any, people: any[]): TabId[] {
@@ -672,13 +674,14 @@ export function accountTabs(person: any, people: any[]): TabId[] {
   if (role === 'youth') return ['overview', ...(youthOpen() ? ['seedlings' as TabId] : []), 'profile'];
   const tabs: TabId[] = ['overview', 'chat'];
   if (isClergy(person) && trunkOpen() && person.home === parish.shortName) tabs.push('trunk');
+  if (mayWriteLetters(person)) tabs.push('letters'); // the bishop, the rector and the head deacon
   if ((role === 'youthLeader' || isClergy(person)) && youthOpen()) tabs.push('seedlings');
   if (hasChildren) tabs.push('family');
   tabs.push('profile');
   if (hasOffice(person) || isSafeguardingPerson(person, (parish as any).safeguarding)) tabs.push('office');
   return tabs;
 }
-const TAB_ICONS: Record<TabId, string> = { overview: 'home', signin: 'user', create: 'edit', join: 'people', chat: 'chat', trunk: 'trunk', seedlings: 'sprout', family: 'family', profile: 'gear', office: 'door' };
+const TAB_ICONS: Record<TabId, string> = { overview: 'home', signin: 'user', create: 'edit', join: 'people', chat: 'chat', trunk: 'trunk', letters: 'mail', seedlings: 'sprout', family: 'family', profile: 'gear', office: 'door' };
 const tabFromHash = () => (typeof window === 'undefined' ? '' : window.location.hash.replace(/^#\/?/, '').split('?')[0].split('/')[1] || '') as TabId;
 
 function HowItWorks() {
@@ -760,7 +763,16 @@ export default function Members({ view = 'account' }: { view?: 'account' | 'chat
   const role = person ? roleOf(person).id : 'member';
   const clergy = isClergy(person);
   // The chat rooms are their own page (Chat in the menu); the Account page has everything else.
-  const CHAT_TABS: TabId[] = ['chat', 'trunk', 'seedlings'];
+  const CHAT_TABS: TabId[] = ['chat', 'trunk', 'letters', 'seedlings'];
+  // Letters from other parishes not yet read, for the menu.
+  const [lettersUnread, setLettersUnread] = useState(0);
+  useEffect(() => {
+    if (!person || !mayWriteLetters(person)) { setLettersUnread(0); return; }
+    const check = () => loadMail(person).then((m) => setLettersUnread(unreadTotal(person, m)));
+    check();
+    const t = window.setInterval(check, 60000);
+    return () => window.clearInterval(t);
+  }, [person?.id, person?.role]);
   const tabs = accountTabs(person, people).filter((id) => (view === 'chat') === CHAT_TABS.includes(id));
   const tab: TabId = tabs.includes(wanted) ? wanted : tabs[0];
   const pick = (id: TabId) => {
@@ -1065,7 +1077,7 @@ export default function Members({ view = 'account' }: { view?: 'account' | 'chat
       <Shell title={view === 'chat' ? 'Chat' : person ? 'My account' : 'Account'} symbol={view === 'chat' ? 'chat' : 'user'}
         lead={person ? (person.visiting ? `Signed in as ${person.name}, visiting from ${person.home}.` : `Signed in as ${person.name} (${roleName(person)}) at ${parish.shortName}.`) : `Sign in, or create an account for ${parish.shortName}: a members-only, moderated chat for this parish.`}
         items={[
-          ...tabs.map((id) => ({ id, label: TAB_NAMES[id], icon: TAB_ICONS[id], ...(id === 'office' ? { href: '#/admin' } : {}) })),
+          ...tabs.map((id) => ({ id, label: TAB_NAMES[id], icon: TAB_ICONS[id], ...(id === 'office' ? { href: '#/admin' } : {}), ...(id === 'letters' ? { count: lettersUnread } : {}) })),
           ...(view === 'chat' ? [{ id: 'account', label: 'My account', icon: 'user', href: '#/account' }] : person ? [{ id: 'signout', label: 'Sign out', icon: 'door' }] : []),
         ]}
         active={tab} onPick={(id) => (id === 'signout' ? signOut() : pick(id as TabId))}>
@@ -1087,6 +1099,7 @@ export default function Members({ view = 'account' }: { view?: 'account' | 'chat
       {tab === 'overview' && person && <AccountOverview person={person} />}
       {tab === 'join' && person && <JoinParish person={person} kids={people.filter((c) => c.parentId === person.id && !c.deactivated)} />}
 
+      {tab === 'letters' && person && <Letters me={person} local={people} onUnread={setLettersUnread} />}
       {(tab === 'chat' || tab === 'trunk' || tab === 'seedlings') && person && (
         <>
           {tab === 'seedlings' && role === 'youthLeader' && (

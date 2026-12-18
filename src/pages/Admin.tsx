@@ -1,3 +1,4 @@
+import icons from '../data/icons.json';
 import { useEffect, useState } from 'react';
 import parish, { original, saveSettings, resetSettings } from '../lib/settings';
 import PageHead from './PageHead';
@@ -336,12 +337,27 @@ export default function Admin() {
           <button type="button" className="btn gold" onClick={clergy.add}>Add clergy</button>
         </section>
         <section className="card">
+          <h2>Head deacon</h2>
+          <p className="small">The bishop, the rector and the head deacon can write privately to the head clergy of other parishes (Chat → Letters between parishes). Choose which deacon, if any, shares those letters.</p>
+          <select value={s.headDeacon || ''} disabled={!isTop(me)} onChange={(e) => set(['headDeacon'], e.target.value)} aria-label="Head deacon">
+            <option value="">No head deacon</option>
+            {[...SAMPLE, ...loadAccounts()].filter((p) => p.approved && !p.deactivated && roleOf(p).id === 'deacon' && p.home === me.home).map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+          </select>
+          {!isTop(me) && <p className="small">Only the rector or the bishop can change this.</p>}
+        </section>
+        <section className="card">
           <h2>About page: our story</h2>
           <p className="small">What newcomers read under About → Our Parish. Leave a box empty to leave it off the page.</p>
           <label>Year founded<input value={s.about?.founded || ''} onChange={(e) => set(['about'], { ...(s.about || {}), founded: e.target.value })} /></label>
           <label>Our story (a blank line starts a new paragraph)<textarea rows={6} value={(s.about?.story || []).join('\n\n')} onChange={(e) => set(['about'], { ...(s.about || {}), story: e.target.value.split(/\n\s*\n/) })} /></label>
           <label>Parish life today (one per line)<textarea rows={4} value={(s.about?.today || []).join('\n')} onChange={(e) => set(['about'], { ...(s.about || {}), today: e.target.value.split('\n') })} /></label>
           <label>Patron saint<input value={s.about?.patron?.name || ''} onChange={(e) => set(['about'], { ...(s.about || {}), patron: { ...(s.about?.patron || {}), name: e.target.value } })} /></label>
+          <label>Patron's icon (shown on the About page, on the patronal feast, and to other parishes in Letters)
+            <select value={s.about?.patron?.icon || ''} onChange={(e) => set(['about'], { ...(s.about || {}), patron: { ...(s.about?.patron || {}), icon: e.target.value } })}>
+              <option value="">No icon</option>
+              {Object.entries(icons as Record<string, any>).map(([id, ic]) => <option key={id} value={id}>{ic.name}</option>)}
+            </select>
+          </label>
           <label>Patron's feast (month-day, e.g. 12-12)<input value={s.about?.patron?.feast || ''} onChange={(e) => set(['about'], { ...(s.about || {}), patron: { ...(s.about?.patron || {}), feast: e.target.value } })} /></label>
           <label>The patron's life, in a few sentences<textarea rows={4} value={s.about?.patron?.life || ''} onChange={(e) => set(['about'], { ...(s.about || {}), patron: { ...(s.about?.patron || {}), life: e.target.value } })} /></label>
           <label>Classes for newcomers and inquirers<textarea rows={2} value={s.about?.inquirers || ''} onChange={(e) => set(['about'], { ...(s.about || {}), inquirers: e.target.value })} /></label>

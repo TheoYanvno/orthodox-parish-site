@@ -37,6 +37,8 @@ class PermissionTest(unittest.TestCase):
     def test_clergy(self):
         for who, want in CASES["clergy"]:
             self.assertEqual(permissions.is_clergy(P[who]), want, who)
+        for who, want in CASES["headClergy"]:  # the parish names "dn-head" as its head deacon
+            self.assertEqual(permissions.is_head_clergy(P[who], "dn-head"), want, who)
 
 
 if __name__ == "__main__":
