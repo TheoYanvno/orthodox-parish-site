@@ -1109,3 +1109,13 @@ body { background:
   .leaf-figure .leaf-head, .leaf-figure .leaf-eyes, .leaf-figure.waving .leaf-arm { animation: none; }
   .leaf-figure { transition: none; }
 }
+.setup-key { font: 700 1.1rem ui-monospace, monospace; letter-spacing: .05em; background: #fbf6ec; padding: .1rem .4rem; border-radius: 6px; }
+
+/* Account overview */
+.my-overview .lead-in { font-size: 1.15rem; margin: 0 0 1rem; }
+.my-overview .next-line { font-size: 1.05rem; line-height: 1.5; }
+.my-reports { list-style: none; padding: 0; margin: 0 0 .75rem; }
+.my-reports li { padding: .6rem 0; border-bottom: 1px solid var(--line, #e6dfd2); }
+.my-reports li:last-child { border-bottom: 0; }
+.my-reports .status { margin-left: .4rem; }
+.pastoral-form select { width: 100%; }

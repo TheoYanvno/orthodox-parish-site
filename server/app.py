@@ -11,6 +11,7 @@ It uses only Python's standard library, so it runs the same on Windows and Linux
 """
 from __future__ import annotations
 
+import base64
 import hashlib
 import hmac
 import json
@@ -40,7 +41,8 @@ from .db import Database, loads  # noqa: E402
 DEFAULTS = json.loads((ROOT / "src" / "data" / "parish.json").read_text(encoding="utf-8"))
 EVIDENCE = {"report", "alert", "contact", "concern"}
 SESSION_DAYS = 30
-PUBLIC_FORMS = {"prayer", "message", "newcomer", "bulletin"}
+PUBLIC_FORMS = {"prayer", "message", "newcomer", "bulletin", "pastoral"}
+PASTORAL_STATUS = ("new", "scheduled", "done")
 MAX_TEXT = 2000
 
 
@@ -81,6 +83,27 @@ def password_problem(username: str, password: str) -> str | None:
     return None
 
 
+# ---------- two-step sign-in (an authenticator app's six-digit codes, RFC 6238) ----------
+
+def totp_secret() -> str:
+    return base64.b32encode(secrets.token_bytes(20)).decode().rstrip("=")
+
+
+def totp_code(secret: str, at: float | None = None, step: int = 30) -> str:
+    key = base64.b32decode(secret + "=" * (-len(secret) % 8))
+    counter = int((time.time() if at is None else at) // step)
+    digest = hmac.new(key, counter.to_bytes(8, "big"), hashlib.sha1).digest()
+    offset = digest[-1] & 15
+    return f"{(int.from_bytes(digest[offset:offset + 4], 'big') & 0x7FFFFFFF) % 1_000_000:06d}"
+
+
+def totp_ok(secret: str | None, code: str, at: float | None = None) -> bool:
+    """A code from now, or 30 seconds either side (phone clocks drift)."""
+    code = re.sub(r"\D", "", str(code or ""))
+    t = time.time() if at is None else at
+    return bool(secret) and len(code) == 6 and any(hmac.compare_digest(totp_code(secret, t + d), code) for d in (-30, 0, 30))
+
+
 class HTTPError(Exception):
     def __init__(self, status: int, message: str):
         super().__init__(message)
@@ -95,8 +118,11 @@ def need(ok: bool, status: int, message: str) -> None:
 # ---------- the app ----------
 
 class ParishServer:
-    def __init__(self, db: Database | None = None, mail=None, turnstile_secret: str | None = None):
+    def __init__(self, db: Database | None = None, mail=None, turnstile_secret: str | None = None, require_two_step: bool | None = None):
         self.db = db or Database()
+        # Clergy, staff and the safeguarding person get their part of the parish office only after turning on
+        # two-step sign-in (PARISH_REQUIRE_TWO_STEP=0 turns the rule off, for trying the server out).
+        self.require_two_step = (os.environ.get("PARISH_REQUIRE_TWO_STEP", "1") != "0") if require_two_step is None else require_two_step
         self.mail = mail  # server.mail.Mailer, or None to only queue email in the outbox table
         self.turnstile_secret = turnstile_secret if turnstile_secret is not None else os.environ.get("TURNSTILE_SECRET", "")
         self.attempts: dict[str, list[float]] = {}
@@ -110,6 +136,8 @@ class ParishServer:
             ("GET", r"/api/me", self.get_me),
             ("PATCH", r"/api/me", self.patch_me),
             ("POST", r"/api/children", self.add_child),
+            ("POST", r"/api/me/two-step", self.two_step),
+            ("GET", r"/api/me/reports", self.my_reports),
             ("PATCH", r"/api/children/(?P<id>[\w-]+)", self.patch_child),
             ("GET", r"/api/people", self.people),
             ("PATCH", r"/api/people/(?P<id>[\w-]+)", self.patch_person),
@@ -216,11 +244,21 @@ class ParishServer:
 
     def here(self, ctx) -> dict | None:
         """The signed-in person as this parish sees them: a member of another parish is a visitor with no role
-        here (the bishop excepted), the same as asSeenHere in src/lib/transfer.ts."""
+        here (the bishop excepted), the same as asSeenHere in src/lib/transfer.ts. Someone whose role opens part of
+        the parish office has it only with two-step sign-in turned on."""
         p = self.rules_person(ctx["account"])
         if p and ctx["parish"] and transfer.is_visitor(p, ctx["parish"]["short_name"]) and p["role"] != "bishop":
             p = {**p, "role": "member", "visiting": True}
+        if p and self.needs_two_step(ctx["account"], p):
+            p = {**p, "role": "member", "needsTwoStep": True}
         return p
+
+    def office_role(self, a: dict, p: dict) -> bool:
+        g = self.settings(self.db.one("SELECT * FROM parishes WHERE short_name = ?", a["home"]) or {"settings": "{}", "name": "", "short_name": ""}).get("safeguarding", {}) if a else {}
+        return permissions.can_open(p, "home") or permissions.can_open(p, "inbox") or (bool(g.get("memberId")) and g.get("memberId") == a["id"])
+
+    def needs_two_step(self, a: dict | None, p: dict | None) -> bool:
+        return bool(self.require_two_step and a and p and not a.get("totp_on") and self.office_role(a, p))
 
     def require(self, ctx, section: str | None = None) -> dict:
         need(ctx["parish"] is not None, 400, "Which parish? Send the X-Parish header.")
@@ -358,6 +396,10 @@ class ParishServer:
         a = self.db.one("SELECT * FROM accounts WHERE username = ?", username)
         need(a is not None and not a["deactivated"] and check_password(str(b.get("password", "")), a["password"]), 401,
              "That username and password don't match.")
+        if a["totp_on"]:
+            if not b.get("code"):
+                return 200, {"needCode": True}  # the password was right; now the code from the app
+            need(totp_ok(a["totp_secret"], b["code"]), 401, "That code didn't match. Use the newest code in your authenticator app.")
         token = secrets.token_urlsafe(32)
         self.db.run("INSERT INTO sessions (token, account_id, created, expires) VALUES (?, ?, ?, ?)",
                     hashlib.sha256(token.encode()).hexdigest(), a["id"], iso(), iso(now() + timedelta(days=SESSION_DAYS)))
@@ -373,13 +415,14 @@ class ParishServer:
         a = ctx["account"]
         p = self.here(ctx)
         out = self.public(a, full=True)
-        out.update({"role": p["role"], "homeRole": a["role"], "visiting": bool(p.get("visiting"))})
+        out.update({"role": p["role"], "homeRole": a["role"], "visiting": bool(p.get("visiting")),
+                    "twoStep": bool(a["totp_on"]), "needsTwoStep": bool(p.get("needsTwoStep"))})
         if ctx["parish"]:
             out["join"] = transfer.join_check(self.rules_person(a), ctx["parish"]["short_name"], self.inbox_rows(ctx["parish"]["slug"]))
             out["office"] = [s for s in ("home", "inbox", "approve", "news", "services", "people", "leaf", "settings", "activity", "archive")
                              if permissions.can_open(p, s)]
             g = self.settings(ctx["parish"]).get("safeguarding", {})
-            out["safeguardingPerson"] = bool(g.get("memberId")) and g.get("memberId") == a["id"]
+            out["safeguardingPerson"] = bool(g.get("memberId")) and g.get("memberId") == a["id"] and not p.get("needsTwoStep")
         return out
 
     def get_me(self, ctx):
@@ -398,6 +441,44 @@ class ParishServer:
             self.db.run("UPDATE accounts SET password = ? WHERE id = ?", hash_password(str(b["password"])), a["id"])
             self.db.run("DELETE FROM sessions WHERE account_id = ? AND token <> ?", a["id"], hashlib.sha256(ctx["token"].encode()).hexdigest())
         return 200, {"ok": True}
+
+    def my_reports(self, ctx):
+        """The reports and concerns this person sent, and whether each has been dealt with; nothing about who
+        else was involved or what was decided."""
+        self.require(ctx)
+        out = []
+        for i in self.inbox_rows(ctx["parish"]["slug"], {"pastoral"}):
+            if i.get("account") == ctx["account"]["id"]:
+                out.append({"id": i["id"], "kind": "pastoral", "at": i["at"], "done": i.get("status") == "done", "status": i.get("status", "new"), "about": i.get("type", "")})
+        for i in self.inbox_rows(ctx["parish"]["slug"], {"report", "concern"}):
+            mine = i.get("account") == ctx["account"]["id"]
+            sent = i["kind"] == "concern" or i.get("category") in (None, "reported by a member")  # not the moderator's own reports about them
+            if mine and sent:
+                done = bool(i.get("closed")) if i["kind"] == "concern" else i["done"]
+                out.append({"id": i["id"], "kind": i["kind"], "at": i["at"], "done": done, "about": (i.get("about") or i.get("text") or "")[:120]})
+        return 200, {"reports": out}
+
+    def two_step(self, ctx):
+        """Turning two-step sign-in on: "start" gives a new secret for the authenticator app, "confirm" with a code
+        from the app turns it on. "off" with a current code turns it off."""
+        need(ctx["account"] is not None, 401, "Please sign in.")
+        a, b = ctx["account"], ctx["body"]
+        action = b.get("action")
+        if action == "start":
+            need(not a["totp_on"], 409, "Two-step sign-in is already on.")
+            secret = totp_secret()
+            self.db.run("UPDATE accounts SET totp_secret = ? WHERE id = ?", secret, a["id"])
+            label = urllib.parse.quote(f"{(ctx['parish'] or {}).get('short_name', 'Parish')}:{a['username']}")
+            return 200, {"secret": secret, "url": f"otpauth://totp/{label}?secret={secret}&issuer={urllib.parse.quote('Parish website')}"}
+        if action == "confirm":
+            need(totp_ok(a["totp_secret"], b.get("code", "")), 400, "That code didn't match. Check the key you typed and try the newest code.")
+            self.db.run("UPDATE accounts SET totp_on = 1 WHERE id = ?", a["id"])
+            return 200, {"twoStep": True}
+        if action == "off":
+            need(totp_ok(a["totp_secret"], b.get("code", "")), 400, "That code didn't match.")
+            self.db.run("UPDATE accounts SET totp_on = 0, totp_secret = NULL WHERE id = ?", a["id"])
+            return 200, {"twoStep": False}
+        raise HTTPError(400, "Say start, confirm or off.")
 
     def add_child(self, ctx):
         me = self.require(ctx)
@@ -619,6 +700,10 @@ class ParishServer:
                 self.email(ctx["parish"]["slug"], g.get("email", ""), "A confidential concern", "A member sent a confidential concern. Open the Safeguarding page in the parish office.")
         else:
             data["prayerList"] = bool(b.get("prayerList"))
+            if kind == "pastoral":  # a sacrament or a visit: what and when only, never what's confessed or medical
+                data.update({"type": str(b.get("type", ""))[:60], "when": str(b.get("when", ""))[:200], "status": "new"})
+                if ctx["account"]:
+                    data.update({"account": ctx["account"]["id"], "from": data["from"] or ctx["account"]["name"]})
         self.inbox_add(ctx["parish"]["slug"], kind, data)
         return 201, {"ok": True}
 
@@ -626,6 +711,8 @@ class ParishServer:
         me = self.require(ctx)
         need(permissions.can_open(me, "inbox") or me["role"] == "youthLeader", 403, "The inbox isn't yours.")
         items = [i for i in self.inbox_rows(ctx["parish"]["slug"]) if i["kind"] != "concern"]
+        if not permissions.is_clergy(me):  # requests for sacraments and visits are for the clergy only
+            items = [i for i in items if i["kind"] != "pastoral"]
         if not permissions.can_open(me, "inbox"):  # a youth leader sees the youth room's reports only
             items = [i for i in items if i["kind"] in ("report", "contact") and i.get("room") == "youth"]
         if not permissions.can_open(me, "approve"):
@@ -638,6 +725,13 @@ class ParishServer:
         me = self.require(ctx, "inbox")
         row = self.db.one("SELECT * FROM inbox WHERE id = ? AND parish = ? AND kind <> 'concern'", ctx["params"]["id"], ctx["parish"]["slug"])
         need(row is not None, 404, "No such item.")
+        if row["kind"] == "pastoral":
+            need(permissions.is_clergy(me), 403, "Pastoral requests are for the clergy.")
+            status = ctx["body"].get("status") or ("done" if ctx["body"].get("done") else None)
+            if status in PASTORAL_STATUS:
+                data = {**loads(row["data"], {}), "status": status}
+                self.db.run("UPDATE inbox SET data = ?, done = ? WHERE id = ?", json.dumps(data), int(status == "done"), row["id"])
+            return 200, {"ok": True}
         self.db.run("UPDATE inbox SET done = ? WHERE id = ?", int(bool(ctx["body"].get("done", True))), row["id"])
         return 200, {"ok": True}
 
@@ -656,6 +750,7 @@ class ParishServer:
         g = self.settings(ctx["parish"]).get("safeguarding", {})
         need(bool(g.get("memberId")) and g["memberId"] == ctx["account"]["id"] and not me.get("visiting"), 403,
              "Only the parish's safeguarding person can open this.")
+        need(not me.get("needsTwoStep"), 403, "Turn on two-step sign-in in your profile first.")
         return me
 
     def read_concerns(self, ctx):
@@ -700,7 +795,7 @@ class ParishServer:
     def open_archive(self, ctx):
         me = self.require(ctx)
         g = self.settings(ctx["parish"]).get("safeguarding", {})
-        sg_person = bool(g.get("memberId")) and g["memberId"] == ctx["account"]["id"]
+        sg_person = bool(g.get("memberId")) and g["memberId"] == ctx["account"]["id"] and not me.get("needsTwoStep")
         allowed = safeguarding.may_open_archive(me, permissions.can_open(me, "archive") or sg_person, self.inbox_rows(ctx["parish"]["slug"], {"concern"}))
         need(allowed, 403, "The chat archive isn't open to you.")
         reason = str(ctx["body"].get("reason", "")).strip()

@@ -12,6 +12,13 @@ const CHAT = 'parish-demo-chat';
 const CHANGES = 'parish-demo-member-changes';
 const ACTIVITY = 'parish-demo-activity';
 const SETTINGS = 'parish-demo-settings';
+const FLAGS = 'parish-me-flags';
+export const MY_REPORTS = 'parish-my-reports';
+
+/** What the server says about the signed-in person's two-step sign-in. */
+export function meFlags(): { twoStep: boolean; needsTwoStep: boolean } {
+  try { return JSON.parse(localStorage.getItem(FLAGS) || '{}'); } catch { return { twoStep: false, needsTwoStep: false }; }
+}
 
 const put = (key: string, value: unknown) => {
   const text = JSON.stringify(value);
@@ -66,7 +73,8 @@ async function doPull() {
     rooms[room] = allowed ? await call('GET', `/api/chat/${room}`).then((r) => r.messages).catch(() => []) : [];
   }
   // Everyone the page may need a name for: the person, the parish's people, and whoever wrote in the chat.
-  const byId = new Map<string, any>([[me.id, asAccount(me)], ...people.map((p) => [p.id, asAccount(p)] as [string, any])]);
+  // Until two-step sign-in is on, an office account is a plain member on this site (the server says the same).
+  const byId = new Map<string, any>([[me.id, asAccount(me.needsTwoStep ? { ...me, homeRole: 'member' } : me)], ...people.map((p) => [p.id, asAccount(p)] as [string, any])]);
   for (const m of [...rooms.network, ...rooms.youth]) {
     if (m.by !== 'leaf' && !byId.has(m.by)) byId.set(m.by, asAccount({ id: m.by, name: m.name, avatar: m.avatar, role: 'member', home: parish.shortName, approved: true }));
   }
@@ -97,6 +105,9 @@ async function doPull() {
     const a = await call('GET', '/api/activity').catch(() => null);
     if (a) put(ACTIVITY, a.activity);
   }
+  put(FLAGS, { twoStep: Boolean(me.twoStep), needsTwoStep: Boolean(me.needsTwoStep) });
+  const mine = await call('GET', '/api/me/reports').then((r) => r.reports).catch(() => null);
+  if (mine && put(MY_REPORTS, mine)) window.dispatchEvent(new Event('my-reports'));
   if (sessionId() !== me.id) setSession(me.id);
   if (changed) window.dispatchEvent(new Event('profile-change'));
   if (chatChanged) window.dispatchEvent(new Event('parish-chat'));

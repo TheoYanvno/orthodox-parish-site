@@ -14,7 +14,8 @@ export type InboxKind =
   | 'contact'     // a blocked attempt to share contact details
   | 'concern'     // /concern: the independent safeguarding team only
   | 'update'      // a request to update the website, filed by Leaf: the clergy approve it first
-  | 'join';       // a member of another parish asks to join this one: the clergy approve it
+  | 'join'        // a member of another parish asks to join this one: the clergy approve it
+  | 'pastoral';   // a request for a sacrament or a visit: the clergy only
 
 export type InboxItem = { id: string; kind: InboxKind; at: string; from?: string; home?: string; text: string; [key: string]: any };
 
@@ -52,7 +53,7 @@ function sendToServer(i: any) {
   const fail = (e: Error) => saveInbox(loadInbox().map((x) => (x.id === i.id ? { ...x, failed: e.message } : x)));
   if (i.kind === 'join') { call('POST', '/api/join', { text: i.text || '' }).catch(fail); return; }
   if (['alert', 'contact'].includes(i.kind) || (i.kind === 'report' && i.category !== 'reported by a member')) return;
-  call('POST', `/api/forms/${i.kind}`, { text: i.text || i.about || '-', room: i.room, about: i.about, from: i.from, contact: i.contact || i.email || i.phone, prayerList: i.prayerList }).catch(fail);
+  call('POST', `/api/forms/${i.kind}`, { text: i.text || i.about || '-', room: i.room, about: i.about, from: i.from, contact: i.contact || i.email || i.phone, prayerList: i.prayerList, type: i.type, when: i.when }).catch(fail);
 }
 
 export function updateInbox(id: string, change: Partial<InboxItem>): void {
@@ -70,8 +71,8 @@ export function updateInbox(id: string, change: Partial<InboxItem>): void {
     if (Object.keys(body).length) call('PATCH', `/api/concerns/${id}`, body).catch(() => {});
   } else if (before.kind === 'join' && 'decision' in c && c.decision !== 'withdrawn') {
     call('POST', `/api/join/${id}`, { approve: c.decision === 'approved' }).then(() => window.dispatchEvent(new Event('parish-pull'))).catch(() => {});
-  } else if ('done' in c) {
-    call('PATCH', `/api/inbox/${id}`, { done: c.done }).catch(() => {});
+  } else if ('done' in c || 'status' in c) {
+    call('PATCH', `/api/inbox/${id}`, { done: c.done, status: c.status }).catch(() => {});
   }
 }
 

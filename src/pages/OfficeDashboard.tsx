@@ -5,7 +5,7 @@ import { formatDate, formatTime, nextService, upcomingEvents, upcomingFeasts, up
 import { loadInbox, onInboxChange } from '../lib/inbox';
 import { loadTickets, onTicketsChange } from '../lib/ticketStore';
 import { awayLine, awayThisWeek } from '../lib/briefing';
-import { isTop } from '../lib/permissions';
+import { isTop, isClergy } from '../lib/permissions';
 import { SAMPLE, loadAccounts } from './Members';
 
 // The first thing the clergy see in the parish office: what needs them, what's coming, and one-tap ways to
@@ -27,7 +27,9 @@ const ACTIVITY: Record<string, [string, string]> = {
 };
 
 export default function OfficeDashboard({ me, go }: { me: any; go: (tab: string) => void }) {
-  const [items, setItems] = useState(loadInbox);
+  const [all, setItems] = useState(loadInbox);
+  // Pastoral requests (a confession, a visit) are for the clergy only.
+  const items = all.filter((i) => i.kind !== 'pastoral' || isClergy(me));
   const [tickets, setTickets] = useState(loadTickets);
   useEffect(() => onInboxChange(() => setItems(loadInbox())), []);
   useEffect(() => onTicketsChange(() => setTickets(loadTickets())), []);

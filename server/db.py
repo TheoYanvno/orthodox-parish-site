@@ -23,7 +23,8 @@ SCHEMA = [
         home TEXT NOT NULL, role TEXT NOT NULL DEFAULT 'member', title TEXT NOT NULL DEFAULT '',
         parent_id TEXT, parent_consent INTEGER NOT NULL DEFAULT 0, approved INTEGER NOT NULL DEFAULT 0,
         approved_by TEXT, paused INTEGER NOT NULL DEFAULT 0, deactivated INTEGER NOT NULL DEFAULT 0,
-        since TEXT NOT NULL, moved_from TEXT, moved_on TEXT, terms_version TEXT, terms_on TEXT)""",
+        since TEXT NOT NULL, moved_from TEXT, moved_on TEXT, terms_version TEXT, terms_on TEXT,
+        totp_secret TEXT, totp_on INTEGER NOT NULL DEFAULT 0)""",
     """CREATE TABLE IF NOT EXISTS sessions (
         token TEXT PRIMARY KEY, account_id TEXT NOT NULL, created TEXT NOT NULL, expires TEXT NOT NULL)""",
     """CREATE TABLE IF NOT EXISTS messages (
@@ -49,6 +50,13 @@ SCHEMA = [
 ]
 
 
+# Columns added after the first version, for databases made before them (an error means the column is there).
+MIGRATIONS = [
+    "ALTER TABLE accounts ADD COLUMN totp_secret TEXT",
+    "ALTER TABLE accounts ADD COLUMN totp_on INTEGER NOT NULL DEFAULT 0",
+]
+
+
 class Database:
     """A thin layer over SQLite or PostgreSQL: query() returns rows as dicts, run() changes rows."""
 
@@ -63,6 +71,11 @@ class Database:
         with self.connection() as c:
             for statement in SCHEMA:
                 c.execute(statement)
+        for statement in MIGRATIONS:
+            try:
+                self.run(statement)
+            except Exception:  # the column is already there
+                pass
 
     def _connect(self):
         if self.postgres:

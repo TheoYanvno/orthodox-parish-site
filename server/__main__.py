@@ -5,6 +5,8 @@
     python -m server add-account SLUG username "Full Name" role birthdate      asks for a password
     python -m server nightly              the nightly clean-up (the server runs it by itself at 3 AM)
     python -m server mail                 sends email waiting in the outbox
+    python -m server backup               copies the database into the backups folder now
+    python -m server restore FILE         puts a backup back (stop the server first)
 
 On the real server, deploy/cloud-init.sh runs it with waitress behind Caddy (HTTPS) as a systemd service.
 """
@@ -20,6 +22,7 @@ from datetime import date, datetime
 
 from .app import ParishServer, hash_password, iso, new_id, nightly
 from .db import Database
+from .backup import backup, restore
 from .mail import Mailer
 
 
@@ -29,7 +32,7 @@ def nightly_loop(db: Database, mail: Mailer) -> None:
     while True:
         try:
             if datetime.now().hour == 3 and last != date.today():
-                print("[nightly]", nightly(db), flush=True)
+                print("[nightly]", nightly(db), "backup:", backup(db), flush=True)
                 last = date.today()
             mail.send_pending(db)
         except Exception as e:  # keep the loop alive
@@ -57,6 +60,11 @@ def main(argv: list[str]) -> None:
         print(f"Added {name} (@{username}) as {role} at {parish['short_name']}.")
     elif argv[:1] == ["nightly"]:
         print(nightly(db))
+    elif argv[:1] == ["backup"]:
+        print(f"Backed up to {backup(db) or 'nowhere (PostgreSQL: use Neon point-in-time restore)'}")
+    elif argv[:1] == ["restore"]:
+        restore(db, argv[1])
+        print(f"Restored {argv[1]}. The previous database was kept beside it as .before-restore.db. Start the server again.")
     elif argv[:1] == ["mail"]:
         print(f"Sent {mail.send_pending(db)} emails.")
     else:

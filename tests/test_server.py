@@ -42,7 +42,7 @@ class Client:
 class ServerTest(unittest.TestCase):
     def setUp(self):
         self.db = Database("sqlite:///:memory:")
-        self.app = ParishServer(self.db, turnstile_secret="")
+        self.app = ParishServer(self.db, turnstile_secret="", require_two_step=False)
         for slug, name, short, origin in [("st-example", "St. Example Orthodox Church", "St. Example", "https://stexample.org"),
                                           ("holy-trinity", "Holy Trinity Mission", "Holy Trinity", "https://holytrinity.org")]:
             settings = {**TERMS, "email": f"office@{slug}.org", "safeguarding": {"memberId": "sg", "person": "Helen", "email": "sg@example.org",
@@ -229,6 +229,56 @@ class ServerTest(unittest.TestCase):
         self.assertEqual([(m["q"], m["count"]) for m in missed], [("is there a greek festival?", 2)])
         rector.call("DELETE", "/api/leaf/missed?q=Is%20there%20a%20greek%20festival%3F")
         self.assertEqual(rector.call("GET", "/api/leaf/missed")[1]["missed"], [])
+
+    def test_office_accounts_need_two_step_sign_in(self):
+        from server.app import totp_code
+        app = ParishServer(self.db, turnstile_secret="", require_two_step=True)
+        c = Client(app)
+        me = c.login("frtest")
+        self.assertEqual((me["office"], me["needsTwoStep"]), ([], True))
+        self.assertEqual(c.call("GET", "/api/inbox")[0], 403)
+        secret = c.call("POST", "/api/me/two-step", {"action": "start"})[1]["secret"]
+        self.assertEqual(c.call("POST", "/api/me/two-step", {"action": "confirm", "code": "000000"})[0], 400)
+        self.assertEqual(c.call("POST", "/api/me/two-step", {"action": "confirm", "code": totp_code(secret)})[0], 200)
+        c.token = None
+        status, data, _ = c.call("POST", "/api/login", {"username": "frtest", "password": "good-password-1"})
+        self.assertEqual(data, {"needCode": True})
+        status, data, _ = c.call("POST", "/api/login", {"username": "frtest", "password": "good-password-1", "code": totp_code(secret)})
+        self.assertEqual(status, 200)
+        c.token = data["token"]
+        self.assertIn("inbox", data["me"]["office"])
+        self.assertEqual(c.call("GET", "/api/inbox")[0], 200)
+        member = Client(app)
+        self.assertFalse(member.login("maria")["needsTwoStep"])  # members don't need it
+
+    def test_pastoral_requests_go_to_the_clergy_only_and_show_their_status(self):
+        self.c.login("maria")
+        self.assertEqual(self.c.call("POST", "/api/forms/pastoral", {"text": "House blessing", "type": "House blessing", "when": "Evenings"})[0], 201)
+        helen = Client(self.app)
+        helen.login("helen")  # council: has the inbox, but not pastoral requests
+        self.assertFalse(any(i["kind"] == "pastoral" for i in helen.call("GET", "/api/inbox")[1].get("items", [])))
+        rector = Client(self.app)
+        rector.login("frtest")
+        item = next(i for i in rector.call("GET", "/api/inbox")[1]["items"] if i["kind"] == "pastoral")
+        self.assertEqual(helen.call("PATCH", f"/api/inbox/{item['id']}", {"status": "done"})[0], 403)
+        rector.call("PATCH", f"/api/inbox/{item['id']}", {"status": "scheduled"})
+        mine = self.c.call("GET", "/api/me/reports")[1]["reports"]
+        self.assertEqual([(r["about"], r["status"]) for r in mine], [("House blessing", "scheduled")])
+
+    def test_members_see_their_own_reports_and_when_they_are_reviewed(self):
+        self.c.login("maria")
+        self.c.call("POST", "/api/forms/report", {"text": "unkind", "about": "Someone: unkind", "room": "network"})
+        self.assertEqual([r["done"] for r in self.c.call("GET", "/api/me/reports")[1]["reports"]], [False])
+        rector = Client(self.app)
+        rector.login("frtest")
+        rid = next(i["id"] for i in rector.call("GET", "/api/inbox")[1]["items"] if i["kind"] == "report")
+        rector.call("PATCH", f"/api/inbox/{rid}", {"done": True})
+        self.assertEqual([r["done"] for r in self.c.call("GET", "/api/me/reports")[1]["reports"]], [True])
+
+    def test_totp_codes_match_the_standard(self):
+        from server.app import totp_code
+        # RFC 6238's test key ("12345678901234567890"), at 59 seconds: 94287082, of which an app shows the last six
+        self.assertEqual(totp_code("GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ", at=59), "287082")
 
     # the nightly clean-up
     def test_nightly_archives_old_messages_and_keeps_open_concerns(self):

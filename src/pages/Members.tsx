@@ -23,7 +23,8 @@ import { SAMPLE_PASSWORD, hashPassword, onSessionChange, sessionId, setSession }
 import { LeafAvatar, LeafText } from '../Leaf';
 import { asSeenHere, joinCheck } from '../lib/transfer';
 import { call, live, setToken } from '../lib/api';
-import { pull } from '../lib/sync';
+import { meFlags, pull } from '../lib/sync';
+import AccountOverview from './AccountOverview';
 
 const d = (iso) => { const [y, m, dd] = iso.split('-').map(Number); return new Date(y, m - 1, dd); };
 const thisYear = new Date().getFullYear();
@@ -236,12 +237,14 @@ function SignIn({ people, onSignIn }: { people: any[]; onSignIn: (id: string) =>
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [code, setCode] = useState<string | null>(null); // two-step sign-in: the code from the authenticator app
   const submit = async (e) => {
     e.preventDefault();
     const name = username.trim().toLowerCase().replace(/^@/, '');
     if (live) { // the real site: the server checks the password and starts a session
       try {
-        const r = await call('POST', '/api/login', { username: name, password });
+        const r = await call('POST', '/api/login', { username: name, password, ...(code ? { code } : {}) });
+        if (r.needCode) { setCode(''); setError(''); return; } // the password was right; now the app's code
         setToken(r.token);
         await pull();
         setError('');
@@ -260,6 +263,7 @@ function SignIn({ people, onSignIn }: { people: any[]; onSignIn: (id: string) =>
       <form className="stack-form" onSubmit={submit}>
         <label>Username<input value={username} onChange={(e) => setUsername(e.target.value)} autoComplete="username" required /></label>
         <label>Password<input type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" required /></label>
+        {code !== null && <label>The 6-digit code from your authenticator app<input value={code} onChange={(e) => setCode(e.target.value)} inputMode="numeric" autoComplete="one-time-code" maxLength={7} required autoFocus /></label>}
         {error && <p className="notice warn">{error}</p>}
         <button className="btn gold" type="submit">Sign in</button>
       </form>
@@ -454,6 +458,58 @@ export function shareInChat(request: string) {
   try { localStorage.setItem(CHAT, JSON.stringify(next)); } catch { /* private window */ }
 }
 
+// Two-step sign-in: the real site asks the clergy, office staff and the safeguarding person to turn it on before
+// their part of the parish office opens. It uses any free authenticator app (Google Authenticator, Microsoft
+// Authenticator, Authy and others).
+function TwoStep() {
+  const [flags, setFlags] = useState(meFlags);
+  const [setup, setSetup] = useState<{ secret: string; url: string } | null>(null);
+  const [code, setCode] = useState('');
+  const [msg, setMsg] = useState('');
+  useEffect(() => { const on = () => setFlags(meFlags()); window.addEventListener('profile-change', on); return () => window.removeEventListener('profile-change', on); }, []);
+  if (!live) {
+    return (
+      <section className="card">
+        <h2><Icon name="shield" size={22} /> Two-step sign-in</h2>
+        <p className="small">On the real site, clergy, office staff and the safeguarding person turn on two-step sign-in here before their part of the parish office opens: after the password, a 6-digit code from a free authenticator app on their phone. The sample site doesn't need it.</p>
+      </section>
+    );
+  }
+  const send = async (action: string) => {
+    try {
+      const r = await call('POST', '/api/me/two-step', { action, code });
+      if (action === 'start') setSetup(r);
+      else { setSetup(null); setCode(''); setMsg(r.twoStep ? 'Two-step sign-in is on. Next time you sign in, have your phone ready.' : 'Two-step sign-in is off.'); await pull(); }
+    } catch (e: any) { setMsg(e.message); }
+  };
+  return (
+    <section className="card">
+      <h2><Icon name="shield" size={22} /> Two-step sign-in</h2>
+      {flags.needsTwoStep && <p className="notice warn">Turn this on to open your part of the parish office. It keeps the parish's records safe even if a password is guessed.</p>}
+      {flags.twoStep ? (
+        <>
+          <p>On. After your password you enter the code from your authenticator app.</p>
+          <label className="stack-form">To turn it off, enter a current code<input value={code} onChange={(e) => setCode(e.target.value)} inputMode="numeric" maxLength={7} /></label>
+          <button type="button" className="btn outline-dark small-btn" onClick={() => send('off')}>Turn off</button>
+        </>
+      ) : !setup ? (
+        <>
+          <p>After your password, you'll also enter a 6-digit code from a free authenticator app on your phone (Google Authenticator, Microsoft Authenticator or Authy).</p>
+          <button type="button" className="btn gold" onClick={() => send('start')}>Turn on two-step sign-in</button>
+        </>
+      ) : (
+        <ol className="list">
+          <li>In your authenticator app, add an account and choose <strong>Enter a setup key</strong> (on a phone you can <a href={setup.url}>open the app directly</a>).</li>
+          <li>Type this key: <code className="setup-key">{setup.secret.match(/.{1,4}/g).join(' ')}</code></li>
+          <li><label className="stack-form">Then enter the 6-digit code it shows<input value={code} onChange={(e) => setCode(e.target.value)} inputMode="numeric" autoComplete="one-time-code" maxLength={7} /></label>
+            <button type="button" className="btn gold small-btn" onClick={() => send('confirm')}>Turn it on</button></li>
+        </ol>
+      )}
+      {msg && <p className="small" role="status">{msg}</p>}
+    </section>
+  );
+}
+
 // Someone signed in with their account from another parish: they can ask to join this one. Once the clergy here
 // approve, this becomes their parish (src/lib/transfer.ts): its chat opens and their old parish's closes.
 function JoinParish({ person, kids }: { person: any; kids: any[] }) {
@@ -557,9 +613,9 @@ function ChatRail({ room, people, onCommand }: { room: string; people: any[]; on
 }
 
 // The tabs each kind of account sees on the Account page.
-type TabId = 'signin' | 'create' | 'join' | 'chat' | 'seedlings' | 'family' | 'profile' | 'office';
+type TabId = 'signin' | 'create' | 'join' | 'overview' | 'chat' | 'seedlings' | 'family' | 'profile' | 'office';
 const TAB_NAMES: Record<TabId, string> = {
-  signin: 'Sign in', create: 'Create an account', join: `Join ${parish.shortName}`, chat: `${parish.chat.networkName} chat`, seedlings: `${parish.chat.youth.name} chat`,
+  signin: 'Sign in', create: 'Create an account', overview: 'Overview', join: `Join ${parish.shortName}`, chat: `${parish.chat.networkName} chat`, seedlings: `${parish.chat.youth.name} chat`,
   family: `My ${parish.chat.youth.name}`, profile: 'Profile settings', office: 'Parish office',
 };
 export function accountTabs(person: any, people: any[]): TabId[] {
@@ -567,15 +623,15 @@ export function accountTabs(person: any, people: any[]): TabId[] {
   if (person.visiting) return ['join', 'profile']; // a member of another parish, visiting this parish's website
   const role = roleOf(person).id;
   const hasChildren = people.some((c) => c.parentId === person.id);
-  if (role === 'youth') return [...(youthOpen() ? ['seedlings' as TabId] : []), 'profile'];
-  const tabs: TabId[] = ['chat'];
+  if (role === 'youth') return ['overview', ...(youthOpen() ? ['seedlings' as TabId] : []), 'profile'];
+  const tabs: TabId[] = ['overview', 'chat'];
   if ((role === 'youthLeader' || isClergy(person)) && youthOpen()) tabs.push('seedlings');
   if (hasChildren) tabs.push('family');
   tabs.push('profile');
   if (hasOffice(person) || isSafeguardingPerson(person, (parish as any).safeguarding)) tabs.push('office');
   return tabs;
 }
-const TAB_ICONS: Record<TabId, string> = { signin: 'user', create: 'edit', join: 'people', chat: 'chat', seedlings: 'sprout', family: 'family', profile: 'gear', office: 'door' };
+const TAB_ICONS: Record<TabId, string> = { overview: 'home', signin: 'user', create: 'edit', join: 'people', chat: 'chat', seedlings: 'sprout', family: 'family', profile: 'gear', office: 'door' };
 const tabFromHash = () => (typeof window === 'undefined' ? '' : window.location.hash.replace(/^#\/?/, '').split('?')[0].split('/')[1] || '') as TabId;
 
 function HowItWorks() {
@@ -736,11 +792,11 @@ export default function Members({ view = 'account' }: { view?: 'account' | 'chat
         const reply = askLeaf(text);
         if (reply.command === '/report') {
           const last = [...msgs[room]].reverse().find((m) => m.by !== 'leaf' && m.by !== who);
-          addToInbox({ kind: 'report', who: person.name, from: person.name, home: person.home, room, category: 'reported by a member', about: last ? `${everyone[last.by]?.name}: "${last.text}"` : '', text: last ? last.text : '' });
+          addToInbox({ kind: 'report', who: person.name, from: person.name, account: person.id, home: person.home, room, category: 'reported by a member', about: last ? `${everyone[last.by]?.name}: "${last.text}"` : '', text: last ? last.text : '' });
           added = [{ by: 'leaf', text: reply.text }];
         } else if (reply.command === '/concern') {
           // Confidential: only the safeguarding team sees it. Not the room, other members or the person's parents.
-          if (reply.rest) addToInbox({ kind: 'concern', who: person.name, from: person.name, home: person.home, room, text: reply.rest, named: [], notes: [], ...(room === 'youth' && parish.safeguarding?.outside?.name ? { copiedTo: parish.safeguarding.outside.name } : {}) });
+          if (reply.rest) addToInbox({ kind: 'concern', who: person.name, from: person.name, account: person.id, home: person.home, room, text: reply.rest, named: [], notes: [], ...(room === 'youth' && parish.safeguarding?.outside?.name ? { copiedTo: parish.safeguarding.outside.name } : {}) });
           added = [{ by: 'leaf', only: who, text: reply.rest ? reply.text : 'Type what worried you after the command, for example: /concern someone asked me to talk on another app. Only the safeguarding team will see it.' }];
         } else if (reply.command === '/private') {
           // Private requests never appear in the room: only the clergy see them, and only the sender sees Leaf's reply.
@@ -827,8 +883,10 @@ export default function Members({ view = 'account' }: { view?: 'account' | 'chat
   // Any member can report a message to the moderators with one tap; it goes to the parish office inbox.
   const [flagged, setFlagged] = useState<Record<string, boolean>>({});
   const flag = (i, m) => {
-    addToInbox({ kind: 'report', who: person.name, from: person.name, home: person.home, room, category: 'reported by a member', about: `${everyone[m.by]?.name}: "${m.text}"`, text: m.text });
+    addToInbox({ kind: 'report', who: person.name, from: person.name, account: person.id, home: person.home, room, category: 'reported by a member', about: `${everyone[m.by]?.name}: "${m.text}"`, text: m.text });
     setFlagged({ ...flagged, [`${room}-${i}`]: true });
+    // The person who reported hears that it arrived, and can follow it under Account → Overview.
+    setMsgs((cur) => ({ ...cur, [room]: [...cur[room], { by: 'leaf', only: who, text: "Thank you. Your report went to the moderators, who will look at it. You'll see when it has been reviewed on your Account page, under Overview." }] }));
   };
 
   const create = (account) => {
@@ -952,6 +1010,7 @@ export default function Members({ view = 'account' }: { view?: 'account' | 'chat
       )}
       {!person && <section className="card"><HowItWorks /></section>}
 
+      {tab === 'overview' && person && <AccountOverview person={person} />}
       {tab === 'join' && person && <JoinParish person={person} kids={people.filter((c) => c.parentId === person.id && !c.deactivated)} />}
 
       {(tab === 'chat' || tab === 'seedlings') && person && (
@@ -990,6 +1049,7 @@ export default function Members({ view = 'account' }: { view?: 'account' | 'chat
 
       {tab === 'profile' && person && (
         <>
+        {(live || hasOffice(person)) && <TwoStep />}
         <section className="card profile-card">
           <div className="profile-head">
             <span className="profile-pic"><Avatar id={person.avatar} size={96} />{person.approved && <i className="online" title="Approved" />}</span>

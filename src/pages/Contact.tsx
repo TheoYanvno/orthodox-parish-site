@@ -4,6 +4,7 @@ import PageHead from './PageHead';
 import Icon from '../Icons';
 import { addToInbox } from '../lib/inbox';
 import { fullAddress, mapsLink } from '../lib/church';
+import PastoralRequest from '../PastoralRequest';
 
 function PrayerRequest() {
   const [sent, setSent] = useState(false);
@@ -73,6 +74,11 @@ export default function Contact() {
         <a className="btn wine" href={mapsLink()} target="_blank" rel="noopener">Get Directions</a>
       </section>
       <PrayerRequest />
+      <section className="card">
+        <h2>Ask the clergy</h2>
+        <p className="small">Confession, a baptism or wedding, a funeral, a house blessing, or a visit at home or in hospital. Only the clergy see this. For a sick call or a death in the family, phone the priest at any hour.</p>
+        <PastoralRequest />
+      </section>
     </>
   );
 }

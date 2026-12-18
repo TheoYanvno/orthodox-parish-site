@@ -8,7 +8,7 @@ import { live } from '../lib/api';
 import { loadMemberChanges, saveMemberChanges } from '../lib/membership';
 import { decideUpdate, loadTickets, onTicketsChange } from '../lib/ticketStore';
 import { siteMaker } from '../lib/tickets';
-import { canOpen } from '../lib/permissions';
+import { canOpen, isClergy } from '../lib/permissions';
 import { EVIDENCE } from '../lib/retention';
 import { logActivity } from '../lib/activity';
 
@@ -93,7 +93,7 @@ export default function Inbox({ me }: { me: any }) {
     logActivity(me.name, `${approved ? 'Welcomed' : 'Declined'} ${item.from}${approved ? `, who moved from ${item.fromParish}` : `'s request to join from ${item.fromParish}`}`, 'approval');
   };
   const concerns = items.filter((i) => i.kind === 'concern' || (i.kind === 'contact' && i.room === 'youth')).length;
-  const open = items.filter((i) => !i.done && i.kind !== 'concern').length + waiting.length;
+  const open = items.filter((i) => !i.done && i.kind !== 'concern' && (i.kind !== 'pastoral' || isClergy(me))).length + waiting.length;
 
   return (
     <>
@@ -138,6 +138,33 @@ export default function Inbox({ me }: { me: any }) {
           </ul>
         )}
       </section>}
+
+      {isClergy(me) && (() => {
+        // Requests for sacraments and visits: the clergy only, not the council or the office staff.
+        const list = items.filter((i) => i.kind === 'pastoral');
+        const open = list.filter((i) => i.status !== 'done');
+        return (
+          <section className="card">
+            <h2>Pastoral requests{open.length > 0 && <span className="count">{open.length}</span>}</h2>
+            <p className="small">Confession, baptism, weddings, funerals, house blessings and visits. Only the clergy see these. The person sees when you mark one scheduled or done.</p>
+            {list.length === 0 ? <p className="small">No requests yet.</p> : (
+              <ul className="inbox">
+                {list.map((i) => (
+                  <li key={i.id} className={i.status === 'done' ? 'done' : ''}>
+                    <div><strong>{i.type}</strong> <span className="small">· from {i.from} · {when(i.at)}</span> <span className={`status ${i.status === 'done' ? 's-approved' : i.status === 'scheduled' ? 's-safety' : 's-pending'}`}>{i.status === 'scheduled' ? 'Scheduled' : i.status === 'done' ? 'Done' : 'New'}</span></div>
+                    {i.when && <div className="small">Suits them: {i.when}</div>}
+                    {i.contact && <div className="small">Contact: {i.contact}</div>}
+                    <div className="inbox-actions">
+                      {i.status !== 'scheduled' && i.status !== 'done' && <button type="button" className="btn gold small-btn" onClick={() => updateInbox(i.id, { status: 'scheduled' } as any)}>Mark scheduled</button>}
+                      {i.status !== 'done' && <button type="button" className="btn outline-dark small-btn" onClick={() => updateInbox(i.id, { status: 'done', done: true } as any)}>Mark done</button>}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        );
+      })()}
 
       {SECTIONS.map(([kinds, title, empty]) => {
         const list = items.filter((i) => kinds.includes(i.kind));

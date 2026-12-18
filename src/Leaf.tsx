@@ -13,7 +13,7 @@ import { detectLanguage, findLanguage, languageRequest, savedLanguage } from './
 import { translateAnswer, translateText } from './lib/translate';
 import { ticketIntent } from './lib/tickets';
 import ReportGuide from './ReportGuide';
-import { canOpen, isTop, officeHome } from './lib/permissions';
+import { canOpen, isTop, officeHome, isClergy } from './lib/permissions';
 import { noticeShowing } from './lib/notice';
 import { AddToCalendar } from './AddToCalendar';
 import { fullAddress, mapsLink, nextService, upcomingEvents } from './lib/church';
@@ -297,7 +297,7 @@ export default function Leaf() {
     try { seen = JSON.parse(localStorage.getItem(BRIEFED) || '{}'); } catch { /* private window */ }
     const home = officeHome(me, parish.shortName); // the bishop hears about the parish whose site this is
     const waiting = !canOpen(me, 'approve') ? [] : loadAccounts().filter((a) => !a.approved && !a.parentId && !a.deactivated && a.home === home);
-    const items = loadInbox();
+    const items = loadInbox().filter((i) => i.kind !== 'pastoral' || isClergy(me)); // pastoral requests: the clergy only
     const list = briefingStops(me.name, items, waiting, new Date(), seen[me.id] || null, isTop(me));
     try { localStorage.setItem(BRIEFED, JSON.stringify({ ...seen, [me.id]: new Date().toISOString() })); } catch { /* private window */ }
     setMsgs((m) => [...m, { from: 'leaf', kind: 'answer', text: clergyBriefing(me.name, items, waiting.length, new Date(), isTop(me)) }]); // a written copy stays in the chat
